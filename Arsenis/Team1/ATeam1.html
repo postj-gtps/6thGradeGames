@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haunted Corn Maze Escape — Arsenis Team 1</title>
+    <title>4-Level Horror Escape — Arsenis Team 1</title>
     <style>
         * {
             box-sizing: border-box;
@@ -38,7 +38,7 @@
             border-radius: 12px;
             padding: 7px 14px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
-            gap: 10px;
+            gap: 8px;
         }
 
         .title-group {
@@ -60,8 +60,8 @@
         }
 
         h1 {
-            font-size: 17px;
-            letter-spacing: 0.8px;
+            font-size: 16px;
+            letter-spacing: 0.7px;
             text-transform: uppercase;
             font-weight: 900;
             color: #fde047;
@@ -72,19 +72,19 @@
         .hud-stats {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .stat-pill {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: #120e09;
             border: 1.5px solid #523f24;
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 999px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
             white-space: nowrap;
         }
@@ -95,15 +95,29 @@
 
         .hearts-display {
             letter-spacing: 1px;
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
         .keys-display {
             color: #facc15;
         }
 
+        .kids-display {
+            color: #38bdf8;
+            display: none;
+        }
+
+        .kids-display.visible {
+            display: flex;
+        }
+
         .meat-display {
             color: #fca5a5;
+        }
+
+        .power-display {
+            color: #c084fc;
+            border-color: #7e22ce;
         }
 
         .gate-status {
@@ -205,7 +219,7 @@
             opacity: 1;
         }
 
-        /* Status Pill (Mud Slow / Hidden) */
+        /* Status Pill (Mud Slow / Hidden / Power Active) */
         #status-badges {
             position: absolute;
             bottom: 14px;
@@ -214,6 +228,7 @@
             gap: 8px;
             pointer-events: none;
             z-index: 5;
+            flex-wrap: wrap;
         }
 
         .status-chip {
@@ -232,10 +247,10 @@
             gap: 5px;
         }
 
-        #mudChip {
-            background: rgba(69, 39, 17, 0.94);
-            border: 1.5px solid #d97706;
-            color: #fde68a;
+        #safeChip {
+            background: rgba(30, 41, 59, 0.94);
+            border: 1.5px solid #60a5fa;
+            color: #dbeafe;
         }
 
         #hideChip {
@@ -244,10 +259,22 @@
             color: #bbf7d0;
         }
 
-        #safeChip {
-            background: rgba(30, 41, 59, 0.94);
-            border: 1.5px solid #60a5fa;
-            color: #dbeafe;
+        #mudChip {
+            background: rgba(69, 39, 17, 0.94);
+            border: 1.5px solid #d97706;
+            color: #fde68a;
+        }
+
+        #powerChip {
+            background: rgba(59, 7, 100, 0.94);
+            border: 1.5px solid #c084fc;
+            color: #f3e8ff;
+        }
+
+        #exitArrowChip {
+            background: rgba(6, 78, 59, 0.94);
+            border: 1.5px solid #4ade80;
+            color: #bbf7d0;
         }
 
         /* Win / Game Over Overlay */
@@ -279,7 +306,7 @@
         #overlay p {
             font-size: 17px;
             color: #e2e8f0;
-            max-width: 540px;
+            max-width: 580px;
             margin-bottom: 22px;
             line-height: 1.45;
         }
@@ -332,13 +359,13 @@
     <div id="header">
         <div class="title-group">
             <span class="team-badge">Arsenis • Team 1</span>
-            <h1>Haunted Corn Maze</h1>
+            <h1 id="levelTitleHeader">Lvl 1: Scary Corn Maze</h1>
         </div>
 
         <div class="hud-stats">
-            <div class="stat-pill" title="Survive all 5 levels to beat the game!">
+            <div class="stat-pill" title="Survive all 4 horror levels to win!">
                 <span>Level:</span>
-                <span id="levelDisplay" class="level-display">1 / 5</span>
+                <span id="levelDisplay" class="level-display">1 / 4</span>
             </div>
             <div class="stat-pill" title="Health Hearts (Lose all 4 and the game restarts)">
                 <span>Hearts:</span>
@@ -348,12 +375,20 @@
                 <span>Keys:</span>
                 <span id="keysDisplay" class="keys-display">🔑 0 / 5</span>
             </div>
-            <div class="stat-pill" title="Press E to drop Meat or let Stickman feed a chasing Giant Tarantula to distract it for 1 minute!">
+            <div id="kidsPill" class="stat-pill kids-display" title="Rescue all 3 trapped kids in the Basement!">
+                <span>Kids:</span>
+                <span id="kidsDisplay">🧒 0 / 3</span>
+            </div>
+            <div class="stat-pill" title="Press E to drop Meat or auto-feed a chasing Tarantula to distract it for 1 minute!">
                 <span>Meat:</span>
                 <span id="meatDisplay" class="meat-display">🥩 0</span>
             </div>
+            <div class="stat-pill power-display" title="Press SPACE to use your active Power, or keys 1-4 to switch unlocked powers!">
+                <span>Power [SPACE]:</span>
+                <span id="powerDisplay">🔦 Flare (READY)</span>
+            </div>
             <div class="stat-pill">
-                <span>Gate:</span>
+                <span>Exit:</span>
                 <span id="gateDisplay" class="gate-status">LOCKED</span>
             </div>
         </div>
@@ -371,13 +406,15 @@
 
         <div id="status-badges">
             <div id="safeChip" class="status-chip">🛡️ Entrance Safe Zone</div>
-            <div id="hideChip" class="status-chip">🌽 Hidden in Corn</div>
-            <div id="mudChip" class="status-chip">🟤 Mud Slow: 10.0s</div>
+            <div id="hideChip" class="status-chip">🫥 Hidden in Shadows</div>
+            <div id="mudChip" class="status-chip">🟤 Slowed: 10.0s</div>
+            <div id="powerChip" class="status-chip">⚡ Power Active!</div>
+            <div id="exitArrowChip" class="status-chip">➡️ Follow Arrows to Exit!</div>
         </div>
 
         <div id="overlay">
             <h2 id="overlayTitle">You Escaped!</h2>
-            <p id="overlayDesc">You survived all 5 levels of the haunted corn maze!</p>
+            <p id="overlayDesc">You survived all 4 horror levels!</p>
             <button class="btn-play-again" onclick="resetFullGame()">Play Again</button>
         </div>
     </div>
@@ -386,11 +423,12 @@
     <div class="instructions">
         <div>
             Move: <span class="key-cap">W</span> <span class="key-cap">A</span> <span class="key-cap">S</span> <span class="key-cap">D</span> &nbsp;|&nbsp;
-            Drop Meat Bait: <span class="key-cap">E</span> &nbsp;|&nbsp;
-            Hug corn walls to <b>Hide</b>
+            Use Power: <span class="key-cap">SPACE</span> (Switch: <span class="key-cap">1</span>-<span class="key-cap">4</span>) &nbsp;|&nbsp;
+            Drop Meat: <span class="key-cap">E</span> &nbsp;|&nbsp;
+            Hug walls to <b>Hide</b>
         </div>
         <div>
-            🔑 <b>5 Keys</b> per level (5 Levels) &nbsp;|&nbsp; 🥩 Feed <b>Tarantulas</b> (1 min distraction) &nbsp;|&nbsp; 🟤 Avoid <b>Mud</b> (10s slow)
+            🔑 <b>5 Keys</b> unlocks Exit & <b>Guide Arrows</b> &nbsp;|&nbsp; 🥩 Feed <b>Tarantulas</b> (1 min) &nbsp;|&nbsp; 🤡 Beware <b>Clowns</b> in Level 4!
         </div>
     </div>
 
@@ -403,10 +441,14 @@
         const lightCtx = lightCanvas.getContext('2d');
 
         // HUD DOM elements
+        const levelTitleHeader = document.getElementById('levelTitleHeader');
         const levelDisplay = document.getElementById('levelDisplay');
         const heartsDisplay = document.getElementById('heartsDisplay');
         const keysDisplay = document.getElementById('keysDisplay');
+        const kidsPill = document.getElementById('kidsPill');
+        const kidsDisplay = document.getElementById('kidsDisplay');
         const meatDisplay = document.getElementById('meatDisplay');
+        const powerDisplay = document.getElementById('powerDisplay');
         const gateDisplay = document.getElementById('gateDisplay');
         const alertBanner = document.getElementById('alert-banner');
         const overlay = document.getElementById('overlay');
@@ -416,8 +458,93 @@
         const mudChip = document.getElementById('mudChip');
         const hideChip = document.getElementById('hideChip');
         const safeChip = document.getElementById('safeChip');
+        const powerChip = document.getElementById('powerChip');
+        const exitArrowChip = document.getElementById('exitArrowChip');
 
-        // WEB AUDIO SYNTHESIZER FOR JUMPSCARES & PICKUPS
+        // LEVEL CONFIGURATIONS (4 THEMED HORROR LEVELS + NEW POWER EVERY LEVEL)
+        const LEVEL_CONFIGS = {
+            1: {
+                name: 'Lvl 1: Scary Corn Maze',
+                shortName: 'Scary Corn Maze',
+                theme: 'CORN',
+                floorBase: '#261b12',
+                wallBase: '#17110b',
+                wallInner: '#292013',
+                hazardLabel: 'Mud Puddles',
+                darknessAlpha: 0.72,
+                spiderCount: 1,
+                spiderSpeed: 1.25,
+                clownCount: 0,
+                turnScareCount: 6,
+                kidCount: 0,
+                powerId: 1,
+                powerName: '🔦 Lantern Flare',
+                powerDesc: 'Blinding flash reveals the maze & stuns nearby monsters!'
+            },
+            2: {
+                name: 'Lvl 2: Horror Hospital',
+                shortName: 'Horror Hospital',
+                theme: 'HOSPITAL',
+                floorBase: '#1a2326',
+                wallBase: '#0f171a',
+                wallInner: '#26353a',
+                hazardLabel: 'Bio-Sludge Spills',
+                darknessAlpha: 0.77,
+                spiderCount: 2,
+                spiderSpeed: 2.1,
+                clownCount: 0,
+                turnScareCount: 9,
+                kidCount: 0,
+                powerId: 2,
+                powerName: '⚡ Adrenaline Dash',
+                powerDesc: 'Super speed sprint that ignores sludge/webs!'
+            },
+            3: {
+                name: 'Lvl 3: Haunted Basement',
+                shortName: 'Haunted House Basement',
+                theme: 'BASEMENT',
+                floorBase: '#211510',
+                wallBase: '#120a07',
+                wallInner: '#361f17',
+                hazardLabel: 'Rotting Floor Oil',
+                darknessAlpha: 0.81,
+                spiderCount: 4,
+                spiderSpeed: 2.9,
+                clownCount: 0,
+                turnScareCount: 11,
+                kidCount: 3,
+                powerId: 3,
+                powerName: '👻 Ghost Cloak',
+                powerDesc: 'Turn invisible for 4.5s to sneak past monsters & save the kids!'
+            },
+            4: {
+                name: 'Lvl 4: Cursed Clown Woods',
+                shortName: 'Scary Woods',
+                theme: 'WOODS',
+                floorBase: '#111a12',
+                wallBase: '#070d08',
+                wallInner: '#162618',
+                hazardLabel: 'Swamp Mire',
+                darknessAlpha: 0.85,
+                spiderCount: 4,
+                spiderSpeed: 3.5,
+                clownCount: 6,
+                turnScareCount: 16,
+                kidCount: 0,
+                powerId: 4,
+                powerName: '💥 Fear Shockwave',
+                powerDesc: 'Sonic blast knocks back & stuns hiding Clowns and Tarantulas!'
+            }
+        };
+
+        const POWERS = [
+            { id: 1, name: '🔦 Flare', fullName: 'Lantern Flare', cooldownMax: 420, durationMax: 210 },
+            { id: 2, name: '⚡ Dash', fullName: 'Adrenaline Dash', cooldownMax: 360, durationMax: 180 },
+            { id: 3, name: '👻 Cloak', fullName: 'Ghost Cloak', cooldownMax: 480, durationMax: 270 },
+            { id: 4, name: '💥 Blast', fullName: 'Fear Shockwave', cooldownMax: 420, durationMax: 90 }
+        ];
+
+        // WEB AUDIO SYNTHESIZER FOR JUMPSCARES, CLOWN LAUGHS & PICKUPS
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -445,23 +572,34 @@
             if (!audioCtx) return;
 
             const now = audioCtx.currentTime;
-            // Dissonant horror screech + low sub thud
-            const freqs = type === 'spider' ? [145, 580, 890] : [110, 440, 765];
+            const freqs = type === 'clown'
+                ? [320, 640, 960, 480]
+                : type === 'spider'
+                    ? [145, 580, 890]
+                    : [110, 440, 765];
+
             freqs.forEach((f, idx) => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc.type = idx === 0 ? 'sawtooth' : 'square';
+                osc.type = type === 'clown' ? 'triangle' : (idx === 0 ? 'sawtooth' : 'square');
                 osc.frequency.setValueAtTime(f, now);
-                osc.frequency.exponentialRampToValueAtTime(f * (idx === 0 ? 0.45 : 1.45), now + 0.42);
+                if (type === 'clown') {
+                    // Creepy warbling clown laugh pitch
+                    osc.frequency.setValueAtTime(f * 1.25, now + 0.12);
+                    osc.frequency.setValueAtTime(f * 0.85, now + 0.24);
+                    osc.frequency.setValueAtTime(f * 1.35, now + 0.36);
+                } else {
+                    osc.frequency.exponentialRampToValueAtTime(f * (idx === 0 ? 0.45 : 1.45), now + 0.42);
+                }
 
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(idx === 0 ? 0.16 : 0.08, now + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+                gain.gain.linearRampToValueAtTime(idx === 0 ? 0.16 : 0.09, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now);
-                osc.stop(now + 0.5);
+                osc.stop(now + 0.52);
             });
         }
 
@@ -486,7 +624,7 @@
             osc.stop(now + duration + 0.02);
         }
 
-        // KEYBOARD INPUT STATE (WASD ONLY; Arrows & Space blocked)
+        // KEYBOARD INPUT STATE (WASD + SPACE + E + 1-4; Arrow keys blocked)
         const keys = {};
         const MOVEMENT_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
         const BLOCKED_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'];
@@ -500,11 +638,23 @@
                 keys[e.code] = true;
                 if (!player.hasMoved && gameState === 'PLAYING') {
                     player.hasMoved = true;
-                    flickerCooldown = 210 + Math.floor(Math.random() * 240);
+                    flickerCooldown = 200 + Math.floor(Math.random() * 220);
                 }
             }
-            if (e.code === 'KeyE' && gameState === 'PLAYING') {
-                dropMeatBait();
+            if (gameState === 'PLAYING') {
+                if (e.code === 'Space') {
+                    activateCurrentPower();
+                } else if (e.code === 'KeyE') {
+                    dropMeatBait();
+                } else if (e.code === 'Digit1') {
+                    selectPower(1);
+                } else if (e.code === 'Digit2') {
+                    selectPower(2);
+                } else if (e.code === 'Digit3') {
+                    selectPower(3);
+                } else if (e.code === 'Digit4') {
+                    selectPower(4);
+                }
             }
         });
 
@@ -514,38 +664,39 @@
             }
         });
 
-        // Prevent stuck movement keys when switching windows/tabs
         window.addEventListener('blur', () => {
             for (const k in keys) keys[k] = false;
         });
 
         // MAZE & WORLD CONFIGURATION
-        const COLS = 19; // Odd dimensions for recursive backtracker
+        const COLS = 19;
         const ROWS = 15;
         const TILE = 116;
         const WORLD_W = COLS * TILE;
         const WORLD_H = ROWS * TILE;
         const TOTAL_KEYS = 5;
         const MAX_HEARTS = 4;
-        const MAX_LEVELS = 5;
-        const BASE_SPIDER_SPEED = 1.15; // Slow speed on Level 1; doubles every level!
-        const DISTRACT_FRAMES = 3600;   // 60 seconds (1 minute) at 60 FPS
-        const MUD_SLOW_FRAMES = 600;    // 10 seconds at 60 FPS
+        const MAX_LEVELS = 4;
+        const DISTRACT_FRAMES = 3600; // 1 minute
+        const MUD_SLOW_FRAMES = 600;  // 10 seconds
         const SAFE_ZONE_RADIUS = TILE * 2.15;
 
         let currentLevel = 1;
-        let maze = []; // 1 = messy cornstalk wall, 0 = muddy dirt path
-        let cornWallClusters = []; // Visual stalks per wall tile
-        let dirtDetails = []; // Fallen corn husks, pebbles, straw
-        let mudPuddles = []; // Slows Stickman for 10 seconds
-        let cornerWebs = []; // Decorative cobwebs
-        let floorWebs = []; // Sticky floor spider webs
-        let deadPlants = []; // Tall dead plants that attack when near
-        let mazeKeys = []; // 5 collectible keys
-        let meatPickups = []; // Collectible & dropped meat chunks
-        let turnJumpscares = []; // Hidden jumpscare triggers at turns
-        let tarantulas = []; // Giant Tarantula enemies
-        let particles = []; // Floating dust, dried corn chaff, spores
+        let maze = [];
+        let wallProps = [];
+        let floorDetails = [];
+        let mudPuddles = [];
+        let cornerWebs = [];
+        let floorWebs = [];
+        let deadPlants = [];
+        let mazeKeys = [];
+        let trappedKids = []; // Level 3 basement kids to rescue!
+        let meatPickups = [];
+        let turnJumpscares = [];
+        let tarantulas = [];
+        let hidingClowns = []; // Level 4 clowns hiding behind trees!
+        let particles = [];
+        let shockwaveAnim = { active: false, radius: 0, maxRadius: 240, alpha: 0 };
 
         const exitGate = {
             col: 1,
@@ -571,6 +722,7 @@
             walkFrame: 0,
             hearts: MAX_HEARTS,
             keysCollected: 0,
+            kidsRescued: 0,
             meatCount: 0,
             invulnTimer: 0,
             spawnGraceTimer: 0,
@@ -580,30 +732,28 @@
             inSafeZone: true,
             hasMoved: false,
             knockbackX: 0,
-            knockbackY: 0
+            knockbackY: 0,
+            selectedPower: 1,
+            powerActiveTimer: 0,
+            powerCooldown: 0
         };
 
         // RANDOM LIGHT FLICKER & JUMPSCARE STATE
-        let flickerCooldown = 320;
+        let flickerCooldown = 300;
         let flickerDuration = 0;
         let currentFlickerIntensity = 0;
 
         const jumpscareState = {
             active: false,
-            type: 'turn', // 'turn' or 'spider'
+            type: 'turn', // 'turn', 'spider', 'clown', 'hospital', 'basement'
             timer: 0,
             maxTimer: 34,
             shakeX: 0,
             shakeY: 0
         };
 
-        // CAMERA STATE
-        const camera = {
-            x: 0,
-            y: 0
-        };
-
-        let gameState = 'PLAYING'; // 'PLAYING', 'WIN', 'LOSE'
+        const camera = { x: 0, y: 0 };
+        let gameState = 'PLAYING';
         let bannerTimeout = null;
         let globalTime = 0;
 
@@ -625,57 +775,176 @@
             playJumpscareSound(type);
         }
 
+        function selectPower(powerId) {
+            if (powerId > currentLevel) {
+                showBanner(`🔒 Power #${powerId} unlocks on Level ${powerId}!`, '#c084fc', '#f3e8ff', 2000);
+                return;
+            }
+            if (player.powerActiveTimer > 0) return;
+            player.selectedPower = powerId;
+            updateHUD();
+            const pObj = POWERS[powerId - 1];
+            showBanner(`Selected Power: ${pObj.fullName} [SPACE]`, '#c084fc', '#f3e8ff', 1700);
+        }
+
+        function activateCurrentPower() {
+            if (player.powerCooldown > 0 || player.powerActiveTimer > 0) {
+                const secs = Math.ceil(player.powerCooldown / 60);
+                showBanner(`⏳ Power recharging (${secs}s left)...`, '#c084fc', '#f3e8ff', 1400);
+                return;
+            }
+
+            const pObj = POWERS[player.selectedPower - 1];
+            player.powerActiveTimer = pObj.durationMax;
+            player.powerCooldown = pObj.cooldownMax;
+            playChime(390, 920, 0.28);
+
+            if (player.selectedPower === 1) {
+                // Power 1: Lantern Flare — stuns nearby enemies & illuminates map
+                for (const s of tarantulas) {
+                    if (Math.hypot(s.x - player.x, s.y - player.y) < 280) {
+                        s.stunTimer = 210;
+                        s.chasing = false;
+                    }
+                }
+                for (const c of hidingClowns) {
+                    if (Math.hypot(c.x - player.x, c.y - player.y) < 280) {
+                        c.stunTimer = 210;
+                        c.chasing = false;
+                    }
+                }
+                showBanner('🔦 LANTERN FLARE! Blinding light stuns nearby monsters!', '#fde047', '#fef9c3', 2400);
+            } else if (player.selectedPower === 2) {
+                // Power 2: Adrenaline Dash — cleanses mud/web slow + super speed
+                player.mudTimer = 0;
+                showBanner('⚡ ADRENALINE DASH! Super speed burst activated!', '#38bdf8', '#e0f2fe', 2400);
+            } else if (player.selectedPower === 3) {
+                // Power 3: Ghost Cloak — invisibility
+                for (const s of tarantulas) s.chasing = false;
+                for (const c of hidingClowns) c.chasing = false;
+                showBanner('👻 GHOST CLOAK! You are invisible to monsters!', '#c084fc', '#f3e8ff', 2400);
+            } else if (player.selectedPower === 4) {
+                // Power 4: Fear Shockwave — blasts back & stuns clowns and tarantulas
+                shockwaveAnim = { active: true, radius: 18, maxRadius: 270, alpha: 1 };
+                for (const s of tarantulas) {
+                    const d = Math.hypot(s.x - player.x, s.y - player.y);
+                    if (d < 270) {
+                        const ang = Math.atan2(s.y - player.y, s.x - player.x);
+                        s.x += Math.cos(ang) * 95;
+                        s.y += Math.sin(ang) * 95;
+                        resolveWallCollision(s, s.radius);
+                        s.stunTimer = 240;
+                        s.chasing = false;
+                    }
+                }
+                for (const c of hidingClowns) {
+                    const d = Math.hypot(c.x - player.x, c.y - player.y);
+                    if (d < 270) {
+                        const ang = Math.atan2(c.y - player.y, c.x - player.x);
+                        c.x += Math.cos(ang) * 110;
+                        c.y += Math.sin(ang) * 110;
+                        resolveWallCollision(c, c.radius);
+                        c.stunTimer = 240;
+                        c.chasing = false;
+                    }
+                }
+                showBanner('💥 FEAR SHOCKWAVE! Blasted back nearby Clowns & Monsters!', '#f43f5e', '#ffe4e6', 2400);
+            }
+
+            updateHUD();
+        }
+
+        function checkExitUnlockCondition() {
+            const cfg = LEVEL_CONFIGS[currentLevel];
+            const keysDone = player.keysCollected >= TOTAL_KEYS;
+            const kidsDone = cfg.kidCount === 0 || player.kidsRescued >= cfg.kidCount;
+            if (keysDone && kidsDone && !exitGate.unlocked) {
+                exitGate.unlocked = true;
+                playChime(523, 1046, 0.3);
+                showBanner('🎉 EXIT UNLOCKED! Follow the glowing green arrows to the Exit Gate!', '#4ade80', '#dcfce7', 4000);
+            }
+            updateHUD();
+        }
+
         function updateHUD() {
+            const cfg = LEVEL_CONFIGS[currentLevel];
+            levelTitleHeader.textContent = cfg.name;
             levelDisplay.textContent = `${currentLevel} / ${MAX_LEVELS}`;
+
             const fullHearts = '❤️'.repeat(Math.max(0, player.hearts));
             const emptyHearts = '🖤'.repeat(Math.max(0, MAX_HEARTS - player.hearts));
             heartsDisplay.textContent = fullHearts + emptyHearts;
+
             keysDisplay.textContent = `🔑 ${player.keysCollected} / ${TOTAL_KEYS}`;
             meatDisplay.textContent = `🥩 ${player.meatCount}`;
 
+            if (cfg.kidCount > 0) {
+                kidsPill.classList.add('visible');
+                kidsDisplay.textContent = `🧒 ${player.kidsRescued} / ${cfg.kidCount}`;
+            } else {
+                kidsPill.classList.remove('visible');
+            }
+
+            const pObj = POWERS[player.selectedPower - 1];
+            if (player.powerActiveTimer > 0) {
+                powerDisplay.textContent = `${pObj.name} (${(player.powerActiveTimer / 60).toFixed(1)}s)`;
+            } else if (player.powerCooldown > 0) {
+                powerDisplay.textContent = `${pObj.name} (${Math.ceil(player.powerCooldown / 60)}s)`;
+            } else {
+                powerDisplay.textContent = `${pObj.name} (READY!)`;
+            }
+
             if (exitGate.unlocked) {
-                gateDisplay.textContent = currentLevel < MAX_LEVELS ? 'OPEN! NEXT LVL' : 'OPEN! ESCAPE!';
+                gateDisplay.textContent = currentLevel < MAX_LEVELS ? 'OPEN! FOLLOW ARROWS' : 'OPEN! ESCAPE!';
                 gateDisplay.classList.add('unlocked');
             } else {
-                gateDisplay.textContent = `LOCKED (${TOTAL_KEYS - player.keysCollected})`;
+                const needKeys = TOTAL_KEYS - player.keysCollected;
+                const needKids = cfg.kidCount - player.kidsRescued;
+                if (needKeys > 0) {
+                    gateDisplay.textContent = `LOCKED (${needKeys} KEYS)`;
+                } else if (needKids > 0) {
+                    gateDisplay.textContent = `SAVE ${needKids} KID(S)`;
+                }
                 gateDisplay.classList.remove('unlocked');
             }
         }
 
         function updateStatusChips() {
-            if (player.inSafeZone) {
-                safeChip.classList.add('active');
-            } else {
-                safeChip.classList.remove('active');
-            }
+            if (player.inSafeZone) safeChip.classList.add('active');
+            else safeChip.classList.remove('active');
 
-            if (player.isHiding) {
-                hideChip.classList.add('active');
-            } else {
-                hideChip.classList.remove('active');
-            }
+            if (player.isHiding) hideChip.classList.add('active');
+            else hideChip.classList.remove('active');
 
             if (player.mudTimer > 0) {
-                mudChip.textContent = `🟤 Mud Slow: ${(player.mudTimer / 60).toFixed(1)}s`;
+                mudChip.textContent = `🟤 Slowed: ${(player.mudTimer / 60).toFixed(1)}s`;
                 mudChip.classList.add('active');
             } else {
                 mudChip.classList.remove('active');
             }
+
+            if (player.powerActiveTimer > 0) {
+                const pObj = POWERS[player.selectedPower - 1];
+                powerChip.textContent = `${pObj.fullName}: ${(player.powerActiveTimer / 60).toFixed(1)}s`;
+                powerChip.classList.add('active');
+            } else {
+                powerChip.classList.remove('active');
+            }
+
+            if (exitGate.unlocked) {
+                exitArrowChip.classList.add('active');
+            } else {
+                exitArrowChip.classList.remove('active');
+            }
         }
 
-        // GENERATE RUN-DOWN CORN MAZE WITH DEAD ENDS & LOOPS
+        // GENERATE MAZE WITH DEAD ENDS & LOOPS
         function generateMaze() {
             maze = Array.from({ length: ROWS }, () => Array(COLS).fill(1));
 
             function carve(c, r) {
                 maze[r][c] = 0;
-                const dirs = [
-                    [0, -2],
-                    [2, 0],
-                    [0, 2],
-                    [-2, 0]
-                ].sort(() => Math.random() - 0.5);
-
+                const dirs = [[0, -2], [2, 0], [0, 2], [-2, 0]].sort(() => Math.random() - 0.5);
                 for (const [dc, dr] of dirs) {
                     const nc = c + dc;
                     const nr = r + dr;
@@ -688,21 +957,17 @@
 
             carve(1, 1);
 
-            // Add loop openings so players can juke around corn walls
             for (let r = 2; r < ROWS - 2; r += 2) {
                 for (let c = 2; c < COLS - 2; c += 2) {
-                    if (maze[r][c] === 1 && Math.random() < 0.16) {
+                    if (maze[r][c] === 1 && Math.random() < 0.17) {
                         const horizOpen = maze[r][c - 1] === 0 && maze[r][c + 1] === 0;
                         const vertOpen = maze[r - 1][c] === 0 && maze[r + 1][c] === 0;
-                        if (horizOpen || vertOpen) {
-                            maze[r][c] = 0;
-                        }
+                        if (horizOpen || vertOpen) maze[r][c] = 0;
                     }
                 }
             }
         }
 
-        // BFS DISTANCE MAP FROM START (1,1) TO GUARANTEE SOLVABILITY & DETECT TURNS
         function computeDistances(startC, startR) {
             const dist = Array.from({ length: ROWS }, () => Array(COLS).fill(-1));
             const queue = [[startC, startR]];
@@ -726,7 +991,6 @@
                     }
                 }
 
-                // Detect a turn/corner (e.g., 2 perpendicular openings or 3-way junction)
                 const isTurn = (openDirs.length === 2 &&
                     (openDirs[0][0] + openDirs[1][0] !== 0 || openDirs[0][1] + openDirs[1][1] !== 0)) ||
                     openDirs.length >= 3;
@@ -743,40 +1007,60 @@
         }
 
         function populateWorld() {
+            const cfg = LEVEL_CONFIGS[currentLevel];
             generateMaze();
             const { reachable } = computeDistances(1, 1);
 
-            // Build messy cornstalk clusters for every wall tile
-            cornWallClusters = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-            const stalkColors = ['#6b5325', '#85682e', '#4d3e1d', '#9c7a36', '#5c4d24'];
+            // Build themed wall decorations per tile (Cornstalks / Hospital Walls / Basement Walls / Forest Trees)
+            wallProps = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+            const cornColors = ['#6b5325', '#85682e', '#4d3e1d', '#9c7a36', '#5c4d24'];
+            const treeColors = ['#14532d', '#166534', '#064e3b', '#1e3a2f', '#0f291e'];
 
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
                     if (maze[r][c] === 1) {
-                        const stalks = [];
-                        const count = 13;
-                        for (let i = 0; i < count; i++) {
-                            stalks.push({
-                                ox: 12 + Math.random() * (TILE - 24),
-                                oy: 12 + Math.random() * (TILE - 24),
-                                radius: 11 + Math.random() * 10,
-                                leanAngle: Math.random() * Math.PI * 2,
-                                leafLen: 16 + Math.random() * 14,
-                                color: stalkColors[Math.floor(Math.random() * stalkColors.length)],
-                                hasCob: Math.random() < 0.22
-                            });
+                        if (cfg.theme === 'CORN') {
+                            const stalks = [];
+                            for (let i = 0; i < 13; i++) {
+                                stalks.push({
+                                    ox: 12 + Math.random() * (TILE - 24),
+                                    oy: 12 + Math.random() * (TILE - 24),
+                                    leanAngle: Math.random() * Math.PI * 2,
+                                    leafLen: 16 + Math.random() * 14,
+                                    color: cornColors[Math.floor(Math.random() * cornColors.length)],
+                                    hasCob: Math.random() < 0.22
+                                });
+                            }
+                            wallProps[r][c] = { stalks, hasFencePost: Math.random() < 0.18, postX: 30 + Math.random() * 56, postY: 30 + Math.random() * 56 };
+                        } else if (cfg.theme === 'HOSPITAL') {
+                            wallProps[r][c] = {
+                                hasBloodSmear: Math.random() < 0.28,
+                                hasCross: Math.random() < 0.22,
+                                crackX: 20 + Math.random() * 70,
+                                crackY: 20 + Math.random() * 70
+                            };
+                        } else if (cfg.theme === 'BASEMENT') {
+                            wallProps[r][c] = {
+                                plankOffset: Math.random() * 20,
+                                hasPipe: Math.random() < 0.25,
+                                hasCrack: Math.random() < 0.4
+                            };
+                        } else if (cfg.theme === 'WOODS') {
+                            const trees = [];
+                            for (let i = 0; i < 4; i++) {
+                                trees.push({
+                                    ox: 22 + Math.random() * (TILE - 44),
+                                    oy: 22 + Math.random() * (TILE - 44),
+                                    radius: 22 + Math.random() * 14,
+                                    color: treeColors[Math.floor(Math.random() * treeColors.length)]
+                                });
+                            }
+                            wallProps[r][c] = { trees };
                         }
-                        cornWallClusters[r][c] = {
-                            stalks,
-                            hasFencePost: Math.random() < 0.18,
-                            postX: TILE * (0.25 + Math.random() * 0.5),
-                            postY: TILE * (0.25 + Math.random() * 0.5)
-                        };
                     }
                 }
             }
 
-            // Sort reachable tiles from farthest to nearest
             const farTiles = reachable.filter(t => t.d >= 6).sort((a, b) => b.d - a.d);
 
             // 1. Place Exit Gate at farthest tile
@@ -790,7 +1074,7 @@
 
             const usedTiles = new Set([`1,1`, `${gateTile.c},${gateTile.r}`]);
 
-            // 2. Place 5 Keys spread across dead ends and deep branches
+            // 2. Place 5 Keys
             mazeKeys = [];
             const deadEnds = reachable.filter(t => t.isDeadEnd && t.d >= 4 && !usedTiles.has(`${t.c},${t.r}`));
             const candidateKeyTiles = [...deadEnds, ...farTiles];
@@ -799,8 +1083,7 @@
                 if (mazeKeys.length >= TOTAL_KEYS) break;
                 const keyId = `${tile.c},${tile.r}`;
                 if (usedTiles.has(keyId)) continue;
-
-                const tooClose = mazeKeys.some(k => Math.hypot(k.c - tile.c, k.r - tile.r) < 3.2);
+                const tooClose = mazeKeys.some(k => Math.hypot(k.c - tile.c, k.r - tile.r) < 3.0);
                 if (!tooClose) {
                     usedTiles.add(keyId);
                     mazeKeys.push({
@@ -813,7 +1096,6 @@
                     });
                 }
             }
-
             for (const tile of reachable) {
                 if (mazeKeys.length >= TOTAL_KEYS) break;
                 const keyId = `${tile.c},${tile.r}`;
@@ -830,51 +1112,109 @@
                 }
             }
 
-            // 3. Place Giant Tarantulas:
-            // Level 1 = 1 slow tarantula; each level doubles count & doubles speed!
-            const targetSpiderCount = Math.pow(2, currentLevel - 1); // 1, 2, 4, 8, 16
-            const levelSpiderSpeed = BASE_SPIDER_SPEED * Math.pow(2, currentLevel - 1);
+            // 3. Level 3 Special: Trapped Kids in Basement Cages
+            trappedKids = [];
+            if (cfg.kidCount > 0) {
+                const kidCandidates = reachable
+                    .filter(t => t.d >= 5 && !usedTiles.has(`${t.c},${t.r}`))
+                    .sort(() => Math.random() - 0.5);
 
-            tarantulas = [];
-            const farSpiderTiles = reachable
-                .filter(t => t.d >= 8 && Math.hypot((t.c + 0.5) * TILE - spawnPoint.x, (t.r + 0.5) * TILE - spawnPoint.y) > TILE * 6)
-                .sort(() => Math.random() - 0.5);
-
-            const spacingPasses = [TILE * 4.5, TILE * 2.8, TILE * 1.4, 0];
-            for (const minSpacing of spacingPasses) {
-                for (const tile of farSpiderTiles) {
-                    if (tarantulas.length >= targetSpiderCount) break;
-                    const hx = tile.c * TILE + TILE / 2;
-                    const hy = tile.r * TILE + TILE / 2;
-                    const farFromOtherSpiders = tarantulas.every(s => Math.hypot(s.homeX - hx, s.homeY - hy) >= minSpacing);
-                    if (farFromOtherSpiders) {
-                        const offsetX = minSpacing === 0 ? (Math.random() - 0.5) * 34 : 0;
-                        const offsetY = minSpacing === 0 ? (Math.random() - 0.5) * 34 : 0;
-                        tarantulas.push({
-                            x: hx + offsetX,
-                            y: hy + offsetY,
-                            homeX: hx,
-                            homeY: hy,
-                            radius: 21,
-                            speed: levelSpiderSpeed,
-                            aggroRange: 285,
-                            chasing: false,
-                            chaseScareCooldown: 0,
-                            distractedTimer: 0,
-                            meatTarget: null,
-                            legPhase: Math.random() * Math.PI * 2,
-                            angle: Math.random() * Math.PI * 2,
-                            wanderTimer: 0,
-                            wanderAngle: Math.random() * Math.PI * 2
+                const shirtColors = ['#38bdf8', '#f472b6', '#fbbf24'];
+                for (const tile of kidCandidates) {
+                    if (trappedKids.length >= cfg.kidCount) break;
+                    const kx = tile.c * TILE + TILE / 2;
+                    const ky = tile.r * TILE + TILE / 2;
+                    const farFromKids = trappedKids.every(k => Math.hypot(k.x - kx, k.y - ky) > TILE * 3.5);
+                    if (farFromKids) {
+                        usedTiles.add(`${tile.c},${tile.r}`);
+                        trappedKids.push({
+                            x: kx,
+                            y: ky,
+                            rescued: false,
+                            shirtColor: shirtColors[trappedKids.length % shirtColors.length],
+                            bobOffset: Math.random() * Math.PI * 2
                         });
                     }
                 }
-                if (tarantulas.length >= targetSpiderCount) break;
             }
 
-            // 4. Place Chunks of Meat around the maze to feed & distract Giant Tarantulas for 1 min
+            // 4. Place Giant Tarantulas (and hospital/basement horrors)
+            tarantulas = [];
+            const farSpiderTiles = reachable
+                .filter(t => t.d >= 7 && Math.hypot((t.c + 0.5) * TILE - spawnPoint.x, (t.r + 0.5) * TILE - spawnPoint.y) > TILE * 5.5)
+                .sort(() => Math.random() - 0.5);
+
+            for (const tile of farSpiderTiles) {
+                if (tarantulas.length >= cfg.spiderCount) break;
+                const hx = tile.c * TILE + TILE / 2;
+                const hy = tile.r * TILE + TILE / 2;
+                const farFromOthers = tarantulas.every(s => Math.hypot(s.homeX - hx, s.homeY - hy) >= TILE * 3.2);
+                if (farFromOthers) {
+                    tarantulas.push({
+                        x: hx,
+                        y: hy,
+                        homeX: hx,
+                        homeY: hy,
+                        radius: 21,
+                        speed: cfg.spiderSpeed,
+                        aggroRange: 290,
+                        chasing: false,
+                        chaseScareCooldown: 0,
+                        distractedTimer: 0,
+                        stunTimer: 0,
+                        legPhase: Math.random() * Math.PI * 2,
+                        angle: Math.random() * Math.PI * 2,
+                        wanderTimer: 0,
+                        wanderAngle: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            // 5. Level 4 Special: Creepy Clowns Hiding Behind Trees in the Woods!
+            hidingClowns = [];
+            if (cfg.clownCount > 0) {
+                const clownCandidates = reachable
+                    .filter(t => t.d >= 5 && !usedTiles.has(`${t.c},${t.r}`))
+                    .sort(() => Math.random() - 0.5);
+
+                for (const tile of clownCandidates) {
+                    if (hidingClowns.length >= cfg.clownCount) break;
+                    // Find an adjacent tree wall tile to hide behind!
+                    let treeAnchorX = tile.c * TILE + TILE / 2;
+                    let treeAnchorY = tile.r * TILE + TILE / 2;
+                    for (const [dc, dr] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+                        const nc = tile.c + dc;
+                        const nr = tile.r + dr;
+                        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && maze[nr][nc] === 1) {
+                            treeAnchorX = (tile.c + dc * 0.38) * TILE + TILE / 2;
+                            treeAnchorY = (tile.r + dr * 0.38) * TILE + TILE / 2;
+                            break;
+                        }
+                    }
+
+                    const farFromOtherClowns = hidingClowns.every(cl => Math.hypot(cl.homeX - treeAnchorX, cl.homeY - treeAnchorY) > TILE * 3.2);
+                    if (farFromOtherClowns) {
+                        usedTiles.add(`${tile.c},${tile.r}`);
+                        hidingClowns.push({
+                            x: treeAnchorX,
+                            y: treeAnchorY,
+                            homeX: treeAnchorX,
+                            homeY: treeAnchorY,
+                            radius: 19,
+                            speed: 3.35,
+                            state: 'HIDING', // 'HIDING' behind tree until Stickman gets close, then 'CHASING'!
+                            chasing: false,
+                            stunTimer: 0,
+                            angle: Math.random() * Math.PI * 2,
+                            bobPhase: Math.random() * Math.PI * 2
+                        });
+                    }
+                }
+            }
+
+            // 6. Place Chunks of Meat
             meatPickups = [];
-            const desiredMeatCount = 3 + currentLevel; // Scales up on harder levels
+            const desiredMeatCount = 4 + currentLevel;
             const meatCandidates = reachable
                 .filter(t => t.d >= 2 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
@@ -883,8 +1223,7 @@
                 if (meatPickups.length >= desiredMeatCount) break;
                 const mx = tile.c * TILE + TILE / 2;
                 const my = tile.r * TILE + TILE / 2;
-                const farFromOtherMeat = meatPickups.every(m => Math.hypot(m.x - mx, m.y - my) > TILE * 2.6);
-                if (farFromOtherMeat) {
+                if (meatPickups.every(m => Math.hypot(m.x - mx, m.y - my) > TILE * 2.5)) {
                     usedTiles.add(`${tile.c},${tile.r}`);
                     meatPickups.push({
                         x: mx,
@@ -896,9 +1235,9 @@
                 }
             }
 
-            // 5. Place Mud Puddles (slows Stickman for ~10 seconds)
+            // 7. Place Slowing Puddles (Mud / Hospital Sludge / Basement Oil / Swamp Mire)
             mudPuddles = [];
-            const desiredMudCount = 7 + currentLevel;
+            const desiredMudCount = 7 + currentLevel * 2;
             const mudCandidates = reachable
                 .filter(t => t.d >= 2 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
@@ -907,29 +1246,28 @@
                 if (mudPuddles.length >= desiredMudCount) break;
                 const px = tile.c * TILE + TILE / 2 + (Math.random() - 0.5) * 18;
                 const py = tile.r * TILE + TILE / 2 + (Math.random() - 0.5) * 18;
-                const farFromOtherMud = mudPuddles.every(m => Math.hypot(m.x - px, m.y - py) > TILE * 2.2);
-                if (farFromOtherMud) {
+                if (mudPuddles.every(m => Math.hypot(m.x - px, m.y - py) > TILE * 2.1)) {
                     mudPuddles.push({
                         x: px,
                         y: py,
-                        radius: 30 + Math.random() * 8,
+                        radius: 29 + Math.random() * 8,
                         rotation: Math.random() * Math.PI
                     });
                 }
             }
 
-            // 6. Place Turn Jumpscare Triggers around blind maze turns
+            // 8. Place Turn Jumpscare Triggers (Scarier & much more frequent in Level 4 Woods!)
             turnJumpscares = [];
             const turnCandidates = reachable
-                .filter(t => t.isTurn && t.d >= 3 && !usedTiles.has(`${t.c},${t.r}`))
+                .filter(t => (t.isTurn || currentLevel === 4) && t.d >= 2 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
 
+            const minScareSpacing = currentLevel === 4 ? TILE * 2.1 : TILE * 3.1;
             for (const tile of turnCandidates) {
-                if (turnJumpscares.length >= 7) break;
+                if (turnJumpscares.length >= cfg.turnScareCount) break;
                 const jx = tile.c * TILE + TILE / 2;
                 const jy = tile.r * TILE + TILE / 2;
-                const farFromOtherScares = turnJumpscares.every(j => Math.hypot(j.x - jx, j.y - jy) > TILE * 3.2);
-                if (farFromOtherScares) {
+                if (turnJumpscares.every(j => Math.hypot(j.x - jx, j.y - jy) > minScareSpacing)) {
                     turnJumpscares.push({
                         x: jx,
                         y: jy,
@@ -938,18 +1276,17 @@
                 }
             }
 
-            // 7. Place Tall Dead Plants that attack when Stickman gets close
+            // 9. Place Attacking Hazards (Tall Dead Plants / Sparks / Thorns)
             deadPlants = [];
             const plantCandidates = reachable
                 .filter(t => t.d >= 3 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
 
             for (const tile of plantCandidates) {
-                if (deadPlants.length >= 9) break;
+                if (deadPlants.length >= 8 + currentLevel) break;
                 const px = tile.c * TILE + TILE / 2 + (Math.random() - 0.5) * 24;
                 const py = tile.r * TILE + TILE / 2 + (Math.random() - 0.5) * 24;
-                const farFromOthers = deadPlants.every(p => Math.hypot(p.x - px, p.y - py) > TILE * 2.4);
-                if (farFromOthers) {
+                if (deadPlants.every(p => Math.hypot(p.x - px, p.y - py) > TILE * 2.3)) {
                     usedTiles.add(`${tile.c},${tile.r}`);
                     deadPlants.push({
                         x: px,
@@ -964,8 +1301,8 @@
                 }
             }
 
-            // 8. Generate Messy Corn Husk Debris, Corner Cobwebs & Sticky Floor Webs
-            dirtDetails = [];
+            // 10. Floor Details & Corner Cobwebs
+            floorDetails = [];
             cornerWebs = [];
             floorWebs = [];
 
@@ -975,39 +1312,27 @@
                         const baseX = c * TILE;
                         const baseY = r * TILE;
 
-                        // Fallen corn husks, dried leaves & dirt clods
-                        for (let i = 0; i < 7; i++) {
-                            dirtDetails.push({
+                        for (let i = 0; i < 6; i++) {
+                            floorDetails.push({
                                 x: baseX + 12 + Math.random() * (TILE - 24),
                                 y: baseY + 12 + Math.random() * (TILE - 24),
                                 size: 2 + Math.random() * 4.5,
                                 angle: Math.random() * Math.PI,
-                                isHusk: Math.random() < 0.45,
-                                color: Math.random() < 0.5 ? '#1c140d' : '#594524'
+                                isStrip: Math.random() < 0.45
                             });
                         }
 
-                        // Corner spider webs
                         const topWall = r > 0 && maze[r - 1][c] === 1;
                         const bottomWall = r < ROWS - 1 && maze[r + 1][c] === 1;
                         const leftWall = c > 0 && maze[r][c - 1] === 1;
                         const rightWall = c < COLS - 1 && maze[r][c + 1] === 1;
 
-                        if (topWall && leftWall && Math.random() < 0.72) {
-                            cornerWebs.push({ x: baseX, y: baseY, corner: 'TL', size: 30 + Math.random() * 14 });
-                        }
-                        if (topWall && rightWall && Math.random() < 0.72) {
-                            cornerWebs.push({ x: baseX + TILE, y: baseY, corner: 'TR', size: 30 + Math.random() * 14 });
-                        }
-                        if (bottomWall && leftWall && Math.random() < 0.72) {
-                            cornerWebs.push({ x: baseX, y: baseY + TILE, corner: 'BL', size: 30 + Math.random() * 14 });
-                        }
-                        if (bottomWall && rightWall && Math.random() < 0.72) {
-                            cornerWebs.push({ x: baseX + TILE, y: baseY + TILE, corner: 'BR', size: 30 + Math.random() * 14 });
-                        }
+                        if (topWall && leftWall && Math.random() < 0.68) cornerWebs.push({ x: baseX, y: baseY, corner: 'TL', size: 32 });
+                        if (topWall && rightWall && Math.random() < 0.68) cornerWebs.push({ x: baseX + TILE, y: baseY, corner: 'TR', size: 32 });
+                        if (bottomWall && leftWall && Math.random() < 0.68) cornerWebs.push({ x: baseX, y: baseY + TILE, corner: 'BL', size: 32 });
+                        if (bottomWall && rightWall && Math.random() < 0.68) cornerWebs.push({ x: baseX + TILE, y: baseY + TILE, corner: 'BR', size: 32 });
 
-                        // Sticky floor spider webs in select corridors
-                        if ((c !== 1 || r !== 1) && Math.random() < 0.13) {
+                        if ((c !== 1 || r !== 1) && Math.random() < 0.12) {
                             floorWebs.push({
                                 x: baseX + TILE / 2 + (Math.random() - 0.5) * 24,
                                 y: baseY + TILE / 2 + (Math.random() - 0.5) * 24,
@@ -1019,23 +1344,23 @@
                 }
             }
 
-            // 9. Ambient Floating Dried Corn Chaff & Spores
+            // 11. Ambient Particles
             particles = [];
-            for (let i = 0; i < 65; i++) {
+            for (let i = 0; i < 70; i++) {
                 particles.push({
                     x: Math.random() * WORLD_W,
                     y: Math.random() * WORLD_H,
-                    vx: (Math.random() - 0.5) * 0.4,
+                    vx: (Math.random() - 0.5) * 0.45,
                     vy: -0.15 - Math.random() * 0.35,
                     size: 1.5 + Math.random() * 2.2,
-                    alpha: 0.25 + Math.random() * 0.45,
-                    color: Math.random() < 0.65 ? '#d4b475' : '#a3e635'
+                    alpha: 0.25 + Math.random() * 0.45
                 });
             }
         }
 
         function startLevel(levelNum, preserveInventory = false) {
             currentLevel = levelNum;
+            const cfg = LEVEL_CONFIGS[currentLevel];
             populateWorld();
 
             spawnPoint.x = TILE * 1.5;
@@ -1046,8 +1371,9 @@
             player.facing = 1;
             player.walkFrame = 0;
             player.keysCollected = 0;
+            player.kidsRescued = 0;
             player.invulnTimer = 0;
-            player.spawnGraceTimer = 180; // 3 seconds spawn protection
+            player.spawnGraceTimer = 180;
             player.mudTimer = 0;
             player.inWeb = false;
             player.isHiding = false;
@@ -1056,34 +1382,38 @@
             player.knockbackX = 0;
             player.knockbackY = 0;
 
+            // Unlock & equip the new power for this level!
+            player.selectedPower = currentLevel;
+            player.powerActiveTimer = 0;
+            player.powerCooldown = 0;
+
             if (!preserveInventory) {
                 player.hearts = MAX_HEARTS;
                 player.meatCount = 0;
             } else {
-                // Heal 1 heart on clearing a level (up to max 4)
                 player.hearts = Math.min(MAX_HEARTS, player.hearts + 1);
             }
 
-            flickerCooldown = 300;
+            flickerCooldown = 280;
             flickerDuration = 0;
             currentFlickerIntensity = 0;
             jumpscareState.active = false;
+            shockwaveAnim.active = false;
 
             gameState = 'PLAYING';
             overlay.classList.remove('active');
             updateHUD();
             updateStatusChips();
 
-            const spiderCount = Math.pow(2, currentLevel - 1);
-            const speedLabel = currentLevel === 1 ? '1 slow Giant Tarantula' : `${spiderCount} Giant Tarantulas (${Math.pow(2, currentLevel - 1)}x speed!)`;
-            showBanner(`🌽 Level ${currentLevel} / ${MAX_LEVELS}: Beware ${speedLabel}! Collect 5 Keys!`, '#facc15', '#fef08a', 3800);
+            const newPower = POWERS[currentLevel - 1];
+            const extraGoal = cfg.kidCount > 0 ? ` Rescue ${cfg.kidCount} trapped kids in the basement!` : '';
+            showBanner(`${cfg.name} — NEW POWER UNLOCKED: ${newPower.fullName} [SPACE]!${extraGoal}`, '#c084fc', '#f3e8ff', 4400);
         }
 
         function resetFullGame() {
             startLevel(1, false);
         }
 
-        // DROP MEAT BAIT ON THE GROUND TO DISTRACT TARANTULAS FOR 1 MINUTE
         function dropMeatBait() {
             if (player.meatCount <= 0) {
                 showBanner('No meat in bag! Pick up 🥩 Meat in the maze first.', '#fca5a5', '#fee2e2', 1800);
@@ -1100,10 +1430,9 @@
                 isDroppedBait: true,
                 bobOffset: 0
             });
-            showBanner('🥩 Dropped Meat bait! Any nearby Giant Tarantula will eat it for 1 minute!', '#fca5a5', '#fee2e2', 2600);
+            showBanner('🥩 Dropped Meat bait! Distracts a Giant Tarantula for 1 minute!', '#fca5a5', '#fee2e2', 2400);
         }
 
-        // CHECK IF PLAYER IS HUGGING A CORN WALL
         function isAdjacentToCornWall(x, y, margin) {
             const minC = Math.max(0, Math.floor((x - margin) / TILE));
             const maxC = Math.min(COLS - 1, Math.floor((x + margin) / TILE));
@@ -1128,7 +1457,6 @@
             return false;
         }
 
-        // CIRCLE-VS-MAZE-WALL COLLISION HELPER
         function resolveWallCollision(entity, radius) {
             const minC = Math.max(0, Math.floor((entity.x - radius) / TILE));
             const maxC = Math.min(COLS - 1, Math.floor((entity.x + radius) / TILE));
@@ -1161,7 +1489,6 @@
             }
         }
 
-        // LINE-OF-SIGHT CHECK FOR TARANTULAS
         function hasLineOfSight(x1, y1, x2, y2) {
             const dist = Math.hypot(x2 - x1, y2 - y1);
             const steps = Math.ceil(dist / 22);
@@ -1187,9 +1514,13 @@
 
             if (player.hearts <= 0) {
                 gameState = 'LOSE';
-                overlayTitle.textContent = source === 'spider' ? 'Eaten by a Giant Tarantula!' : 'Defeated in the Corn Maze!';
+                overlayTitle.textContent = source === 'clown'
+                    ? 'Caught by a Woods Clown!'
+                    : source === 'spider'
+                        ? 'Caught by a Monster!'
+                        : 'Defeated in the Nightmare!';
                 overlayTitle.style.color = '#f87171';
-                overlayDesc.textContent = `You lost all 4 health hearts on Level ${currentLevel}! Click below to restart from Level 1.`;
+                overlayDesc.textContent = `You lost all 4 health hearts on ${LEVEL_CONFIGS[currentLevel].name}! Click below to restart from Level 1.`;
                 overlay.classList.add('active');
                 return;
             }
@@ -1199,25 +1530,34 @@
                 player.y = spawnPoint.y;
                 player.knockbackX = 0;
                 player.knockbackY = 0;
-                player.spawnGraceTimer = 180; // 3 seconds anti-spawn-camp protection
-                showBanner(`🕷️ Giant Tarantula bit you! -1 Heart (${player.hearts} left) — Sent back to Safe Zone!`, '#ef4444', '#fecaca', 3200);
+                player.spawnGraceTimer = 180;
+                const attackerName = source === 'clown' ? '🤡 A Clown jumped out from behind a tree!' : '🕷️ A Giant Tarantula caught you!';
+                showBanner(`${attackerName} -1 Heart (${player.hearts} left) — Sent back to Safe Zone!`, '#ef4444', '#fecaca', 3200);
             } else {
-                showBanner(`🌿 Attacked by a Tall Dead Plant! -1 Heart (${player.hearts} left)`, '#22c55e', '#bbf7d0', 2500);
+                showBanner(`⚠️ Hazard hit you! -1 Heart (${player.hearts} left)`, '#22c55e', '#bbf7d0', 2500);
             }
         }
 
         function updatePhysics() {
             globalTime += 0.016;
+            const cfg = LEVEL_CONFIGS[currentLevel];
 
-            // Update active jumpscare animation & screen shake
             if (jumpscareState.active) {
                 jumpscareState.timer--;
-                jumpscareState.shakeX = (Math.random() - 0.5) * 18;
-                jumpscareState.shakeY = (Math.random() - 0.5) * 18;
+                jumpscareState.shakeX = (Math.random() - 0.5) * 20;
+                jumpscareState.shakeY = (Math.random() - 0.5) * 20;
                 if (jumpscareState.timer <= 0) {
                     jumpscareState.active = false;
                     jumpscareState.shakeX = 0;
                     jumpscareState.shakeY = 0;
+                }
+            }
+
+            if (shockwaveAnim.active) {
+                shockwaveAnim.radius += 16;
+                shockwaveAnim.alpha = Math.max(0, 1 - shockwaveAnim.radius / shockwaveAnim.maxRadius);
+                if (shockwaveAnim.radius >= shockwaveAnim.maxRadius) {
+                    shockwaveAnim.active = false;
                 }
             }
 
@@ -1226,45 +1566,52 @@
             if (player.invulnTimer > 0) player.invulnTimer--;
             if (player.spawnGraceTimer > 0) player.spawnGraceTimer--;
             if (player.mudTimer > 0) player.mudTimer--;
+            if (player.powerActiveTimer > 0) player.powerActiveTimer--;
+            if (player.powerCooldown > 0) player.powerCooldown--;
 
-            // Random Light Flicker Logic once Stickman starts walking
-            if (player.hasMoved) {
+            // Random Light Flicker Logic (more frequent on deeper levels unless Flare power is active!)
+            const flareActive = player.selectedPower === 1 && player.powerActiveTimer > 0;
+            if (player.hasMoved && !flareActive) {
                 if (flickerDuration > 0) {
                     flickerDuration--;
-                    // Erratic strobe between dim and near-blackout
                     currentFlickerIntensity = Math.random() < 0.65 ? (0.65 + Math.random() * 0.35) : 0.15;
                     if (flickerDuration <= 0) {
                         currentFlickerIntensity = 0;
-                        flickerCooldown = 260 + Math.floor(Math.random() * 420); // Next random flicker in 4.3–11.3s
+                        flickerCooldown = Math.max(140, (280 - currentLevel * 30) + Math.floor(Math.random() * 340));
                     }
                 } else {
                     flickerCooldown--;
                     if (flickerCooldown <= 0) {
-                        flickerDuration = 85 + Math.floor(Math.random() * 95); // Flickers for ~1.4–3.0s
+                        flickerDuration = 80 + Math.floor(Math.random() * 90);
                     }
                 }
+            } else {
+                currentFlickerIntensity = 0;
             }
 
-            // Check Mud Puddles (applies 10-second slow!)
+            // Check Mud / Sludge Puddles (10s slow)
+            const dashActive = player.selectedPower === 2 && player.powerActiveTimer > 0;
             const onMud = mudPuddles.some(m => Math.hypot(player.x - m.x, player.y - m.y) < m.radius + 4);
-            if (onMud) {
+            if (onMud && !dashActive) {
                 const wasAlreadyMuddy = player.mudTimer > 60;
-                player.mudTimer = MUD_SLOW_FRAMES; // 10 seconds
+                player.mudTimer = MUD_SLOW_FRAMES;
                 if (!wasAlreadyMuddy) {
-                    showBanner('🟤 You stepped in thick mud! Slowed down for 10 seconds!', '#d97706', '#fde68a', 2400);
+                    showBanner(`🟤 Stepped in ${cfg.hazardLabel}! Slowed down for 10 seconds!`, '#d97706', '#fde68a', 2400);
                 }
             }
 
-            // Check sticky floor spider webs
             player.inWeb = floorWebs.some(w => Math.hypot(player.x - w.x, player.y - w.y) < w.radius + 6);
 
-            // Calculate combined speed multiplier
             let speedMult = 1.0;
-            if (player.mudTimer > 0) speedMult *= 0.54;
-            if (player.inWeb) speedMult *= 0.72;
+            if (dashActive) {
+                speedMult = 1.78;
+            } else {
+                if (player.mudTimer > 0) speedMult *= 0.54;
+                if (player.inWeb) speedMult *= 0.72;
+            }
             const currentSpeed = player.baseSpeed * speedMult;
 
-            // WASD Movement Input
+            // WASD Movement
             let dx = 0;
             let dy = 0;
             if (keys['KeyW']) dy -= 1;
@@ -1277,7 +1624,6 @@
                 dy *= 0.7071;
             }
 
-            // Apply movement + knockback + wall sliding
             player.x += dx * currentSpeed + player.knockbackX;
             resolveWallCollision(player, player.radius);
 
@@ -1293,54 +1639,68 @@
                 player.walkFrame = 0;
             }
 
-            // Check Entrance Safe Zone & Hiding Behind Corn Walls
+            // Hiding & Ghost Cloak Check
+            const cloakActive = player.selectedPower === 3 && player.powerActiveTimer > 0;
             player.inSafeZone = Math.hypot(player.x - spawnPoint.x, player.y - spawnPoint.y) < SAFE_ZONE_RADIUS;
             const touchingWall = isAdjacentToCornWall(player.x, player.y, player.radius + 13);
-            const spiderRightOnTop = tarantulas.some(s => s.distractedTimer <= 0 && Math.hypot(s.x - player.x, s.y - player.y) < 75);
-            player.isHiding = touchingWall && !spiderRightOnTop && !player.inSafeZone;
+            const enemyRightOnTop = tarantulas.some(s => s.distractedTimer <= 0 && Math.hypot(s.x - player.x, s.y - player.y) < 75) ||
+                hidingClowns.some(c => c.chasing && Math.hypot(c.x - player.x, c.y - player.y) < 75);
+            player.isHiding = cloakActive || (touchingWall && !enemyRightOnTop && !player.inSafeZone);
 
+            updateHUD();
             updateStatusChips();
 
-            // Check Turn Jumpscare Triggers
+            // Check Turn Jumpscare Triggers (Themed per level!)
             for (const scare of turnJumpscares) {
-                if (!scare.triggered && Math.hypot(player.x - scare.x, player.y - scare.y) < 46) {
+                if (!scare.triggered && Math.hypot(player.x - scare.x, player.y - scare.y) < 48) {
                     scare.triggered = true;
-                    triggerJumpscare('turn');
+                    const scareType = cfg.theme === 'WOODS' ? 'clown'
+                        : cfg.theme === 'HOSPITAL' ? 'hospital'
+                            : cfg.theme === 'BASEMENT' ? 'basement'
+                                : 'turn';
+                    triggerJumpscare(scareType);
                 }
             }
 
-            // Update Meat Pickups
+            // Meat Pickups
             for (const m of meatPickups) {
                 if (m.collected) continue;
-                // Only auto-collect wild meat (dropped bait stays on ground for spiders unless player walks back over after 2s)
                 if (!m.isDroppedBait && Math.hypot(player.x - m.x, player.y - m.y) < player.radius + 18) {
                     m.collected = true;
                     player.meatCount++;
                     updateHUD();
                     playChime(440, 660, 0.16);
-                    showBanner('🥩 Picked up Meat! Distracts a Giant Tarantula for 1 minute (Press E to drop or let it auto-feed)!', '#fca5a5', '#fee2e2', 2800);
+                    showBanner('🥩 Picked up Meat! Distracts a Giant Tarantula for 1 minute!', '#fca5a5', '#fee2e2', 2400);
                 }
             }
 
-            // Update Key Collection
+            // Key Collection
             for (const k of mazeKeys) {
                 if (!k.collected && Math.hypot(player.x - k.x, player.y - k.y) < player.radius + 18) {
                     k.collected = true;
                     player.keysCollected++;
-                    updateHUD();
                     playChime(587, 880, 0.22);
-
-                    if (player.keysCollected >= TOTAL_KEYS) {
-                        exitGate.unlocked = true;
-                        updateHUD();
-                        showBanner('🎉 All 5 Keys collected! The Exit Gate is UNLOCKED!', '#4ade80', '#dcfce7', 3600);
-                    } else {
+                    checkExitUnlockCondition();
+                    if (!exitGate.unlocked) {
                         showBanner(`🔑 Key collected! (${player.keysCollected} / ${TOTAL_KEYS})`, '#facc15', '#fef08a', 2000);
                     }
                 }
             }
 
-            // Update Exit Gate & Level Progression (Ends after Level 5)
+            // Level 3: Rescue Trapped Kids in Basement
+            for (const kid of trappedKids) {
+                if (!kid.rescued && Math.hypot(player.x - kid.x, player.y - kid.y) < player.radius + 22) {
+                    kid.rescued = true;
+                    player.kidsRescued++;
+                    playChime(659, 987, 0.25);
+                    checkExitUnlockCondition();
+                    if (!exitGate.unlocked) {
+                        showBanner(`🧒 Kid rescued from the basement! (${player.kidsRescued} / ${cfg.kidCount})`, '#38bdf8', '#e0f2fe', 2400);
+                    }
+                }
+            }
+
+            // Exit Gate Check
             if (exitGate.unlocked) {
                 exitGate.openAnim = Math.min(1, exitGate.openAnim + 0.03);
                 if (Math.hypot(player.x - exitGate.x, player.y - exitGate.y) < player.radius + 26) {
@@ -1350,23 +1710,27 @@
                         return;
                     } else {
                         gameState = 'WIN';
-                        overlayTitle.textContent = 'You Escaped All 5 Levels!';
+                        overlayTitle.textContent = 'You Escaped All 4 Horror Levels!';
                         overlayTitle.style.color = '#4ade80';
-                        overlayDesc.textContent = `Incredible! You survived all ${MAX_LEVELS} levels of the haunted corn maze with ${player.hearts} heart${player.hearts === 1 ? '' : 's'} remaining!`;
+                        overlayDesc.textContent = `You escaped the Corn Maze, Horror Hospital, Haunted Basement, and Cursed Clown Woods with ${player.hearts} heart${player.hearts === 1 ? '' : 's'} left!`;
                         overlay.classList.add('active');
                         return;
                     }
                 }
             } else if (Math.hypot(player.x - exitGate.x, player.y - exitGate.y) < player.radius + 24) {
                 if (!alertBanner.classList.contains('visible')) {
-                    showBanner(`🔒 Locked Gate! You still need ${TOTAL_KEYS - player.keysCollected} more key(s).`, '#f87171', '#fee2e2', 1800);
+                    const needKeys = TOTAL_KEYS - player.keysCollected;
+                    const needKids = cfg.kidCount - player.kidsRescued;
+                    const msg = needKeys > 0
+                        ? `🔒 Locked Gate! Find ${needKeys} more key(s) to unlock the exit and direction arrows!`
+                        : `🔒 Save the remaining ${needKids} kid(s) in the basement before leaving!`;
+                    showBanner(msg, '#f87171', '#fee2e2', 2000);
                 }
             }
 
-            // Update Tall Dead Plants (Attacking Hazards)
+            // Attacking Floor Hazards (Dead Plants / Hospital Sparks / Forest Thorns)
             for (const plant of deadPlants) {
                 const distToPlayer = Math.hypot(player.x - plant.x, player.y - plant.y);
-
                 if (plant.state === 'IDLE') {
                     if (distToPlayer < plant.detectRadius) {
                         plant.state = 'WARN';
@@ -1394,79 +1758,66 @@
                     }
                 } else if (plant.state === 'COOLDOWN') {
                     plant.timer--;
-                    if (plant.timer <= 0) {
-                        plant.state = 'IDLE';
-                    }
+                    if (plant.timer <= 0) plant.state = 'IDLE';
                 }
             }
 
             // Update Giant Tarantulas
             for (const spider of tarantulas) {
                 if (spider.chaseScareCooldown > 0) spider.chaseScareCooldown--;
+                if (spider.stunTimer > 0) {
+                    spider.stunTimer--;
+                    continue;
+                }
 
-                // 1. Handle 1-Minute (3600 frames) Meat Distraction State
                 if (spider.distractedTimer > 0) {
                     spider.distractedTimer--;
                     spider.chasing = false;
                     spider.legPhase += 0.12;
-                    if (spider.distractedTimer <= 0) {
-                        spider.meatTarget = null;
-                    }
                     continue;
                 }
 
-                // 2. Check if any uncollected/dropped Meat is nearby to distract the tarantula
                 for (const m of meatPickups) {
                     if (!m.collected && Math.hypot(spider.x - m.x, spider.y - m.y) < 95 && hasLineOfSight(spider.x, spider.y, m.x, m.y)) {
                         m.collected = true;
-                        spider.distractedTimer = DISTRACT_FRAMES; // 60 seconds
+                        spider.distractedTimer = DISTRACT_FRAMES;
                         spider.chasing = false;
-                        spider.meatTarget = { x: m.x, y: m.y };
                         spider.x = m.x;
                         spider.y = m.y;
-                        showBanner('🥩 A Giant Tarantula found Meat and is distracted for 1 minute!', '#4ade80', '#dcfce7', 2800);
+                        showBanner('🥩 A Giant Tarantula is eating Meat and distracted for 1 minute!', '#4ade80', '#dcfce7', 2600);
                         break;
                     }
                 }
                 if (spider.distractedTimer > 0) continue;
 
-                // 3. Sight & Hiding Detection (Cannot spot Stickman if hiding behind walls or in Entrance Safe Zone!)
                 const distToPlayer = Math.hypot(player.x - spider.x, player.y - spider.y);
                 const playerProtected = player.isHiding || player.inSafeZone || player.spawnGraceTimer > 0;
-                const canSee = !playerProtected &&
-                    distToPlayer < spider.aggroRange &&
-                    hasLineOfSight(spider.x, spider.y, player.x, player.y);
+                const canSee = !playerProtected && distToPlayer < spider.aggroRange && hasLineOfSight(spider.x, spider.y, player.x, player.y);
 
                 if (canSee) {
                     if (!spider.chasing && spider.chaseScareCooldown <= 0) {
-                        // Jumpscare when a Giant Tarantula starts chasing you!
                         triggerJumpscare('spider');
-                        spider.chaseScareCooldown = 720; // 12s cooldown per spider
-                        showBanner('🕷️ A Giant Tarantula spotted you! Hide behind walls or feed it 🥩 Meat!', '#ef4444', '#fecaca', 2600);
+                        spider.chaseScareCooldown = 720;
                     }
                     spider.chasing = true;
                 } else if (playerProtected || distToPlayer > spider.aggroRange * 1.15 || !hasLineOfSight(spider.x, spider.y, player.x, player.y)) {
                     spider.chasing = false;
                 }
 
-                // 4. Auto-feed Meat if a chasing tarantula gets right up to Stickman while Stickman has Meat!
                 if (spider.chasing && player.meatCount > 0 && distToPlayer < spider.radius + player.radius + 36) {
                     player.meatCount--;
                     updateHUD();
                     playChime(350, 520, 0.2);
-
                     const baitX = (player.x + spider.x) * 0.5;
                     const baitY = (player.y + spider.y) * 0.5;
-                    spider.distractedTimer = DISTRACT_FRAMES; // 1 minute!
+                    spider.distractedTimer = DISTRACT_FRAMES;
                     spider.chasing = false;
-                    spider.meatTarget = { x: baitX, y: baitY };
                     spider.x = baitX;
                     spider.y = baitY;
-                    showBanner('🥩 You fed Meat to the Giant Tarantula! Distracted for 1 minute!', '#4ade80', '#dcfce7', 3200);
+                    showBanner('🥩 Fed Meat to the Giant Tarantula! Distracted for 1 minute!', '#4ade80', '#dcfce7', 2800);
                     continue;
                 }
 
-                // 5. Compute movement velocity
                 let stepVX = 0;
                 let stepVY = 0;
                 let moveSpeed = spider.speed;
@@ -1481,11 +1832,9 @@
                     if (spider.wanderTimer <= 0) {
                         spider.wanderTimer = 50 + Math.floor(Math.random() * 60);
                         const distHome = Math.hypot(spider.homeX - spider.x, spider.homeY - spider.y);
-                        if (distHome > TILE * 1.6) {
-                            spider.wanderAngle = Math.atan2(spider.homeY - spider.y, spider.homeX - spider.x);
-                        } else {
-                            spider.wanderAngle = Math.random() * Math.PI * 2;
-                        }
+                        spider.wanderAngle = distHome > TILE * 1.6
+                            ? Math.atan2(spider.homeY - spider.y, spider.homeX - spider.x)
+                            : Math.random() * Math.PI * 2;
                     }
                     moveSpeed = spider.speed * 0.45;
                     stepVX = Math.cos(spider.wanderAngle);
@@ -1493,17 +1842,14 @@
                     spider.angle = spider.wanderAngle;
                 }
 
-                // Sub-step movement so high-speed Level 4–5 tarantulas never clip through corn walls
                 const subSteps = Math.max(1, Math.ceil(moveSpeed / 3.5));
                 const subDist = moveSpeed / subSteps;
-
                 for (let s = 0; s < subSteps; s++) {
                     spider.x += stepVX * subDist;
                     resolveWallCollision(spider, spider.radius);
                     spider.y += stepVY * subDist;
                     resolveWallCollision(spider, spider.radius);
 
-                    // Anti-Spawn-Camp Repulsion Barrier around Entrance Safe Zone
                     const distFromSpawn = Math.hypot(spider.x - spawnPoint.x, spider.y - spawnPoint.y);
                     if (distFromSpawn < SAFE_ZONE_RADIUS + spider.radius) {
                         const pushAng = Math.atan2(spider.y - spawnPoint.y, spider.x - spawnPoint.x);
@@ -1514,12 +1860,10 @@
                     }
                 }
 
-                spider.legPhase += spider.chasing ? Math.min(0.55, 0.22 + spider.speed * 0.03) : 0.16;
+                spider.legPhase += spider.chasing ? 0.34 : 0.16;
 
-                // 6. Check Touch Collision with Stickman
                 if (!player.inSafeZone && player.spawnGraceTimer <= 0 &&
                     Math.hypot(player.x - spider.x, player.y - spider.y) < player.radius + spider.radius - 4) {
-                    // Teleport tarantula back to its home patrol spot so it never camps spawn
                     spider.x = spider.homeX;
                     spider.y = spider.homeY;
                     spider.chasing = false;
@@ -1527,7 +1871,72 @@
                 }
             }
 
-            // Update Ambient Particles
+            // Level 4: Update Clowns Hiding Behind Trees in the Woods!
+            for (const clown of hidingClowns) {
+                clown.bobPhase += 0.15;
+                if (clown.stunTimer > 0) {
+                    clown.stunTimer--;
+                    continue;
+                }
+
+                const distToPlayer = Math.hypot(player.x - clown.x, player.y - clown.y);
+                const playerProtected = player.isHiding || player.inSafeZone || player.spawnGraceTimer > 0;
+
+                if (clown.state === 'HIDING') {
+                    // Clown peeks out from behind tree; jumpscares & chases when Stickman walks close!
+                    if (!playerProtected && distToPlayer < 175 && hasLineOfSight(clown.x, clown.y, player.x, player.y)) {
+                        clown.state = 'CHASING';
+                        clown.chasing = true;
+                        triggerJumpscare('clown');
+                        showBanner('🤡 A CLOWN JUMPED OUT FROM BEHIND A TREE! Use Fear Shockwave [SPACE]!', '#f43f5e', '#ffe4e6', 2800);
+                    }
+                } else if (clown.state === 'CHASING') {
+                    if (playerProtected || distToPlayer > 340) {
+                        // Retreat back behind its hiding tree
+                        clown.chasing = false;
+                        const distHome = Math.hypot(clown.homeX - clown.x, clown.homeY - clown.y);
+                        if (distHome < 12) {
+                            clown.x = clown.homeX;
+                            clown.y = clown.homeY;
+                            clown.state = 'HIDING';
+                        } else {
+                            const ang = Math.atan2(clown.homeY - clown.y, clown.homeX - clown.x);
+                            clown.x += Math.cos(ang) * (clown.speed * 0.7);
+                            resolveWallCollision(clown, clown.radius);
+                            clown.y += Math.sin(ang) * (clown.speed * 0.7);
+                            resolveWallCollision(clown, clown.radius);
+                            clown.angle = ang;
+                        }
+                    } else {
+                        const ang = Math.atan2(player.y - clown.y, player.x - clown.x);
+                        clown.x += Math.cos(ang) * clown.speed;
+                        resolveWallCollision(clown, clown.radius);
+                        clown.y += Math.sin(ang) * clown.speed;
+                        resolveWallCollision(clown, clown.radius);
+                        clown.angle = ang;
+
+                        // Anti-spawn-camp barrier
+                        const distFromSpawn = Math.hypot(clown.x - spawnPoint.x, clown.y - spawnPoint.y);
+                        if (distFromSpawn < SAFE_ZONE_RADIUS + clown.radius) {
+                            const pushAng = Math.atan2(clown.y - spawnPoint.y, clown.x - spawnPoint.x);
+                            clown.x = spawnPoint.x + Math.cos(pushAng) * (SAFE_ZONE_RADIUS + clown.radius + 4);
+                            clown.y = spawnPoint.y + Math.sin(pushAng) * (SAFE_ZONE_RADIUS + clown.radius + 4);
+                            clown.chasing = false;
+                            clown.state = 'HIDING';
+                        }
+
+                        if (!player.inSafeZone && player.spawnGraceTimer <= 0 &&
+                            Math.hypot(player.x - clown.x, player.y - clown.y) < player.radius + clown.radius - 3) {
+                            clown.x = clown.homeX;
+                            clown.y = clown.homeY;
+                            clown.state = 'HIDING';
+                            clown.chasing = false;
+                            damagePlayer('clown', true);
+                        }
+                    }
+                }
+            }
+
             for (const p of particles) {
                 p.x += p.vx;
                 p.y += p.vy;
@@ -1536,25 +1945,59 @@
                 if (p.x > WORLD_W) p.x = 0;
             }
 
-            // Smooth Camera Tracking
             const targetCamX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
             const targetCamY = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
             camera.x += (targetCamX - camera.x) * 0.14;
             camera.y += (targetCamY - camera.y) * 0.14;
         }
 
-        // DRAW RUN-DOWN CORN MAZE FLOOR, MUD PUDDLES & OVERGROWN CORNSTALK WALLS
+        // DRAW THEMED LEVEL ARENA (CORN MAZE / HOSPITAL / BASEMENT / WOODS)
         function drawMaze() {
-            // Overgrown muddy dirt path base
-            ctx.fillStyle = '#261b12';
+            const cfg = LEVEL_CONFIGS[currentLevel];
+            ctx.fillStyle = cfg.floorBase;
             ctx.fillRect(camera.x, camera.y, canvas.width, canvas.height);
 
-            // Dried corn husks, straw & dirt pebbles
-            for (const d of dirtDetails) {
+            // Hospital tile grid or Basement wood planks
+            if (cfg.theme === 'HOSPITAL') {
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+                ctx.lineWidth = 1;
+                const startX = Math.floor(camera.x / 38) * 38;
+                const startY = Math.floor(camera.y / 38) * 38;
+                for (let gx = startX; gx < camera.x + canvas.width; gx += 38) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, camera.y);
+                    ctx.lineTo(gx, camera.y + canvas.height);
+                    ctx.stroke();
+                }
+                for (let gy = startY; gy < camera.y + canvas.height; gy += 38) {
+                    ctx.beginPath();
+                    ctx.moveTo(camera.x, gy);
+                    ctx.lineTo(camera.x + canvas.width, gy);
+                    ctx.stroke();
+                }
+            } else if (cfg.theme === 'BASEMENT') {
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+                ctx.lineWidth = 2;
+                const startY = Math.floor(camera.y / 29) * 29;
+                for (let gy = startY; gy < camera.y + canvas.height; gy += 29) {
+                    ctx.beginPath();
+                    ctx.moveTo(camera.x, gy);
+                    ctx.lineTo(camera.x + canvas.width, gy);
+                    ctx.stroke();
+                }
+            }
+
+            // Floor details (corn husks, hospital debris, wood splinters, fallen leaves)
+            for (const d of floorDetails) {
                 if (d.x < camera.x - 20 || d.x > camera.x + canvas.width + 20 ||
                     d.y < camera.y - 20 || d.y > camera.y + canvas.height + 20) continue;
-                ctx.fillStyle = d.color;
-                if (d.isHusk) {
+
+                ctx.fillStyle = cfg.theme === 'HOSPITAL' ? '#334155'
+                    : cfg.theme === 'BASEMENT' ? '#451a03'
+                        : cfg.theme === 'WOODS' ? '#3f2e18'
+                            : '#594524';
+
+                if (d.isStrip) {
                     ctx.save();
                     ctx.translate(d.x, d.y);
                     ctx.rotate(d.angle);
@@ -1567,7 +2010,7 @@
                 }
             }
 
-            // Mud Puddles (Slows Stickman for 10 seconds!)
+            // Slowing Puddles
             for (const mud of mudPuddles) {
                 if (mud.x < camera.x - 60 || mud.x > camera.x + canvas.width + 60 ||
                     mud.y < camera.y - 60 || mud.y > camera.y + canvas.height + 60) continue;
@@ -1576,29 +2019,19 @@
                 ctx.translate(mud.x, mud.y);
                 ctx.rotate(mud.rotation);
 
-                // Outer wet mud rim
-                ctx.fillStyle = '#3b2313';
+                ctx.fillStyle = cfg.theme === 'HOSPITAL' ? '#134e4a' : '#3b2313';
                 ctx.beginPath();
                 ctx.ellipse(0, 0, mud.radius * 1.15, mud.radius * 0.88, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Glossy squelchy mud center
-                ctx.fillStyle = '#4f301a';
+                ctx.fillStyle = cfg.theme === 'HOSPITAL' ? '#0f766e' : '#4f301a';
                 ctx.beginPath();
                 ctx.ellipse(-3, -2, mud.radius * 0.85, mud.radius * 0.62, 0.2, 0, Math.PI * 2);
                 ctx.fill();
-
-                // Wet mud shine highlight
-                ctx.strokeStyle = 'rgba(217, 119, 6, 0.35)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(-4, -3, mud.radius * 0.45, -0.8, 0.9);
-                ctx.stroke();
-
                 ctx.restore();
             }
 
-            // Sticky Floor Spider Webs
+            // Sticky Floor Webs
             for (const web of floorWebs) {
                 if (web.x < camera.x - 60 || web.x > camera.x + canvas.width + 60 ||
                     web.y < camera.y - 60 || web.y > camera.y + canvas.height + 60) continue;
@@ -1608,10 +2041,8 @@
                 ctx.rotate(web.rotation);
                 ctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
                 ctx.lineWidth = 1.2;
-
-                const spokes = 8;
-                for (let i = 0; i < spokes; i++) {
-                    const a = (i / spokes) * Math.PI * 2;
+                for (let i = 0; i < 8; i++) {
+                    const a = (i / 8) * Math.PI * 2;
                     ctx.beginPath();
                     ctx.moveTo(0, 0);
                     ctx.lineTo(Math.cos(a) * web.radius, Math.sin(a) * web.radius);
@@ -1625,7 +2056,7 @@
                 ctx.restore();
             }
 
-            // Entrance Safe Zone Sanctuary Circle (Anti-Spawn-Camping Ward)
+            // Entrance Safe Zone
             ctx.save();
             ctx.fillStyle = 'rgba(96, 165, 250, 0.06)';
             ctx.beginPath();
@@ -1640,7 +2071,7 @@
             ctx.stroke();
             ctx.restore();
 
-            // Messy Overgrown Cornstalk Walls (Top-Down)
+            // Walls (Themed per Level!)
             const startCol = Math.max(0, Math.floor(camera.x / TILE));
             const endCol = Math.min(COLS - 1, Math.ceil((camera.x + canvas.width) / TILE));
             const startRow = Math.max(0, Math.floor(camera.y / TILE));
@@ -1652,34 +2083,20 @@
                         const wx = c * TILE;
                         const wy = r * TILE;
 
-                        // Dark tilled cornfield soil trench beneath stalks
-                        ctx.fillStyle = '#17110b';
+                        ctx.fillStyle = cfg.wallBase;
                         ctx.fillRect(wx, wy, TILE, TILE);
 
-                        // Inner tangled thatch bed
-                        ctx.fillStyle = '#292013';
+                        ctx.fillStyle = cfg.wallInner;
                         ctx.fillRect(wx + 4, wy + 4, TILE - 8, TILE - 8);
 
-                        const cluster = cornWallClusters[r][c];
-                        if (cluster) {
-                            // Crooked broken wooden fence post in select tiles
-                            if (cluster.hasFencePost) {
-                                ctx.fillStyle = '#4a3520';
-                                ctx.strokeStyle = '#1f150c';
-                                ctx.lineWidth = 2;
-                                ctx.beginPath();
-                                ctx.arc(wx + cluster.postX, wy + cluster.postY, 9, 0, Math.PI * 2);
-                                ctx.fill();
-                                ctx.stroke();
-                            }
+                        const prop = wallProps[r][c];
+                        if (!prop) continue;
 
-                            // Tangled, drooping top-down cornstalks & ragged leaves
-                            for (const st of cluster.stalks) {
+                        if (cfg.theme === 'CORN') {
+                            for (const st of prop.stalks) {
                                 const sx = wx + st.ox;
                                 const sy = wy + st.oy;
                                 const sway = Math.sin(globalTime * 1.8 + st.leanAngle) * 2;
-
-                                // Ragged dried corn leaves sprawling outward
                                 ctx.strokeStyle = st.color;
                                 ctx.lineWidth = 3;
                                 ctx.lineCap = 'round';
@@ -1695,39 +2112,64 @@
                                     );
                                     ctx.stroke();
                                 }
-
-                                // Cornstalk crown center
                                 ctx.fillStyle = '#362b14';
                                 ctx.beginPath();
                                 ctx.arc(sx, sy, 4.2, 0, Math.PI * 2);
                                 ctx.fill();
+                            }
+                        } else if (cfg.theme === 'HOSPITAL') {
+                            ctx.strokeStyle = '#475569';
+                            ctx.lineWidth = 2;
+                            ctx.strokeRect(wx + 6, wy + 6, TILE - 12, TILE - 12);
+                            if (prop.hasCross) {
+                                ctx.fillStyle = 'rgba(220, 38, 38, 0.45)';
+                                ctx.fillRect(wx + TILE / 2 - 4, wy + TILE / 2 - 14, 8, 28);
+                                ctx.fillRect(wx + TILE / 2 - 14, wy + TILE / 2 - 4, 28, 8);
+                            }
+                        } else if (cfg.theme === 'BASEMENT') {
+                            ctx.strokeStyle = '#1c0d08';
+                            ctx.lineWidth = 3;
+                            for (let py = wy + 24; py < wy + TILE - 10; py += 26) {
+                                ctx.beginPath();
+                                ctx.moveTo(wx + 6, py);
+                                ctx.lineTo(wx + TILE - 6, py);
+                                ctx.stroke();
+                            }
+                            if (prop.hasPipe) {
+                                ctx.strokeStyle = '#64748b';
+                                ctx.lineWidth = 5;
+                                ctx.beginPath();
+                                ctx.moveTo(wx + 18, wy);
+                                ctx.lineTo(wx + 18, wy + TILE);
+                                ctx.stroke();
+                            }
+                        } else if (cfg.theme === 'WOODS') {
+                            // Dense creepy pine tree canopies & trunks
+                            for (const tr of prop.trees) {
+                                const tx = wx + tr.ox;
+                                const ty = wy + tr.oy;
+                                ctx.fillStyle = tr.color;
+                                ctx.beginPath();
+                                ctx.arc(tx, ty, tr.radius, 0, Math.PI * 2);
+                                ctx.fill();
 
-                                // Occasional dried golden corn cob poking out
-                                if (st.hasCob) {
-                                    ctx.fillStyle = '#ca8a04';
-                                    ctx.beginPath();
-                                    ctx.ellipse(sx + 6, sy + 4, 5, 2.6, st.leanAngle, 0, Math.PI * 2);
-                                    ctx.fill();
-                                }
+                                ctx.fillStyle = '#291d12';
+                                ctx.beginPath();
+                                ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+                                ctx.fill();
                             }
                         }
                     }
                 }
             }
 
-            // Corner Spider Webs draped on corn stalks
-            ctx.strokeStyle = 'rgba(241, 245, 249, 0.36)';
+            // Corner Spider Webs
+            ctx.strokeStyle = 'rgba(241, 245, 249, 0.34)';
             ctx.lineWidth = 1.2;
             for (const cw of cornerWebs) {
                 if (cw.x < camera.x - 60 || cw.x > camera.x + canvas.width + 60 ||
                     cw.y < camera.y - 60 || cw.y > camera.y + canvas.height + 60) continue;
-
-                let startAngle = 0;
-                if (cw.corner === 'TL') startAngle = 0;
-                else if (cw.corner === 'TR') startAngle = Math.PI * 0.5;
-                else if (cw.corner === 'BR') startAngle = Math.PI;
-                else if (cw.corner === 'BL') startAngle = Math.PI * 1.5;
-
+                let startAngle = cw.corner === 'TL' ? 0 : cw.corner === 'TR' ? Math.PI * 0.5 : cw.corner === 'BR' ? Math.PI : Math.PI * 1.5;
                 const endAngle = startAngle + Math.PI * 0.5;
                 for (let i = 0; i <= 4; i++) {
                     const a = startAngle + (i / 4) * (Math.PI * 0.5);
@@ -1744,35 +2186,31 @@
             }
         }
 
-        // DRAW LOCKED / UNLOCKED EXIT GATE
+        // DRAW EXIT GATE + GLOWING DIRECTION ARROWS POINTING TO EXIT!
         function drawExitGate() {
             const gx = exitGate.x;
             const gy = exitGate.y;
 
             ctx.save();
-            const glowColor = exitGate.unlocked ? 'rgba(74, 222, 128, 0.35)' : 'rgba(248, 113, 113, 0.25)';
-            const grad = ctx.createRadialGradient(gx, gy, 6, gx, gy, 54);
+            const glowColor = exitGate.unlocked ? 'rgba(74, 222, 128, 0.45)' : 'rgba(248, 113, 113, 0.25)';
+            const grad = ctx.createRadialGradient(gx, gy, 6, gx, gy, 60);
             grad.addColorStop(0, glowColor);
             grad.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(gx, gy, 54, 0, Math.PI * 2);
+            ctx.arc(gx, gy, 60, 0, Math.PI * 2);
             ctx.fill();
 
-            // Weathered wooden & stone pillars
             ctx.fillStyle = '#574331';
             ctx.fillRect(gx - 34, gy - 32, 10, 64);
             ctx.fillRect(gx + 24, gy - 32, 10, 64);
 
-            // Iron gate bars (swing open when unlocked)
             const openShift = exitGate.openAnim * 20;
             ctx.strokeStyle = exitGate.unlocked ? '#86efac' : '#a8a29e';
             ctx.lineWidth = 3;
-
             ctx.strokeRect(gx - 24, gy - 26, 24 - openShift, 52);
             ctx.strokeRect(gx + openShift, gy - 26, 24 - openShift, 52);
 
-            // 5 Keyhole indicator lights above the gate
             for (let i = 0; i < TOTAL_KEYS; i++) {
                 const kx = gx - 20 + i * 10;
                 const ky = gy - 38;
@@ -1785,11 +2223,59 @@
             ctx.font = 'bold 11px Trebuchet MS, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillStyle = exitGate.unlocked ? '#4ade80' : '#fca5a5';
-            ctx.fillText(exitGate.unlocked ? 'EXIT OPEN' : 'LOCKED GATE', gx, gy + 44);
+            ctx.fillText(exitGate.unlocked ? 'EXIT OPEN' : 'LOCKED EXIT', gx, gy + 44);
             ctx.restore();
         }
 
-        // DRAW 5 COLLECTIBLE GOLDEN KEYS
+        // DRAW DIRECTION ARROWS TELLING YOU WHERE TO GO TO REACH THE EXIT!
+        function drawExitDirectionArrows() {
+            if (!exitGate.unlocked) return;
+
+            const distToExit = Math.hypot(exitGate.x - player.x, exitGate.y - player.y);
+            if (distToExit < 45) return;
+
+            const angleToExit = Math.atan2(exitGate.y - player.y, exitGate.x - player.x);
+            const pulse = Math.sin(globalTime * 8) * 6;
+
+            ctx.save();
+            // Draw 3 animated chevron arrows leading from Stickman toward the Exit Gate
+            for (let i = 0; i < 3; i++) {
+                const distFromPlayer = 46 + i * 24 + pulse;
+                const ax = player.x + Math.cos(angleToExit) * distFromPlayer;
+                const ay = player.y - 6 + Math.sin(angleToExit) * distFromPlayer;
+
+                ctx.save();
+                ctx.translate(ax, ay);
+                ctx.rotate(angleToExit);
+
+                ctx.strokeStyle = i === 2 ? '#4ade80' : 'rgba(74, 222, 128, 0.78)';
+                ctx.fillStyle = 'rgba(74, 222, 128, 0.35)';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.beginPath();
+                ctx.moveTo(-7, -9);
+                ctx.lineTo(7, 0);
+                ctx.lineTo(-7, 9);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            // Label near the lead arrow
+            const labelDist = 112 + pulse;
+            const lx = player.x + Math.cos(angleToExit) * labelDist;
+            const ly = player.y - 6 + Math.sin(angleToExit) * labelDist;
+            ctx.font = '900 11px Trebuchet MS, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#86efac';
+            ctx.fillText(`EXIT (${Math.round(distToExit / TILE)}m)`, lx, ly - 10);
+            ctx.restore();
+        }
+
         function drawKeys() {
             for (const k of mazeKeys) {
                 if (k.collected) continue;
@@ -1825,7 +2311,62 @@
             }
         }
 
-        // DRAW MEAT PICKUPS & DROPPED BAIT
+        // DRAW TRAPPED KIDS IN LEVEL 3 BASEMENT
+        function drawTrappedKids() {
+            for (const kid of trappedKids) {
+                if (kid.rescued) continue;
+                const bob = Math.sin(globalTime * 5 + kid.bobOffset) * 2.5;
+                const kx = kid.x;
+                const ky = kid.y + bob;
+
+                ctx.save();
+                // Warm blue rescue aura
+                const grad = ctx.createRadialGradient(kx, ky, 4, kx, ky, 34);
+                grad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+                grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(kx, ky, 34, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Small kid stick-character
+                ctx.fillStyle = '#fde68a';
+                ctx.beginPath();
+                ctx.arc(kx, ky - 11, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = kid.shirtColor;
+                ctx.fillRect(kx - 5, ky - 5, 10, 12);
+
+                // Waving arms for help
+                ctx.strokeStyle = '#fde68a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(kx - 5, ky - 3);
+                ctx.lineTo(kx - 11, ky - 11 + bob);
+                ctx.moveTo(kx + 5, ky - 3);
+                ctx.lineTo(kx + 11, ky - 11 - bob);
+                ctx.stroke();
+
+                // Basement cage bars around kid
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(kx - 16, ky - 20, 32, 32);
+                ctx.beginPath();
+                ctx.moveTo(kx - 6, ky - 20);
+                ctx.lineTo(kx - 6, ky + 12);
+                ctx.moveTo(kx + 6, ky - 20);
+                ctx.lineTo(kx + 6, ky + 12);
+                ctx.stroke();
+
+                ctx.font = 'bold 10px Trebuchet MS, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#7dd3fc';
+                ctx.fillText('HELP!', kx, ky - 24);
+                ctx.restore();
+            }
+        }
+
         function drawMeatPickups() {
             for (const m of meatPickups) {
                 if (m.collected) continue;
@@ -1834,16 +2375,6 @@
                 const my = m.y + bob;
 
                 ctx.save();
-                // Warm red glow
-                const grad = ctx.createRadialGradient(mx, my, 2, mx, my, 24);
-                grad.addColorStop(0, 'rgba(248, 113, 113, 0.45)');
-                grad.addColorStop(1, 'rgba(248, 113, 113, 0)');
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(mx, my, 24, 0, Math.PI * 2);
-                ctx.fill();
-
-                // White bone sticking out
                 ctx.strokeStyle = '#f8fafc';
                 ctx.lineWidth = 4;
                 ctx.lineCap = 'round';
@@ -1852,7 +2383,6 @@
                 ctx.lineTo(mx + 11, my - 5);
                 ctx.stroke();
 
-                // Meaty steak haunch
                 ctx.fillStyle = '#dc2626';
                 ctx.strokeStyle = '#fecaca';
                 ctx.lineWidth = 1.8;
@@ -1860,20 +2390,10 @@
                 ctx.ellipse(mx, my, 10, 7, -0.4, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
-
-                // Marbling fat streak
-                ctx.strokeStyle = '#fee2e2';
-                ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.moveTo(mx - 4, my - 2);
-                ctx.lineTo(mx + 3, my + 2);
-                ctx.stroke();
-
                 ctx.restore();
             }
         }
 
-        // DRAW TALL DEAD PLANTS THAT ATTACK YOU
         function drawDeadPlants() {
             for (const plant of deadPlants) {
                 if (plant.x < camera.x - 120 || plant.x > camera.x + canvas.width + 120 ||
@@ -1902,12 +2422,7 @@
                         const wy = plant.y + Math.sin(ang) * reach;
                         ctx.beginPath();
                         ctx.moveTo(plant.x, plant.y - 12);
-                        ctx.quadraticCurveTo(
-                            plant.x + Math.cos(ang + 0.3) * (reach * 0.5),
-                            plant.y + Math.sin(ang + 0.3) * (reach * 0.5),
-                            wx,
-                            wy
-                        );
+                        ctx.lineTo(wx, wy);
                         ctx.stroke();
 
                         ctx.fillStyle = '#ef4444';
@@ -1917,11 +2432,6 @@
                     }
                 }
 
-                ctx.fillStyle = '#1c140f';
-                ctx.beginPath();
-                ctx.ellipse(plant.x, plant.y + 8, 16, 7, 0, 0, Math.PI * 2);
-                ctx.fill();
-
                 ctx.strokeStyle = '#574335';
                 ctx.lineWidth = 5;
                 ctx.lineCap = 'round';
@@ -1930,42 +2440,30 @@
                 ctx.quadraticCurveTo(plant.x - 6 + rattle, plant.y - 14, plant.x + sway + rattle, plant.y - 38);
                 ctx.stroke();
 
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(plant.x + rattle, plant.y - 16);
-                ctx.lineTo(plant.x - 16 + sway, plant.y - 28);
-                ctx.moveTo(plant.x + rattle, plant.y - 22);
-                ctx.lineTo(plant.x + 17 + sway, plant.y - 34);
-                ctx.stroke();
-
                 ctx.fillStyle = plant.state === 'WARN' || plant.state === 'ATTACK' ? '#ef4444' : '#65a30d';
                 ctx.beginPath();
                 ctx.arc(plant.x + sway + rattle, plant.y - 40, 6.5, 0, Math.PI * 2);
                 ctx.fill();
-
                 ctx.restore();
             }
         }
 
-        // DRAW GIANT TARANTULAS (8 ANIMATED LEGS, FURRY BODY, GLOWING EYES & DISTRACTED TIMER)
         function drawTarantulas() {
             for (const spider of tarantulas) {
                 ctx.save();
                 ctx.translate(spider.x, spider.y);
 
-                // If distracted eating Meat, draw Meat chunk & 1-minute countdown timer!
-                if (spider.distractedTimer > 0) {
+                if (spider.stunTimer > 0) {
+                    ctx.fillStyle = '#fde047';
+                    ctx.font = '900 12px Trebuchet MS, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('⚡ STUNNED', 0, -32);
+                } else if (spider.distractedTimer > 0) {
                     const secsLeft = Math.ceil(spider.distractedTimer / 60);
                     ctx.fillStyle = '#4ade80';
-                    ctx.font = '900 13px Trebuchet MS, sans-serif';
+                    ctx.font = '900 12px Trebuchet MS, sans-serif';
                     ctx.textAlign = 'center';
                     ctx.fillText(`🥩 EATING (${secsLeft}s)`, 0, -32);
-
-                    // Draw meat chunk in front of tarantula
-                    ctx.fillStyle = '#dc2626';
-                    ctx.beginPath();
-                    ctx.ellipse(Math.cos(spider.angle) * 18, Math.sin(spider.angle) * 18, 8, 5, 0, 0, Math.PI * 2);
-                    ctx.fill();
                 } else if (spider.chasing) {
                     ctx.fillStyle = '#ef4444';
                     ctx.font = '900 18px Trebuchet MS, sans-serif';
@@ -1975,13 +2473,10 @@
 
                 ctx.rotate(spider.angle);
 
-                // 8 Articulated Fuzzy Legs
                 const legAngles = [-1.15, -0.75, -0.35, 0.15];
                 ctx.strokeStyle = '#291711';
                 ctx.lineWidth = 4;
                 ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
                 for (let side of [-1, 1]) {
                     for (let i = 0; i < 4; i++) {
                         const swing = Math.sin(spider.legPhase + i * 1.4 + (side === 1 ? Math.PI : 0)) * 0.25;
@@ -1990,26 +2485,14 @@
                         const kneeY = Math.sin(baseAng) * 20;
                         const footX = Math.cos(baseAng + side * 0.35) * 34;
                         const footY = Math.sin(baseAng + side * 0.35) * 34;
-
                         ctx.beginPath();
                         ctx.moveTo(0, 0);
                         ctx.lineTo(kneeX, kneeY);
                         ctx.lineTo(footX, footY);
                         ctx.stroke();
-
-                        ctx.strokeStyle = '#9a3412';
-                        ctx.lineWidth = 1.6;
-                        ctx.beginPath();
-                        ctx.moveTo(0, 0);
-                        ctx.lineTo(kneeX, kneeY);
-                        ctx.stroke();
-
-                        ctx.strokeStyle = '#291711';
-                        ctx.lineWidth = 4;
                     }
                 }
 
-                // Rear Furry Abdomen
                 ctx.fillStyle = '#1c1411';
                 ctx.strokeStyle = '#b45309';
                 ctx.lineWidth = 2;
@@ -2018,63 +2501,118 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Furry stripe markings on abdomen
-                ctx.strokeStyle = '#f59e0b';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(-14, -5);
-                ctx.lineTo(-8, -5);
-                ctx.moveTo(-14, 5);
-                ctx.lineTo(-8, 5);
-                ctx.stroke();
-
-                // Front Cephalothorax (Head)
                 ctx.fillStyle = '#3b1d14';
                 ctx.beginPath();
                 ctx.arc(7, 0, 10, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Cluster of Glowing Red Spider Eyes
                 ctx.fillStyle = spider.distractedTimer > 0 ? '#4ade80' : '#ff1e1e';
                 ctx.beginPath();
                 ctx.arc(14, -3.5, 2.3, 0, Math.PI * 2);
                 ctx.arc(14, 3.5, 2.3, 0, Math.PI * 2);
-                ctx.arc(12, -6.5, 1.5, 0, Math.PI * 2);
-                ctx.arc(12, 6.5, 1.5, 0, Math.PI * 2);
                 ctx.fill();
 
                 ctx.restore();
             }
         }
 
-        // DRAW STICKMAN WITH LANTERN, HIDING CAMOUFLAGE & MUD EFFECT
+        // DRAW CLOWNS HIDING BEHIND TREES IN LEVEL 4 WOODS
+        function drawClowns() {
+            for (const clown of hidingClowns) {
+                ctx.save();
+                ctx.translate(clown.x, clown.y);
+                const peekAlpha = clown.state === 'HIDING' ? 0.65 : 1.0;
+                ctx.globalAlpha = peekAlpha;
+
+                if (clown.stunTimer > 0) {
+                    ctx.fillStyle = '#fde047';
+                    ctx.font = '900 12px Trebuchet MS, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('💥 STUNNED', 0, -28);
+                } else if (clown.chasing) {
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.font = '900 16px Trebuchet MS, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('🤡 HAHA!', 0, -28);
+                }
+
+                // Striped clown collar
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(0, 4, 15, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Fluffy red clown hair tufts
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(-13, -4, 7, 0, Math.PI * 2);
+                ctx.arc(13, -4, 7, 0, Math.PI * 2);
+                ctx.arc(0, -13, 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Pale white painted clown face
+                ctx.fillStyle = '#f8fafc';
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, -2, 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Glowing creepy eyes
+                ctx.fillStyle = '#090d16';
+                ctx.beginPath();
+                ctx.arc(-4, -5, 2.4, 0, Math.PI * 2);
+                ctx.arc(4, -5, 2.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Bright red clown nose
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(0, -1, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Wide creepy grin
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.arc(0, 1, 7, 0.2, Math.PI - 0.2);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
         function drawStickman(x, y, facing, walkFrame) {
             ctx.save();
 
-            // Flash when invulnerable or during 3s spawn grace period
-            if ((player.invulnTimer > 0 || player.spawnGraceTimer > 0) && Math.floor(globalTime * 20) % 2 === 0) {
+            const cloakActive = player.selectedPower === 3 && player.powerActiveTimer > 0;
+            const dashActive = player.selectedPower === 2 && player.powerActiveTimer > 0;
+
+            if (cloakActive) {
+                ctx.globalAlpha = 0.35;
+            } else if ((player.invulnTimer > 0 || player.spawnGraceTimer > 0) && Math.floor(globalTime * 20) % 2 === 0) {
                 ctx.globalAlpha = 0.5;
+            } else if (player.isHiding) {
+                ctx.globalAlpha = 0.58;
             }
 
-            // Camouflage blend when hiding behind corn walls
+            if (dashActive) {
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(x, y - 6, 20, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
             if (player.isHiding) {
-                ctx.globalAlpha = 0.58;
-                ctx.strokeStyle = 'rgba(74, 222, 128, 0.65)';
+                ctx.strokeStyle = cloakActive ? 'rgba(192, 132, 252, 0.85)' : 'rgba(74, 222, 128, 0.65)';
                 ctx.lineWidth = 1.5;
                 ctx.setLineDash([4, 4]);
                 ctx.beginPath();
                 ctx.arc(x, y - 6, 18, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.setLineDash([]);
-            }
-
-            // Sticky web strands if caught in a floor web
-            if (player.inWeb) {
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                ctx.arc(x, y - 6, 17, 0, Math.PI * 2);
-                ctx.stroke();
             }
 
             ctx.strokeStyle = '#ffffff';
@@ -2090,26 +2628,20 @@
             const headY = neckY - headRadius;
             const shoulderY = neckY + 4;
 
-            // 1. Head
             ctx.beginPath();
             ctx.arc(x, headY, headRadius, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Eye direction indicator
             ctx.beginPath();
             ctx.arc(x + facing * 2.4, headY - 0.5, 1.1, 0, Math.PI * 2);
             ctx.fill();
 
-            // 2. Torso
             ctx.beginPath();
             ctx.moveTo(x, neckY);
             ctx.lineTo(x, y);
             ctx.stroke();
 
-            // 3. Legs (Brown if muddy!)
-            if (player.mudTimer > 0) {
-                ctx.strokeStyle = '#b45309';
-            }
+            if (player.mudTimer > 0) ctx.strokeStyle = '#b45309';
             const legSwing = Math.sin(walkFrame) * 6.5;
             ctx.beginPath();
             ctx.moveTo(x, y);
@@ -2121,17 +2653,13 @@
             ctx.lineTo(x + legSwing, y + legLength);
             ctx.stroke();
 
-            // Reset stroke to white for arms
             ctx.strokeStyle = '#ffffff';
-
-            // 4. Back Arm
             const armSwing = Math.sin(walkFrame + Math.PI) * 4;
             ctx.beginPath();
             ctx.moveTo(x, shoulderY);
             ctx.lineTo(x - facing * 5 - armSwing, shoulderY + 7);
             ctx.stroke();
 
-            // 5. Front Arm holding glowing Lantern
             const handX = x + facing * 8;
             const handY = shoulderY + 3;
             ctx.beginPath();
@@ -2139,8 +2667,7 @@
             ctx.lineTo(handX, handY);
             ctx.stroke();
 
-            // Lantern body
-            ctx.fillStyle = flickerDuration > 0 && currentFlickerIntensity > 0.6 ? '#78350f' : '#facc15';
+            ctx.fillStyle = '#facc15';
             ctx.strokeStyle = '#92400e';
             ctx.lineWidth = 1.5;
             ctx.fillRect(handX - 3, handY + 1, 6, 8);
@@ -2149,30 +2676,33 @@
             ctx.restore();
         }
 
-        // DRAW ATMOSPHERIC DARKNESS & RANDOMLY FLICKERING LANTERN LIGHT
         function drawDarknessOverlay() {
+            const cfg = LEVEL_CONFIGS[currentLevel];
+            const flareActive = player.selectedPower === 1 && player.powerActiveTimer > 0;
+
             if (lightCanvas.width !== canvas.width || lightCanvas.height !== canvas.height) {
                 lightCanvas.width = canvas.width;
                 lightCanvas.height = canvas.height;
             }
 
             lightCtx.globalCompositeOperation = 'source-over';
-            // Deepen darkness drastically during random light flickers so you can't see clearly!
+            const baseDark = flareActive ? 0.25 : cfg.darknessAlpha;
             const darknessAlpha = flickerDuration > 0
-                ? (0.74 + currentFlickerIntensity * 0.23)
-                : 0.74;
+                ? Math.min(0.97, baseDark + currentFlickerIntensity * 0.22)
+                : baseDark;
             lightCtx.fillStyle = `rgba(5, 4, 3, ${darknessAlpha.toFixed(2)})`;
             lightCtx.fillRect(0, 0, lightCanvas.width, lightCanvas.height);
 
             lightCtx.globalCompositeOperation = 'destination-out';
 
-            // Stickman's lantern radius shrinks & sputters wildly during random flickers
             const screenPlayerX = player.x - camera.x + player.facing * 8;
             const screenPlayerY = player.y - camera.y - 6;
             const baseFlicker = Math.sin(globalTime * 14) * 5;
-            const lanternRadius = flickerDuration > 0
-                ? Math.max(42, 215 * (1 - currentFlickerIntensity * 0.76) + (Math.random() - 0.5) * 24)
-                : (215 + baseFlicker);
+            const lanternRadius = flareActive
+                ? 480
+                : flickerDuration > 0
+                    ? Math.max(42, 215 * (1 - currentFlickerIntensity * 0.76) + (Math.random() - 0.5) * 24)
+                    : (215 + baseFlicker);
 
             const lanternGrad = lightCtx.createRadialGradient(
                 screenPlayerX, screenPlayerY, Math.min(28, lanternRadius * 0.25),
@@ -2187,7 +2717,6 @@
             lightCtx.arc(screenPlayerX, screenPlayerY, lanternRadius, 0, Math.PI * 2);
             lightCtx.fill();
 
-            // Subtle glint around uncollected keys (dimmed during flickers)
             if (flickerDuration <= 0 || currentFlickerIntensity < 0.5) {
                 for (const k of mazeKeys) {
                     if (k.collected) continue;
@@ -2198,46 +2727,121 @@
                     kGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                     lightCtx.fillStyle = kGrad;
                     lightCtx.beginPath();
-                    ctx.arc(kx, ky, 54, 0, Math.PI * 2);
+                    lightCtx.arc(kx, ky, 54, 0, Math.PI * 2);
                     lightCtx.fill();
                 }
 
-                // Subtle glow around Exit Gate
+                for (const kid of trappedKids) {
+                    if (kid.rescued) continue;
+                    const kx = kid.x - camera.x;
+                    const ky = kid.y - camera.y;
+                    const kGrad = lightCtx.createRadialGradient(kx, ky, 5, kx, ky, 64);
+                    kGrad.addColorStop(0, 'rgba(0, 0, 0, 0.9)');
+                    kGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    lightCtx.fillStyle = kGrad;
+                    lightCtx.beginPath();
+                    lightCtx.arc(kx, ky, 64, 0, Math.PI * 2);
+                    lightCtx.fill();
+                }
+
                 const gx = exitGate.x - camera.x;
                 const gy = exitGate.y - camera.y;
-                const gGrad = lightCtx.createRadialGradient(gx, gy, 10, gx, gy, 80);
-                gGrad.addColorStop(0, 'rgba(0, 0, 0, 0.9)');
+                const gGrad = lightCtx.createRadialGradient(gx, gy, 10, gx, gy, 88);
+                gGrad.addColorStop(0, 'rgba(0, 0, 0, 0.95)');
                 gGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                 lightCtx.fillStyle = gGrad;
                 lightCtx.beginPath();
-                lightCtx.arc(gx, gy, 80, 0, Math.PI * 2);
+                lightCtx.arc(gx, gy, 88, 0, Math.PI * 2);
                 lightCtx.fill();
             }
 
             ctx.drawImage(lightCanvas, 0, 0);
         }
 
-        // DRAW FULL-SCREEN JUMPSCARE GRAPHIC (TURN SCARECROW OR LUNGING GIANT TARANTULA)
+        // DRAW THEMED JUMPSCARE OVERLAY (SCARECROW / TARANTULA / HOSPITAL / BASEMENT / CLOWN!)
         function drawJumpscareOverlay() {
             if (!jumpscareState.active) return;
 
             const progress = 1 - (jumpscareState.timer / jumpscareState.maxTimer);
-            const scale = 0.75 + Math.sin(progress * Math.PI) * 0.55;
-            const alpha = Math.min(1, (jumpscareState.timer / 8));
+            const scale = 0.78 + Math.sin(progress * Math.PI) * 0.58;
+            const alpha = Math.min(1, jumpscareState.timer / 8);
 
             ctx.save();
-            // Red/black strobe flash background
             ctx.fillStyle = Math.floor(jumpscareState.timer / 2) % 2 === 0
-                ? `rgba(127, 29, 29, ${0.55 * alpha})`
-                : `rgba(5, 3, 2, ${0.72 * alpha})`;
+                ? `rgba(127, 29, 29, ${0.58 * alpha})`
+                : `rgba(5, 3, 2, ${0.75 * alpha})`;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             ctx.translate(canvas.width / 2 + jumpscareState.shakeX * 1.6, canvas.height / 2 + jumpscareState.shakeY * 1.6);
             ctx.scale(scale, scale);
             ctx.globalAlpha = alpha;
 
-            if (jumpscareState.type === 'spider') {
-                // Terrifying Lunging Giant Tarantula Face
+            if (jumpscareState.type === 'clown') {
+                // Terrifying Screaming Woods Clown Jumpscare
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(-115, -35, 58, 0, Math.PI * 2);
+                ctx.arc(115, -35, 58, 0, Math.PI * 2);
+                ctx.arc(0, -110, 50, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.ellipse(0, 10, 96, 112, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Blue/red evil eye diamonds
+                ctx.fillStyle = '#1d4ed8';
+                ctx.beginPath();
+                ctx.moveTo(-36, -55);
+                ctx.lineTo(-14, -22);
+                ctx.lineTo(-36, 12);
+                ctx.lineTo(-58, -22);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(36, -55);
+                ctx.lineTo(58, -22);
+                ctx.lineTo(36, 12);
+                ctx.lineTo(14, -22);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(-36, -22, 8, 0, Math.PI * 2);
+                ctx.arc(36, -22, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Giant red clown nose
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(0, 12, 24, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Jagged razor-tooth clown mouth
+                ctx.fillStyle = '#7f1d1d';
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.arc(0, 42, 64, 0.1, Math.PI - 0.1);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f8fafc';
+                for (let tx = -44; tx <= 44; tx += 18) {
+                    ctx.beginPath();
+                    ctx.moveTo(tx - 6, 46);
+                    ctx.lineTo(tx, 74);
+                    ctx.lineTo(tx + 6, 46);
+                    ctx.fill();
+                }
+            } else if (jumpscareState.type === 'spider') {
                 ctx.strokeStyle = '#1c1411';
                 ctx.lineWidth = 18;
                 ctx.lineCap = 'round';
@@ -2251,8 +2855,6 @@
                         ctx.stroke();
                     }
                 }
-
-                // Furry head
                 ctx.fillStyle = '#1a110d';
                 ctx.strokeStyle = '#dc2626';
                 ctx.lineWidth = 6;
@@ -2261,78 +2863,38 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // 8 Glowing Red Eyes
                 ctx.fillStyle = '#ff1e1e';
-                const eyePositions = [
-                    [-32, -22, 18], [32, -22, 18],
-                    [-64, -36, 11], [64, -36, 11],
-                    [-20, -48, 10], [20, -48, 10],
-                    [-52, -8, 9], [52, -8, 9]
-                ];
-                for (const [ex, ey, er] of eyePositions) {
+                for (const [ex, ey, er] of [[-32, -22, 18], [32, -22, 18], [-64, -36, 11], [64, -36, 11]]) {
                     ctx.beginPath();
                     ctx.arc(ex, ey, er, 0, Math.PI * 2);
                     ctx.fill();
                 }
-
-                // Giant Dripping Fangs
-                ctx.fillStyle = '#f8fafc';
-                ctx.beginPath();
-                ctx.moveTo(-36, 35);
-                ctx.lineTo(-14, 115);
-                ctx.lineTo(-4, 38);
-                ctx.moveTo(36, 35);
-                ctx.lineTo(14, 115);
-                ctx.lineTo(4, 38);
-                ctx.fill();
             } else {
-                // Terrifying Corn Maze Scarecrow Phantom Face at Maze Turn
-                // Ragged burlap hat
-                ctx.fillStyle = '#291d12';
-                ctx.beginPath();
-                ctx.moveTo(-135, -55);
-                ctx.lineTo(135, -55);
-                ctx.lineTo(0, -185);
-                ctx.closePath();
-                ctx.fill();
-
-                // Hollow burlap sack head
-                ctx.fillStyle = '#785a32';
-                ctx.strokeStyle = '#1c140d';
+                // Phantom Face (Scarecrow / Hospital / Basement)
+                ctx.fillStyle = jumpscareState.type === 'hospital' ? '#cbd5e1' : '#785a32';
+                ctx.strokeStyle = '#090705';
                 ctx.lineWidth = 6;
                 ctx.beginPath();
-                ctx.ellipse(0, 15, 95, 115, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, 10, 95, 115, 0, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Hollow screaming eyes
                 ctx.fillStyle = '#090705';
                 ctx.beginPath();
                 ctx.ellipse(-36, -15, 22, 28, -0.2, 0, Math.PI * 2);
                 ctx.ellipse(36, -15, 22, 28, 0.2, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Glowing yellow pinprick pupils
-                ctx.fillStyle = '#facc15';
+                ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
-                ctx.arc(-36, -15, 5, 0, Math.PI * 2);
-                ctx.arc(36, -15, 5, 0, Math.PI * 2);
+                ctx.arc(-36, -15, 6, 0, Math.PI * 2);
+                ctx.arc(36, -15, 6, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Stitched screaming mouth
                 ctx.fillStyle = '#090705';
                 ctx.beginPath();
                 ctx.ellipse(0, 62, 42, 46, 0, 0, Math.PI * 2);
                 ctx.fill();
-
-                ctx.strokeStyle = '#d6cbb8';
-                ctx.lineWidth = 4;
-                for (let sx = -26; sx <= 26; sx += 13) {
-                    ctx.beginPath();
-                    ctx.moveTo(sx, 25);
-                    ctx.lineTo(sx, 98);
-                    ctx.stroke();
-                }
             }
 
             ctx.restore();
@@ -2347,16 +2909,29 @@
             drawMaze();
             drawExitGate();
             drawKeys();
+            drawTrappedKids();
             drawMeatPickups();
             drawDeadPlants();
             drawTarantulas();
+            drawClowns();
             drawStickman(player.x, player.y, player.facing, player.walkFrame);
 
-            // Floating dried corn chaff & spores
+            // Shockwave ring visual
+            if (shockwaveAnim.active) {
+                ctx.save();
+                ctx.strokeStyle = `rgba(244, 63, 94, ${shockwaveAnim.alpha})`;
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.arc(player.x, player.y - 6, shockwaveAnim.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Ambient particles
             for (const p of particles) {
                 if (p.x < camera.x || p.x > camera.x + canvas.width ||
                     p.y < camera.y || p.y > camera.y + canvas.height) continue;
-                ctx.fillStyle = p.color;
+                ctx.fillStyle = '#d4b475';
                 ctx.globalAlpha = p.alpha;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -2366,10 +2941,14 @@
 
             ctx.restore();
 
-            // Apply haunted darkness & randomly flickering lantern lighting
             drawDarknessOverlay();
 
-            // Render jumpscare flash if active
+            // Draw glowing exit direction arrows on top of darkness so you can clearly follow them!
+            ctx.save();
+            ctx.translate(-camera.x + jumpscareState.shakeX, -camera.y + jumpscareState.shakeY);
+            drawExitDirectionArrows();
+            ctx.restore();
+
             drawJumpscareOverlay();
         }
 
