@@ -19,6 +19,7 @@
             display: block;
             width: 100%;
             height: 100%;
+            cursor: crosshair;
         }
     </style>
 </head>
@@ -36,13 +37,18 @@
         </div>
 
         <!-- Stat Pills -->
-        <div class="flex items-center flex-wrap gap-2.5 text-xs md:text-sm font-bold">
+        <div class="flex items-center flex-wrap gap-2 text-xs md:text-sm font-bold">
             <!-- Hearts + Continuous Health Bar -->
             <div class="flex items-center gap-2 px-3 py-1 rounded-lg bg-rose-950/70 border border-rose-500/50 text-rose-300 shadow-inner">
                 <span id="hudHearts">HEARTS: ♥♥♥</span>
-                <div class="w-16 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-rose-400/40" title="Current Heart Health">
+                <div class="w-14 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-rose-400/40" title="Current Heart Health">
                     <div id="hudHpBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-75" style="width: 100%"></div>
                 </div>
+            </div>
+
+            <!-- Shield Power-Up Status (Mouse Click | 3s Cooldown) -->
+            <div id="hudShield" class="px-3 py-1 rounded-lg bg-cyan-950/80 border border-cyan-400/60 text-cyan-200" title="Left-Click on canvas to activate Shield (3s cooldown)">
+                SHIELD [CLICK]: READY
             </div>
 
             <!-- Keys Counter -->
@@ -55,7 +61,7 @@
                 TOKENS: 0 / 2 (FIND THEM!)
             </div>
 
-            <!-- Room Status Badge (Bubble Hits / Limbs / Cooldown) -->
+            <!-- Room Status Badge -->
             <div id="hudStatus" class="hidden px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-400/60 text-purple-200">
                 STATUS
             </div>
@@ -81,10 +87,10 @@
 
     <!-- Controls Footer -->
     <footer class="mt-1.5 text-xs text-slate-300 text-center tracking-wide">
-        <span class="text-amber-300 font-bold">[W]</span> Forward &nbsp;•&nbsp;
-        <span class="text-amber-300 font-bold">[S]</span> Back &nbsp;•&nbsp;
-        <span class="text-amber-300 font-bold">[A / D]</span> Left / Right &nbsp;•&nbsp;
+        <span class="text-amber-300 font-bold">[W/A/S/D]</span> Move &nbsp;•&nbsp;
         <span class="text-amber-300 font-bold">[SPACE]</span> Jump &nbsp;•&nbsp;
+        <span class="text-cyan-300 font-bold">[MOUSE CLICK]</span> Shield (3s Cooldown) &nbsp;•&nbsp;
+        <span class="text-orange-300 font-bold">[E]</span> Search Books &nbsp;•&nbsp;
         <span class="text-emerald-300 font-bold">[T]</span> Use Found Token (2 Hidden in Hallway)
     </footer>
 
@@ -96,12 +102,13 @@
         const hudRoomEl = document.getElementById('hudRoom');
         const hudHeartsEl = document.getElementById('hudHearts');
         const hudHpBarEl = document.getElementById('hudHpBar');
+        const hudShieldEl = document.getElementById('hudShield');
         const hudKeysEl = document.getElementById('hudKeys');
         const hudTokensEl = document.getElementById('hudTokens');
         const hudStatusEl = document.getElementById('hudStatus');
         const btnTokenEl = document.getElementById('btnToken');
 
-        // KEYBOARD INPUT STATE (Strict WASD + SPACE/T/R; Arrow keys ignored)
+        // KEYBOARD INPUT STATE (Strict WASD + SPACE/T/R/E; Arrow keys ignored)
         const keys = {};
 
         function clearAllKeys() {
@@ -113,8 +120,10 @@
         // GAME CONSTANTS
         const TOTAL_KEYS_NEEDED = 5;
         const GRAVITY = 0.68;
-        const JUMP_VELOCITY = 13.0;
+        const JUMP_VELOCITY = 13.4;
         const HP_PER_HEART = 100;
+        const SHIELD_ACTIVE_FRAMES = 120;   // 2.0 seconds of full safety
+        const SHIELD_COOLDOWN_FRAMES = 180; // 3.0 second cooldown
 
         // STICKMAN PLAYER STATE (3D Over-the-Shoulder Coordinates)
         const player = {
@@ -123,13 +132,15 @@
             z: 60,
             vy: 0,
             grounded: true,
-            speedX: 5.3,
-            speedZ: 6.3,
+            speedX: 5.4,
+            speedZ: 6.4,
             facing: 1,
             walkFrame: 0,
             invulnTimer: 0,
-            bubbleTimer: 0,     // Door #2: Stuck in seawater bubble for 3 seconds (180 frames)
-            eraseProgress: 0,   // Door #4: Accumulates when Eraser touches Stickman too long
+            shieldActiveTimer: 0,   // Power-up: Shield active frames
+            shieldCooldownTimer: 0, // Power-up: 3-second cooldown
+            bubbleTimer: 0,
+            eraseProgress: 0,
             limbs: {
                 leftArm: true,
                 rightArm: true,
@@ -144,8 +155,8 @@
             activeRoomId: null,   // 1..5
             hearts: 3,
             maxHearts: 3,
-            heartHp: 100,         // Current heart's HP (0..100) so slow health drain works smoothly
-            tokens: 0,            // Starts at 0! Player must find the 2 hidden tokens!
+            heartHp: 100,
+            tokens: 0,            // Starts at 0! Token does NOT spawn with you!
             maxTokens: 2,
             keysCollected: [false, false, false, false, false],
             carryingRoomKey: false,
@@ -158,11 +169,30 @@
             busX: 0,
             doorOpenProgress: 0,
             roomTimer: 0,
-            bubbleHitCount: 0,    // Door #2: 3 hits = lose 1 heart
-            towerIntegrity: 100,  // Door #3: Windy Wendy makes tower fall and restart!
+
+            // Door #1 specific: 3 deaths counter + Center Fireballs + Spell SHCOOL
+            door1Deaths: 0,
+            door1Stage: 'books',  // 'books' -> 'spell' -> 'key_ready'
+            fireballCooldown: 0,
+            spellTarget: ['S', 'H', 'C', 'O', 'O', 'L'],
+            spellIndex: 0,
+            spellTiles: [],
+
+            // Door #2 specific: Falling shelves -> Jump on books over thumb tacks -> Move books to find key
+            bubbleHitCount: 0,
+            steppingBooks: [],
+            thumbTacks: [],
+            searchBookPiles: [],
+            door2KeyRevealed: false,
+
+            // Door #3 specific
+            towerIntegrity: 100,
             towerCollapseAnim: 0,
+
+            // Shared room entities & hazards
             roomEntities: [],
             projectiles: [],
+            playerFireballs: [],
             fractionTiles: [],
             shelves: [],
             hallwayObstacles: [],
@@ -172,12 +202,12 @@
 
         // 7 Hallway Doors (Doors #1 - #5 contain the 5 Keys; Doors #6 - #7 lead to the Giant 5-Keyhole Door)
         const HALLWAY_DOORS_CONFIG = [
-            { id: 1, side: -1, z: 260,  label: 'DOOR #1', title: 'Reading Room',     hasKey: true,  color: '#e03131', desc: 'Beware sizing-up chomping books & the red Zapping Book (-2 Hearts)!' },
-            { id: 2, side:  1, z: 540,  label: 'DOOR #2', title: 'School Library',   hasKey: true,  color: '#228be6', desc: 'Dodge falling shelves & metallic Jellyfish (3 bubble hits = -1 Heart)!' },
-            { id: 3, side: -1, z: 820,  label: 'DOOR #3', title: 'Windy Tower Room', hasKey: true,  color: '#64748b', desc: 'Avoid Windy Wendy (white mist)—touching her topples your tower & drains hearts!' },
-            { id: 4, side:  1, z: 1100, label: 'DOOR #4', title: 'Math Room',        hasKey: true,  color: '#10b981', desc: 'Jump ALL spiky fraction tiles! Dodge Pencils, Limbs-Erasing Eraser & 0% Failed Test!' },
+            { id: 1, side: -1, z: 260,  label: 'DOOR #1', title: 'Reading Room',     hasKey: true,  color: '#e03131', desc: 'Use center fireballs to defeat sizing-up books, then spell SHCOOL!' },
+            { id: 2, side:  1, z: 540,  label: 'DOOR #2', title: 'School Library',   hasKey: true,  color: '#228be6', desc: 'Outrun falling shelves, jump on books over thumb tacks & move end books!' },
+            { id: 3, side: -1, z: 820,  label: 'DOOR #3', title: 'Windy Tower Room', hasKey: true,  color: '#64748b', desc: 'Avoid Windy Wendy (white mist)—touching her topples your tower!' },
+            { id: 4, side:  1, z: 1100, label: 'DOOR #4', title: 'Math Room',        hasKey: true,  color: '#10b981', desc: 'Jump over ALL spaced-out spiky fraction tiles without touching any!' },
             { id: 5, side: -1, z: 1380, label: 'DOOR #5', title: 'Band Room',        hasKey: true,  color: '#d6336c', desc: 'Outrun Rude Drume (big shiny pink & blue drum) and escape with Key #5!' },
-            { id: 6, side:  1, z: 1660, label: 'DOOR #6', title: 'East Corridor',    hasKey: false, color: '#f59e0b', desc: 'Unlocked with your 5 keys!' },
+            { id: 6, side:  1, z: 1660, label: 'DOOR #6', title: 'East Corridor',    hasKey: false, color: '#f59e0b', desc: 'Unlocked with your keys!' },
             { id: 7, side: -1, z: 1940, label: 'DOOR #7', title: 'Bus Exit Wing',    hasKey: false, color: '#06b6d4', desc: 'Leads to the Giant 5-Keyhole Door!' }
         ];
 
@@ -191,12 +221,22 @@
 
         window.addEventListener('resize', resizeCanvas);
 
+        // POWER-UP: SHIELD (Trigger: Mouse Click | Cooldown: 3 seconds)
+        function activateShield() {
+            if (game.mode !== 'hallway' && game.mode !== 'room') return;
+            if (player.shieldActiveTimer > 0 || player.shieldCooldownTimer > 0) return;
+
+            player.shieldActiveTimer = SHIELD_ACTIVE_FRAMES;
+            player.shieldCooldownTimer = SHIELD_COOLDOWN_FRAMES;
+            setBanner('SHIELD ACTIVATED! You are safe from hazards & monsters for 2 seconds!', 120);
+            updateHUD();
+        }
+
         // STRICT KEYBOARD ENGINE & DRIFT PREVENTION
         window.addEventListener('keydown', (e) => {
             if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
                 e.preventDefault();
             }
-            // Ignore arrow keys completely for movement
             if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
                 return;
             }
@@ -204,9 +244,13 @@
             keys[e.code] = true;
 
             if (e.code === 'Space' && player.grounded && player.bubbleTimer <= 0 && (game.mode === 'hallway' || game.mode === 'room')) {
-                const legBonus = (player.limbs.leftLeg && player.limbs.rightLeg) ? 1.0 : 0.84;
+                const legBonus = (player.limbs.leftLeg && player.limbs.rightLeg) ? 1.0 : 0.86;
                 player.vy = JUMP_VELOCITY * legBonus;
                 player.grounded = false;
+            }
+
+            if (e.code === 'KeyE' && game.mode === 'room' && game.activeRoomId === 2) {
+                tryMoveBookPiles();
             }
 
             if (e.code === 'KeyT') {
@@ -240,6 +284,10 @@
             return Object.values(player.limbs).filter(Boolean).length;
         }
 
+        function isPlayerSafeFromDamage() {
+            return player.invulnTimer > 0 || player.shieldActiveTimer > 0;
+        }
+
         function updateHUD() {
             const keyCount = getCollectedKeyCount();
             let heartsStr = '';
@@ -248,6 +296,18 @@
             }
             hudHeartsEl.textContent = `HEARTS: ${heartsStr}`;
             hudHpBarEl.style.width = `${game.hearts > 0 ? Math.max(0, Math.min(100, game.heartHp)) : 0}%`;
+
+            // Shield Status Pill
+            if (player.shieldActiveTimer > 0) {
+                hudShieldEl.textContent = `SHIELD: SAFE (${(player.shieldActiveTimer / 60).toFixed(1)}s)`;
+                hudShieldEl.className = 'px-3 py-1 rounded-lg bg-cyan-500/30 border border-cyan-300 text-cyan-100 animate-pulse';
+            } else if (player.shieldCooldownTimer > 0) {
+                hudShieldEl.textContent = `SHIELD: ${(player.shieldCooldownTimer / 60).toFixed(1)}s`;
+                hudShieldEl.className = 'px-3 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-400';
+            } else {
+                hudShieldEl.textContent = 'SHIELD [CLICK]: READY';
+                hudShieldEl.className = 'px-3 py-1 rounded-lg bg-cyan-950/80 border border-cyan-400/60 text-cyan-200';
+            }
 
             hudKeysEl.textContent = `KEYS: ${keyCount} / ${TOTAL_KEYS_NEEDED}`;
 
@@ -269,12 +329,19 @@
 
                 hudStatusEl.classList.remove('hidden');
                 if (game.activeRoomId === 1) {
-                    const zapper = game.roomEntities.find(e => e.kind === 'zapping_book');
-                    hudStatusEl.textContent = zapper && zapper.cooldown > 0
-                        ? `ZAPPER COOLDOWN: ${(zapper.cooldown / 60).toFixed(1)}s`
-                        : 'ZAPPER READY (-2 HEARTS!)';
+                    if (game.door1Stage === 'books') {
+                        const aliveBooks = game.roomEntities.filter(e => e.hp > 0).length;
+                        hudStatusEl.textContent = `BOOKS LEFT: ${aliveBooks} | DEATHS: ${game.door1Deaths}/3`;
+                    } else if (game.door1Stage === 'spell') {
+                        const built = game.spellTarget.slice(0, game.spellIndex).join('');
+                        hudStatusEl.textContent = `SPELL SHCOOL: [${built.padEnd(6, '_')}]`;
+                    } else {
+                        hudStatusEl.textContent = 'KEY #1 UNLOCKED!';
+                    }
                 } else if (game.activeRoomId === 2) {
-                    hudStatusEl.textContent = `BUBBLE HITS: ${game.bubbleHitCount} / 3`;
+                    hudStatusEl.textContent = game.door2KeyRevealed
+                        ? 'KEY FOUND UNDER BOOKS!'
+                        : `BUBBLES: ${game.bubbleHitCount}/3 | FIND KEY UNDER BOOKS`;
                 } else if (game.activeRoomId === 3) {
                     hudStatusEl.textContent = `TOWER: ${Math.round(game.towerIntegrity)}%`;
                 } else if (game.activeRoomId === 4) {
@@ -318,8 +385,8 @@
 
             // 2 Escape Tokens hidden in the hallway (They do NOT spawn with you!)
             game.hiddenTokens = [
-                { id: 1, x: 132,  y: 18, z: 445,  collected: false }, // Tucked behind the stacked crates after Door #1
-                { id: 2, x: -132, y: 18, z: 1255, collected: false }  // Tucked behind the supply boxes after Door #4
+                { id: 1, x: 132,  y: 18, z: 445,  collected: false },
+                { id: 2, x: -132, y: 18, z: 1255, collected: false }
             ];
         }
 
@@ -332,6 +399,8 @@
             player.facing = 1;
             player.walkFrame = 0;
             player.invulnTimer = 0;
+            player.shieldActiveTimer = 0;
+            player.shieldCooldownTimer = 0;
             player.bubbleTimer = 0;
             player.eraseProgress = 0;
             player.limbs = { leftArm: true, rightArm: true, leftLeg: true, rightLeg: true };
@@ -345,23 +414,33 @@
             game.carryingRoomKey = false;
             game.savedHallwayZ = 65;
             game.savedHallwayX = 0;
+            game.door1Deaths = 0;
             game.screenShake = 0;
             game.finaleTimer = 0;
             game.busX = 0;
             game.doorOpenProgress = 0;
             game.roomEntities = [];
             game.projectiles = [];
+            game.playerFireballs = [];
             game.fractionTiles = [];
             game.shelves = [];
+            game.spellTiles = [];
+            game.steppingBooks = [];
+            game.thumbTacks = [];
+            game.searchBookPiles = [];
 
             buildHallwayWorld();
-            setBanner('Escape the Shcool! Collect all 5 Keys (and search behind hallway obstacles for 2 hidden Tokens)!', 300);
+            setBanner('Escape the Shcool! Left-Click for Shield (3s cooldown). Collect 5 Keys & find 2 hidden Tokens!', 320);
             updateHUD();
         }
 
-        function enterClassroom(roomId) {
-            game.savedHallwayX = player.x * 0.4;
-            game.savedHallwayZ = player.z;
+        function enterClassroom(roomId, preserveDoor1Deaths = false) {
+            if (!preserveDoor1Deaths) {
+                game.savedHallwayX = player.x * 0.4;
+                game.savedHallwayZ = player.z;
+                if (roomId === 1) game.door1Deaths = 0;
+            }
+
             game.activeRoomId = roomId;
             game.mode = 'room';
             game.hearts = 3;
@@ -373,15 +452,21 @@
             game.towerCollapseAnim = 0;
             game.roomEntities = [];
             game.projectiles = [];
+            game.playerFireballs = [];
             game.fractionTiles = [];
             game.shelves = [];
+            game.spellTiles = [];
+            game.steppingBooks = [];
+            game.thumbTacks = [];
+            game.searchBookPiles = [];
+            game.door2KeyRevealed = false;
 
             player.x = 0;
             player.y = 0;
             player.z = 70;
             player.vy = 0;
             player.grounded = true;
-            player.invulnTimer = 35;
+            player.invulnTimer = 40;
             player.bubbleTimer = 0;
             player.eraseProgress = 0;
             player.limbs = { leftArm: true, rightArm: true, leftLeg: true, rightLeg: true };
@@ -390,57 +475,127 @@
             setBanner(`${cfg.label} (${cfg.title}): ${cfg.desc}`, 280);
 
             if (roomId === 1) {
-                // DOOR #1: Books fly off shelves sizing up to eat you + Big Red Zapping Book (-2 lives + cooldown)!
+                // DOOR #1:
+                // 1) Books fly off shelves sizing up to eat you when you approach/grab key
+                // 2) Center of room has fireballs you use to shoot & defeat the books
+                // 3) After clearing the books, spell "SHCOOL" right to unlock Key #1!
+                // 4) If you die 3 times in this room, you must use a token or restart!
+                game.door1Stage = 'books';
+                game.fireballCooldown = 0;
+                game.spellIndex = 0;
+
                 const bookColors = ['#d9480f', '#1971c2', '#2f9e44', '#862e9c', '#e67700'];
                 for (let i = 0; i < 5; i++) {
                     const side = i % 2 === 0 ? -1 : 1;
                     game.roomEntities.push({
                         kind: 'monster_book',
                         x: side * 215,
-                        y: 65 + (i % 3) * 32,
-                        z: 250 + i * 95,
-                        scaleSize: 0.55,
+                        y: 65 + (i % 3) * 28,
+                        z: 270 + i * 95,
+                        hp: 2,
+                        maxHp: 2,
+                        hitFlash: 0,
+                        scaleSize: 0.6,
                         activated: false,
                         chompPhase: i * 1.1,
-                        speed: 2.5 + (i % 3) * 0.3,
+                        speed: 2.35 + (i % 3) * 0.25,
                         color: bookColors[i % bookColors.length]
                     });
                 }
-                // Enemy #1: ZAPPING BOOK (Big red cover, medium speed, chases nearby, zaps for 2 lives + cooldown)
+
+                // Zapping Book (Big Red Cover)
                 game.roomEntities.push({
                     kind: 'zapping_book',
-                    x: 90,
+                    x: 115,
                     y: 42,
-                    z: 520,
-                    baseSpeed: 2.85,
-                    cooldown: 0,
-                    zapCharge: 0
+                    z: 560,
+                    hp: 3,
+                    maxHp: 3,
+                    hitFlash: 0,
+                    baseSpeed: 2.6,
+                    cooldown: 0
                 });
+
+                // Letter tiles for spelling "S H C O O L" (shuffled positions, unlocked after clearing books)
+                const letters = [
+                    { ch: 'S', x: -135, z: 540 },
+                    { ch: 'H', x:  135, z: 620 },
+                    { ch: 'C', x:  -50, z: 660 },
+                    { ch: 'O', x:   50, z: 520 },
+                    { ch: 'O', x: -135, z: 630 },
+                    { ch: 'L', x:  135, z: 520 }
+                ];
+                game.spellTiles = letters.map((item, idx) => ({
+                    id: idx,
+                    ch: item.ch,
+                    x: item.x,
+                    z: item.z,
+                    collected: false
+                }));
             } else if (roomId === 2) {
-                // DOOR #2: Library with falling bookshelves + Wild Flying Jellyfish (purple/blue metallic, spits seawater bubbles)
-                for (let i = 0; i < 7; i++) {
+                // DOOR #2:
+                // Challenge 1: Library shelves fall as you run
+                // Challenge 2: Jump on the books so you do NOT touch the thumb tacks on the floor!
+                // Challenge 3: At the end of the room, move the books to find the key underneath!
+                for (let i = 0; i < 4; i++) {
                     const side = i % 2 === 0 ? -1 : 1;
                     game.shelves.push({
                         side: side,
-                        z: 215 + i * 80,
-                        triggerZ: 145 + i * 72,
+                        z: 185 + i * 65,
+                        triggerZ: 120 + i * 58,
                         state: 'standing',
                         angle: 0,
                         shakeTimer: 0,
-                        length: 190,
-                        width: 56
+                        length: 185,
+                        width: 52
                     });
                 }
-                // Enemy #2: WILD FLYING JELLYFISH (Purple & blue metallic, floats/bounces up & down, medium speed)
-                for (let j = 0; j < 3; j++) {
+
+                // Thumb tack hazard zone (z = 420 to 645) with stepping-stone books to jump across!
+                const tackRows = [445, 505, 565, 625];
+                const safeBookX = [-85, 45, -45, 85];
+                tackRows.forEach((tz, idx) => {
+                    const bx = safeBookX[idx];
+                    game.steppingBooks.push({
+                        x: bx,
+                        z: tz,
+                        w: 96,
+                        d: 44,
+                        h: 16
+                    });
+                    // Sharp thumb tacks scattered everywhere around the stepping books
+                    for (let tx = -185; tx <= 185; tx += 37) {
+                        if (Math.abs(tx - bx) > 54) {
+                            game.thumbTacks.push({
+                                x: tx,
+                                z: tz + ((tx % 2 === 0) ? -8 : 8)
+                            });
+                        }
+                    }
+                });
+
+                // At the end of the room: 3 book piles — move the books ([E] or walk up) to find Key #2 under one!
+                const winningPile = Math.floor(Math.random() * 3);
+                [-110, 0, 110].forEach((px, idx) => {
+                    game.searchBookPiles.push({
+                        id: idx,
+                        x: px,
+                        z: 745,
+                        moved: false,
+                        hasKey: idx === winningPile
+                    });
+                });
+
+                // Wild Flying Jellyfish (Purple & blue metallic, spits seawater bubbles)
+                for (let j = 0; j < 2; j++) {
                     game.roomEntities.push({
                         kind: 'jellyfish',
-                        x: (j - 1) * 115,
-                        y: 60 + j * 15,
-                        z: 310 + j * 175,
-                        vx: (j % 2 === 0 ? 1 : -1) * 2.4,
+                        x: (j === 0 ? -110 : 110),
+                        y: 65 + j * 14,
+                        z: 360 + j * 210,
+                        vx: (j % 2 === 0 ? 1 : -1) * 2.3,
                         bobPhase: j * 2.1,
-                        spitTimer: 65 + j * 30
+                        spitTimer: 75 + j * 30
                     });
                 }
             } else if (roomId === 3) {
@@ -458,21 +613,22 @@
                     });
                 }
             } else if (roomId === 4) {
-                // DOOR #4: THE MATH ROOM — Spiky Fraction Tiles all over the floor + Pencils, Eraser, and Failed Test!
+                // DOOR #4: THE MATH ROOM — Spiky Fraction Tiles spaced out all over the floor!
+                // You have to jump over all of them without touching any to get out and succeed!
                 const fractions = ['1/2', '3/4', '2/5', '7/8', '1/3', '5/6', '3/10', '4/5', '2/3', '5/8', '1/4', '9/10'];
                 let fIdx = 0;
-                const rowZs = [190, 290, 390, 490, 590, 675];
+                // Generously spaced-out Z rows (120 units apart) with clear landing gaps between tiles
+                const rowZs = [190, 310, 430, 550, 665];
                 rowZs.forEach((rz, rIndex) => {
-                    const cols = [-135, 0, 135];
-                    const safeCol = (rIndex % 3) - 1;
+                    const cols = [-130, 0, 130];
                     cols.forEach((cx, cIndex) => {
-                        const colId = cIndex - 1;
-                        if (colId !== safeCol || rIndex % 2 === 1) {
+                        // Staggered spaced-out grid across the whole floor so player jumps over them cleanly
+                        if ((rIndex + cIndex) % 2 === 0 || rIndex === 2) {
                             game.fractionTiles.push({
                                 x: cx,
                                 z: rz,
-                                w: 112,
-                                d: 54,
+                                w: 88,
+                                d: 40,
                                 label: fractions[fIdx % fractions.length],
                                 color: ['#ff6b6b', '#4dabf7', '#ffd43b', '#51cf66', '#cc5de8'][fIdx % 5]
                             });
@@ -481,33 +637,31 @@
                     });
                 });
 
-                // Enemy #4a: PENCIL (Yellow, silver metal top + eraser, dull graphite tip; fast chase; pokes & slowly drains health)
+                // Pencils, Eraser, and Failed Test (0%)
                 game.roomEntities.push({
                     kind: 'pencil',
                     x: -145,
                     y: 30,
                     z: 360,
-                    speed: 3.9,
+                    speed: 3.7,
                     pokePhase: 0
                 });
 
-                // Enemy #4b: ERASER (Pink rectangle with ERASER written on top; fast chase; erases limbs if touching too long)
                 game.roomEntities.push({
                     kind: 'eraser',
                     x: 145,
                     y: 16,
-                    z: 500,
-                    speed: 3.85,
+                    z: 490,
+                    speed: 3.65,
                     rubPhase: 0
                 });
 
-                // Enemy #4c: FAILED TEST (Normal math test with 0% on it; fast chase; slowly brings down health)
                 game.roomEntities.push({
                     kind: 'failed_test',
                     x: 0,
                     y: 34,
-                    z: 630,
-                    speed: 4.0,
+                    z: 615,
+                    speed: 3.8,
                     flutterPhase: 0
                 });
             } else if (roomId === 5) {
@@ -523,6 +677,24 @@
             }
 
             updateHUD();
+        }
+
+        function tryMoveBookPiles() {
+            if (game.activeRoomId !== 2 || game.door2KeyRevealed) return;
+            for (const pile of game.searchBookPiles) {
+                if (!pile.moved && Math.hypot(player.x - pile.x, player.z - pile.z) < 72) {
+                    pile.moved = true;
+                    game.screenShake = 5;
+                    if (pile.hasKey) {
+                        game.door2KeyRevealed = true;
+                        setBanner('YOU MOVED THE BOOKS AND FOUND KEY #2 UNDERNEATH! Grab it and run out!', 240);
+                    } else {
+                        setBanner('Nothing under this stack of books! Check the other book piles!', 140);
+                    }
+                    updateHUD();
+                    return;
+                }
+            }
         }
 
         function completeRoomWithKey(usedToken = false) {
@@ -549,7 +721,7 @@
             } else if (usedToken) {
                 setBanner(`Token used! Earned Key #${idx + 1} (${total}/5). Head to Door #${total + 1}!`, 260);
             } else {
-                setBanner(`Great job! You got Key #${idx + 1} (${total}/5)! Next: Door #${total + 1}!`, 260);
+                setBanner(`Awesome! You got Key #${idx + 1} (${total}/5)! Next: Door #${total + 1}!`, 260);
             }
             updateHUD();
         }
@@ -562,9 +734,9 @@
             completeRoomWithKey(true);
         }
 
-        // Instant Heart Damage (e.g., 1 Heart or 2 Hearts from Zapping Book)
-        function damageHearts(heartsLost, reasonText, knockbackZ = 80) {
-            if (player.invulnTimer > 0) return;
+        // Instant Heart Damage (Blocked completely if Shield is active!)
+        function damageHearts(heartsLost, reasonText, knockbackZ = 75) {
+            if (isPlayerSafeFromDamage()) return;
 
             game.hearts = Math.max(0, game.hearts - heartsLost);
             game.heartHp = game.hearts > 0 ? HP_PER_HEART : 0;
@@ -573,6 +745,15 @@
             updateHUD();
 
             if (game.hearts <= 0) {
+                if (game.activeRoomId === 1) {
+                    game.door1Deaths += 1;
+                    if (game.door1Deaths < 3) {
+                        // Automatically respawn in Door #1 until 3 deaths occur
+                        setBanner(`Door #1 Death ${game.door1Deaths} / 3! At 3 deaths you must use a Token or restart!`, 220);
+                        enterClassroom(1, true);
+                        return;
+                    }
+                }
                 game.mode = 'room_fail';
                 updateHUD();
             } else if (reasonText) {
@@ -582,14 +763,14 @@
                     player.vy = 0;
                     player.grounded = true;
                 }
-                const tokenHint = game.tokens > 0 ? ' [Press T to use a Token]' : '';
+                const tokenHint = game.tokens > 0 ? ' [Press T for Token or Click for Shield]' : ' [Click for Shield!]';
                 setBanner(`${reasonText} (-${heartsLost} Heart${heartsLost > 1 ? 's' : ''}!${tokenHint})`, 190);
             }
         }
 
-        // Gradual Health Drain (used by Door #4 Pencils & Failed Test, and Door #3 Windy Wendy)
+        // Gradual Health Drain (Blocked completely if Shield is active!)
         function drainHealthGradually(hpAmount, sourceLabel) {
-            if (game.hearts <= 0) return;
+            if (game.hearts <= 0 || isPlayerSafeFromDamage()) return;
 
             game.heartHp -= hpAmount;
             if (game.heartHp <= 0) {
@@ -611,7 +792,10 @@
 
         function retryCurrentRoom() {
             if (game.activeRoomId) {
-                enterClassroom(game.activeRoomId);
+                if (game.activeRoomId === 1) {
+                    game.door1Deaths = 0;
+                }
+                enterClassroom(game.activeRoomId, false);
             }
         }
 
@@ -625,6 +809,16 @@
             if (game.bannerTimer > 0) game.bannerTimer -= 1;
             if (player.invulnTimer > 0) player.invulnTimer -= 1;
             if (game.towerCollapseAnim > 0) game.towerCollapseAnim -= 1;
+
+            // Update Shield timers
+            if (player.shieldActiveTimer > 0) {
+                player.shieldActiveTimer -= 1;
+                if (game.roomTimer % 6 === 0) updateHUD();
+            }
+            if (player.shieldCooldownTimer > 0) {
+                player.shieldCooldownTimer -= 1;
+                if (player.shieldCooldownTimer % 6 === 0) updateHUD();
+            }
 
             // Finale cinematic: Keys insert into 5 keyholes -> Giant door opens -> Yellow School Bus!
             if (game.mode === 'finale_bus') {
@@ -675,9 +869,8 @@
                 dz *= 0.7071;
             }
 
-            // Slight speed reduction if Eraser erased one or both legs in Door #4
             const legsCount = (player.limbs.leftLeg ? 1 : 0) + (player.limbs.rightLeg ? 1 : 0);
-            const limbSpeedMult = legsCount === 2 ? 1.0 : (legsCount === 1 ? 0.85 : 0.72);
+            const limbSpeedMult = legsCount === 2 ? 1.0 : (legsCount === 1 ? 0.86 : 0.74);
 
             const prevX = player.x;
             const prevZ = player.z;
@@ -717,7 +910,7 @@
 
             const collectedCount = getCollectedKeyCount();
 
-            // Sequential hallway gate: collect keys from classrooms to open the next doors
+            // Sequential hallway gate: collect keys from classrooms to open the next 7 doors
             const maxUnlockedDoor = Math.min(7, collectedCount + 1);
             const barrierZ = maxUnlockedDoor < 7
                 ? HALLWAY_DOORS_CONFIG[maxUnlockedDoor].z - 35
@@ -730,7 +923,7 @@
                 }
             }
 
-            // Hallway Obstacle Collisions (weave around or jump over with SPACE)
+            // Hallway Obstacle Collisions
             for (const obs of game.hallwayObstacles) {
                 const hitX = Math.abs(player.x - obs.x) < (obs.w * 0.5 + 14);
                 const hitZ = Math.abs(player.z - obs.z) < (obs.d * 0.5 + 14);
@@ -765,7 +958,7 @@
                     const nearWall = (door.side === -1 && player.x < -118) || (door.side === 1 && player.x > 118);
                     const nearZ = Math.abs(player.z - door.z) < 42;
                     if (nearWall && nearZ) {
-                        enterClassroom(door.id);
+                        enterClassroom(door.id, false);
                         return;
                     }
                 }
@@ -788,13 +981,22 @@
             player.x = Math.max(-roomHalfW, Math.min(roomHalfW, player.x));
             player.z = Math.max(35, Math.min(roomMaxZ, player.z));
 
-            const keyZ = 735;
-            const keyX = 0;
+            const rId = game.activeRoomId;
+            const keyZ = 745;
+            const keyX = rId === 2
+                ? (game.searchBookPiles.find(p => p.hasKey)?.x || 0)
+                : 0;
+
+            // Check whether the room's key is currently accessible
+            const canGrabKey =
+                (rId === 1 && game.door1Stage === 'key_ready') ||
+                (rId === 2 && game.door2KeyRevealed) ||
+                (rId === 3 || rId === 4 || rId === 5);
 
             // Grab the room's Golden Key
-            if (!game.carryingRoomKey) {
+            if (!game.carryingRoomKey && canGrabKey) {
                 const distKey = Math.hypot(player.x - keyX, player.z - keyZ);
-                if (distKey < 46 && player.y < 65) {
+                if (distKey < 48 && player.y < 65) {
                     game.carryingRoomKey = true;
                     setBanner('KEY GRABBED! Run back out the EXIT DOOR behind you (Hold [S])!', 240);
                 }
@@ -806,42 +1008,45 @@
                 return;
             }
 
-            const rId = game.activeRoomId;
-
             // ==========================================
-            // DOOR #1: READING ROOM (Monster Books + Zapping Book)
+            // DOOR #1: READING ROOM
+            // - Books come off shelves sizing up chasing you
+            // - Center of room has fireballs you use to shoot the books
+            // - After clearing the books, spell "SHCOOL" right to access the key
+            // - 3 deaths = use token or restart
             // ==========================================
             if (rId === 1) {
+                const centerFireballX = 0;
+                const centerFireballZ = 400;
+
+                // Update any active enemies
                 for (const ent of game.roomEntities) {
+                    if (ent.hp <= 0) continue;
+                    if (ent.hitFlash > 0) ent.hitFlash -= 1;
+
                     if (ent.kind === 'monster_book') {
                         const distToPlayer = Math.hypot(player.x - ent.x, player.z - ent.z);
-                        if (player.z > 130 || game.carryingRoomKey || distToPlayer < 260) {
+                        if (player.z > 125 || distToPlayer < 290) {
                             ent.activated = true;
                         }
                         if (ent.activated) {
-                            ent.scaleSize = Math.min(2.3, ent.scaleSize + 0.025);
+                            ent.scaleSize = Math.min(2.35, ent.scaleSize + 0.025);
                             ent.chompPhase += 0.24;
-                            const chaseMult = game.carryingRoomKey ? 1.2 : 1.0;
                             const angle = Math.atan2(player.z - ent.z, player.x - ent.x);
-                            ent.x += Math.cos(angle) * ent.speed * chaseMult;
-                            ent.z += Math.sin(angle) * ent.speed * chaseMult;
-                            ent.y = 22 + Math.abs(Math.sin(ent.chompPhase * 0.7)) * 20;
+                            ent.x += Math.cos(angle) * ent.speed;
+                            ent.z += Math.sin(angle) * ent.speed;
+                            ent.y = 22 + Math.abs(Math.sin(ent.chompPhase * 0.7)) * 18;
 
                             if (Math.hypot(player.x - ent.x, player.z - ent.z) < 28 * (ent.scaleSize * 0.65) && player.y < 48) {
-                                damageHearts(1, 'CHOMP! A giant book tried to eat you!');
+                                damageHearts(1, 'CHOMP! A sizing-up book tried to eat you!');
                                 if (game.mode !== 'room') return;
                             }
                         }
                     } else if (ent.kind === 'zapping_book') {
-                        // Big Red Zapping Book: Medium speed, chases nearby, takes 2 lives + cooldown!
-                        if (ent.cooldown > 0) {
-                            ent.cooldown -= 1;
-                            if (game.roomTimer % 10 === 0) updateHUD();
-                        }
+                        if (ent.cooldown > 0) ent.cooldown -= 1;
                         const dist = Math.hypot(player.x - ent.x, player.z - ent.z);
                         const currentSpeed = ent.cooldown > 0 ? ent.baseSpeed * 0.35 : ent.baseSpeed;
-
-                        if (dist < 560 || game.carryingRoomKey) {
+                        if (dist < 560) {
                             const angle = Math.atan2(player.z - ent.z, player.x - ent.x);
                             ent.x += Math.cos(angle) * currentSpeed;
                             ent.z += Math.sin(angle) * currentSpeed;
@@ -849,22 +1054,122 @@
                         ent.y = 36 + Math.sin(game.roomTimer * 0.14) * 10;
 
                         if (ent.cooldown <= 0 && dist < 44 && player.y < 55) {
-                            ent.cooldown = 240; // 4-second cooldown + slowdown after zapping!
-                            damageHearts(2, 'ZAP!! The Red Zapping Book shocked you for 2 Lives & entered cooldown!', 95);
+                            ent.cooldown = 240;
+                            damageHearts(2, 'ZAP!! The Red Zapping Book shocked you for 2 Lives!', 95);
                             if (game.mode !== 'room') return;
+                        }
+                    }
+                }
+
+                // Step 1: Center Fireballs shoot at the chasing books when Stickman is near the center pedestal!
+                if (game.door1Stage === 'books') {
+                    if (game.fireballCooldown > 0) game.fireballCooldown -= 1;
+                    const distCenter = Math.hypot(player.x - centerFireballX, player.z - centerFireballZ);
+
+                    if (distCenter < 75 && game.fireballCooldown <= 0) {
+                        // Find nearest living book
+                        let nearest = null;
+                        let bestDist = Infinity;
+                        for (const ent of game.roomEntities) {
+                            if (ent.hp > 0) {
+                                const d = Math.hypot(ent.x - centerFireballX, ent.z - centerFireballZ);
+                                if (d < bestDist) {
+                                    bestDist = d;
+                                    nearest = ent;
+                                }
+                            }
+                        }
+                        if (nearest) {
+                            game.fireballCooldown = 22;
+                            const ang = Math.atan2(nearest.z - centerFireballZ, nearest.x - centerFireballX);
+                            game.playerFireballs.push({
+                                x: centerFireballX,
+                                y: 38,
+                                z: centerFireballZ,
+                                vx: Math.cos(ang) * 9.5,
+                                vz: Math.sin(ang) * 9.5,
+                                life: 95
+                            });
+                        }
+                    }
+
+                    // Update Fireball projectiles hitting the books
+                    for (let i = game.playerFireballs.length - 1; i >= 0; i--) {
+                        const fb = game.playerFireballs[i];
+                        fb.x += fb.vx;
+                        fb.z += fb.vz;
+                        fb.life -= 1;
+
+                        let hitBook = false;
+                        for (const ent of game.roomEntities) {
+                            if (ent.hp > 0 && Math.hypot(fb.x - ent.x, fb.z - ent.z) < 40) {
+                                ent.hp -= 1;
+                                ent.hitFlash = 12;
+                                hitBook = true;
+                                game.screenShake = 5;
+                                break;
+                            }
+                        }
+
+                        if (hitBook || fb.life <= 0) {
+                            game.playerFireballs.splice(i, 1);
+                        }
+                    }
+
+                    // Check if all books are cleared -> Advance to Spelling "SHCOOL"!
+                    const remaining = game.roomEntities.filter(e => e.hp > 0).length;
+                    updateHUD();
+                    if (remaining === 0) {
+                        game.door1Stage = 'spell';
+                        game.spellIndex = 0;
+                        setBanner('BOOKS CLEARED! Now step on the letter tiles in order to spell: S - H - C - O - O - L!', 320);
+                        updateHUD();
+                    }
+                }
+
+                // Step 2: Spell "SHCOOL" right to unlock Key #1!
+                else if (game.door1Stage === 'spell') {
+                    const neededChar = game.spellTarget[game.spellIndex];
+                    for (const tile of game.spellTiles) {
+                        if (tile.collected) continue;
+                        if (Math.hypot(player.x - tile.x, player.z - tile.z) < 34 && player.y < 30) {
+                            if (tile.ch === neededChar) {
+                                tile.collected = true;
+                                game.spellIndex += 1;
+                                updateHUD();
+
+                                if (game.spellIndex >= game.spellTarget.length) {
+                                    game.door1Stage = 'key_ready';
+                                    setBanner('SPELLED "SHCOOL" RIGHT! Key #1 is unlocked at the back of the room!', 260);
+                                    updateHUD();
+                                } else {
+                                    setBanner(`Correct! (${game.spellTarget.slice(0, game.spellIndex).join('')}) — Next letter: "${game.spellTarget[game.spellIndex]}"`, 140);
+                                }
+                            } else if (player.invulnTimer <= 0) {
+                                // Wrong letter order resets spelling & warns player
+                                game.spellIndex = 0;
+                                game.spellTiles.forEach(t => t.collected = false);
+                                player.invulnTimer = 45;
+                                game.screenShake = 8;
+                                setBanner(`Wrong letter "${tile.ch}"! Spell S-H-C-O-O-L from the beginning!`, 180);
+                                updateHUD();
+                            }
                         }
                     }
                 }
             }
 
             // ==========================================
-            // DOOR #2: SCHOOL LIBRARY (Falling Shelves + Wild Flying Jellyfish)
+            // DOOR #2: SCHOOL LIBRARY
+            // - Shelves start to fall as you run
+            // - Jump on the books so you don't touch the thumb tacks
+            // - At the end of the room, move the books to find the key under
             // ==========================================
             else if (rId === 2) {
                 for (const shelf of game.shelves) {
                     if (shelf.state === 'standing' && (player.z > shelf.triggerZ || game.carryingRoomKey)) {
                         shelf.state = 'shaking';
-                        shelf.shakeTimer = 34;
+                        shelf.shakeTimer = 32;
                     } else if (shelf.state === 'shaking') {
                         shelf.shakeTimer -= 1;
                         if (shelf.shakeTimer <= 0) {
@@ -872,7 +1177,7 @@
                             game.screenShake = 6;
                         }
                     } else if (shelf.state === 'falling') {
-                        shelf.angle += 0.065;
+                        shelf.angle += 0.068;
                         if (shelf.angle >= Math.PI / 2) {
                             shelf.angle = Math.PI / 2;
                             shelf.state = 'fallen';
@@ -888,7 +1193,7 @@
 
                         if (inX && inZ) {
                             if (shelf.state === 'falling') {
-                                damageHearts(1, 'CRASH! A library bookshelf fell on you!');
+                                damageHearts(1, 'CRASH! A library shelf fell on you!');
                                 if (game.mode !== 'room') return;
                             } else if (shelf.state === 'fallen' && player.y < 26) {
                                 player.x = prevX;
@@ -898,33 +1203,58 @@
                     }
                 }
 
+                // Check if player is safely standing on one of the stepping books!
+                let standingOnBook = false;
+                for (const bk of game.steppingBooks) {
+                    const onBookX = Math.abs(player.x - bk.x) < (bk.w * 0.55);
+                    const onBookZ = Math.abs(player.z - bk.z) < (bk.d * 0.65);
+                    if (onBookX && onBookZ && player.y <= 22) {
+                        standingOnBook = true;
+                        break;
+                    }
+                }
+
+                // Check sharp thumb tacks on the floor (hurt if you touch the floor without jumping onto books!)
+                if (!standingOnBook && player.y < 12) {
+                    for (const tack of game.thumbTacks) {
+                        if (Math.hypot(player.x - tack.x, player.z - tack.z) < 22) {
+                            damageHearts(1, 'OUCH! You stepped on a thumb tack! Jump on the books!', 55);
+                            if (game.mode !== 'room') return;
+                            break;
+                        }
+                    }
+                }
+
+                // Automatically nudge/move book piles at the end of the room when walking right up to them (or pressing [E])
+                if (!game.door2KeyRevealed && player.z > 700) {
+                    tryMoveBookPiles();
+                }
+
                 // Wild Flying Jellyfish (Purple & blue metallic, bounces up & down, spits seawater bubbles)
                 for (const ent of game.roomEntities) {
                     if (ent.kind === 'jellyfish') {
                         ent.bobPhase += 0.09;
                         ent.x += ent.vx;
                         if (ent.x > roomHalfW - 35 || ent.x < -roomHalfW + 35) ent.vx *= -1;
-                        ent.y = 55 + Math.abs(Math.sin(ent.bobPhase)) * 45;
+                        ent.y = 62 + Math.abs(Math.sin(ent.bobPhase)) * 42;
 
-                        // Spit seawater bubbles
                         ent.spitTimer -= 1;
                         if (ent.spitTimer <= 0) {
-                            ent.spitTimer = 115;
+                            ent.spitTimer = 120;
                             const ang = Math.atan2(player.z - ent.z, player.x - ent.x);
                             game.projectiles.push({
                                 kind: 'seawater_bubble',
                                 x: ent.x,
                                 y: ent.y,
                                 z: ent.z,
-                                vx: Math.cos(ang) * 3.8,
-                                vz: Math.sin(ang) * 3.8,
+                                vx: Math.cos(ang) * 3.7,
+                                vz: Math.sin(ang) * 3.7,
                                 life: 150
                             });
                         }
 
-                        // Direct jellyfish touch
                         const d = Math.hypot(player.x - ent.x, player.z - ent.z);
-                        if (d < 36 && Math.abs(player.y + 24 - ent.y) < 38 && player.bubbleTimer <= 0 && player.invulnTimer <= 0) {
+                        if (d < 36 && Math.abs(player.y + 24 - ent.y) < 38 && player.bubbleTimer <= 0 && !isPlayerSafeFromDamage()) {
                             triggerBubbleHit('Touched the Metallic Jellyfish!');
                             if (game.mode !== 'room') return;
                         }
@@ -945,7 +1275,7 @@
                     }
 
                     const d = Math.hypot(player.x - b.x, player.z - b.z);
-                    if (d < 28 && player.y < 48 && player.bubbleTimer <= 0 && player.invulnTimer <= 0) {
+                    if (d < 28 && player.y < 48 && player.bubbleTimer <= 0 && !isPlayerSafeFromDamage()) {
                         game.projectiles.splice(i, 1);
                         triggerBubbleHit('Hit by a Seawater Bubble!');
                         if (game.mode !== 'room') return;
@@ -964,7 +1294,7 @@
                         if (ent.wanderTimer <= 0) {
                             ent.wanderTimer = 28 + Math.floor(Math.random() * 25);
                             const randAng = Math.random() * Math.PI * 2;
-                            const spd = 4.9; // Fast (Tricky!)
+                            const spd = 4.9;
                             ent.vx = Math.cos(randAng) * spd;
                             ent.vz = Math.sin(randAng) * spd;
                         }
@@ -975,12 +1305,11 @@
                         if (ent.z > 760 || ent.z < 120) ent.vz *= -1;
                         ent.y = 32 + Math.sin(ent.swirlPhase * 0.6) * 14;
 
-                        // Touching Windy Wendy makes your tower fall & restart + drains your heart!
                         const d = Math.hypot(player.x - ent.x, player.z - ent.z);
-                        if (d < 44 && player.y < 60 && player.invulnTimer <= 0) {
+                        if (d < 44 && player.y < 60 && !isPlayerSafeFromDamage()) {
                             game.towerIntegrity = 0;
                             game.towerCollapseAnim = 50;
-                            game.carryingRoomKey = false; // Tower falls & room restarts!
+                            game.carryingRoomKey = false;
                             player.x = 0;
                             player.z = 70;
                             player.y = 0;
@@ -998,15 +1327,14 @@
             }
 
             // ==========================================
-            // DOOR #4: THE MATH ROOM (Spiky Fraction Tiles + Pencils, Eraser & Failed Test)
+            // DOOR #4: THE MATH ROOM (Spaced-Out Spiky Fraction Tiles + Pencils, Eraser & Failed Test)
             // ==========================================
             else if (rId === 4) {
-                // Spiky fraction tiles all over the floor—must jump over all of them!
                 for (const tile of game.fractionTiles) {
-                    const onX = Math.abs(player.x - tile.x) < (tile.w * 0.46);
-                    const onZ = Math.abs(player.z - tile.z) < (tile.d * 0.46);
+                    const onX = Math.abs(player.x - tile.x) < (tile.w * 0.45);
+                    const onZ = Math.abs(player.z - tile.z) < (tile.d * 0.45);
                     if (onX && onZ && player.y < 14) {
-                        damageHearts(1, `OUCH! Touched spiky fraction tile ${tile.label}! Jump over them!`);
+                        damageHearts(1, `OUCH! Touched spiky fraction tile ${tile.label}! Jump over all of them!`);
                         if (game.mode !== 'room') return;
                     }
                 }
@@ -1023,7 +1351,6 @@
                             ent.x += Math.cos(ang) * ent.speed;
                             ent.z += Math.sin(ang) * ent.speed;
                         }
-                        // Touching Pencil pokes you with its eraser and slowly drains health
                         if (dist < 34 && player.y < 46) {
                             drainHealthGradually(0.85, 'Pencil eraser poke');
                             if (game.mode !== 'room') return;
@@ -1035,8 +1362,7 @@
                             ent.x += Math.cos(ang) * ent.speed;
                             ent.z += Math.sin(ang) * ent.speed;
                         }
-                        // Eraser erases one of your limbs if you stand there too long!
-                        if (dist < 38 && player.y < 42) {
+                        if (dist < 38 && player.y < 42 && !isPlayerSafeFromDamage()) {
                             touchingEraser = true;
                             player.eraseProgress += 1;
                             if (player.eraseProgress >= 55) {
@@ -1052,7 +1378,6 @@
                             ent.z += Math.sin(ang) * ent.speed;
                         }
                         ent.y = 32 + Math.sin(ent.flutterPhase) * 10;
-                        // Failed Test (0%) slowly brings down your health on touch
                         if (dist < 36 && player.y < 52) {
                             drainHealthGradually(0.8, '0% Failed Math Test');
                             if (game.mode !== 'room') return;
@@ -1090,7 +1415,7 @@
         }
 
         function triggerBubbleHit(reason) {
-            player.bubbleTimer = 180; // Stuck for 3 seconds in a seawater bubble!
+            player.bubbleTimer = 180;
             player.invulnTimer = 60;
             game.bubbleHitCount += 1;
             updateHUD();
@@ -1120,7 +1445,6 @@
                     return;
                 }
             }
-            // If all 4 limbs are already erased, take 1 Heart damage
             damageHearts(1, 'The Eraser erased everything! (-1 Heart)', 60);
         }
 
@@ -1188,7 +1512,6 @@
                 const z1 = z + stepZ;
                 const segIdx = Math.floor(z / stepZ);
 
-                // White Tiled Floor + Cream Center Runner
                 const f0L = project3D(-halfW, 0, z0, cam);
                 const f0R = project3D(halfW, 0, z0, cam);
                 const f1R = project3D(halfW, 0, z1, cam);
@@ -1201,7 +1524,6 @@
                 const c1L = project3D(-42, 0, z1, cam);
                 drawQuad3D([c0L, c0R, c1R, c1L], segIdx % 2 === 0 ? '#f8f3e6' : '#efe7d4');
 
-                // White Ceiling & Lights
                 const t0L = project3D(-halfW, wallH, z0, cam);
                 const t0R = project3D(halfW, wallH, z0, cam);
                 const t1R = project3D(halfW, wallH, z1, cam);
@@ -1216,7 +1538,6 @@
                     drawQuad3D([l0L, l0R, l1R, l1L], '#fffdf0', '#e2e8f0', 1);
                 }
 
-                // Cream, Tanned, Colorful & White Hallway Walls
                 for (const side of [-1, 1]) {
                     const wx = side * halfW;
                     const u0B = project3D(wx, wainscotH, z0, cam);
@@ -1237,7 +1558,6 @@
                     const tr1B = project3D(wx, wainscotH - 4, z1, cam);
                     drawQuad3D([tr0B, tr0T, tr1T, tr1B], '#ffffff');
 
-                    // Colorful School Lockers between doors
                     if (segIdx % 2 === 1 && z < GIANT_DOOR_Z - 140) {
                         const lockerColors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6'];
                         const lColor = lockerColors[(segIdx + (side === 1 ? 2 : 0)) % lockerColors.length];
@@ -1307,7 +1627,6 @@
                 ctx.restore();
             }
 
-            // Giant Door with 5 Keyholes + Yellow School Bus outside!
             drawGiantExitDoor(cam);
         }
 
@@ -1319,14 +1638,12 @@
             const doorH = 185;
             const collectedCount = getCollectedKeyCount();
 
-            // Daylight sky outside the school
             const skyTL = project3D(-doorHalfW, doorH, z + 5, cam);
             const skyTR = project3D(doorHalfW, doorH, z + 5, cam);
             const skyBR = project3D(doorHalfW, 0, z + 5, cam);
             const skyBL = project3D(-doorHalfW, 0, z + 5, cam);
             drawQuad3D([skyTL, skyTR, skyBR, skyBL], '#74c0fc');
 
-            // Yellow School Bus waiting outside!
             const busZ = z + 95;
             const busCenter = project3D(game.busX, 55, busZ, cam);
             const busW = 220 * busCenter.scale;
@@ -1359,7 +1676,6 @@
                 ctx.fillText('SCHOOL BUS', busCenter.x, by + busH * 0.16);
             }
 
-            // Left and Right Giant Door Panels
             const openShift = doorHalfW * game.doorOpenProgress;
 
             const l0B = project3D(-doorHalfW, 0, z, cam);
@@ -1374,7 +1690,6 @@
             const r1B = project3D(doorHalfW, 0, z, cam);
             drawQuad3D([r0B, r0T, r1T, r1B], '#7c2d12', '#fde047', 3);
 
-            // 5 Keyholes across the Giant Door
             if (game.doorOpenProgress < 0.35) {
                 for (let k = 0; k < 5; k++) {
                     const kx = -68 + k * 34;
@@ -1431,22 +1746,25 @@
             const bBL = project3D(-halfW, 0, roomD, cam);
             drawQuad3D([bTL, bTR, bBR, bBL], pal.wall, pal.trim, 3);
 
-            const cbTL = project3D(-145, 165, roomD - 2, cam);
-            const cbTR = project3D(145, 165, roomD - 2, cam);
-            const cbBR = project3D(145, 65, roomD - 2, cam);
-            const cbBL = project3D(-145, 65, roomD - 2, cam);
+            const cbTL = project3D(-155, 165, roomD - 2, cam);
+            const cbTR = project3D(155, 165, roomD - 2, cam);
+            const cbBR = project3D(155, 65, roomD - 2, cam);
+            const cbBL = project3D(-155, 65, roomD - 2, cam);
             drawQuad3D([cbTL, cbTR, cbBR, cbBL], rId === 4 ? '#1b4332' : '#1e293b', '#c89d6c', 4);
 
             const boardTextPos = project3D(0, 120, roomD - 3, cam);
             if (boardTextPos.scale > 0.1) {
                 ctx.fillStyle = '#ffffff';
                 ctx.textAlign = 'center';
-                ctx.font = `bold ${Math.max(10, Math.round(22 * boardTextPos.scale))}px Fredoka`;
+                ctx.font = `bold ${Math.max(10, Math.round(21 * boardTextPos.scale))}px Fredoka`;
+                const builtWord = game.spellTarget.slice(0, game.spellIndex).join('');
                 const boardTitles = {
-                    1: 'DOOR #1: MONSTER BOOKS & ZAPPING BOOK!',
-                    2: 'DOOR #2: FALLING SHELVES & JELLYFISH!',
+                    1: game.door1Stage === 'books'
+                        ? '1) CENTER FIREBALLS BLAST BOOKS  ->  2) SPELL "SHCOOL"!'
+                        : `SPELL SHCOOL: [ ${builtWord.padEnd(6, '_')} ]`,
+                    2: '1) OUTRUN SHELVES  2) JUMP BOOKS OVER TACKS  3) MOVE END BOOKS!',
                     3: 'DOOR #3: PROTECT YOUR TOWER FROM WINDY WENDY!',
-                    4: 'DOOR #4 MATH ROOM: JUMP SPIKY FRACTION TILES!',
+                    4: 'DOOR #4 MATH ROOM: JUMP OVER ALL SPIKY FRACTION TILES!',
                     5: 'DOOR #5 BAND ROOM: ESCAPE RUDE DRUME!'
                 };
                 ctx.fillText(boardTitles[rId], boardTextPos.x, boardTextPos.y);
@@ -1487,7 +1805,134 @@
                 }
             }
 
-            // DOOR #3: Draw the Block Tower that collapses if Windy Wendy touches you!
+            // ==========================================
+            // DOOR #1 VISUALS: Center Fireballs Pedestal + SHCOOL Letter Tiles
+            // ==========================================
+            if (rId === 1) {
+                // Glowing Fireball Station in the center of the room (x=0, z=400)
+                if (400 > cam.z + 15) {
+                    const fp = project3D(0, 6, 400, cam);
+                    const r = Math.max(12, 42 * fp.scale);
+
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+                    ctx.beginPath();
+                    ctx.ellipse(fp.x, fp.y, r * 1.4, r * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Orbiting fireballs in center of room
+                    for (let f = 0; f < 3; f++) {
+                        const ang = game.roomTimer * 0.08 + (f * Math.PI * 2) / 3;
+                        const fx = fp.x + Math.cos(ang) * r * 0.65;
+                        const fy = fp.y - 18 * fp.scale + Math.sin(ang) * r * 0.25;
+                        const fr = Math.max(5, 11 * fp.scale);
+                        ctx.fillStyle = '#f97316';
+                        ctx.beginPath();
+                        ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = '#fde047';
+                        ctx.beginPath();
+                        ctx.arc(fx, fy, fr * 0.55, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    if (fp.scale > 0.14) {
+                        ctx.fillStyle = '#ea580c';
+                        ctx.font = `bold ${Math.max(9, Math.round(15 * fp.scale))}px Fredoka`;
+                        ctx.textAlign = 'center';
+                        ctx.fillText('CENTER FIREBALLS', fp.x, fp.y - 36 * fp.scale);
+                    }
+                    ctx.restore();
+                }
+
+                // Letter Tiles for Spelling "SHCOOL"
+                for (const tile of game.spellTiles) {
+                    if (tile.z < cam.z + 12) continue;
+                    const tp = project3D(tile.x, 2, tile.z, cam);
+                    const sz = Math.max(12, 34 * tp.scale);
+                    const isUnlockedStage = game.door1Stage === 'spell';
+
+                    ctx.save();
+                    ctx.fillStyle = tile.collected
+                        ? '#10b981'
+                        : (isUnlockedStage ? '#fef08a' : 'rgba(148, 163, 184, 0.45)');
+                    ctx.strokeStyle = tile.collected ? '#065f46' : '#1e293b';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(tp.x - sz * 0.5, tp.y - sz * 0.35, sz, sz * 0.7, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = tile.collected ? '#ffffff' : '#0f172a';
+                    ctx.font = `bold ${Math.max(10, Math.round(20 * tp.scale))}px Fredoka`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(tile.ch, tp.x, tp.y + 4 * tp.scale);
+                    ctx.restore();
+                }
+            }
+
+            // ==========================================
+            // DOOR #2 VISUALS: Thumb Tacks + Stepping Books + End Book Piles
+            // ==========================================
+            if (rId === 2) {
+                // Sharp Thumb Tacks on floor
+                for (const tack of game.thumbTacks) {
+                    if (tack.z < cam.z + 10) continue;
+                    const pBase = project3D(tack.x, 1, tack.z, cam);
+                    const pTip = project3D(tack.x, 14, tack.z, cam);
+                    const w = Math.max(3, 8 * pBase.scale);
+
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.ellipse(pBase.x, pBase.y, w, w * 0.45, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = Math.max(1.5, 2.5 * pBase.scale);
+                    ctx.beginPath();
+                    ctx.moveTo(pBase.x, pBase.y);
+                    ctx.lineTo(pTip.x, pTip.y);
+                    ctx.stroke();
+                }
+
+                // Stepping Books to jump across!
+                for (const bk of game.steppingBooks) {
+                    if (bk.z < cam.z + 10) continue;
+                    const p0L = project3D(bk.x - bk.w * 0.5, bk.h, bk.z - bk.d * 0.5, cam);
+                    const p0R = project3D(bk.x + bk.w * 0.5, bk.h, bk.z - bk.d * 0.5, cam);
+                    const p1R = project3D(bk.x + bk.w * 0.5, bk.h, bk.z + bk.d * 0.5, cam);
+                    const p1L = project3D(bk.x - bk.w * 0.5, bk.h, bk.z + bk.d * 0.5, cam);
+                    drawQuad3D([p0L, p0R, p1R, p1L], '#2563eb', '#fef08a', 2.2);
+                }
+
+                // End-of-Room Book Piles (Move books to find the key underneath!)
+                for (const pile of game.searchBookPiles) {
+                    if (pile.z < cam.z + 12) continue;
+                    const offset = pile.moved ? 48 : 0;
+                    const pp = project3D(pile.x + offset, 0, pile.z, cam);
+                    const pw = 66 * pp.scale;
+                    const ph = 42 * pp.scale;
+
+                    ctx.save();
+                    const stackColors = ['#dc2626', '#2563eb', '#16a34a'];
+                    for (let b = 0; b < 3; b++) {
+                        ctx.fillStyle = stackColors[b];
+                        ctx.strokeStyle = '#1e293b';
+                        ctx.lineWidth = 1.5;
+                        ctx.fillRect(pp.x - pw * 0.5, pp.y - (b + 1) * (ph * 0.33), pw, ph * 0.32);
+                        ctx.strokeRect(pp.x - pw * 0.5, pp.y - (b + 1) * (ph * 0.33), pw, ph * 0.32);
+                    }
+                    if (!pile.moved && pp.scale > 0.14) {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = `bold ${Math.max(8, Math.round(12 * pp.scale))}px Fredoka`;
+                        ctx.textAlign = 'center';
+                        ctx.fillText('MOVE BOOKS [E]', pp.x, pp.y - ph - 6);
+                    }
+                    ctx.restore();
+                }
+            }
+
+            // DOOR #3: Block Tower
             if (rId === 3) {
                 const towerZ = 670;
                 if (towerZ > cam.z + 15) {
@@ -1509,7 +1954,7 @@
                 }
             }
 
-            // DOOR #4: Spiky Fraction Tiles all over the floor!
+            // DOOR #4: Spaced-Out Spiky Fraction Tiles all over the floor!
             for (const tile of game.fractionTiles) {
                 if (tile.z < cam.z + 10) continue;
                 const p0L = project3D(tile.x - tile.w * 0.5, 1, tile.z - tile.d * 0.5, cam);
@@ -1519,19 +1964,18 @@
 
                 drawQuad3D([p0L, p0R, p1R, p1L], tile.color, '#1e293b', 2);
 
-                // Spikes protruding from each fraction tile
-                const spikeOffsets = [-0.32, 0, 0.32];
+                const spikeOffsets = [-0.3, 0, 0.3];
                 for (const off of spikeOffsets) {
-                    const sBaseL = project3D(tile.x + tile.w * off - 8, 1, tile.z, cam);
-                    const sBaseR = project3D(tile.x + tile.w * off + 8, 1, tile.z, cam);
-                    const sTip   = project3D(tile.x + tile.w * off, 21, tile.z, cam);
+                    const sBaseL = project3D(tile.x + tile.w * off - 7, 1, tile.z, cam);
+                    const sBaseR = project3D(tile.x + tile.w * off + 7, 1, tile.z, cam);
+                    const sTip   = project3D(tile.x + tile.w * off, 20, tile.z, cam);
                     drawQuad3D([sBaseL, sTip, sBaseR], '#f8fafc', '#0f172a', 1.2);
                 }
 
                 const centerP = project3D(tile.x, 14, tile.z, cam);
                 if (centerP.scale > 0.14) {
                     ctx.fillStyle = '#111827';
-                    ctx.font = `bold ${Math.max(10, Math.round(22 * centerP.scale))}px Fredoka`;
+                    ctx.font = `bold ${Math.max(10, Math.round(20 * centerP.scale))}px Fredoka`;
                     ctx.textAlign = 'center';
                     ctx.fillText(tile.label, centerP.x, centerP.y + 4);
                 }
@@ -1556,22 +2000,30 @@
 
                 const shelfColor = shelf.state === 'shaking' ? '#e03131' : '#8d5524';
                 drawQuad3D([b0, b1, t1, t0], shelfColor, '#3e2723', 2);
-
-                if (shelf.state === 'shaking') {
-                    const warnEnd = hingeX - shelf.side * shelf.length;
-                    const w0 = project3D(hingeX, 1, zFront, cam);
-                    const w1 = project3D(warnEnd, 1, zFront, cam);
-                    const w2 = project3D(warnEnd, 1, zBack, cam);
-                    const w3 = project3D(hingeX, 1, zBack, cam);
-                    drawQuad3D([w0, w1, w2, w3], 'rgba(255, 59, 48, 0.28)', '#ff3b30', 1.5);
-                }
             }
 
-            // Render All Custom Enemies in the Active Classroom (Sorted back-to-front)
-            const sortedEntities = [...game.roomEntities].sort((a, b) => b.z - a.z);
+            // Render Active Enemies
+            const sortedEntities = [...game.roomEntities]
+                .filter(e => e.hp === undefined || e.hp > 0)
+                .sort((a, b) => b.z - a.z);
             for (const ent of sortedEntities) {
                 if (ent.z < cam.z + 12) continue;
                 drawCustomEnemy(ent, cam);
+            }
+
+            // Render Player Fireballs in Door #1
+            for (const fb of game.playerFireballs) {
+                if (fb.z < cam.z + 12) continue;
+                const fp = project3D(fb.x, fb.y, fb.z, cam);
+                const r = Math.max(6, 15 * fp.scale);
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(fp.x, fp.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(fp.x, fp.y, r * 0.55, 0, Math.PI * 2);
+                ctx.fill();
             }
 
             // Render Seawater Bubbles in Door #2
@@ -1587,20 +2039,20 @@
                 ctx.arc(bp.x, bp.y, r, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
-
-                // Bubble shine
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-                ctx.beginPath();
-                ctx.arc(bp.x - r * 0.3, bp.y - r * 0.3, r * 0.28, 0, Math.PI * 2);
-                ctx.fill();
                 ctx.restore();
             }
 
-            // Draw the Floating Golden Key (until picked up)
-            if (!game.carryingRoomKey) {
+            // Draw the Floating Golden Key (once unlocked/revealed and not yet picked up)
+            const showKey =
+                (rId === 1 && game.door1Stage === 'key_ready') ||
+                (rId === 2 && game.door2KeyRevealed) ||
+                (rId === 3 || rId === 4 || rId === 5);
+
+            if (!game.carryingRoomKey && showKey) {
+                const kx = rId === 2 ? (game.searchBookPiles.find(p => p.hasKey)?.x || 0) : 0;
                 const bobY = 34 + Math.sin(game.roomTimer * 0.1) * 8;
-                const kp = project3D(0, bobY, 735, cam);
-                const kShadow = project3D(0, 0, 735, cam);
+                const kp = project3D(kx, bobY, 745, cam);
+                const kShadow = project3D(kx, 0, 745, cam);
 
                 ctx.fillStyle = 'rgba(255, 212, 59, 0.35)';
                 ctx.beginPath();
@@ -1616,7 +2068,6 @@
             const shadowP = project3D(ent.x, 0, ent.z, cam);
             const s = p.scale;
 
-            // Ground shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
             ctx.beginPath();
             ctx.ellipse(shadowP.x, shadowP.y, 24 * shadowP.scale, 8 * shadowP.scale, 0, 0, Math.PI * 2);
@@ -1626,13 +2077,12 @@
             ctx.translate(p.x, p.y);
 
             if (ent.kind === 'monster_book') {
-                // Sizing-up Chomping Shelf Book
                 const bs = s * ent.scaleSize;
                 const bw = 38 * bs;
                 const bh = 32 * bs;
                 const jawOpen = ent.activated ? (0.25 + Math.abs(Math.sin(ent.chompPhase)) * 0.55) : 0.05;
 
-                ctx.fillStyle = ent.color;
+                ctx.fillStyle = ent.hitFlash > 0 ? '#ffffff' : ent.color;
                 ctx.strokeStyle = '#111827';
                 ctx.lineWidth = Math.max(1.5, 2 * s);
                 ctx.save();
@@ -1663,27 +2113,10 @@
                     ctx.fill();
                 }
             } else if (ent.kind === 'zapping_book') {
-                // ENEMY #1: ZAPPING BOOK (Big with a red cover + electric zap bolts + cooldown indicator)
                 const bw = 58 * s;
                 const bh = 72 * s;
 
-                // Electric Aura when ready
-                if (ent.cooldown <= 0) {
-                    ctx.strokeStyle = '#fde047';
-                    ctx.lineWidth = Math.max(1.5, 3 * s);
-                    ctx.beginPath();
-                    for (let a = 0; a < 8; a++) {
-                        const ang = (a / 8) * Math.PI * 2 + game.roomTimer * 0.2;
-                        const r1 = bw * 0.65;
-                        const r2 = bw * (0.85 + (a % 2) * 0.2);
-                        ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
-                        ctx.lineTo(Math.cos(ang + 0.15) * r2, Math.sin(ang + 0.15) * r2);
-                    }
-                    ctx.stroke();
-                }
-
-                // Big Red Book Cover
-                ctx.fillStyle = ent.cooldown > 0 ? '#991b1b' : '#dc2626';
+                ctx.fillStyle = ent.hitFlash > 0 ? '#ffffff' : (ent.cooldown > 0 ? '#991b1b' : '#dc2626');
                 ctx.strokeStyle = '#fef08a';
                 ctx.lineWidth = Math.max(2, 3 * s);
                 ctx.beginPath();
@@ -1691,13 +2124,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Spine & Pages
-                ctx.fillStyle = '#7f1d1d';
-                ctx.fillRect(-bw * 0.5, -bh * 0.5, bw * 0.18, bh);
-                ctx.fillStyle = '#fef9c3';
-                ctx.fillRect(bw * 0.42, -bh * 0.46, bw * 0.08, bh * 0.92);
-
-                // Lightning Bolt Emblem & Glowing Eyes
                 ctx.fillStyle = ent.cooldown > 0 ? '#94a3b8' : '#fde047';
                 ctx.beginPath();
                 ctx.moveTo(4 * s, -16 * s);
@@ -1713,17 +2139,15 @@
                     ctx.fillStyle = '#ffffff';
                     ctx.font = `bold ${Math.max(8, Math.round(13 * s))}px Fredoka`;
                     ctx.textAlign = 'center';
-                    ctx.fillText(ent.cooldown > 0 ? 'COOLDOWN' : 'ZAP BOOK (-2♥)', 0, -bh * 0.6);
+                    ctx.fillText(ent.cooldown > 0 ? 'COOLDOWN' : `ZAP BOOK (${ent.hp} HP)`, 0, -bh * 0.6);
                 }
             } else if (ent.kind === 'jellyfish') {
-                // ENEMY #2: WILD FLYING JELLYFISH (Purple and blue metallic color)
                 const jr = 30 * s;
                 const grad = ctx.createLinearGradient(-jr, -jr, jr, jr);
                 grad.addColorStop(0, '#c084fc');
                 grad.addColorStop(0.5, '#6366f1');
                 grad.addColorStop(1, '#38bdf8');
 
-                // Trailing metallic tentacles
                 ctx.strokeStyle = '#a855f7';
                 ctx.lineWidth = Math.max(1.5, 3 * s);
                 for (let t = -3; t <= 3; t++) {
@@ -1734,7 +2158,6 @@
                     ctx.stroke();
                 }
 
-                // Metallic Dome Bell
                 ctx.fillStyle = grad;
                 ctx.strokeStyle = '#e0e7ff';
                 ctx.lineWidth = Math.max(1.5, 2.5 * s);
@@ -1744,14 +2167,7 @@
                 ctx.quadraticCurveTo(-jr * 0.5, jr * 0.25, -jr, 0);
                 ctx.fill();
                 ctx.stroke();
-
-                // Metallic shine highlight
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-                ctx.beginPath();
-                ctx.ellipse(-jr * 0.35, -jr * 0.45, jr * 0.28, jr * 0.14, -0.4, 0, Math.PI * 2);
-                ctx.fill();
             } else if (ent.kind === 'windy_wendy') {
-                // ENEMY #3: WINDY WENDY (Powerful swirling white mist)
                 const wr = 42 * s;
                 for (let c = 0; c < 6; c++) {
                     const ang = ent.swirlPhase + (c / 6) * Math.PI * 2;
@@ -1762,45 +2178,25 @@
                     ctx.arc(ox, oy, wr * 0.52, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Swirling wind ribbons
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = Math.max(1.5, 3 * s);
-                ctx.beginPath();
-                ctx.arc(0, 0, wr * 0.78, ent.swirlPhase, ent.swirlPhase + Math.PI * 1.35);
-                ctx.stroke();
-
-                // Gusty eyes
                 ctx.fillStyle = '#334155';
                 ctx.beginPath();
                 ctx.arc(-10 * s, -4 * s, 4 * s, 0, Math.PI * 2);
                 ctx.arc(10 * s, -4 * s, 4 * s, 0, Math.PI * 2);
                 ctx.fill();
-
-                if (s > 0.18) {
-                    ctx.fillStyle = '#1e293b';
-                    ctx.font = `bold ${Math.max(8, Math.round(13 * s))}px Fredoka`;
-                    ctx.textAlign = 'center';
-                    ctx.fillText('WINDY WENDY', 0, -wr * 0.95);
-                }
             } else if (ent.kind === 'pencil') {
-                // ENEMY #4a: PENCIL (Yellow body, silver metal top + pink eraser, dull graphite tip)
                 const pw = 18 * s;
                 const ph = 72 * s;
                 ctx.rotate(Math.sin(ent.pokePhase) * 0.35);
 
-                // Pink eraser at top
                 ctx.fillStyle = '#f472b6';
                 ctx.fillRect(-pw * 0.5, -ph * 0.5, pw, ph * 0.14);
-                // Silver metal ferrule band
                 ctx.fillStyle = '#cbd5e1';
                 ctx.fillRect(-pw * 0.5, -ph * 0.36, pw, ph * 0.1);
-                // Yellow pencil shaft
                 ctx.fillStyle = '#facc15';
                 ctx.strokeStyle = '#854d0e';
                 ctx.lineWidth = Math.max(1, 1.8 * s);
                 ctx.fillRect(-pw * 0.5, -ph * 0.26, pw, ph * 0.54);
                 ctx.strokeRect(-pw * 0.5, -ph * 0.26, pw, ph * 0.54);
-                // Wooden cone + dull graphite tip
                 ctx.fillStyle = '#fde68a';
                 ctx.beginPath();
                 ctx.moveTo(-pw * 0.5, ph * 0.28);
@@ -1809,13 +2205,7 @@
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
-
-                ctx.fillStyle = '#334155';
-                ctx.beginPath();
-                ctx.arc(0, ph * 0.45, pw * 0.2, 0, Math.PI * 2);
-                ctx.fill();
             } else if (ent.kind === 'eraser') {
-                // ENEMY #4b: ERASER (Pink rectangle with ERASER written on top)
                 const ew = 54 * s;
                 const eh = 30 * s;
                 ctx.rotate(Math.sin(ent.rubPhase) * 0.15);
@@ -1835,7 +2225,6 @@
                     ctx.fillText('ERASER', 0, 4 * s);
                 }
             } else if (ent.kind === 'failed_test') {
-                // ENEMY #4c: FAILED TEST (Normal math test with 0% on it)
                 const tw = 48 * s;
                 const th = 62 * s;
                 ctx.rotate(Math.sin(ent.flutterPhase) * 0.18);
@@ -1846,17 +2235,6 @@
                 ctx.fillRect(-tw * 0.5, -th * 0.5, tw, th);
                 ctx.strokeRect(-tw * 0.5, -th * 0.5, tw, th);
 
-                // Test lines
-                ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = Math.max(1, 1.5 * s);
-                for (let l = 0; l < 3; l++) {
-                    ctx.beginPath();
-                    ctx.moveTo(-tw * 0.34, (l * 11) * s);
-                    ctx.lineTo(tw * 0.34, (l * 11) * s);
-                    ctx.stroke();
-                }
-
-                // Big Red 0% Grade
                 if (s > 0.16) {
                     ctx.fillStyle = '#dc2626';
                     ctx.font = `bold ${Math.max(10, Math.round(20 * s))}px Fredoka`;
@@ -1864,41 +2242,24 @@
                     ctx.fillText('0%', 0, -th * 0.12);
                 }
             } else if (ent.kind === 'rude_drume') {
-                // ENEMY #5: RUDE DRUME (Big and shiny, pink and blue!)
                 const dw = 68 * s;
                 const dh = 54 * s;
                 const baseY = -dh * 0.55;
 
-                // Drum body split in glossy Pink & Blue
                 ctx.fillStyle = '#ec4899';
                 ctx.fillRect(-dw * 0.5, baseY - dh * 0.5, dw * 0.5, dh);
                 ctx.fillStyle = '#3b82f6';
                 ctx.fillRect(0, baseY - dh * 0.5, dw * 0.5, dh);
 
-                // Shiny metallic rims
                 ctx.strokeStyle = '#f8fafc';
                 ctx.lineWidth = Math.max(2, 4 * s);
                 ctx.strokeRect(-dw * 0.5, baseY - dh * 0.5, dw, dh);
 
-                // Glossy vertical shine streak
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-                ctx.fillRect(-dw * 0.36, baseY - dh * 0.44, dw * 0.12, dh * 0.88);
-
-                // Rude Angry Eyes & Mouth
                 ctx.fillStyle = '#111827';
                 ctx.beginPath();
                 ctx.arc(-13 * s, baseY - 4 * s, 5 * s, 0, Math.PI * 2);
                 ctx.arc(13 * s, baseY - 4 * s, 5 * s, 0, Math.PI * 2);
                 ctx.fill();
-
-                ctx.strokeStyle = '#111827';
-                ctx.lineWidth = Math.max(2, 3 * s);
-                ctx.beginPath();
-                ctx.moveTo(-22 * s, baseY - 14 * s);
-                ctx.lineTo(-6 * s, baseY - 8 * s);
-                ctx.moveTo(22 * s, baseY - 14 * s);
-                ctx.lineTo(6 * s, baseY - 8 * s);
-                ctx.stroke();
 
                 if (s > 0.18) {
                     ctx.fillStyle = '#be185d';
@@ -1996,7 +2357,7 @@
         }
 
         // ==========================================
-        // THIRD-PERSON OVER-THE-SHOULDER STICKMAN
+        // THIRD-PERSON OVER-THE-SHOULDER STICKMAN + SHIELD
         // ==========================================
         function drawOverTheShoulderStickman(cam) {
             if (game.mode === 'finale_bus' && game.finaleTimer > 165) return;
@@ -2010,7 +2371,7 @@
             ctx.ellipse(groundP.x, groundP.y, 18 * groundP.scale, 6 * groundP.scale, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            if (player.invulnTimer > 0 && player.bubbleTimer <= 0 && Math.floor(player.invulnTimer / 4) % 2 === 1) {
+            if (player.invulnTimer > 0 && player.bubbleTimer <= 0 && player.shieldActiveTimer <= 0 && Math.floor(player.invulnTimer / 4) % 2 === 1) {
                 return;
             }
 
@@ -2043,7 +2404,24 @@
             ctx.fill();
             ctx.stroke();
 
-            // If trapped in Door #2's seawater bubble for 3 seconds, render bubble around Stickman!
+            // Protective Shield Dome (Activated on Mouse Click!)
+            if (player.shieldActiveTimer > 0) {
+                const sr = 42 * s;
+                ctx.fillStyle = 'rgba(34, 211, 238, 0.28)';
+                ctx.strokeStyle = '#22d3ee';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.arc(hipX, hipY - 12 * s, sr, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#cffafe';
+                ctx.font = 'bold 13px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.fillText('SHIELD SAFE!', hipX, headY - 22 * s);
+            }
+
+            // Trapped in Door #2's seawater bubble
             if (player.bubbleTimer > 0) {
                 const br = 36 * s;
                 ctx.fillStyle = 'rgba(56, 189, 248, 0.36)';
@@ -2072,18 +2450,15 @@
             const legSwing = Math.sin(player.walkFrame) * 6 * s;
             const armSwing = Math.sin(player.walkFrame + Math.PI) * 5 * s;
 
-            // Head
             ctx.beginPath();
             ctx.arc(hipX, headY, headRadius, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Torso
             ctx.beginPath();
             ctx.moveTo(hipX, neckY);
             ctx.lineTo(hipX, hipY);
             ctx.stroke();
 
-            // Left Leg (only if not erased by Door #4 Eraser!)
             if (player.limbs.leftLeg) {
                 ctx.beginPath();
                 ctx.moveTo(hipX - 3 * s, hipY);
@@ -2091,7 +2466,6 @@
                 ctx.stroke();
             }
 
-            // Right Leg
             if (player.limbs.rightLeg) {
                 ctx.beginPath();
                 ctx.moveTo(hipX + 3 * s, hipY);
@@ -2099,7 +2473,6 @@
                 ctx.stroke();
             }
 
-            // Left Arm
             if (player.limbs.leftArm) {
                 ctx.beginPath();
                 ctx.moveTo(hipX - 4 * s, shoulderY);
@@ -2107,7 +2480,6 @@
                 ctx.stroke();
             }
 
-            // Right Arm
             if (player.limbs.rightArm) {
                 ctx.beginPath();
                 ctx.moveTo(hipX + 4 * s, shoulderY);
@@ -2121,7 +2493,7 @@
         // ==========================================
         function drawOverlays() {
             if (game.bannerTimer > 0 && (game.mode === 'hallway' || game.mode === 'room')) {
-                const bw = Math.min(canvas.width - 36, 840);
+                const bw = Math.min(canvas.width - 36, 860);
                 const bx = (canvas.width - bw) * 0.5;
                 ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
                 ctx.strokeStyle = '#ffd43b';
@@ -2171,9 +2543,12 @@
                 ctx.stroke();
 
                 ctx.fillStyle = '#fb7185';
-                ctx.font = 'bold 26px Fredoka';
+                ctx.font = 'bold 25px Fredoka';
                 ctx.textAlign = 'center';
-                ctx.fillText('OUT OF HEARTS — REPEAT LEVEL!', canvas.width * 0.5, my + 48);
+                const failHeader = game.activeRoomId === 1
+                    ? 'YOU DIED 3 TIMES IN DOOR #1!'
+                    : 'CHALLENGE FAILED — USE A TOKEN OR RESTART!';
+                ctx.fillText(failHeader, canvas.width * 0.5, my + 48);
 
                 ctx.fillStyle = '#e2e8f0';
                 ctx.font = 'bold 14px Outfit';
@@ -2181,13 +2556,13 @@
 
                 if (game.tokens > 0) {
                     ctx.fillStyle = '#6ee7b7';
-                    ctx.fillText('Press [T] to spend a found Token & clear this room, or Retry [R]!', canvas.width * 0.5, my + 118);
+                    ctx.fillText('Press [T] to spend a found Token & clear this room, or Restart [R]!', canvas.width * 0.5, my + 118);
                 } else {
                     ctx.fillStyle = '#fca5a5';
                     ctx.fillText('You have 0 Tokens! (Find the 2 hidden Tokens in the hallway!)', canvas.width * 0.5, my + 118);
                 }
 
-                drawModalButton(mx + 45, my + 165, 215, 48, '#3b82f6', 'REPEAT LEVEL [R]');
+                drawModalButton(mx + 45, my + 165, 215, 48, '#3b82f6', 'RESTART ROOM [R]');
                 if (game.tokens > 0) {
                     drawModalButton(mx + 300, my + 165, 215, 48, '#10b981', `USE TOKEN [T] (${game.tokens})`);
                 } else {
@@ -2195,7 +2570,7 @@
                 }
             }
 
-            // VICTORY SCREEN (Escaped on the Yellow School Bus!)
+            // VICTORY SCREEN
             if (game.mode === 'victory') {
                 ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -2220,7 +2595,7 @@
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '14px Outfit';
-                ctx.fillText('You inserted all 5 keys into the Giant 5-Keyhole Door', canvas.width * 0.5, my + 95);
+                ctx.fillText('You defeated the monsters, collected all 5 keys,', canvas.width * 0.5, my + 95);
                 ctx.fillText('and boarded the Yellow School Bus to freedom!', canvas.width * 0.5, my + 120);
 
                 drawModalButton(canvas.width * 0.5 - 110, my + 175, 220, 46, '#fcc419', 'PLAY AGAIN [R]', '#111827');
@@ -2269,6 +2644,7 @@
             ctx.fillText(label, x + w * 0.5, y + h * 0.5 + 5);
         }
 
+        // MOUSE CLICK HANDLER: Modal buttons OR Shield Power-Up (3s cooldown)
         canvas.addEventListener('click', (e) => {
             const rect = canvas.getBoundingClientRect();
             const scaleX = canvas.width / rect.width;
@@ -2290,6 +2666,8 @@
                 }
             } else if (game.mode === 'victory' || game.mode === 'gameover') {
                 resetSimulation();
+            } else if (game.mode === 'hallway' || game.mode === 'room') {
+                activateShield();
             }
         });
 
