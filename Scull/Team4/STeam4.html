@@ -50,18 +50,29 @@
                     </span>
                 </div>
                 <p id="level-subtitle" class="text-[11px] font-semibold text-pink-600 leading-tight">
-                    Pastel Meadow Gate — Reach the Garden Portal!
+                    Candy Forest — Dodge hazards &amp; rescue your friends!
                 </p>
             </div>
         </div>
 
         <!-- Live Stats Counters -->
         <div class="flex items-center gap-2">
-            <!-- 3 Heart Lives (Supports Half-Hearts!) -->
+            <!-- 3 Heart Lives -->
             <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-xl shadow-sm">
                 <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Lives:</span>
                 <div id="hearts-display" class="flex items-center gap-1 text-base leading-none"></div>
                 <span id="hearts-numeric" class="text-[11px] font-extrabold text-rose-600 ml-0.5">(3/3)</span>
+            </div>
+
+            <!-- 6-Second Caterpillar Flight Timer -->
+            <div id="flight-hud" class="flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-xl shadow-sm" title="Touch a Caterpillar (Mrs. Piller) to fly for 6 seconds!">
+                <span class="text-sm">🦋</span>
+                <div class="flex flex-col">
+                    <span id="flight-status-text" class="text-[11px] font-extrabold text-purple-800 leading-tight">Walk &amp; Jump</span>
+                    <div class="w-20 h-1.5 bg-purple-200/70 rounded-full overflow-hidden mt-0.5">
+                        <div id="flight-bar" class="h-full bg-gradient-to-r from-purple-400 to-pink-400 transition-all duration-75" style="width: 0%;"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- Fairy Dust Wallet & Healing Meter -->
@@ -72,24 +83,24 @@
                         <span class="text-xs font-bold text-amber-900">Dust: <span id="wallet-dust" class="text-amber-600 font-extrabold">0</span></span>
                         <span class="text-[10px] font-bold text-pink-600 bg-pink-100 px-1.5 rounded">Heal <span id="dust-count">0/5</span></span>
                     </div>
-                    <div class="w-24 h-1.5 bg-amber-200/70 rounded-full overflow-hidden mt-0.5">
+                    <div class="w-20 h-1.5 bg-amber-200/70 rounded-full overflow-hidden mt-0.5">
                         <div id="dust-bar" class="h-full bg-gradient-to-r from-amber-400 to-pink-400 transition-all duration-200" style="width: 0%;"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Level Progress -->
-            <div class="hidden lg:flex items-center gap-1.5 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-xl shadow-sm">
+            <div class="hidden xl:flex items-center gap-1.5 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-xl shadow-sm">
                 <span class="text-xs font-bold text-sky-800">Goal:</span>
-                <div class="w-20 h-2 bg-sky-200/70 rounded-full overflow-hidden">
+                <div class="w-16 h-2 bg-sky-200/70 rounded-full overflow-hidden">
                     <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 transition-all duration-150" style="width: 0%;"></div>
                 </div>
-                <span id="goal-icon" class="text-sm">🌀</span>
+                <span id="goal-icon" class="text-sm">🍭</span>
             </div>
 
             <!-- Fairy Friends Shop Quick Button -->
             <button onclick="openShopModal(false)" class="bg-gradient-to-r from-amber-400 to-pink-400 hover:from-amber-500 hover:to-pink-500 text-white font-display font-semibold text-xs px-3 py-1.5 rounded-xl shadow-sm transition transform active:scale-95 cursor-pointer">
-                🛍️ Fairy Shop
+                🛍️ Shop
             </button>
 
             <!-- Reset / Character Switch Button -->
@@ -106,7 +117,7 @@
         <!-- Dynamic Toast Banner -->
         <div id="event-banner" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 opacity-0 transition-all duration-300 z-10">
             <div id="event-banner-text" class="bg-white/95 backdrop-blur-md border-2 border-pink-300 text-purple-900 font-display font-bold text-sm md:text-base px-5 py-1.5 rounded-full shadow-lg">
-                ✨ Welcome to the Pretty Pastel Fairy Garden!
+                ✨ Welcome to the Candy Forest!
             </div>
         </div>
 
@@ -114,17 +125,17 @@
         <div id="start-modal" class="absolute inset-0 bg-sky-900/35 backdrop-blur-sm flex items-center justify-center p-4 z-20">
             <div class="bg-white/95 border-4 border-pink-200 rounded-3xl max-w-2xl w-full p-5 shadow-2xl animate-pop text-center">
                 <div class="inline-flex items-center gap-2 bg-pink-100 text-pink-700 font-bold text-xs px-3 py-1 rounded-full mb-1.5">
-                    <span>🌸</span><span>SCULL / TEAM 4 — 5-LEVEL ADVENTURE</span><span>🐉</span>
+                    <span>🍭</span><span>SCULL / TEAM 4 — 5-WORLD ADVENTURE</span><span>🍄</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-bold text-purple-900 mb-2">
-                    Pretty Pastel Fairy Garden
+                    Rescue Captured Fairy Friends from Mr. Mush!
                 </h2>
 
                 <!-- Backstory Box -->
                 <div class="bg-gradient-to-r from-sky-50 via-pink-50 to-purple-50 border border-purple-200 rounded-2xl p-3 mb-3 text-left">
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-0.5">📖 Story & Mission</p>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-0.5">📖 Story &amp; Mission</p>
                     <p class="text-xs md:text-sm text-slate-700 leading-snug">
-                        Your fairy friends were captured! Journey through <strong class="text-purple-800">5 pastel garden levels</strong> of increasing difficulty, visit the <strong class="text-pink-700">Fairy Friends Shop</strong> after each level for outfits &amp; upgrades, and defeat <strong class="text-rose-700">Mister Dragon Pop</strong> in Level 5!
+                        You were going to visit your fairy friend's house when you realized your friends have been captured by <strong class="text-rose-700">Mr. Mush</strong>! Journey across <strong class="text-purple-800">5 colorful worlds</strong> (Candy Forest, Ice Cream Tundra, Water Ice Swamp, Macaroon Playground &amp; Rainbow Wonderland), collect <strong class="text-amber-700">Fairy Dust</strong> to heal your 3 hearts, and rescue your friends!
                     </p>
                 </div>
 
@@ -145,34 +156,33 @@
 
                 <!-- Rules Grid -->
                 <div class="grid grid-cols-4 gap-2 text-[11px] mb-4">
-                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
-                        <div class="font-bold text-rose-700 mb-0.5">⚠️ Garden Hazards</div>
-                        <div class="text-slate-600">Reaching vines, dark spiky grass &amp; mini pink mushrooms</div>
-                    </div>
                     <div class="bg-purple-50 border border-purple-200 rounded-xl p-2">
-                        <div class="font-bold text-purple-700 mb-0.5">🫧 Spacebar Bubbles</div>
-                        <div class="text-slate-600">Shoot bubbles! Zap Mrs. "Piller" into a purple butterfly!</div>
+                        <div class="font-bold text-purple-700 mb-0.5">🐛 6-Sec Flight</div>
+                        <div class="text-slate-600">Walk &amp; jump with <strong>SPACE</strong>. Touch a Caterpillar to fly for 6s!</div>
                     </div>
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
-                        <div class="font-bold text-emerald-700 mb-0.5">🐙 Gold Diamonds</div>
-                        <div class="text-slate-600">Defeat Viney the Octopus for Gold Diamonds that heal!</div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
+                        <div class="font-bold text-rose-700 mb-0.5">🖤 Corrupted Fairy</div>
+                        <div class="text-slate-600">Black &amp; red fairy shoots dark dust—don't get corrupted!</div>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-2">
+                        <div class="font-bold text-red-700 mb-0.5">🍄 Mr. Mush (Lv.4)</div>
+                        <div class="text-slate-600">Pink &amp; red spotted boss with acorn staff &amp; cape at end of Lv.4!</div>
                     </div>
                     <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">
-                        <div class="font-bold text-amber-700 mb-0.5">🛍️ Fairy Shop</div>
-                        <div class="text-slate-600">Spend ✨ Fairy Dust on outfits, speed, bubbles &amp; damage!</div>
+                        <div class="font-bold text-amber-700 mb-0.5">✨ Fairy Dust &amp; Shop</div>
+                        <div class="text-slate-600">5 Dust restores +1 ❤️. Spend Dust on outfits &amp; upgrades!</div>
                     </div>
                 </div>
 
                 <button onclick="startNewRun()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-400 via-purple-400 to-sky-400 hover:from-pink-500 hover:via-purple-500 hover:to-sky-500 text-white font-display font-bold text-lg shadow-lg transition transform active:scale-98 cursor-pointer">
-                    ✨ Start Level 1! ✨
+                    🍭 Start Level 1: Candy Forest! ✨
                 </button>
             </div>
         </div>
 
-        <!-- Fairy Friends Shop Modal (Opens after each level & via HUD button) -->
+        <!-- Fairy Friends Shop Modal -->
         <div id="shop-modal" class="hidden absolute inset-0 bg-purple-950/45 backdrop-blur-sm flex items-center justify-center p-3 z-30">
             <div class="bg-white/95 border-4 border-amber-300 rounded-3xl max-w-4xl w-full p-4 md:p-5 shadow-2xl animate-pop flex flex-col max-h-[94%]">
-                <!-- Shop Header -->
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-2.5 mb-3 shrink-0">
                     <div class="flex items-center gap-2.5">
                         <span class="text-3xl">🛍️</span>
@@ -194,9 +204,7 @@
                     </div>
                 </div>
 
-                <!-- Shop Body: Two Columns (Left = Outfits, Right = Upgrades) -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 overflow-y-auto pr-1 flex-1 min-h-0">
-                    <!-- Outfits Section (7 cols) -->
                     <div class="md:col-span-7 bg-gradient-to-br from-pink-50/80 via-purple-50/70 to-sky-50/80 border border-pink-200 rounded-2xl p-3">
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="font-display font-bold text-purple-900 text-sm md:text-base">👗 Fairy Outfits (Girl &amp; Boy)</h3>
@@ -208,19 +216,17 @@
                         <div id="shop-outfits-grid" class="grid grid-cols-2 gap-2"></div>
                     </div>
 
-                    <!-- Upgrades Section (5 cols) -->
                     <div class="md:col-span-5 bg-gradient-to-br from-amber-50/80 to-emerald-50/70 border border-amber-200 rounded-2xl p-3 flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-amber-900 text-sm md:text-base mb-2">⚡ Fairy Power Upgrades</h3>
                             <div id="shop-upgrades-list" class="space-y-2"></div>
                         </div>
                         <div class="mt-2 bg-white/80 border border-emerald-200 rounded-xl p-2 text-[11px] text-slate-600">
-                            <strong class="text-emerald-700">Tip:</strong> Upgrades stay with your fairy across all 5 levels!
+                            <strong class="text-emerald-700">Tip:</strong> Upgrades stay with your fairy across all 5 worlds!
                         </div>
                     </div>
                 </div>
 
-                <!-- Shop Footer Action -->
                 <div class="mt-3 pt-2.5 border-t border-pink-100 flex items-center justify-between gap-3 shrink-0">
                     <span id="shop-feedback" class="text-xs font-bold text-purple-700">
                         Pick an outfit or upgrade to power up!
@@ -232,34 +238,29 @@
             </div>
         </div>
 
-        <!-- Game Over Modal -->
-        <div id="gameover-modal" class="hidden absolute inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-20">
-            <div class="bg-white/95 border-4 border-rose-300 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center">
-                <div class="text-5xl mb-2">💔</div>
-                <h2 class="text-2xl md:text-3xl font-bold text-rose-700 mb-2">Out of Heart Lives!</h2>
+        <!-- Game Over Modal (Starts from the beginning when all 3 heart lives are lost!) -->
+        <div id="gameover-modal" class="hidden absolute inset-0 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4 z-20">
+            <div id="gameover-card" class="bg-white/95 border-4 border-rose-300 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center">
+                <div id="gameover-icon" class="text-5xl mb-2">💔</div>
+                <h2 id="gameover-title" class="text-2xl md:text-3xl font-bold text-rose-700 mb-2">Out of Heart Lives!</h2>
                 <p id="gameover-reason" class="text-sm text-slate-600 mb-5">
-                    Watch out for garden hazards, Viney the Octopus, Flying Mushkins, Mrs. "Piller", and Mister Dragon Pop!
+                    You lost all 3 heart lives! Start from the beginning to rescue your captured fairy friends.
                 </p>
-                <div class="flex flex-col gap-2">
-                    <button onclick="retryCurrentLevel()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-display font-bold text-base shadow-lg transition cursor-pointer">
-                        Retry Current Level (Keep Outfits &amp; Upgrades)
-                    </button>
-                    <button onclick="startNewRun()" class="w-full py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm transition cursor-pointer">
-                        Restart from Level 1
-                    </button>
-                </div>
+                <button onclick="startNewRun()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-display font-bold text-base shadow-lg transition cursor-pointer">
+                    Start from the Beginning (Level 1)
+                </button>
             </div>
         </div>
 
         <!-- Grand Victory Modal (Level 5 Complete!) -->
         <div id="victory-modal" class="hidden absolute inset-0 bg-purple-900/35 backdrop-blur-sm flex items-center justify-center p-4 z-20">
             <div class="bg-white/95 border-4 border-amber-300 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center">
-                <div class="text-5xl mb-2 animate-float">🧚‍♀️✨🐉✨🧚‍♂️</div>
+                <div class="text-5xl mb-2 animate-float">🧚‍♀️🌈🍄✨🧚‍♂️</div>
                 <h2 class="text-2xl md:text-3xl font-bold text-purple-800 mb-2">
-                    All 5 Levels Complete!
+                    Fairy Friends Rescued!
                 </h2>
                 <p class="text-sm text-slate-700 mb-4">
-                    You defeated <strong>Mister Dragon Pop</strong> in Level 5 and rescued all your captured fairy friends! The Pretty Pastel Fairy Garden is safe!
+                    You conquered all <strong>5 worlds</strong>, defeated <strong>Mr. Mush</strong> and <strong>Mister Dragon Pop</strong>, and freed all your captured fairy friends!
                 </p>
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-5 flex justify-around text-sm font-bold text-amber-800">
                     <span id="win-hearts">❤️ Hearts Left: 3/3</span>
@@ -275,14 +276,12 @@
     <!-- Bottom Controls Footer -->
     <footer class="w-full max-w-[1340px] flex items-center justify-between text-[11px] md:text-xs font-semibold text-purple-900/80 px-2 pt-1 shrink-0">
         <div>
-            Controls: <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">W</span> Fly Up &nbsp;
-            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">A</span> Left &nbsp;
-            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">S</span> Down &nbsp;
-            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">D</span> Right &nbsp;
-            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">SPACE</span> Shoot Fairy Bubble
+            Controls: <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">A</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">D</span> Walk &nbsp;
+            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">SPACE</span> Jump &amp; Shoot Bubble &nbsp;
+            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">W</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">S</span> Fly (when Caterpillar boost is active!)
         </div>
         <div class="hidden sm:block text-pink-700">
-            🫧 Shoot bubbles to zap Mrs. "Piller" into a purple butterfly &amp; battle Mister Dragon Pop!
+            🐛 Touch Mrs. "Piller" (Caterpillar) to fly for 6 seconds!
         </div>
     </footer>
 
@@ -309,9 +308,16 @@
             if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
                 return;
             }
+            const wasDown = keys[e.code];
             keys[e.code] = true;
 
-            if (e.code === 'Space' && gameState === 'playing') {
+            if (e.code === 'Space' && gameState === 'playing' && !wasDown) {
+                // Spacebar jumps when walking on ground (or flaps slightly) AND shoots fairy bubbles!
+                if (player.flyTimer <= 0 && player.onGround) {
+                    player.vy = -12.6;
+                    player.onGround = false;
+                    spawnSparkles(player.x, player.y + 14, '#f9a8d4', 8);
+                }
                 shootBubble();
             }
         });
@@ -330,7 +336,6 @@
         // SHOP CATALOG: OUTFITS (GIRL & BOY) & UPGRADES
         // ==========================================
         const OUTFIT_CATALOG = [
-            // Girl Outfits
             {
                 id: 'girl_rose',
                 gender: 'girl',
@@ -383,7 +388,6 @@
                 trailColor: '#a7f3d0',
                 badge: '💎'
             },
-            // Boy Outfits
             {
                 id: 'boy_sky',
                 gender: 'boy',
@@ -441,9 +445,9 @@
         const UPGRADE_DEFINITIONS = [
             {
                 key: 'speed',
-                name: 'Swift Fairy Wings',
+                name: 'Swift Fairy Boots & Wings',
                 icon: '🦋',
-                desc: 'Fly faster through the garden!',
+                desc: 'Walk & fly faster across every world!',
                 costs: [5, 9, 14],
                 maxLevel: 3
             },
@@ -466,85 +470,128 @@
         ];
 
         // ==========================================
-        // 5-LEVEL CONFIGURATION (Increasing Difficulty)
+        // 5-LEVEL CONFIGURATION (Candy Forest -> Rainbow Wonderland)
         // ==========================================
         const LEVEL_CONFIGS = [
             {
                 level: 1,
-                name: 'Pastel Meadow Gate',
-                worldWidth: 3600,
-                vineCount: 5,
-                vineSpeedMult: 0.9,
-                spikyCount: 5,
-                miniMushCount: 6,
+                name: 'Candy Forest',
+                theme: 'candy',
+                icon: '🍭',
+                skyStops: ['#fbcfe8', '#fce7f3', '#fef9c3'],
+                streakColors: ['rgba(244,114,182,0.35)', 'rgba(253,224,71,0.4)', 'rgba(167,243,208,0.4)'],
+                groundTop: '#f9a8d4',
+                groundMid: '#fbcfe8',
+                groundBot: '#fce7f3',
+                grassLip: '#fff1f2',
+                worldWidth: 3500,
+                vineCount: 4,
+                vineSpeedMult: 0.85,
+                spikyCount: 4,
+                miniMushCount: 5,
                 vineyCount: 1,
-                flyingMushkinCount: 0, // Flying Mushkin is ONLY in Level 2 and a little bit in Level 3!
-                caterpillarCount: 3,
+                flyingMushkinCount: 0,
+                corruptedFairyCount: 1,
+                caterpillarCount: 4,
+                hasMrMush: false,
                 hasDragon: false,
-                dragonHasPurpleTail: false,
-                dragonHp: 0,
                 isFinalBossLevel: false
             },
             {
                 level: 2,
-                name: 'Flying Mushkin Hollow',
-                worldWidth: 4000,
-                vineCount: 6,
-                vineSpeedMult: 1.05,
-                spikyCount: 6,
-                miniMushCount: 6,
+                name: 'Ice Cream Tundra',
+                theme: 'icecream',
+                icon: '🍦',
+                skyStops: ['#bae6fd', '#e0f2fe', '#f3e8ff'],
+                streakColors: ['rgba(192,132,252,0.32)', 'rgba(255,255,255,0.65)', 'rgba(251,207,232,0.4)'],
+                groundTop: '#e0f2fe',
+                groundMid: '#f8fafc',
+                groundBot: '#ede9fe',
+                grassLip: '#ffffff',
+                worldWidth: 3900,
+                vineCount: 5,
+                vineSpeedMult: 1.0,
+                spikyCount: 5,
+                miniMushCount: 5,
                 vineyCount: 2,
-                flyingMushkinCount: 5, // Main appearance in Level 2!
-                caterpillarCount: 3,
+                flyingMushkinCount: 4,
+                corruptedFairyCount: 2,
+                caterpillarCount: 4,
+                hasMrMush: false,
                 hasDragon: false,
-                dragonHasPurpleTail: false,
-                dragonHp: 0,
                 isFinalBossLevel: false
             },
             {
                 level: 3,
-                name: 'Reaching Vine Canopy',
-                worldWidth: 4300,
-                vineCount: 8,
-                vineSpeedMult: 1.2,
-                spikyCount: 7,
-                miniMushCount: 7,
-                vineyCount: 3,
-                flyingMushkinCount: 2, // "and a little bit in level three"
-                caterpillarCount: 4,
+                name: 'Water Ice Swamp',
+                theme: 'swamp',
+                icon: '🧊',
+                skyStops: ['#99f6e4', '#ccfbf1', '#e0e7ff'],
+                streakColors: ['rgba(56,189,248,0.35)', 'rgba(167,243,208,0.45)', 'rgba(196,181,253,0.38)'],
+                groundTop: '#5eead4',
+                groundMid: '#99f6e4',
+                groundBot: '#bae6fd',
+                grassLip: '#ecfeff',
+                worldWidth: 4200,
+                vineCount: 7,
+                vineSpeedMult: 1.15,
+                spikyCount: 6,
+                miniMushCount: 6,
+                vineyCount: 2,
+                flyingMushkinCount: 2,
+                corruptedFairyCount: 2,
+                caterpillarCount: 5,
+                hasMrMush: false,
                 hasDragon: false,
-                dragonHasPurpleTail: false,
-                dragonHp: 0,
                 isFinalBossLevel: false
             },
             {
                 level: 4,
-                name: 'Dragon Patrol Glade',
-                worldWidth: 4600,
-                vineCount: 9,
-                vineSpeedMult: 1.32,
-                spikyCount: 8,
-                miniMushCount: 8,
+                name: 'Macaroon Playground',
+                theme: 'macaroon',
+                icon: '🍄',
+                skyStops: ['#fed7aa', '#fce7f3', '#fef08a'],
+                streakColors: ['rgba(251,146,60,0.32)', 'rgba(244,114,182,0.32)', 'rgba(192,132,252,0.32)'],
+                groundTop: '#fde68a',
+                groundMid: '#fbcfe8',
+                groundBot: '#ddd6fe',
+                grassLip: '#fffbeb',
+                worldWidth: 4500,
+                vineCount: 8,
+                vineSpeedMult: 1.28,
+                spikyCount: 7,
+                miniMushCount: 7,
                 vineyCount: 3,
-                flyingMushkinCount: 0, // Not in Level 4
-                caterpillarCount: 4,
-                hasDragon: true, // Mid-game Mister Dragon Pop patrol (before getting light purple tail in Level 5)
-                dragonHasPurpleTail: false,
-                dragonHp: 4,
+                flyingMushkinCount: 0,
+                corruptedFairyCount: 3,
+                caterpillarCount: 5,
+                hasMrMush: true, // Mr. Mush boss at the end of Level 4!
+                mrMushHp: 5,
+                hasDragon: false,
                 isFinalBossLevel: false
             },
             {
                 level: 5,
-                name: "Mister Dragon Pop's Fortress",
-                worldWidth: 5000,
-                vineCount: 10,
-                vineSpeedMult: 1.45,
-                spikyCount: 9,
-                miniMushCount: 9,
-                vineyCount: 4,
-                flyingMushkinCount: 0, // Not in Level 5
-                caterpillarCount: 5,
-                hasDragon: true, // Final Boss Mister Dragon Pop WITH his light purple tail!
+                name: 'Rainbow Wonderland',
+                theme: 'rainbow',
+                icon: '🌈',
+                skyStops: ['#fbcfe8', '#fef08a', '#bae6fd'],
+                streakColors: ['rgba(244,114,182,0.42)', 'rgba(250,204,21,0.42)', 'rgba(74,222,128,0.42)', 'rgba(96,165,250,0.42)', 'rgba(192,132,252,0.42)'],
+                groundTop: '#bbf7d0',
+                groundMid: '#fef08a',
+                groundBot: '#fbcfe8',
+                grassLip: '#ffffff',
+                worldWidth: 4900,
+                vineCount: 9,
+                vineSpeedMult: 1.4,
+                spikyCount: 8,
+                miniMushCount: 8,
+                vineyCount: 3,
+                flyingMushkinCount: 0,
+                corruptedFairyCount: 3,
+                caterpillarCount: 6,
+                hasMrMush: false,
+                hasDragon: true, // Mister Dragon Pop with light purple tail guarding the captured fairy friends!
                 dragonHasPurpleTail: true,
                 dragonHp: 6,
                 isFinalBossLevel: true
@@ -554,28 +601,34 @@
         // ==========================================
         // GAME STATE & PLAYER PROGRESSION
         // ==========================================
-        let gameState = 'menu'; // 'menu' | 'playing' | 'shop' | 'gameover' | 'victory'
+        let gameState = 'menu'; // 'menu' | 'playing' | 'shop' | 'corrupting' | 'gameover' | 'victory'
         let currentLevel = 1;
-        let worldWidth = 3600;
+        let worldWidth = 3500;
         let groundY = 460;
         let cameraX = 0;
         let globalTime = 0;
         let bannerTimeout = null;
         let shopOpenedBetweenLevels = false;
         let shopOutfitTab = 'girl';
+        let corruptionTimer = 0; // Plays transformation animation when killed by Corrupted Fairy!
 
         const player = {
             x: 170,
-            y: 280,
+            y: 440,
             vx: 0,
             vy: 0,
             radius: 18,
             facing: 1,
+            onGround: true,
+            walkPhase: 0,
             wingPhase: 0,
+            flyTimer: 0,       // Counts down from 360 frames (6.0 seconds) when touching a caterpillar!
+            maxFlyFrames: 360,
+            isCorruptedForm: false,
             lives: 3,
             maxLives: 3,
-            dustMeter: 0,      // 0..5 healing gauge
-            walletDust: 0,     // Spendable Fairy Dust in the shop!
+            dustMeter: 0,
+            walletDust: 0,
             invulnTimer: 0,
             bubbleCooldown: 0,
             gender: 'girl',
@@ -588,9 +641,8 @@
             }
         };
 
-        // Computed player stats from upgrades
         function getPlayerSpeed() {
-            return 5.0 + player.upgrades.speed * 0.8;
+            return 4.6 + player.upgrades.speed * 0.75;
         }
         function getBubbleCooldownMax() {
             return Math.max(12, 26 - player.upgrades.power * 4);
@@ -613,17 +665,20 @@
         let fairyDustItems = [];
         let goldDiamonds = [];
         let bubbles = [];
+        let darkDustProjectiles = []; // Shot by Corrupted Fairy!
         let particles = [];
 
-        // Enemies
+        // Enemies & Bosses
         let vineyEnemies = [];
         let flyingMushkins = [];
-        let caterpillars = []; // Mrs. "Piller" (turns into purple butterfly when zapped!)
-        let dragonPop = null;  // Mister Dragon Pop
+        let corruptedFairies = []; // Black & red corrupted fairies!
+        let caterpillars = [];     // Grant 6 seconds of flight!
+        let mrMushBoss = null;     // Pink & red spotted boss with acorn staff & cape in Level 4!
+        let dragonPop = null;      // Final boss in Level 5
         let levelGoal = { x: 3350, y: 0, isCage: false, opened: false, openAnim: 0 };
 
         // ==========================================
-        // UI HELPERS & HEART RENDERER (Supports Half-Hearts!)
+        // UI HELPERS & HEART RENDERER
         // ==========================================
         function selectFairy(gender) {
             player.gender = gender;
@@ -667,10 +722,14 @@
         function updateHUD() {
             const cfg = LEVEL_CONFIGS[currentLevel - 1];
             document.getElementById('level-badge').textContent = `Level ${currentLevel} / 5`;
-            document.getElementById('level-subtitle').textContent = `${cfg.name} — ${cfg.isFinalBossLevel ? 'Defeat Mister Dragon Pop & Free Your Friends!' : 'Reach the Garden Portal!'}`;
-            document.getElementById('goal-icon').textContent = cfg.isFinalBossLevel ? '🐉' : '🌀';
+            document.getElementById('level-subtitle').textContent = `${cfg.name} — ${
+                cfg.hasMrMush ? 'Defeat Mr. Mush at the end!' :
+                cfg.isFinalBossLevel ? 'Defeat Mister Dragon Pop & Free Your Friends!' :
+                'Walk, jump & touch Caterpillars to fly!'
+            }`;
+            document.getElementById('goal-icon').textContent = cfg.icon;
 
-            // Render 3 Hearts supporting 0.5 increments (since Mister Dragon Pop deals 1.5 hearts!)
+            // Render 3 Hearts (supports half-hearts too)
             const heartsEl = document.getElementById('hearts-display');
             let heartsHTML = '';
             for (let i = 1; i <= player.maxLives; i++) {
@@ -684,6 +743,23 @@
             }
             heartsEl.innerHTML = heartsHTML;
             document.getElementById('hearts-numeric').textContent = `(${player.lives}/3)`;
+
+            // 6-Second Caterpillar Flight Timer HUD
+            const flightHud = document.getElementById('flight-hud');
+            const flightTxt = document.getElementById('flight-status-text');
+            const flightBar = document.getElementById('flight-bar');
+            if (player.flyTimer > 0) {
+                const secs = (player.flyTimer / 60).toFixed(1);
+                flightHud.className = 'flex items-center gap-1.5 bg-fuchsia-100 border-2 border-fuchsia-400 px-2.5 py-1 rounded-xl shadow-sm';
+                flightTxt.textContent = `FLYING! ${secs}s`;
+                flightTxt.className = 'text-[11px] font-extrabold text-fuchsia-700 leading-tight';
+                flightBar.style.width = `${(player.flyTimer / player.maxFlyFrames) * 100}%`;
+            } else {
+                flightHud.className = 'flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-xl shadow-sm';
+                flightTxt.textContent = 'Walk & Jump';
+                flightTxt.className = 'text-[11px] font-extrabold text-purple-800 leading-tight';
+                flightBar.style.width = '0%';
+            }
 
             // Fairy Dust Wallet & Healing Meter
             document.getElementById('wallet-dust').textContent = player.walletDust;
@@ -706,16 +782,16 @@
 
             document.getElementById('shop-modal').classList.remove('hidden');
             document.getElementById('shop-title').textContent = betweenLevels
-                ? `Level ${currentLevel} Complete! — Fairy Friends Shop`
+                ? `Level ${currentLevel} (${LEVEL_CONFIGS[currentLevel - 1].name}) Complete!`
                 : 'Fairy Friends Shop';
             document.getElementById('shop-subtitle').textContent = betweenLevels
-                ? `Spend your ✨ Fairy Dust before entering Level ${currentLevel + 1}!`
+                ? `Spend your ✨ Fairy Dust before entering Level ${currentLevel + 1}: ${LEVEL_CONFIGS[currentLevel].name}!`
                 : 'Change Girl or Boy Fairy outfits or buy upgrades with ✨ Fairy Dust!';
 
             const btn = document.getElementById('shop-continue-btn');
             btn.textContent = betweenLevels
-                ? `Enter Level ${currentLevel + 1} ➡️`
-                : 'Back to Garden ✨';
+                ? `Enter Level ${currentLevel + 1}: ${LEVEL_CONFIGS[currentLevel].name} ➡️`
+                : 'Back to Adventure ✨';
 
             renderShop();
         }
@@ -728,7 +804,6 @@
         function buyOrEquipOutfit(outfitId) {
             const item = OUTFIT_CATALOG.find(o => o.id === outfitId);
             if (!item) return;
-
             const feedback = document.getElementById('shop-feedback');
 
             if (player.unlockedOutfits.has(outfitId)) {
@@ -780,7 +855,6 @@
         function renderShop() {
             document.getElementById('shop-dust-balance').textContent = player.walletDust;
 
-            // Tab styling
             const tabGirl = document.getElementById('shop-tab-girl');
             const tabBoy = document.getElementById('shop-tab-boy');
             if (shopOutfitTab === 'girl') {
@@ -791,7 +865,6 @@
                 tabGirl.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-pink-700 border border-pink-200 cursor-pointer';
             }
 
-            // Render Outfits for chosen gender tab
             const grid = document.getElementById('shop-outfits-grid');
             const filtered = OUTFIT_CATALOG.filter(o => o.gender === shopOutfitTab);
             grid.innerHTML = filtered.map(item => {
@@ -832,7 +905,6 @@
                 `;
             }).join('');
 
-            // Render 3 Upgrades (Speed, Bubble Power, Damage)
             const upList = document.getElementById('shop-upgrades-list');
             upList.innerHTML = UPGRADE_DEFINITIONS.map(u => {
                 const lvl = player.upgrades[u.key];
@@ -877,7 +949,7 @@
                 buildLevel(currentLevel, false);
                 gameState = 'playing';
                 const cfg = LEVEL_CONFIGS[currentLevel - 1];
-                showBanner(`🌸 Level ${currentLevel}: ${cfg.name}!`, 'border-purple-300');
+                showBanner(`${cfg.icon} Level ${currentLevel}: ${cfg.name}!`, 'border-purple-300');
             } else {
                 gameState = 'playing';
             }
@@ -891,6 +963,7 @@
             currentLevel = 1;
             player.walletDust = 0;
             player.dustMeter = 0;
+            player.isCorruptedForm = false;
             player.upgrades = { speed: 0, power: 0, damage: 0 };
             player.unlockedOutfits = new Set(['girl_rose', 'boy_sky']);
             player.equippedOutfit = player.gender === 'girl' ? 'girl_rose' : 'boy_sky';
@@ -902,15 +975,7 @@
 
             buildLevel(1, true);
             gameState = 'playing';
-            showBanner('🌸 Level 1: Pastel Meadow Gate! Collect ✨ Fairy Dust & reach the portal!', 'border-pink-300');
-        }
-
-        function retryCurrentLevel() {
-            flushKeys();
-            document.getElementById('gameover-modal').classList.add('hidden');
-            buildLevel(currentLevel, true);
-            gameState = 'playing';
-            showBanner(`🔄 Retrying Level ${currentLevel}!`, 'border-rose-300');
+            showBanner('🍭 Level 1: Candy Forest! Walk, jump with SPACE & touch Caterpillars to fly!', 'border-pink-300');
         }
 
         function buildLevel(lvlNum, restoreFullHearts = true) {
@@ -919,14 +984,16 @@
             groundY = canvas.height - 72;
 
             player.x = 165;
-            player.y = groundY - 95;
+            player.y = groundY - 22;
             player.vx = 0;
             player.vy = 0;
+            player.onGround = true;
+            player.flyTimer = 0;
+            player.isCorruptedForm = false;
             player.facing = 1;
             if (restoreFullHearts) {
                 player.lives = 3;
             } else {
-                // Heal at least 1 heart between levels as a reward
                 player.lives = Math.min(player.maxLives, player.lives + 1);
             }
             player.invulnTimer = 0;
@@ -935,59 +1002,62 @@
 
             particles = [];
             bubbles = [];
+            darkDustProjectiles = [];
             goldDiamonds = [];
 
-            // 1. Pastel Sky Streaks (pink, purple, yellow, orange)
-            const streakColors = [
-                'rgba(251, 207, 232, 0.56)',
-                'rgba(221, 214, 254, 0.56)',
-                'rgba(254, 240, 138, 0.52)',
-                'rgba(254, 215, 170, 0.52)'
-            ];
+            // 1. Pastel Sky Streaks
             skyStreaks = [];
             const streakCount = Math.ceil(worldWidth / 170);
             for (let i = 0; i < streakCount; i++) {
                 skyStreaks.push({
                     x: i * 185 - 80,
-                    y: 32 + (i % 5) * 62,
+                    y: 32 + (i % 5) * 58,
                     w: 230 + (i % 3) * 80,
                     h: 22 + (i % 4) * 8,
-                    angle: -0.06 + (i % 3) * 0.03,
-                    color: streakColors[i % streakColors.length]
+                    angle: -0.05 + (i % 3) * 0.025,
+                    color: cfg.streakColors[i % cfg.streakColors.length]
                 });
             }
 
-            // 2. Light-Colored Trees
-            const treeFoliageColors = ['#fbcfe8', '#ddd6fe', '#bbf7d0', '#fef08a', '#bae6fd'];
+            // 2. Biome Trees / Landmark Props
+            const treeColorsByTheme = {
+                candy: ['#f9a8d4', '#fbcfe8', '#a7f3d0', '#fde047'],
+                icecream: ['#e0f2fe', '#f3e8ff', '#fbcfe8', '#fef3c7'],
+                swamp: ['#5eead4', '#99f6e4', '#bae6fd', '#ddd6fe'],
+                macaroon: ['#fbcfe8', '#fde68a', '#ddd6fe', '#fed7aa'],
+                rainbow: ['#fda4af', '#fde047', '#86efac', '#93c5fd', '#d8b4fe']
+            };
+            const palette = treeColorsByTheme[cfg.theme];
             bgTrees = [];
-            for (let x = 90; x < worldWidth; x += 235) {
+            for (let x = 95; x < worldWidth; x += 235) {
                 bgTrees.push({
-                    x: x + Math.sin(x) * 32,
-                    height: 145 + (x % 70),
-                    canopyRadius: 56 + (x % 24),
-                    color: treeFoliageColors[Math.floor(x / 235) % treeFoliageColors.length],
+                    x: x + Math.sin(x) * 28,
+                    height: 145 + (x % 65),
+                    canopyRadius: 54 + (x % 22),
+                    color: palette[Math.floor(x / 235) % palette.length],
+                    secondaryColor: palette[(Math.floor(x / 235) + 1) % palette.length],
                     layer: (x % 470 === 0) ? 'back' : 'front'
                 });
             }
 
-            // 3. Pale Mushroom Houses
-            const paleCapColors = ['#fce7f3', '#ede9fe', '#fef3c7', '#e0f2fe', '#dcfce7'];
+            // 3. Pale Mushroom Houses / Biome Structures
+            const capColors = ['#fce7f3', '#ede9fe', '#fef3c7', '#e0f2fe', '#dcfce7'];
             mushroomHouses = [];
             let houseIdx = 0;
-            for (let x = 110; x < worldWidth - 350; x += 660) {
+            for (let x = 110; x < worldWidth - 350; x += 670) {
                 mushroomHouses.push({
                     x,
                     scale: houseIdx === 0 ? 1.12 : 0.92 + (houseIdx % 3) * 0.06,
-                    capColor: paleCapColors[houseIdx % paleCapColors.length],
+                    capColor: capColors[houseIdx % capColors.length],
                     isStartHouse: houseIdx === 0 && lvlNum === 1
                 });
                 houseIdx++;
             }
 
-            // 4. Light-Colored Flowers
+            // 4. Scenery Flowers / Crystals
             const flowerColors = ['#f9a8d4', '#c4b5fd', '#fde047', '#93c5fd', '#ffffff'];
             flowers = [];
-            for (let x = 40; x < worldWidth; x += 55) {
+            for (let x = 40; x < worldWidth; x += 58) {
                 flowers.push({
                     x: x + (x % 19),
                     stemH: 14 + (x % 12),
@@ -996,18 +1066,17 @@
                 });
             }
 
-            // Playable span before boss/goal
             const playStart = 420;
-            const playEnd = worldWidth - 560;
+            const playEnd = worldWidth - 580;
             const playSpan = playEnd - playStart;
 
             // 5. Darkish Spiky Grass Patches
             spikyGrassPatches = [];
             for (let i = 0; i < cfg.spikyCount; i++) {
-                const px = playStart + (playSpan / cfg.spikyCount) * i + 40;
+                const px = playStart + (playSpan / cfg.spikyCount) * i + 45;
                 spikyGrassPatches.push({
                     x: px,
-                    w: 125 + (lvlNum * 8) + (i % 2) * 20
+                    w: 110 + (lvlNum * 6) + (i % 2) * 16
                 });
             }
 
@@ -1017,9 +1086,9 @@
                 const vx = playStart + 120 + (playSpan / cfg.vineCount) * i;
                 hangingVines.push({
                     x: vx,
-                    baseLen: 110 + (i % 3) * 26 + lvlNum * 5,
-                    reachExtra: 80 + (i % 2) * 32 + lvlNum * 6,
-                    currentLen: 115,
+                    baseLen: 105 + (i % 3) * 24 + lvlNum * 5,
+                    reachExtra: 78 + (i % 2) * 30 + lvlNum * 5,
+                    currentLen: 110,
                     speedMult: cfg.vineSpeedMult,
                     phase: i * 1.15
                 });
@@ -1028,7 +1097,7 @@
             // 7. Mini Pink Mushrooms Popping Out of Grass
             miniMushrooms = [];
             for (let i = 0; i < cfg.miniMushCount; i++) {
-                const mx = playStart - 40 + (playSpan / cfg.miniMushCount) * i;
+                const mx = playStart - 30 + (playSpan / cfg.miniMushCount) * i;
                 miniMushrooms.push({
                     x: mx,
                     offsetY: 0,
@@ -1038,12 +1107,16 @@
                 });
             }
 
-            // 8. Collectible Fairy Dust (Generous arcs so players can heal AND shop!)
+            // 8. Collectible Fairy Dust (Placed at jumpable heights + high flight arcs for caterpillars!)
             fairyDustItems = [];
-            const dustCount = 22 + lvlNum * 3;
+            const dustCount = 24 + lvlNum * 3;
             for (let i = 0; i < dustCount; i++) {
-                const dx = 320 + ((worldWidth - 780) / dustCount) * i;
-                const waveY = groundY - 85 - Math.abs(Math.sin(i * 0.85)) * 95;
+                const dx = 310 + ((worldWidth - 780) / dustCount) * i;
+                // Alternating low jump arcs & high caterpillar-flight arcs!
+                const isHighArc = (i % 4 === 2);
+                const waveY = isHighArc
+                    ? groundY - 195 - Math.abs(Math.sin(i * 0.7)) * 55
+                    : groundY - 42 - Math.abs(Math.sin(i * 0.85)) * 78;
                 fairyDustItems.push({
                     x: dx,
                     y: waveY,
@@ -1052,33 +1125,32 @@
                 });
             }
 
-            // 9. Enemy 1: Viney the Octopus (Dark green w/ light green spots, vine arms, chases nearby, drops Gold Diamond)
+            // 9. Viney the Octopus
             vineyEnemies = [];
             for (let i = 0; i < cfg.vineyCount; i++) {
-                const ox = playStart + 260 + (playSpan / Math.max(1, cfg.vineyCount)) * i;
+                const ox = playStart + 280 + (playSpan / Math.max(1, cfg.vineyCount)) * i;
                 vineyEnemies.push({
                     x: ox,
-                    y: groundY - 125 - (i % 2) * 45,
+                    y: groundY - 115 - (i % 2) * 35,
                     homeX: ox,
-                    homeY: groundY - 125 - (i % 2) * 45,
+                    homeY: groundY - 115 - (i % 2) * 35,
                     vx: 0,
                     vy: 0,
                     radius: 26,
                     hp: 2 + Math.floor(lvlNum / 3),
-                    maxHp: 2 + Math.floor(lvlNum / 3),
                     hurtTimer: 0,
                     phase: i * 1.4
                 });
             }
 
-            // 10. Enemy 2: Flying Mushkin (Purple flying mushroom — ONLY in Level 2 and a little bit in Level 3!)
+            // 10. Flying Mushkin (Levels 2 & 3)
             flyingMushkins = [];
             for (let i = 0; i < cfg.flyingMushkinCount; i++) {
-                const fx = playStart + 180 + (playSpan / Math.max(1, cfg.flyingMushkinCount)) * i;
+                const fx = playStart + 190 + (playSpan / Math.max(1, cfg.flyingMushkinCount)) * i;
                 flyingMushkins.push({
                     x: fx,
-                    baseY: groundY - 140 - (i % 3) * 45,
-                    y: groundY - 150,
+                    baseY: groundY - 125 - (i % 3) * 35,
+                    y: groundY - 135,
                     radius: 20,
                     hp: 2,
                     hurtTimer: 0,
@@ -1086,23 +1158,64 @@
                 });
             }
 
-            // 11. Enemy 3: Mrs. "Piller" (Pink w/ yellow stripes, chases nearby, turns into purple butterfly when zapped!)
+            // 11. Corrupted Fairies (Black & Red fairy corrupted by Mr. Mush; chases nearby & shoots black fairy dust!)
+            corruptedFairies = [];
+            for (let i = 0; i < cfg.corruptedFairyCount; i++) {
+                const cfx = playStart + 340 + (playSpan / Math.max(1, cfg.corruptedFairyCount)) * i;
+                corruptedFairies.push({
+                    x: cfx,
+                    y: groundY - 95 - (i % 2) * 30,
+                    homeY: groundY - 95 - (i % 2) * 30,
+                    vx: 0,
+                    vy: 0,
+                    facing: -1,
+                    radius: 20,
+                    hp: 2 + Math.floor(lvlNum / 3),
+                    hurtTimer: 0,
+                    shootCooldown: 75 + i * 25,
+                    phase: i * 1.7
+                });
+            }
+
+            // 12. Caterpillars / Mrs. "Piller" (Touching them gives 6 SECONDS OF FLIGHT!)
             caterpillars = [];
             for (let i = 0; i < cfg.caterpillarCount; i++) {
-                const cx = playStart + 150 + (playSpan / Math.max(1, cfg.caterpillarCount)) * i;
+                const cx = playStart + 110 + (playSpan / Math.max(1, cfg.caterpillarCount)) * i;
                 caterpillars.push({
                     x: cx,
                     y: groundY - 15,
                     vx: 0,
                     facing: -1,
                     radius: 20,
+                    boostCooldown: 0,
                     isButterfly: false,
-                    butterflyVy: -2.2,
+                    butterflyVy: -2.0,
                     phase: i * 0.9
                 });
             }
 
-            // 12. Enemy 4: Mister Dragon Pop (Pastel red, dark green spikes, 3 dark green spots; Level 5 has light purple tail!)
+            // 13. Mr. Mush Boss (End of Level 4 — Pink & red with white dots, acorn staff & cape, floats/bounces up & down fast!)
+            if (cfg.hasMrMush) {
+                const arenaCenter = worldWidth - 430;
+                mrMushBoss = {
+                    x: arenaCenter,
+                    baseY: groundY - 125,
+                    y: groundY - 125,
+                    vy: -4.2,
+                    minY: groundY - 235,
+                    maxY: groundY - 52,
+                    facing: -1,
+                    radius: 42,
+                    hp: cfg.mrMushHp,
+                    maxHp: cfg.mrMushHp,
+                    hurtTimer: 0,
+                    defeated: false
+                };
+            } else {
+                mrMushBoss = null;
+            }
+
+            // 14. Mister Dragon Pop Boss (End of Level 5)
             if (cfg.hasDragon) {
                 const arenaCenter = worldWidth - 440;
                 dragonPop = {
@@ -1110,7 +1223,7 @@
                     y: groundY - 46,
                     minX: arenaCenter - 190,
                     maxX: arenaCenter + 190,
-                    vx: -4.4, // Fast (Tricky!) patrol speed
+                    vx: -4.4,
                     facing: -1,
                     radius: 44,
                     hp: cfg.dragonHp,
@@ -1123,7 +1236,7 @@
                 dragonPop = null;
             }
 
-            // 13. Level Goal (Garden Portal on Levels 1-4; Captured Fairy Friends Cage on Level 5)
+            // 15. Level Goal
             levelGoal = {
                 x: worldWidth - 175,
                 y: groundY,
@@ -1136,7 +1249,7 @@
         }
 
         // ==========================================
-        // ACTIONS, BUBBLE SHOOTING & DAMAGE
+        // ACTIONS, BUBBLES, CORRUPTION & DAMAGE
         // ==========================================
         function shootBubble() {
             if (player.bubbleCooldown > 0) return;
@@ -1147,7 +1260,6 @@
             const baseRadius = 10 + pwr * 2.5;
             const speed = (9.0 + pwr * 1.1) * player.facing;
 
-            // Main bubble
             bubbles.push({
                 x: player.x + player.facing * 22,
                 y: player.y - 2,
@@ -1158,7 +1270,6 @@
                 life: 62
             });
 
-            // At Power Lv.2+, shoot an extra angled bubble!
             if (pwr >= 2) {
                 bubbles.push({
                     x: player.x + player.facing * 20,
@@ -1212,22 +1323,52 @@
             }
         }
 
-        function damagePlayer(amount, sourceName, pushX = -5, pushY = -5) {
+        function triggerGameOver(reasonText, byCorruptedFairy = false) {
+            flushKeys();
+            if (byCorruptedFairy) {
+                // Show the player becoming a Corrupted Fairy before the game ends!
+                gameState = 'corrupting';
+                corruptionTimer = 105; // ~1.75 seconds dramatic transformation
+                player.isCorruptedForm = true;
+                spawnSparkles(player.x, player.y, '#ef4444', 28);
+                spawnSparkles(player.x, player.y, '#09090b', 28);
+                showBanner('🖤 Oh no! You were turned into a Corrupted Fairy! ❤️', 'border-red-600');
+                return;
+            }
+
+            gameState = 'gameover';
+            document.getElementById('gameover-card').className = 'bg-white/95 border-4 border-rose-300 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center';
+            document.getElementById('gameover-icon').textContent = '💔';
+            document.getElementById('gameover-title').textContent = 'Out of Heart Lives!';
+            document.getElementById('gameover-title').className = 'text-2xl md:text-3xl font-bold text-rose-700 mb-2';
+            document.getElementById('gameover-reason').textContent = reasonText;
+            document.getElementById('gameover-modal').classList.remove('hidden');
+        }
+
+        function damagePlayer(amount, sourceName, pushX = -6, pushY = -6, isCorruptedSource = false) {
             if (player.invulnTimer > 0 || gameState !== 'playing') return;
 
             player.lives = Math.max(0, Math.round((player.lives - amount) * 10) / 10);
             player.invulnTimer = 75;
             player.vx = pushX;
             player.vy = pushY;
+            player.onGround = false;
 
-            spawnSparkles(player.x, player.y, '#fb7185', 16);
+            spawnSparkles(player.x, player.y, isCorruptedSource ? '#ef4444' : '#fb7185', 16);
             updateHUD();
 
             if (player.lives <= 0) {
-                gameState = 'gameover';
-                flushKeys();
-                document.getElementById('gameover-reason').textContent = `You were defeated by ${sourceName} on Level ${currentLevel}!`;
-                document.getElementById('gameover-modal').classList.remove('hidden');
+                if (isCorruptedSource) {
+                    triggerGameOver(
+                        'The Corrupted Fairy drained your last heart and turned you into a Corrupted Fairy! Start from the beginning.',
+                        true
+                    );
+                } else {
+                    triggerGameOver(
+                        `You lost all 3 heart lives to ${sourceName}! Start from the beginning to save your friends.`,
+                        false
+                    );
+                }
             } else {
                 const amtText = amount === 1.5 ? '1.5 ❤️' : '1 ❤️';
                 showBanner(`Ouch! ${sourceName} took ${amtText}! (${player.lives}/3 left)`, 'border-rose-400');
@@ -1252,53 +1393,98 @@
                 levelGoal.openAnim = Math.min(1, levelGoal.openAnim + 0.03);
             }
 
+            // Corrupted Fairy Transformation Sequence before Game Over
+            if (gameState === 'corrupting') {
+                corruptionTimer--;
+                player.y += Math.sin(globalTime * 8) * 0.8;
+                if (corruptionTimer % 6 === 0) {
+                    spawnSparkles(player.x + (Math.random() - 0.5) * 26, player.y + (Math.random() - 0.5) * 26, '#dc2626', 6);
+                    spawnSparkles(player.x + (Math.random() - 0.5) * 26, player.y + (Math.random() - 0.5) * 26, '#18181b', 6);
+                }
+                if (corruptionTimer <= 0) {
+                    gameState = 'gameover';
+                    document.getElementById('gameover-card').className = 'bg-zinc-950/95 border-4 border-red-600 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center text-white';
+                    document.getElementById('gameover-icon').textContent = '🖤🧚‍♀️❤️';
+                    document.getElementById('gameover-title').textContent = 'You Became a Corrupted Fairy!';
+                    document.getElementById('gameover-title').className = 'text-2xl md:text-3xl font-bold text-red-500 mb-2';
+                    document.getElementById('gameover-reason').textContent = 'Mr. Mush’s dark magic corrupted your fairy! Start from the beginning to try again.';
+                    document.getElementById('gameover-reason').className = 'text-sm text-zinc-300 mb-5';
+                    document.getElementById('gameover-modal').classList.remove('hidden');
+                }
+                return;
+            }
+
             if (gameState !== 'playing') return;
 
-            // 1. Player Movement (WASD Exclusive)
+            // 1. Player Movement: Walk & Spacebar Jump normally; 6-Second Flight when Caterpillar boost active!
             let ax = 0;
-            let ay = 0;
-            if (keys['KeyW']) ay -= 1;
-            if (keys['KeyS']) ay += 1;
             if (keys['KeyA']) { ax -= 1; player.facing = -1; }
             if (keys['KeyD']) { ax += 1; player.facing = 1; }
 
-            if (ax !== 0 && ay !== 0) {
-                ax *= 0.7071;
-                ay *= 0.7071;
-            }
-
             const spd = getPlayerSpeed();
             player.vx = player.vx * 0.78 + ax * (spd * 0.28);
-            player.vy = player.vy * 0.78 + ay * (spd * 0.28);
 
-            if (ax === 0 && ay === 0) {
-                player.vy += Math.sin(globalTime * 2.2) * 0.08;
+            if (player.flyTimer > 0) {
+                // Active 6-Second Caterpillar Flight!
+                player.flyTimer--;
+                let ay = 0;
+                if (keys['KeyW']) ay -= 1;
+                if (keys['KeyS']) ay += 1;
+                player.vy = player.vy * 0.78 + ay * (spd * 0.28);
+                if (ay === 0) {
+                    player.vy += Math.sin(globalTime * 3) * 0.08;
+                }
+                player.onGround = false;
+                player.wingPhase += 0.65;
+
+                if (player.flyTimer === 0) {
+                    showBanner('🦋 6-second flight ended! Touch another Caterpillar to fly again!', 'border-purple-300');
+                }
+            } else {
+                // Standard Walk & Spacebar Jump physics (fairies can no longer freely fly)
+                player.vy += 0.56; // Gravity
+                player.wingPhase += player.onGround ? 0.14 : 0.42;
+                if (Math.abs(player.vx) > 0.4 && player.onGround) {
+                    player.walkPhase += 0.28;
+                } else {
+                    player.walkPhase = 0;
+                }
             }
 
             player.x += player.vx;
             player.y += player.vy;
 
+            // World boundaries & ground collision
             player.x = Math.max(35, Math.min(worldWidth - 40, player.x));
-            player.y = Math.max(36, Math.min(groundY - 18, player.y));
+            if (player.y >= groundY - 22) {
+                player.y = groundY - 22;
+                player.vy = 0;
+                player.onGround = true;
+            } else {
+                player.onGround = false;
+            }
+            if (player.y < 36) {
+                player.y = 36;
+                if (player.vy < 0) player.vy = 0;
+            }
 
             const outfit = getEquippedOutfitObj();
-            player.wingPhase += (ax !== 0 || ay !== 0) ? 0.55 : 0.32;
-            if (Math.random() < 0.28) {
+            if (player.flyTimer > 0 && Math.random() < 0.45) {
                 particles.push({
                     x: player.x - player.facing * 10 + (Math.random() - 0.5) * 10,
                     y: player.y + (Math.random() - 0.5) * 12,
                     vx: -player.facing * 0.6,
-                    vy: -0.3 + Math.random() * 0.6,
-                    size: 2 + Math.random() * 2,
-                    color: outfit.trailColor,
-                    life: 18
+                    vy: 0.4,
+                    size: 2.5 + Math.random() * 2,
+                    color: '#e879f9',
+                    life: 20
                 });
             }
 
             if (player.invulnTimer > 0) player.invulnTimer--;
             if (player.bubbleCooldown > 0) player.bubbleCooldown--;
 
-            // Camera follow (side-scroller)
+            // Camera follow
             const targetCamX = player.x - canvas.width * 0.34;
             cameraX += (targetCamX - cameraX) * 0.1;
             cameraX = Math.max(0, Math.min(worldWidth - canvas.width, cameraX));
@@ -1312,15 +1498,35 @@
 
                 let popped = false;
 
-                // Bubble vs Mrs. "Piller" -> Zaps her into a purple butterfly!
+                // Bubble vs Caterpillar -> Turns into purple butterfly AND grants 6 seconds of flight!
                 for (const cat of caterpillars) {
                     if (!cat.isButterfly && Math.hypot(b.x - cat.x, b.y - cat.y) < b.radius + cat.radius) {
                         cat.isButterfly = true;
                         popped = true;
+                        player.flyTimer = player.maxFlyFrames; // 6 seconds!
                         spawnSparkles(cat.x, cat.y, '#c084fc', 18);
                         dropFairyDust(cat.x, cat.y - 12, 2);
-                        showBanner('🦋 Zapped Mrs. "Piller" into a friendly Purple Butterfly!', 'border-purple-400');
+                        showBanner('🦋 Zapped Mrs. "Piller" into a butterfly! 6-Second Flight activated!', 'border-purple-400');
                         break;
+                    }
+                }
+
+                // Bubble vs Corrupted Fairy
+                if (!popped) {
+                    for (let j = corruptedFairies.length - 1; j >= 0; j--) {
+                        const cf = corruptedFairies[j];
+                        if (Math.hypot(b.x - cf.x, b.y - cf.y) < b.radius + cf.radius) {
+                            cf.hp -= b.damage;
+                            cf.hurtTimer = 14;
+                            popped = true;
+                            spawnSparkles(cf.x, cf.y, '#f87171', 14);
+                            if (cf.hp <= 0) {
+                                dropFairyDust(cf.x, cf.y, 3);
+                                corruptedFairies.splice(j, 1);
+                                showBanner('✨ Cleansed a Corrupted Fairy! (+✨ Fairy Dust)', 'border-pink-400');
+                            }
+                            break;
+                        }
                     }
                 }
 
@@ -1334,13 +1540,7 @@
                             popped = true;
                             spawnSparkles(v.x, v.y, '#86efac', 12);
                             if (v.hp <= 0) {
-                                // Drops Gold Diamond that gives a life if < 3!
-                                goldDiamonds.push({
-                                    x: v.x,
-                                    y: v.y,
-                                    bobPhase: 0,
-                                    collected: false
-                                });
+                                goldDiamonds.push({ x: v.x, y: v.y, bobPhase: 0, collected: false });
                                 dropFairyDust(v.x, v.y, 2);
                                 vineyEnemies.splice(j, 1);
                                 showBanner('💎 Defeated Viney the Octopus! Grab the Gold Diamond!', 'border-amber-400');
@@ -1369,7 +1569,25 @@
                     }
                 }
 
-                // Bubble vs Mister Dragon Pop
+                // Bubble vs Mr. Mush (Level 4 End Boss)
+                if (!popped && mrMushBoss && !mrMushBoss.defeated) {
+                    if (Math.hypot(b.x - mrMushBoss.x, b.y - mrMushBoss.y) < b.radius + mrMushBoss.radius) {
+                        mrMushBoss.hp = Math.max(0, mrMushBoss.hp - b.damage);
+                        mrMushBoss.hurtTimer = 16;
+                        popped = true;
+                        spawnSparkles(b.x, b.y, '#f472b6', 16);
+                        if (mrMushBoss.hp <= 0) {
+                            mrMushBoss.defeated = true;
+                            levelGoal.opened = true;
+                            dropFairyDust(mrMushBoss.x, mrMushBoss.y, 5);
+                            showBanner('🎉 Defeated Mr. Mush! Enter the Macaroon Portal!', 'border-emerald-400');
+                        } else {
+                            showBanner(`🫧 Hit Mr. Mush! (${Math.ceil(mrMushBoss.hp)} HP left)`, 'border-pink-400');
+                        }
+                    }
+                }
+
+                // Bubble vs Mister Dragon Pop (Level 5 Boss)
                 if (!popped && dragonPop && !dragonPop.defeated) {
                     if (Math.hypot(b.x - dragonPop.x, b.y - dragonPop.y) < b.radius + dragonPop.radius) {
                         dragonPop.hp = Math.max(0, dragonPop.hp - b.damage);
@@ -1380,12 +1598,7 @@
                             dragonPop.defeated = true;
                             levelGoal.opened = true;
                             dropFairyDust(dragonPop.x, dragonPop.y, 5);
-                            showBanner(
-                                dragonPop.hasLightPurpleTail
-                                    ? '🎉 Defeated Mister Dragon Pop! Fly to your freed fairy friends!'
-                                    : '🎉 Defeated Mister Dragon Pop! The Garden Portal is open!',
-                                'border-emerald-400'
-                            );
+                            showBanner('🎉 Defeated Mister Dragon Pop! Free your captured fairy friends!', 'border-emerald-400');
                         } else {
                             showBanner(`🫧 Bubble hit Mister Dragon Pop! (${Math.ceil(dragonPop.hp)} HP left)`, 'border-amber-400');
                         }
@@ -1397,7 +1610,7 @@
                 }
             }
 
-            // 3. Collect Fairy Dust (Adds to Shop Wallet + Fills 0/5 Healing Gauge)
+            // 3. Collect Fairy Dust (Restores +1 Heart every 5 dust & adds to Shop Wallet)
             for (const dust of fairyDustItems) {
                 if (dust.collected) continue;
                 const dy = dust.y + Math.sin(globalTime * 2 + dust.bobPhase) * 6;
@@ -1420,7 +1633,7 @@
                 }
             }
 
-            // 4. Collect Gold Diamonds (Dropped by Viney the Octopus — restores +1 life if < 3!)
+            // 4. Collect Gold Diamonds
             for (const dia of goldDiamonds) {
                 if (dia.collected) continue;
                 const dy = dia.y + Math.sin(globalTime * 3 + dia.bobPhase) * 6;
@@ -1438,7 +1651,7 @@
                 }
             }
 
-            // 5. Hazard: Hanging Vines Reaching Down
+            // 5. Hazard: Hanging Vines
             for (const vine of hangingVines) {
                 const distX = Math.abs(player.x - vine.x);
                 const reachFactor = distX < 185 ? (1 - distX / 185) : 0;
@@ -1448,7 +1661,7 @@
 
                 const tipX = vine.x + Math.sin(globalTime * 1.4 + vine.phase) * 14;
                 if (player.y - player.radius < vine.currentLen && Math.abs(player.x - tipX) < player.radius + 10) {
-                    damagePlayer(1, 'a Reaching Vine', player.x < tipX ? -6 : 6, 3);
+                    damagePlayer(1, 'a Reaching Vine', player.x < tipX ? -6 : 6, 3, false);
                 }
             }
 
@@ -1459,48 +1672,109 @@
                     player.x - player.radius * 0.7 < patch.x + patch.w &&
                     player.y + player.radius > groundY - 16
                 ) {
-                    damagePlayer(1, 'Dark Spiky Grass', 0, -7);
+                    damagePlayer(1, 'Dark Spiky Grass', 0, -9.5, false);
                 }
             }
 
-            // 7. Hazard: Mini Pink Mushrooms Popping Out of Grass
+            // 7. Hazard: Mini Pink Mushrooms
             for (const mm of miniMushrooms) {
                 mm.timer++;
                 if (mm.state === 'hidden') {
                     mm.offsetY = 0;
-                    if (mm.timer > 82) {
-                        mm.state = 'telegraph';
-                        mm.timer = 0;
-                    }
+                    if (mm.timer > 82) { mm.state = 'telegraph'; mm.timer = 0; }
                 } else if (mm.state === 'telegraph') {
                     mm.offsetY = 4;
-                    if (mm.timer > 34) {
-                        mm.state = 'up';
-                        mm.timer = 0;
-                    }
+                    if (mm.timer > 34) { mm.state = 'up'; mm.timer = 0; }
                 } else if (mm.state === 'up') {
                     mm.offsetY = Math.min(34, mm.offsetY + 4.5);
-                    if (mm.timer > 65) {
-                        mm.state = 'retracting';
-                        mm.timer = 0;
-                    }
+                    if (mm.timer > 65) { mm.state = 'retracting'; mm.timer = 0; }
                 } else if (mm.state === 'retracting') {
                     mm.offsetY = Math.max(0, mm.offsetY - 2.5);
-                    if (mm.offsetY <= 0) {
-                        mm.state = 'hidden';
-                        mm.timer = 0;
-                    }
+                    if (mm.offsetY <= 0) { mm.state = 'hidden'; mm.timer = 0; }
                 }
 
                 if (mm.offsetY > 14) {
                     const mushY = groundY - mm.offsetY + 6;
                     if (Math.hypot(player.x - mm.x, player.y - mushY) < player.radius + mm.radius - 2) {
-                        damagePlayer(1, 'a Mini Pink Mushroom', player.x < mm.x ? -6 : 6, -6);
+                        damagePlayer(1, 'a Mini Pink Mushroom', player.x < mm.x ? -6 : 6, -8.5, false);
                     }
                 }
             }
 
-            // 8. Enemy 1: Viney the Octopus (Chases when nearby at Medium speed)
+            // 8. Enemy: Corrupted Fairy (Black & Red fairy; chases nearby & shoots black fairy dust!)
+            for (let i = corruptedFairies.length - 1; i >= 0; i--) {
+                const cf = corruptedFairies[i];
+                if (cf.hurtTimer > 0) cf.hurtTimer--;
+
+                const dx = player.x - cf.x;
+                const dy = player.y - cf.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < 420) {
+                    cf.facing = dx >= 0 ? 1 : -1;
+                    const chaseSpeed = 2.4; // Medium pace
+                    cf.vx += ((dx / dist) * chaseSpeed - cf.vx) * 0.06;
+                    cf.vy += ((dy / dist) * chaseSpeed - cf.vy) * 0.06;
+
+                    // Shoot black fairy dust at player periodically
+                    cf.shootCooldown--;
+                    if (cf.shootCooldown <= 0 && dist > 60) {
+                        cf.shootCooldown = 115;
+                        const aimAngle = Math.atan2(dy, dx);
+                        darkDustProjectiles.push({
+                            x: cf.x + cf.facing * 14,
+                            y: cf.y,
+                            vx: Math.cos(aimAngle) * 4.4,
+                            vy: Math.sin(aimAngle) * 4.4,
+                            radius: 7,
+                            life: 95
+                        });
+                    }
+                } else {
+                    cf.vx *= 0.92;
+                    cf.vy += (cf.homeY + Math.sin(globalTime * 2.2 + cf.phase) * 18 - cf.y) * 0.04;
+                }
+
+                cf.x += cf.vx;
+                cf.y = Math.max(55, Math.min(groundY - 26, cf.y + cf.vy));
+
+                if (dist < player.radius + cf.radius) {
+                    const pushX = player.x < cf.x ? -8.5 : 8.5;
+                    damagePlayer(1, 'the Corrupted Fairy', pushX, -7.5, true);
+                }
+            }
+
+            // Update Black Fairy Dust Projectiles
+            for (let i = darkDustProjectiles.length - 1; i >= 0; i--) {
+                const dd = darkDustProjectiles[i];
+                dd.x += dd.vx;
+                dd.y += dd.vy;
+                dd.life--;
+
+                if (Math.random() < 0.5) {
+                    particles.push({
+                        x: dd.x,
+                        y: dd.y,
+                        vx: (Math.random() - 0.5) * 1.2,
+                        vy: (Math.random() - 0.5) * 1.2,
+                        size: 2.5,
+                        color: '#18181b',
+                        life: 12
+                    });
+                }
+
+                if (Math.hypot(player.x - dd.x, player.y - dd.y) < player.radius + dd.radius) {
+                    darkDustProjectiles.splice(i, 1);
+                    damagePlayer(1, 'Corrupted Black Fairy Dust', dd.vx >= 0 ? 7 : -7, -6.5, true);
+                    continue;
+                }
+
+                if (dd.life <= 0) {
+                    darkDustProjectiles.splice(i, 1);
+                }
+            }
+
+            // 9. Enemy: Viney the Octopus
             for (let i = vineyEnemies.length - 1; i >= 0; i--) {
                 const v = vineyEnemies[i];
                 if (v.hurtTimer > 0) v.hurtTimer--;
@@ -1509,13 +1783,11 @@
                 const dy = player.y - v.y;
                 const dist = Math.hypot(dx, dy);
 
-                if (dist < 360) {
-                    // Medium pace chase
-                    const chaseSpeed = 2.25;
+                if (dist < 350) {
+                    const chaseSpeed = 2.2;
                     v.vx += ((dx / dist) * chaseSpeed - v.vx) * 0.06;
                     v.vy += ((dy / dist) * chaseSpeed - v.vy) * 0.06;
                 } else {
-                    // Gentle hover near home
                     const targetY = v.homeY + Math.sin(globalTime * 2 + v.phase) * 18;
                     v.vx *= 0.92;
                     v.vy += (targetY - v.y) * 0.03;
@@ -1525,54 +1797,94 @@
                 v.y = Math.max(55, Math.min(groundY - 28, v.y + v.vy));
 
                 if (dist < player.radius + v.radius) {
-                    const pushX = player.x < v.x ? -7 : 7;
-                    damagePlayer(1, 'Viney the Octopus', pushX, -5);
+                    damagePlayer(1, 'Viney the Octopus', player.x < v.x ? -7 : 7, -6.5, false);
                 }
             }
 
-            // 9. Enemy 2: Flying Mushkin (Floats/bounces up & down slowly; Level 2 & a little in Level 3)
+            // 10. Enemy: Flying Mushkin (Levels 2 & 3)
             for (const fm of flyingMushkins) {
                 if (fm.hurtTimer > 0) fm.hurtTimer--;
-                // Slow float/bounce up and down
                 fm.y = fm.baseY + Math.sin(globalTime * 1.9 + fm.phase) * 52;
 
                 if (Math.hypot(player.x - fm.x, player.y - fm.y) < player.radius + fm.radius) {
-                    const pushX = player.x < fm.x ? -8.5 : 8.5;
-                    const pushY = player.y < fm.y ? -6.5 : 4.5;
-                    damagePlayer(1, 'Flying Mushkin', pushX, pushY);
+                    damagePlayer(1, 'Flying Mushkin', player.x < fm.x ? -8.5 : 8.5, -7, false);
                 }
             }
 
-            // 10. Enemy 3: Mrs. "Piller" (Chases nearby at Medium speed; becomes purple butterfly when zapped!)
+            // 11. Caterpillars (Mrs. "Piller") -> Grants 6 SECONDS OF FLIGHT when touched!
             for (let i = caterpillars.length - 1; i >= 0; i--) {
                 const cat = caterpillars[i];
+                if (cat.boostCooldown > 0) cat.boostCooldown--;
+
                 if (cat.isButterfly) {
-                    // Harmless purple butterfly flutters upward happily!
                     cat.y += cat.butterflyVy;
                     cat.x += Math.sin(globalTime * 4 + cat.phase) * 1.8;
                     if (cat.y < -40) caterpillars.splice(i, 1);
                     continue;
                 }
 
-                const dx = player.x - cat.x;
-                const dist = Math.abs(dx);
-                if (dist < 340) {
-                    const dir = dx >= 0 ? 1 : -1;
-                    cat.facing = dir;
-                    cat.vx = dir * 2.2; // Medium pace chase
-                } else {
-                    cat.vx *= 0.85;
-                }
-                cat.x += cat.vx;
+                // Gentle crawl along the ground
+                cat.x += Math.sin(globalTime * 1.5 + cat.phase) * 0.85;
+                cat.facing = Math.sin(globalTime * 1.5 + cat.phase) >= 0 ? 1 : -1;
                 cat.y = groundY - 15;
 
-                if (Math.hypot(player.x - cat.x, player.y - cat.y) < player.radius + cat.radius) {
-                    const pushX = player.x < cat.x ? -8 : 8;
-                    damagePlayer(1, 'Mrs. "Piller"', pushX, -6);
+                if (Math.hypot(player.x - cat.x, player.y - cat.y) < player.radius + cat.radius + 4) {
+                    if (cat.boostCooldown <= 0) {
+                        cat.boostCooldown = 90;
+                        player.flyTimer = player.maxFlyFrames; // 6 seconds (360 frames at 60fps)!
+                        player.vy = -5.5;
+                        player.onGround = false;
+                        spawnSparkles(cat.x, cat.y - 10, '#e879f9', 20);
+                        showBanner('🦋 Caterpillar Boost! You can FLY for 6 seconds! (W/A/S/D)', 'border-fuchsia-400');
+                    }
                 }
             }
 
-            // 11. Enemy 4: Mister Dragon Pop (Fast Left/Right patrol; touch him from above = he loses 1 life; he touches you = you lose 1.5 hearts!)
+            // 12. Mr. Mush Boss (End of Level 4 — Pink & red with white dots, acorn staff & cape, bounces up/down fast!)
+            if (mrMushBoss && !mrMushBoss.defeated) {
+                if (mrMushBoss.hurtTimer > 0) mrMushBoss.hurtTimer--;
+
+                // Fast up-and-down float/bounce
+                mrMushBoss.y += mrMushBoss.vy;
+                if (mrMushBoss.y <= mrMushBoss.minY) {
+                    mrMushBoss.y = mrMushBoss.minY;
+                    mrMushBoss.vy = Math.abs(mrMushBoss.vy);
+                } else if (mrMushBoss.y >= mrMushBoss.maxY) {
+                    mrMushBoss.y = mrMushBoss.maxY;
+                    mrMushBoss.vy = -Math.abs(mrMushBoss.vy);
+                }
+                mrMushBoss.facing = player.x < mrMushBoss.x ? -1 : 1;
+
+                const distMush = Math.hypot(player.x - mrMushBoss.x, player.y - mrMushBoss.y);
+                if (distMush < player.radius + mrMushBoss.radius) {
+                    if (player.y < mrMushBoss.y - 20 && player.vy > 0) {
+                        // Jumping onto Mr. Mush's cap damages him!
+                        player.vy = -10.5;
+                        if (mrMushBoss.hurtTimer <= 0) {
+                            mrMushBoss.hp = Math.max(0, mrMushBoss.hp - getPlayerDamage());
+                            mrMushBoss.hurtTimer = 26;
+                            spawnSparkles(mrMushBoss.x, mrMushBoss.y - 26, '#f472b6', 20);
+                            if (mrMushBoss.hp <= 0) {
+                                mrMushBoss.defeated = true;
+                                levelGoal.opened = true;
+                                dropFairyDust(mrMushBoss.x, mrMushBoss.y, 5);
+                                showBanner('🎉 You defeated Mr. Mush! Enter the portal to Rainbow Wonderland!', 'border-emerald-400');
+                            } else {
+                                showBanner(`⭐ Bonked Mr. Mush! (${Math.ceil(mrMushBoss.hp)} HP left)`, 'border-pink-400');
+                            }
+                        }
+                    } else {
+                        // Touching Mr. Mush takes 1 heart (leaving 2 hearts from 3)
+                        damagePlayer(1, 'Mr. Mush', -8.5, -7.5, false);
+                    }
+                }
+
+                if (!mrMushBoss.defeated && player.x > mrMushBoss.x + 28) {
+                    player.x = mrMushBoss.x + 28;
+                }
+            }
+
+            // 13. Mister Dragon Pop Boss (End of Level 5)
             if (dragonPop && !dragonPop.defeated) {
                 if (dragonPop.hurtTimer > 0) dragonPop.hurtTimer--;
 
@@ -1589,9 +1901,8 @@
 
                 const distDragon = Math.hypot(player.x - dragonPop.x, player.y - dragonPop.y);
                 if (distDragon < player.radius + dragonPop.radius) {
-                    // If fairy swoops onto Mister Dragon Pop from above -> YOU touch the dragon & make HIM lose a life!
                     if (player.y < dragonPop.y - 18) {
-                        player.vy = -8.5;
+                        player.vy = -10.5;
                         player.vx = player.x < dragonPop.x ? -4 : 4;
                         if (dragonPop.hurtTimer <= 0) {
                             dragonPop.hp = Math.max(0, dragonPop.hp - getPlayerDamage());
@@ -1601,38 +1912,32 @@
                                 dragonPop.defeated = true;
                                 levelGoal.opened = true;
                                 dropFairyDust(dragonPop.x, dragonPop.y, 5);
-                                showBanner(
-                                    dragonPop.hasLightPurpleTail
-                                        ? '🎉 Defeated Mister Dragon Pop! Free your fairy friends!'
-                                        : '🎉 Defeated Mister Dragon Pop! Portal unlocked!',
-                                    'border-emerald-400'
-                                );
+                                showBanner('🎉 Defeated Mister Dragon Pop! Free your captured fairy friends!', 'border-emerald-400');
                             } else {
-                                showBanner(`⭐ Bonked Mister Dragon Pop! He lost a life! (${Math.ceil(dragonPop.hp)} HP left)`, 'border-emerald-400');
+                                showBanner(`⭐ Bonked Mister Dragon Pop! (${Math.ceil(dragonPop.hp)} HP left)`, 'border-emerald-400');
                             }
                         }
                     } else {
-                        // Otherwise HE touches YOU -> you lose a life and a half (1.5 hearts)!
-                        damagePlayer(1.5, 'Mister Dragon Pop', -8.5, -6.5);
+                        damagePlayer(1.5, 'Mister Dragon Pop', -8.5, -6.5, false);
                     }
                 }
 
-                // Prevent passing Mister Dragon Pop until defeated
                 if (!dragonPop.defeated && player.x > dragonPop.x + 28) {
                     player.x = dragonPop.x + 28;
                 }
             }
 
-            // 12. Check Level Goal (Portal on Levels 1-4 -> Fairy Friends Shop; Cage on Level 5 -> Grand Victory!)
+            // 14. Level Goal Check
             if (Math.hypot(player.x - levelGoal.x, player.y - (groundY - 55)) < 75) {
-                if (dragonPop && !dragonPop.defeated) {
+                if (mrMushBoss && !mrMushBoss.defeated) {
+                    showBanner('🍄 Defeat Mr. Mush first!', 'border-rose-400');
+                    player.x = levelGoal.x - 80;
+                } else if (dragonPop && !dragonPop.defeated) {
                     showBanner('🐉 Defeat Mister Dragon Pop first!', 'border-rose-400');
                     player.x = levelGoal.x - 80;
                 } else if (currentLevel < 5) {
-                    // Open Fairy Friends Shop between levels!
                     openShopModal(true);
                 } else {
-                    // Level 5 Victory!
                     gameState = 'victory';
                     flushKeys();
                     spawnSparkles(levelGoal.x, groundY - 60, '#fde047', 35);
@@ -1647,17 +1952,34 @@
         }
 
         // ==========================================
-        // RENDERING ENGINE
+        // RENDERING ENGINE (5 Distinct World Biomes!)
         // ==========================================
         function drawSky() {
+            const cfg = LEVEL_CONFIGS[currentLevel - 1];
             const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-            skyGrad.addColorStop(0, '#bae6fd'); // Baby blue
-            skyGrad.addColorStop(0.65, '#e0f2fe');
-            skyGrad.addColorStop(1, '#fce7f3');
+            skyGrad.addColorStop(0, cfg.skyStops[0]);
+            skyGrad.addColorStop(0.55, cfg.skyStops[1]);
+            skyGrad.addColorStop(1, cfg.skyStops[2]);
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Pastel streaks (pink, purple, yellow, orange)
+            // Rainbow Wonderland giant pastel rainbow arc in Level 5!
+            if (cfg.theme === 'rainbow') {
+                const rainbowColors = ['#fda4af', '#fdba74', '#fde047', '#86efac', '#7dd3fc', '#d8b4fe'];
+                const cx = canvas.width * 0.5;
+                const cy = groundY + 40;
+                rainbowColors.forEach((col, idx) => {
+                    ctx.strokeStyle = col;
+                    ctx.globalAlpha = 0.35;
+                    ctx.lineWidth = 22;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 340 - idx * 22, Math.PI, 0);
+                    ctx.stroke();
+                });
+                ctx.globalAlpha = 1;
+            }
+
+            // Pastel sky streaks
             ctx.save();
             for (const st of skyStreaks) {
                 const sx = st.x - cameraX * 0.25;
@@ -1675,35 +1997,96 @@
         }
 
         function drawTree(tree) {
+            const cfg = LEVEL_CONFIGS[currentLevel - 1];
             const parallax = tree.layer === 'back' ? 0.55 : 0.85;
             const tx = tree.x - cameraX * parallax;
-            if (tx < -120 || tx > canvas.width + 120) return;
+            if (tx < -130 || tx > canvas.width + 130) return;
 
             const scale = tree.layer === 'back' ? 0.82 : 1.0;
             const trunkW = 18 * scale;
             const trunkH = tree.height * scale;
             const r = tree.canopyRadius * scale;
-
-            ctx.fillStyle = tree.layer === 'back' ? '#f3e8ff' : '#fef3c7';
-            ctx.strokeStyle = '#d8b4fe';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(tx - trunkW / 2, groundY - trunkH, trunkW, trunkH + 6, 6);
-            ctx.fill();
-            ctx.stroke();
-
             const cy = groundY - trunkH;
-            ctx.fillStyle = tree.color;
-            ctx.beginPath();
-            ctx.arc(tx, cy, r, 0, Math.PI * 2);
-            ctx.arc(tx - r * 0.65, cy + r * 0.2, r * 0.72, 0, Math.PI * 2);
-            ctx.arc(tx + r * 0.65, cy + r * 0.2, r * 0.72, 0, Math.PI * 2);
-            ctx.fill();
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.beginPath();
-            ctx.arc(tx - r * 0.2, cy - r * 0.25, r * 0.45, 0, Math.PI * 2);
-            ctx.fill();
+            if (cfg.theme === 'candy') {
+                // Candy Forest: Striped candy stick trunk + giant swirl lollipop top!
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#f472b6';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(tx - trunkW * 0.4, cy, trunkW * 0.8, trunkH + 6, 5);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = tree.color;
+                ctx.beginPath();
+                ctx.arc(tx, cy, r * 0.78, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 5 * scale;
+                ctx.beginPath();
+                ctx.arc(tx, cy, r * 0.45, 0, Math.PI * 1.5);
+                ctx.stroke();
+            } else if (cfg.theme === 'icecream') {
+                // Ice Cream Tundra: Waffle cone + stacked pastel ice cream scoops + cherry!
+                ctx.fillStyle = '#fde68a';
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(tx - r * 0.55, cy + 12);
+                ctx.lineTo(tx + r * 0.55, cy + 12);
+                ctx.lineTo(tx, groundY + 4);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = tree.color;
+                ctx.beginPath();
+                ctx.arc(tx, cy, r * 0.62, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = tree.secondaryColor;
+                ctx.beginPath();
+                ctx.arc(tx, cy - r * 0.48, r * 0.46, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fb7185';
+                ctx.beginPath();
+                ctx.arc(tx, cy - r * 0.92, 7 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (cfg.theme === 'macaroon') {
+                // Macaroon Playground: Stacked pastel macaroon towers!
+                const layers = 3;
+                for (let l = 0; l < layers; l++) {
+                    const my = groundY - 26 * scale - l * 38 * scale;
+                    const mw = (56 - l * 8) * scale;
+                    ctx.fillStyle = l % 2 === 0 ? tree.color : tree.secondaryColor;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(tx - mw, my - 12 * scale, mw * 2, 12 * scale, 8);
+                    ctx.roundRect(tx - mw, my + 4 * scale, mw * 2, 12 * scale, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.fillRect(tx - mw * 0.92, my - 1 * scale, mw * 1.84, 6 * scale);
+                }
+            } else {
+                // Water Ice Swamp & Rainbow Wonderland: Pastel trees
+                ctx.fillStyle = cfg.theme === 'swamp' ? '#cffafe' : '#fef3c7';
+                ctx.strokeStyle = cfg.theme === 'swamp' ? '#2dd4bf' : '#d8b4fe';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(tx - trunkW / 2, cy, trunkW, trunkH + 6, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = tree.color;
+                ctx.beginPath();
+                ctx.arc(tx, cy, r, 0, Math.PI * 2);
+                ctx.arc(tx - r * 0.65, cy + r * 0.2, r * 0.72, 0, Math.PI * 2);
+                ctx.arc(tx + r * 0.65, cy + r * 0.2, r * 0.72, 0, Math.PI * 2);
+                ctx.fill();
+            }
         }
 
         function drawMushroomHouse(house) {
@@ -1749,7 +2132,7 @@
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.beginPath();
             ctx.arc(hx - 26 * s, capBaseY - 22 * s, 9 * s, 0, Math.PI * 2);
             ctx.arc(hx + 24 * s, capBaseY - 26 * s, 10 * s, 0, Math.PI * 2);
@@ -1758,14 +2141,15 @@
         }
 
         function drawGroundAndFlowers() {
+            const cfg = LEVEL_CONFIGS[currentLevel - 1];
             const groundGrad = ctx.createLinearGradient(0, groundY, 0, canvas.height);
-            groundGrad.addColorStop(0, '#bbf7d0');
-            groundGrad.addColorStop(0.35, '#86efac');
-            groundGrad.addColorStop(1, '#a7f3d0');
+            groundGrad.addColorStop(0, cfg.groundTop);
+            groundGrad.addColorStop(0.45, cfg.groundMid);
+            groundGrad.addColorStop(1, cfg.groundBot);
             ctx.fillStyle = groundGrad;
             ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
-            ctx.fillStyle = '#dcfce7';
+            ctx.fillStyle = cfg.grassLip;
             ctx.fillRect(0, groundY, canvas.width, 6);
 
             for (const fl of flowers) {
@@ -1844,13 +2228,6 @@
                 ctx.quadraticCurveTo(vx + sway * 0.4, tipY * 0.5, tipX, tipY);
                 ctx.stroke();
 
-                ctx.strokeStyle = '#4ade80';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(vx - 1, -10);
-                ctx.quadraticCurveTo(vx + sway * 0.4 - 1, tipY * 0.5, tipX - 1, tipY);
-                ctx.stroke();
-
                 const steps = Math.floor(tipY / 28);
                 for (let i = 1; i <= steps; i++) {
                     const t = i / (steps + 0.5);
@@ -1905,14 +2282,6 @@
                 ctx.arc(drawX + 6, drawY - 5, 2.5, 0, Math.PI * 2);
                 ctx.arc(drawX, drawY - 9, 2.5, 0, Math.PI * 2);
                 ctx.fill();
-
-                if (mm.offsetY > 15) {
-                    ctx.fillStyle = '#1e293b';
-                    ctx.beginPath();
-                    ctx.arc(drawX - 4, drawY + 7, 1.8, 0, Math.PI * 2);
-                    ctx.arc(drawX + 4, drawY + 7, 1.8, 0, Math.PI * 2);
-                    ctx.fill();
-                }
             }
         }
 
@@ -1949,7 +2318,6 @@
                 ctx.stroke();
             }
 
-            // Gold Diamonds dropped by Viney the Octopus
             for (const dia of goldDiamonds) {
                 if (dia.collected) continue;
                 const gx = dia.x - cameraX;
@@ -1959,13 +2327,11 @@
                 ctx.save();
                 ctx.translate(gx, gy);
 
-                // Golden aura
                 ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
                 ctx.beginPath();
                 ctx.arc(0, 0, 18, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Diamond shape
                 ctx.fillStyle = '#facc15';
                 ctx.strokeStyle = '#b45309';
                 ctx.lineWidth = 2;
@@ -1978,23 +2344,207 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Inner facet highlight
-                ctx.fillStyle = '#fef9c3';
-                ctx.beginPath();
-                ctx.moveTo(0, -8);
-                ctx.lineTo(5, 0);
-                ctx.lineTo(0, 8);
-                ctx.lineTo(-5, 0);
-                ctx.closePath();
-                ctx.fill();
-
                 ctx.restore();
             }
         }
 
         // ==========================================
-        // DRAW CUSTOM ENEMIES
+        // DRAW ENEMIES & BOSSES
         // ==========================================
+        function drawCorruptedFairies() {
+            for (const cf of corruptedFairies) {
+                const cx = cf.x - cameraX;
+                if (cx < -80 || cx > canvas.width + 80) continue;
+
+                ctx.save();
+                ctx.translate(cx, cf.y);
+                if (cf.hurtTimer > 0 && Math.floor(cf.hurtTimer / 2) % 2 === 0) {
+                    ctx.globalAlpha = 0.55;
+                }
+
+                // Dark crimson aura
+                ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
+                ctx.beginPath();
+                ctx.arc(0, 0, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                const flap = Math.sin(globalTime * 11 + cf.phase) * 0.45;
+                ctx.save();
+                ctx.scale(cf.facing, 1);
+
+                // Jagged Black & Red Wings
+                ctx.fillStyle = 'rgba(24, 24, 27, 0.85)';
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.ellipse(-11, -8 + flap * 6, 15, 8 - flap * 3, -0.45 + flap, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.ellipse(-8, 3 - flap * 4, 11, 6, 0.35 - flap, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+
+                // Black & Red Dress
+                ctx.fillStyle = '#18181b';
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(0, -5);
+                ctx.lineTo(-11, 12);
+                ctx.lineTo(11, 12);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Head & Red-Black Hair
+                ctx.fillStyle = '#e4e4e7';
+                ctx.beginPath();
+                ctx.arc(0, -13, 7.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#991b1b';
+                ctx.beginPath();
+                ctx.arc(0, -16, 7.5, Math.PI, 0);
+                ctx.fill();
+
+                // Glowing Red Eyes
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(cf.facing * 3, -13, 2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Black Fairy Dust Projectiles
+            for (const dd of darkDustProjectiles) {
+                const px = dd.x - cameraX;
+                ctx.save();
+                ctx.fillStyle = '#18181b';
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(px, dd.y, dd.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function drawMrMushBoss() {
+            if (!mrMushBoss || mrMushBoss.defeated) return;
+            const mx = mrMushBoss.x - cameraX;
+            const my = mrMushBoss.y;
+            if (mx < -150 || mx > canvas.width + 150) return;
+
+            ctx.save();
+            ctx.translate(mx, my);
+            if (mrMushBoss.hurtTimer > 0 && Math.floor(mrMushBoss.hurtTimer / 2) % 2 === 0) {
+                ctx.globalAlpha = 0.55;
+            }
+
+            // Boss Health Bar above Mr. Mush
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            ctx.strokeStyle = '#e11d48';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(-62, -82, 124, 22, 11);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#9f1239';
+            ctx.font = 'bold 11px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`MR. MUSH: ${'❤️'.repeat(Math.ceil(mrMushBoss.hp))}`, 0, -67);
+
+            // Flowing Royal Cape behind Mr. Mush
+            const capeWave = Math.sin(globalTime * 6) * 6;
+            ctx.fillStyle = '#be123c';
+            ctx.strokeStyle = '#881337';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-16, -2);
+            ctx.lineTo(-38, 34 + capeWave);
+            ctx.lineTo(38, 34 - capeWave);
+            ctx.lineTo(16, -2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Mushroom Stalk Body
+            ctx.fillStyle = '#ffe4e6';
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(-20, -4, 40, 38, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            // Pink & Red Mushroom Cap with White Dots!
+            const capGrad = ctx.createLinearGradient(-44, -44, 44, 0);
+            capGrad.addColorStop(0, '#f43f5e'); // Red
+            capGrad.addColorStop(0.5, '#fb7185'); // Pink-red
+            capGrad.addColorStop(1, '#f472b6'); // Pink
+            ctx.fillStyle = capGrad;
+            ctx.strokeStyle = '#9f1239';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, 44, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // White Dots on Cap
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(-20, -16, 6, 0, Math.PI * 2);
+            ctx.arc(20, -16, 6, 0, Math.PI * 2);
+            ctx.arc(0, -28, 7, 0, Math.PI * 2);
+            ctx.arc(-8, -10, 4.5, 0, Math.PI * 2);
+            ctx.arc(10, -9, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Mischievous Eyes & Eyebrows
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(-8, 12, 3.5, 0, Math.PI * 2);
+            ctx.arc(8, 12, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#881337';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(-14, 6);
+            ctx.lineTo(-4, 9);
+            ctx.moveTo(14, 6);
+            ctx.lineTo(4, 9);
+            ctx.stroke();
+
+            // Little Acorn Staff held by Mr. Mush!
+            const staffX = mrMushBoss.facing * 28;
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(staffX, -14);
+            ctx.lineTo(staffX, 34);
+            ctx.stroke();
+
+            // Acorn nut & cap on top of staff
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath();
+            ctx.ellipse(staffX, -18, 7, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#78350f';
+            ctx.beginPath();
+            ctx.arc(staffX, -21, 8, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+        }
+
         function drawVineyOctopus() {
             for (const v of vineyEnemies) {
                 const vx = v.x - cameraX;
@@ -2006,7 +2556,6 @@
                     ctx.globalAlpha = 0.55;
                 }
 
-                // Wiggling Vine Arms (6 arms)
                 for (let a = -2.5; a <= 2.5; a += 1) {
                     const wave = Math.sin(globalTime * 4 + a + v.phase) * 7;
                     ctx.strokeStyle = '#14532d';
@@ -2017,15 +2566,13 @@
                     ctx.quadraticCurveTo(a * 10 + wave, 24, a * 12 - wave * 0.5, 34);
                     ctx.stroke();
 
-                    // Tiny vine leaves on arms
                     ctx.fillStyle = '#4ade80';
                     ctx.beginPath();
                     ctx.arc(a * 10 + wave * 0.7, 25, 3.2, 0, Math.PI * 2);
                     ctx.fill();
                 }
 
-                // Dark Green Octopus Head
-                ctx.fillStyle = '#166534'; // Dark green
+                ctx.fillStyle = '#166534';
                 ctx.strokeStyle = '#052e16';
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
@@ -2035,17 +2582,13 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Specks of Light Green Spots!
                 ctx.fillStyle = '#86efac';
                 ctx.beginPath();
                 ctx.arc(-10, -12, 3.5, 0, Math.PI * 2);
                 ctx.arc(9, -14, 3, 0, Math.PI * 2);
                 ctx.arc(0, -18, 2.8, 0, Math.PI * 2);
-                ctx.arc(-14, -3, 2.5, 0, Math.PI * 2);
-                ctx.arc(13, -4, 2.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Cute/mischievous eyes
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.arc(-7, 2, 4.5, 0, Math.PI * 2);
@@ -2056,16 +2599,6 @@
                 ctx.beginPath();
                 ctx.arc(-7, 2, 2.2, 0, Math.PI * 2);
                 ctx.arc(7, 2, 2.2, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Little Gold Diamond glint badge showing he holds one!
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.moveTo(0, -32);
-                ctx.lineTo(5, -27);
-                ctx.lineTo(0, -22);
-                ctx.lineTo(-5, -27);
-                ctx.closePath();
                 ctx.fill();
 
                 ctx.restore();
@@ -2083,7 +2616,6 @@
                     ctx.globalAlpha = 0.55;
                 }
 
-                // Flapping cute fairy/bat wings
                 const wingFlap = Math.sin(globalTime * 8 + fm.phase) * 0.4;
                 ctx.fillStyle = 'rgba(243, 232, 255, 0.85)';
                 ctx.strokeStyle = '#9333ea';
@@ -2105,7 +2637,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Mushroom stalk
                 ctx.fillStyle = '#faf5ff';
                 ctx.strokeStyle = '#7e22ce';
                 ctx.lineWidth = 2;
@@ -2114,7 +2645,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Purple Mushroom Cap!
                 ctx.fillStyle = '#a855f7';
                 ctx.strokeStyle = '#6b21a8';
                 ctx.lineWidth = 2;
@@ -2124,19 +2654,11 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Pastel lavender spots
                 ctx.fillStyle = '#f3e8ff';
                 ctx.beginPath();
                 ctx.arc(-8, -7, 3.5, 0, Math.PI * 2);
                 ctx.arc(8, -7, 3.5, 0, Math.PI * 2);
                 ctx.arc(0, -12, 3.2, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Cute eyes
-                ctx.fillStyle = '#1e293b';
-                ctx.beginPath();
-                ctx.arc(-4.5, 7, 2, 0, Math.PI * 2);
-                ctx.arc(4.5, 7, 2, 0, Math.PI * 2);
                 ctx.fill();
 
                 ctx.restore();
@@ -2152,38 +2674,38 @@
                 ctx.translate(cx, cat.y);
 
                 if (cat.isButterfly) {
-                    // Zapped Mrs. "Piller" -> Friendly Purple Butterfly!
                     const flap = Math.sin(globalTime * 14 + cat.phase) * 0.45;
                     ctx.fillStyle = '#c084fc';
                     ctx.strokeStyle = '#7e22ce';
                     ctx.lineWidth = 1.8;
-
                     ctx.beginPath();
                     ctx.ellipse(-11, -4, 12, 8 - flap * 4, -0.35, 0, Math.PI * 2);
                     ctx.ellipse(11, -4, 12, 8 - flap * 4, 0.35, 0, Math.PI * 2);
-                    ctx.ellipse(-9, 6, 8, 5, 0.3, 0, Math.PI * 2);
-                    ctx.ellipse(9, 6, 8, 5, -0.3, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
-
-                    // Butterfly body
-                    ctx.fillStyle = '#581c87';
-                    ctx.beginPath();
-                    ctx.roundRect(-2.5, -10, 5, 20, 3);
-                    ctx.fill();
                     ctx.restore();
                     continue;
                 }
 
-                // Pink Caterpillar with Yellow Stripes (Mrs. "Piller")
+                // Helpful Flight-Granting Caterpillar (Pink with Yellow Stripes + "FLY 6s" badge!)
+                ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                ctx.strokeStyle = '#d946ef';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.roundRect(-24, -34, 48, 15, 7);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#a21caf';
+                ctx.font = 'bold 9px Fredoka, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('FLY 6s 🦋', 0, -23);
+
                 ctx.scale(cat.facing, 1);
                 const wiggle = Math.sin(globalTime * 6 + cat.phase) * 2;
-
-                // 4 segmented body spheres
                 const segX = [-18, -8, 2, 12];
                 segX.forEach((sx, idx) => {
                     const sy = (idx % 2 === 0 ? -wiggle : wiggle);
-                    ctx.fillStyle = '#f472b6'; // Pink
+                    ctx.fillStyle = '#f472b6';
                     ctx.strokeStyle = '#be185d';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
@@ -2191,7 +2713,6 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Yellow stripe on each segment!
                     ctx.strokeStyle = '#fde047';
                     ctx.lineWidth = 3;
                     ctx.beginPath();
@@ -2199,16 +2720,6 @@
                     ctx.lineTo(sx, sy + 6);
                     ctx.stroke();
                 });
-
-                // Antennae & cute face on head (x = 12)
-                ctx.strokeStyle = '#be185d';
-                ctx.lineWidth = 1.8;
-                ctx.beginPath();
-                ctx.moveTo(14, -9);
-                ctx.lineTo(18, -16);
-                ctx.moveTo(10, -9);
-                ctx.lineTo(12, -16);
-                ctx.stroke();
 
                 ctx.fillStyle = '#1e293b';
                 ctx.beginPath();
@@ -2231,7 +2742,6 @@
                 ctx.globalAlpha = 0.55;
             }
 
-            // Boss HP Banner above Mister Dragon Pop
             ctx.fillStyle = 'rgba(255,255,255,0.92)';
             ctx.strokeStyle = '#f87171';
             ctx.lineWidth = 2;
@@ -2246,7 +2756,6 @@
 
             ctx.scale(dragonPop.facing, 1);
 
-            // Tail (Light Purple Tail in Level 5! Pastel red in Level 4)
             const tailWag = Math.sin(globalTime * 5) * 6;
             ctx.fillStyle = dragonPop.hasLightPurpleTail ? '#d8b4fe' : '#fca5a5';
             ctx.strokeStyle = dragonPop.hasLightPurpleTail ? '#7e22ce' : '#14532d';
@@ -2259,11 +2768,8 @@
             ctx.fill();
             ctx.stroke();
 
-            // Dark Green Spikes along back & tail
             ctx.fillStyle = '#14532d';
-            const spikeCoords = [
-                [-44, 4], [-34, -14], [-22, -26], [-8, -32], [6, -32]
-            ];
+            const spikeCoords = [[-44, 4], [-34, -14], [-22, -26], [-8, -32], [6, -32]];
             for (const [sx, sy] of spikeCoords) {
                 ctx.beginPath();
                 ctx.moveTo(sx - 6, sy + 6);
@@ -2273,8 +2779,7 @@
                 ctx.fill();
             }
 
-            // Large Pastel Red Body
-            ctx.fillStyle = '#fca5a5'; // Pastel red
+            ctx.fillStyle = '#fca5a5';
             ctx.strokeStyle = '#dc2626';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -2282,7 +2787,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // 3 Dark Green Spots on his side!
             ctx.fillStyle = '#14532d';
             ctx.beginPath();
             ctx.arc(-18, 4, 6.5, 0, Math.PI * 2);
@@ -2290,7 +2794,6 @@
             ctx.arc(8, -2, 6, 0, Math.PI * 2);
             ctx.fill();
 
-            // Dragon Head & Snout
             ctx.fillStyle = '#fca5a5';
             ctx.strokeStyle = '#dc2626';
             ctx.lineWidth = 3;
@@ -2299,19 +2802,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Little dragon wings
-            ctx.fillStyle = '#86efac';
-            ctx.strokeStyle = '#14532d';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(-6, -12);
-            ctx.lineTo(-24, -42 + Math.sin(globalTime * 7) * 6);
-            ctx.lineTo(8, -22);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // Fierce Dragon Eye & Nostril
             ctx.fillStyle = '#fef08a';
             ctx.beginPath();
             ctx.arc(32, -22, 5, 0, Math.PI * 2);
@@ -2321,7 +2811,6 @@
             ctx.arc(33, -22, 2.3, 0, Math.PI * 2);
             ctx.fill();
 
-            // Sturdy dragon feet
             ctx.fillStyle = '#f87171';
             ctx.beginPath();
             ctx.roundRect(-22, 32, 16, 14, 5);
@@ -2343,7 +2832,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Glossy bubble highlight
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
                 ctx.beginPath();
                 ctx.arc(bx - b.radius * 0.35, b.y - b.radius * 0.35, b.radius * 0.28, 0, Math.PI * 2);
@@ -2353,16 +2841,15 @@
         }
 
         function drawLevelGoal() {
+            const cfg = LEVEL_CONFIGS[currentLevel - 1];
             const gx = levelGoal.x - cameraX;
             if (gx < -140 || gx > canvas.width + 140) return;
 
             if (!levelGoal.isCage) {
-                // Levels 1-4: Swirling Pastel Garden Portal to the Fairy Friends Shop!
                 const py = groundY - 58;
                 ctx.save();
                 ctx.translate(gx, py);
 
-                // Outer rainbow glow
                 const pulse = 1 + Math.sin(globalTime * 3) * 0.08;
                 ctx.fillStyle = 'rgba(244, 114, 182, 0.28)';
                 ctx.beginPath();
@@ -2377,23 +2864,21 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Portal sign
                 ctx.fillStyle = 'rgba(255,255,255,0.92)';
                 ctx.strokeStyle = '#c084fc';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.roundRect(-64, -78, 128, 24, 12);
+                ctx.roundRect(-72, -78, 144, 24, 12);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.fillStyle = '#6b21a8';
                 ctx.font = 'bold 11px Fredoka, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(`Level ${currentLevel} Portal ✨`, 0, -62);
+                ctx.fillText(`${cfg.name} Portal ${cfg.icon}`, 0, -62);
 
                 ctx.restore();
             } else {
-                // Level 5: Captured Fairy Friends Cage!
                 const cageTop = groundY - 105;
                 const liftY = levelGoal.openAnim * 95;
 
@@ -2412,12 +2897,6 @@
                     ctx.fillStyle = friendColors[i];
                     ctx.beginPath();
                     ctx.arc(fx, fy, 7, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#1e293b';
-                    ctx.beginPath();
-                    ctx.arc(fx - 2, fy - 1, 1.2, 0, Math.PI * 2);
-                    ctx.arc(fx + 2, fy - 1, 1.2, 0, Math.PI * 2);
                     ctx.fill();
                 });
 
@@ -2456,23 +2935,33 @@
         }
 
         function drawFairyPlayer(x, y, facing, wingPhase) {
-            if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 4) % 2 === 0) {
+            if (!player.isCorruptedForm && player.invulnTimer > 0 && Math.floor(player.invulnTimer / 4) % 2 === 0) {
                 return;
             }
 
             const outfit = getEquippedOutfitObj();
             const isGirl = outfit.gender === 'girl';
+            const corrupted = player.isCorruptedForm;
 
             ctx.save();
             ctx.translate(x, y);
 
+            // Glowing flight halo when 6-second Caterpillar boost is active!
+            if (player.flyTimer > 0 && !corrupted) {
+                ctx.strokeStyle = 'rgba(232, 121, 249, 0.75)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, 26 + Math.sin(globalTime * 10) * 3, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
             const flap = Math.sin(wingPhase) * 0.45;
 
-            // Shimmering Fairy Wings (tinted by equipped outfit!)
+            // Wings (Glow brightly when flying; turn black & red if corrupted!)
             ctx.save();
             ctx.scale(facing, 1);
-            ctx.fillStyle = outfit.wingColor;
-            ctx.strokeStyle = '#ffffff';
+            ctx.fillStyle = corrupted ? 'rgba(24, 24, 27, 0.9)' : outfit.wingColor;
+            ctx.strokeStyle = corrupted ? '#ef4444' : '#ffffff';
             ctx.lineWidth = 1.5;
 
             ctx.beginPath();
@@ -2486,19 +2975,20 @@
             ctx.stroke();
             ctx.restore();
 
-            // Limbs
-            ctx.strokeStyle = '#334155';
+            // Walking Legs (Animated stride when walking on the ground!)
+            const stride = Math.sin(player.walkPhase) * 5;
+            ctx.strokeStyle = corrupted ? '#ef4444' : '#334155';
             ctx.lineWidth = 2.4;
             ctx.lineCap = 'round';
             ctx.beginPath();
             ctx.moveTo(-2, 8);
-            ctx.lineTo(-4 - facing * 4, 20);
+            ctx.lineTo(-3 + stride, 21);
             ctx.moveTo(2, 8);
-            ctx.lineTo(3 - facing * 3, 19);
+            ctx.lineTo(3 - stride, 21);
             ctx.stroke();
 
-            // Outfit (Dress for Girl Fairy, Tunic for Boy Fairy)
-            ctx.fillStyle = outfit.dressColor;
+            // Outfit
+            ctx.fillStyle = corrupted ? '#18181b' : outfit.dressColor;
             if (isGirl) {
                 ctx.beginPath();
                 ctx.moveTo(0, -5);
@@ -2513,8 +3003,8 @@
             }
 
             // Head
-            ctx.fillStyle = '#ffedd5';
-            ctx.strokeStyle = '#334155';
+            ctx.fillStyle = corrupted ? '#d4d4d8' : '#ffedd5';
+            ctx.strokeStyle = corrupted ? '#dc2626' : '#334155';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.arc(0, -13, 7.5, 0, Math.PI * 2);
@@ -2522,14 +3012,14 @@
             ctx.stroke();
 
             // Hair & Crown
-            ctx.fillStyle = outfit.hairColor;
+            ctx.fillStyle = corrupted ? '#991b1b' : outfit.hairColor;
             if (isGirl) {
                 ctx.beginPath();
                 ctx.arc(-facing * 5, -18, 4.5, 0, Math.PI * 2);
                 ctx.arc(0, -17, 7, Math.PI, 0);
                 ctx.fill();
 
-                ctx.fillStyle = outfit.crownColor;
+                ctx.fillStyle = corrupted ? '#ef4444' : outfit.crownColor;
                 ctx.beginPath();
                 ctx.arc(facing * 3, -20, 3.2, 0, Math.PI * 2);
                 ctx.fill();
@@ -2538,28 +3028,28 @@
                 ctx.arc(0, -16, 7.5, Math.PI * 0.95, Math.PI * 0.05);
                 ctx.fill();
 
-                ctx.fillStyle = outfit.crownColor;
+                ctx.fillStyle = corrupted ? '#ef4444' : outfit.crownColor;
                 ctx.beginPath();
                 ctx.ellipse(facing * 3, -21, 5.2, 2.6, -0.3, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            // Eye
-            ctx.fillStyle = '#1e293b';
+            // Eye (Turns glowing red when corrupted!)
+            ctx.fillStyle = corrupted ? '#ef4444' : '#1e293b';
             ctx.beginPath();
-            ctx.arc(facing * 3, -13, 1.5, 0, Math.PI * 2);
+            ctx.arc(facing * 3, -13, corrupted ? 2.1 : 1.5, 0, Math.PI * 2);
             ctx.fill();
 
             // Bubble Wand
-            ctx.strokeStyle = '#fbbf24';
+            ctx.strokeStyle = corrupted ? '#ef4444' : '#fbbf24';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(facing * 4, 0);
             ctx.lineTo(facing * 16, -6);
             ctx.stroke();
 
-            ctx.fillStyle = '#bae6fd';
-            ctx.strokeStyle = '#38bdf8';
+            ctx.fillStyle = corrupted ? '#18181b' : '#bae6fd';
+            ctx.strokeStyle = corrupted ? '#ef4444' : '#38bdf8';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.arc(facing * 17, -7, 3.8, 0, Math.PI * 2);
@@ -2604,8 +3094,10 @@
             drawFairyDustAndDiamonds();
             drawLevelGoal();
             drawCaterpillars();
+            drawCorruptedFairies();
             drawVineyOctopus();
             drawFlyingMushkins();
+            drawMrMushBoss();
             drawMisterDragonPop();
             drawBubbles();
 
@@ -2630,12 +3122,18 @@
 
             if (prevGroundY > 0 && groundY !== prevGroundY) {
                 const deltaY = groundY - prevGroundY;
-                player.y = Math.min(groundY - 18, Math.max(36, player.y + deltaY));
+                player.y = Math.min(groundY - 22, Math.max(36, player.y + deltaY));
                 levelGoal.y = groundY;
+                if (mrMushBoss) {
+                    mrMushBoss.y += deltaY;
+                    mrMushBoss.minY += deltaY;
+                    mrMushBoss.maxY += deltaY;
+                }
                 if (dragonPop) dragonPop.y = groundY - 46;
                 for (const dust of fairyDustItems) dust.y += deltaY;
                 for (const v of vineyEnemies) { v.y += deltaY; v.homeY += deltaY; }
                 for (const fm of flyingMushkins) { fm.y += deltaY; fm.baseY += deltaY; }
+                for (const cf of corruptedFairies) { cf.y += deltaY; cf.homeY += deltaY; }
             }
         }
 
