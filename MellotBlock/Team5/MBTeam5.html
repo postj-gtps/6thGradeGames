@@ -168,7 +168,7 @@
             <h1>Spooky Pirate Ship</h1>
             <div class="hud-stats">
                 <div class="hud-pill" id="stage-display">STAGE: THE BRIG CAGE</div>
-                <div class="hud-pill">HEARTS: <span id="hearts-display"></span></div>
+                <div class="hud-pill">LIVES: <span id="hearts-display"></span></div>
                 <div class="hud-pill" id="freeze-pill">FREEZE GUN [SHIFT]: READY</div>
             </div>
         </div>
@@ -178,7 +178,7 @@
     <!-- Objective & Warning Bar -->
     <div id="objective-bar">
         <span id="objective-text">GOAL: Grab the rusty key inside your cage and escape the cell!</span>
-        <span id="alert-text">Jump [SPACE] over holes & webs! Freeze [SHIFT] enemies!</span>
+        <span id="alert-text">Jump [SPACE] over holes & webs! Walk around wooden boxes!</span>
     </div>
 
     <!-- Canvas Container -->
@@ -187,7 +187,7 @@
     </div>
 
     <div class="instructions">
-        [WASD] Move | [SPACE] Jump Over Holes, Cobwebs & Small Obstacles | [SHIFT] Freeze Gun (7s Active / 4s Regen) | [R] Restart
+        [WASD] Move Around Boxes | [SPACE] Jump Over Holes & Cobwebs | [SHIFT] Freeze Gun (7s Active / 4s Regen) | [R] Restart
     </div>
 
     <script>
@@ -214,6 +214,73 @@
             y: 0
         };
 
+        // DIFFERENT COLOR LEVELS: All shades of brown and grey so each level looks distinct!
+        const SHIP_PALETTES = [
+            {
+                name: "Weathered Driftwood Brown",
+                hullFill: "#2b190e", hullStroke: "#5c3a21",
+                backWallFill: "#382113", backWallStroke: "#6b4423", postFill: "#4a2c19",
+                deckTop: "#462917", deckMid: "#5a361f", deckBot: "#4a2b18", deckBorder: "#7a4d2e",
+                plankLine: "#2e1a0e", ribLine: "#1c0f08"
+            },
+            {
+                name: "Ash Grey Timber",
+                hullFill: "#262626", hullStroke: "#525252",
+                backWallFill: "#333333", backWallStroke: "#666666", postFill: "#444444",
+                deckTop: "#3f3f42", deckMid: "#525256", deckBot: "#434347", deckBorder: "#737378",
+                plankLine: "#27272a", ribLine: "#18181b"
+            },
+            {
+                name: "Dark Mahogany & Slate",
+                hullFill: "#291815", hullStroke: "#573732",
+                backWallFill: "#36221f", backWallStroke: "#694640", postFill: "#472e2a",
+                deckTop: "#422c29", deckMid: "#573b37", deckBot: "#452e2b", deckBorder: "#78534e",
+                plankLine: "#291917", ribLine: "#1a0f0e"
+            },
+            {
+                name: "Foggy Charcoal Oak",
+                hullFill: "#232528", hullStroke: "#4b5056",
+                backWallFill: "#2f3338", backWallStroke: "#5e646c", postFill: "#3e434a",
+                deckTop: "#3a3f45", deckMid: "#4b5159", deckBot: "#3d4248", deckBorder: "#6b727d",
+                plankLine: "#23262b", ribLine: "#15171a"
+            },
+            {
+                name: "Roasted Chestnut & Pewter",
+                hullFill: "#2e1f14", hullStroke: "#634632",
+                backWallFill: "#3d2a1c", backWallStroke: "#78563e", postFill: "#4f3726",
+                deckTop: "#4d3626", deckMid: "#634632", deckBot: "#523928", deckBorder: "#876249",
+                plankLine: "#332217", ribLine: "#1f140d"
+            },
+            {
+                name: "Stormy Drift-Grey",
+                hullFill: "#2a2826", hullStroke: "#595550",
+                backWallFill: "#383532", backWallStroke: "#6e6963", postFill: "#47433f",
+                deckTop: "#45423e", deckMid: "#595550", deckBot: "#484440", deckBorder: "#7d7770",
+                plankLine: "#2b2926", ribLine: "#1a1816"
+            },
+            {
+                name: "Burnished Umber & Iron",
+                hullFill: "#241911", hullStroke: "#4f3827",
+                backWallFill: "#302217", backWallStroke: "#634732", postFill: "#402d20",
+                deckTop: "#3d2c1f", deckMid: "#523b2b", deckBot: "#402e21", deckBorder: "#73543e",
+                plankLine: "#261b12", ribLine: "#17100a"
+            },
+            {
+                name: "Smoke Grey & Taupe Wood",
+                hullFill: "#2b2927", hullStroke: "#5c5753",
+                backWallFill: "#383533", backWallStroke: "#706b66", postFill: "#4a4643",
+                deckTop: "#474340", deckMid: "#5c5753", deckBot: "#4a4643", deckBorder: "#807973",
+                plankLine: "#2e2b29", ribLine: "#1c1a19"
+            },
+            {
+                name: "Deep Espresso & Granite",
+                hullFill: "#1f1814", hullStroke: "#4a3b32",
+                backWallFill: "#2b221c", backWallStroke: "#5e4b40", postFill: "#3b2f28",
+                deckTop: "#362b25", deckMid: "#4a3b32", deckBot: "#382d26", deckBorder: "#6b5649",
+                plankLine: "#211a16", ribLine: "#14100d"
+            }
+        ];
+
         // GAME STATE
         const game = {
             stage: 0,
@@ -223,9 +290,9 @@
             deckBottom: 445,
             deckLeft: 80,
             deckRight: 960,
-            maxHearts: 5,
-            hearts: 5, // Supports half-hearts (e.g., 2.5 hearts!)
-            state: 'PLAYING', // 'PLAYING', 'CAUGHT_FLASH', 'FALLING_FLASH', 'GAME_OVER', 'VICTORY'
+            maxHearts: 10,   // 10 lives before getting sent back to jail!
+            hearts: 10,
+            state: 'PLAYING', // 'PLAYING', 'CAUGHT_FLASH', 'FALLING_FLASH', 'SENT_TO_JAIL', 'VICTORY'
             flashTimer: 0,
             flashMessage: '',
             hasCageKey: false,
@@ -234,13 +301,14 @@
             creaks: [],
             dust: [],
             debris: [],
-            obstacles: [],   // Solid crates/barrels creating tight spaces (can jump over small ones!)
-            holes: [],       // Rotting wood holes (jump over with Spacebar!)
-            cobwebs: [],     // Sticky cobwebs (jump over with Spacebar, or mash keys if stuck!)
-            skeletons: [],   // Ghost Pirates (withered grey skeletons, chase nearby, -2.5 hearts)
-            parrots: [],     // Tropical Parrots (red/blue/yellow, chase nearby, -1 heart)
-            spiders: [],     // Spiders (black, red eyes, gray hairs, bounce on webs, -1 heart + restart)
-            freezeBolts: [], // Projectiles fired by Freeze Gun
+            obstacles: [],    // Wooden boxes & cargo placed in different spots each level!
+            cannonPeepHoles: [], // 5 cannon peep holes per level popping out of the wall
+            holes: [],        // Rotting wood holes (jump over with Spacebar!)
+            cobwebs: [],      // Sticky cobwebs (jump over with Spacebar, or mash keys if stuck!)
+            skeletons: [],    // Ghost Pirates (withered grey skeletons, chase nearby, -1 heart)
+            parrots: [],      // Tropical Parrots (red/blue/yellow, chase nearby, -1 heart)
+            spiders: [],      // Spiders (black, red eyes, gray hairs, bounce on webs, -1 heart + restart)
+            freezeBolts: [],  // Projectiles fired by Freeze Gun
             freezeParticles: [],
             seaRocks: [],
             ghostBoats: []
@@ -326,7 +394,7 @@
                 return;
             }
 
-            // Jump when on ground or standing atop a low crate
+            // Jump when on ground
             if (player.z <= 0.1) {
                 player.vz = 8.4;
             }
@@ -354,7 +422,6 @@
             const nx = dirX / len;
             const ny = dirY / len;
 
-            // Fire a spread of 3 cryo-bolts so aiming in 3/4 view feels responsive and crisp
             const baseAngle = Math.atan2(ny, nx);
             for (const spread of [-0.16, 0, 0.16]) {
                 const ang = baseAngle + spread;
@@ -368,7 +435,6 @@
                 });
             }
 
-            // Muzzle frost burst
             for (let i = 0; i < 10; i++) {
                 const ang = baseAngle + (Math.random() - 0.5) * 0.7;
                 const spd = 2 + Math.random() * 4;
@@ -429,18 +495,15 @@
             for (let i = 0; i < game.maxHearts; i++) {
                 const val = game.hearts - i;
                 if (val >= 1) {
-                    // Full heart
-                    html += `<svg width="16" height="15" viewBox="0 0 24 22"><path fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                    html += `<svg width="14" height="13" viewBox="0 0 24 22"><path fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
                 } else if (val >= 0.5) {
-                    // Half heart (left half red, right half dark outline)
                     const gid = `halfGrad_${i}`;
-                    html += `<svg width="16" height="15" viewBox="0 0 24 22">
+                    html += `<svg width="14" height="13" viewBox="0 0 24 22">
                         <defs><linearGradient id="${gid}"><stop offset="50%" stop-color="#ef4444"/><stop offset="50%" stop-color="#291515"/></linearGradient></defs>
                         <path fill="url(#${gid})" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>`;
                 } else {
-                    // Empty heart
-                    html += `<svg width="16" height="15" viewBox="0 0 24 22"><path fill="#291515" stroke="#7f1d1d" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                    html += `<svg width="14" height="13" viewBox="0 0 24 22"><path fill="#291515" stroke="#7f1d1d" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
                 }
             }
             heartsDisplay.innerHTML = html;
@@ -468,10 +531,11 @@
                 if (!game.hasCageKey) {
                     objectiveText.textContent = "GOAL: Grab the rusty key inside your cage to unlock the cell!";
                 } else {
-                    objectiveText.textContent = "GOAL: Exit the cage & jump [SPACE] over holes/webs to Level 1!";
+                    objectiveText.textContent = "GOAL: Exit the cage, walk around wooden boxes & jump [SPACE] to Level 1!";
                 }
             } else if (game.stage >= 1 && game.stage <= 7) {
-                objectiveText.textContent = `GOAL: Beat Level ${game.stage}/7 (Bigger Deck!) — reach the glowing stairs!`;
+                const pal = SHIP_PALETTES[game.stage % SHIP_PALETTES.length];
+                objectiveText.textContent = `GOAL: Beat Level ${game.stage}/7 (${pal.name}) — reach the glowing stairs!`;
             } else if (game.stage === 8) {
                 objectiveText.textContent = "GOAL: Reach the Ship's Helm (steering wheel) on the quarterdeck!";
             } else if (game.stage === 9) {
@@ -507,17 +571,77 @@
             game.creaks = [];
         }
 
-        // Helper to place solid obstacles (crates/barrels) creating tight spaces that Stickman can weave through or jump over
+        // Helper to place solid wooden boxes / cargo obstacles
         function addDeckObstacle(x, y, type, jumpable = true) {
             game.obstacles.push({
                 x,
                 y,
-                w: type === 'crate' ? 38 : 30,
-                d: type === 'crate' ? 24 : 20, // 3/4 depth footprint
-                h: jumpable ? 22 : 42,         // Jumpable small obstacle vs tall post
+                w: type === 'wooden_box' ? 44 : (type === 'crate' ? 38 : 30),
+                d: type === 'wooden_box' ? 28 : (type === 'crate' ? 24 : 20),
+                h: type === 'wooden_box' ? 34 : (jumpable ? 22 : 42),
                 type,
                 jumpable
             });
+        }
+
+        // Places wooden boxes to walk around in DIFFERENT random spots each level!
+        function placeRandomWoodenBoxes(count, minX, maxX) {
+            const midY = (game.deckTop + game.deckBottom) / 2;
+            const exitX = game.deckRight - 42;
+            let placed = 0;
+            let attempts = 0;
+
+            while (placed < count && attempts < 220) {
+                attempts++;
+                const bx = minX + Math.random() * Math.max(40, maxX - minX);
+                const by = game.deckTop + 34 + Math.random() * (game.deckBottom - game.deckTop - 68);
+
+                // Keep clear of player spawn, brig cage door, and exit stairs
+                if (Math.hypot(bx - player.x, by - player.y) < 95) continue;
+                if (Math.hypot(bx - exitX, by - midY) < 90) continue;
+                if (game.stage === 0 && bx < 340) continue;
+
+                // Keep clear of holes, cobwebs, and other obstacles so pathways remain walkable
+                let blocked = false;
+                for (const h of game.holes) {
+                    if (Math.hypot(bx - h.x, by - h.y) < 72) { blocked = true; break; }
+                }
+                if (blocked) continue;
+
+                for (const w of game.cobwebs) {
+                    if (Math.hypot(bx - w.x, by - w.y) < 76) { blocked = true; break; }
+                }
+                if (blocked) continue;
+
+                for (const o of game.obstacles) {
+                    if (Math.abs(bx - o.x) < 68 && Math.abs(by - o.y) < 54) { blocked = true; break; }
+                }
+                if (blocked) continue;
+
+                // Tall solid wooden box that Stickman walks around
+                addDeckObstacle(bx, by, 'wooden_box', false);
+                placed++;
+            }
+        }
+
+        // Builds 5 realistic cannon peep holes in the ship wall for each deck level
+        function buildCannonPeepHoles() {
+            game.cannonPeepHoles = [];
+            const L = game.deckLeft - 22;
+            const R = game.deckRight + 10;
+            const count = 5;
+            const spanStart = L + 95;
+            const spanEnd = R - 85;
+
+            for (let i = 0; i < count; i++) {
+                const t = count === 1 ? 0.5 : i / (count - 1);
+                const cx = spanStart + t * (spanEnd - spanStart);
+                game.cannonPeepHoles.push({
+                    x: cx,
+                    barrelOut: 16 + (i % 2) * 3,
+                    smokePhase: i * 1.4
+                });
+            }
         }
 
         function buildStage(stageNum) {
@@ -554,6 +678,7 @@
             initAtmosphere();
 
             game.obstacles = [];
+            game.cannonPeepHoles = [];
             game.holes = [];
             game.cobwebs = [];
             game.skeletons = [];
@@ -566,8 +691,11 @@
 
             const midY = (game.deckTop + game.deckBottom) / 2;
             const deckH = game.deckBottom - game.deckTop;
-            // Enemies get slightly faster each level!
             const speedScale = 1 + stageNum * 0.085;
+
+            if (stageNum < 9) {
+                buildCannonPeepHoles();
+            }
 
             if (stageNum === 0) {
                 // STAGE 0: Escape the Brig Cage
@@ -576,11 +704,6 @@
                 player.x = 155;
                 player.y = midY;
                 player.facing = 1;
-
-                // Tight cargo obstacles outside cage
-                addDeckObstacle(380, midY - 78, 'crate', true);
-                addDeckObstacle(380, midY + 78, 'barrel', true);
-                addDeckObstacle(615, midY, 'crate', true);
 
                 // Rotting holes & sticky cobwebs (jumpable with Spacebar!)
                 game.holes = [
@@ -592,7 +715,10 @@
                     { x: 775, y: midY - 55, rx: 44, ry: 28, torn: false }
                 ];
 
-                // 1 Ghost Pirate (Withered grey skeleton) + 1 Tropical Parrot + 1 Web Spider
+                // Wooden boxes in different places each time!
+                placeRandomWoodenBoxes(4, 360, game.deckRight - 130);
+
+                // 1 Ghost Pirate (Withered grey skeleton, chases nearby, -1 heart) + 1 Tropical Parrot + 1 Web Spider
                 game.skeletons = [
                     { x: 675, y: midY - 30, homeX: 675, homeY: midY - 30, vy: 1.4, baseSpeed: 1.95, aggroR: 185, touchR: 24, frozenTimer: 0, facing: -1 }
                 ];
@@ -603,7 +729,7 @@
                     { webIndex: 1, x: 775, y: midY - 55, z: 0, bouncePhase: 0, bounceSpeed: 0.075, touchR: 20, frozenTimer: 0 }
                 ];
 
-                alertText.textContent = "Grab the rusty key in your cell! Press [SPACE] to jump & [SHIFT] to freeze!";
+                alertText.textContent = "Grab the rusty key in your cell! Walk around wooden boxes & jump [SPACE]!";
             } else if (stageNum >= 1 && stageNum <= 7) {
                 player.x = 135;
                 player.y = midY;
@@ -612,23 +738,12 @@
                 const spanStart = 260;
                 const spanEnd = game.deckRight - 130;
                 const spanW = spanEnd - spanStart;
-                const lanes = 2 + stageNum; // More obstacle columns as rooms get larger
+                const lanes = 2 + stageNum;
 
                 for (let i = 0; i < lanes; i++) {
                     const t = (i + 0.5) / lanes;
                     const cx = spanStart + t * spanW;
                     const waveY = midY + Math.sin(i * 1.65 + stageNum) * (deckH * 0.27);
-
-                    // Create tight spaces between small jumpable crates/barrels
-                    if (i % 2 === 0) {
-                        addDeckObstacle(cx - 28, game.deckTop + 52, 'crate', true);
-                        addDeckObstacle(cx - 28, game.deckBottom - 52, 'barrel', true);
-                        if (stageNum >= 3) {
-                            addDeckObstacle(cx + 32, midY + (i % 4 === 0 ? -34 : 34), 'crate', true);
-                        }
-                    } else {
-                        addDeckObstacle(cx, midY, 'barrel', true);
-                    }
 
                     // Rotting floor hole in alternating columns
                     if (i % 2 === 0) {
@@ -651,7 +766,6 @@
                             torn: false
                         });
 
-                        // Put bouncing black-and-red-eyed Spiders on some cobwebs!
                         if (webIdx % 2 === 0 || stageNum >= 5) {
                             game.spiders.push({
                                 webIndex: webIdx,
@@ -667,7 +781,10 @@
                     }
                 }
 
-                // Spawn Ghost Pirates (withered old grey skeletons, -2.5 hearts)
+                // Place wooden boxes to walk around in different spots each level!
+                placeRandomWoodenBoxes(5 + stageNum * 2, 230, game.deckRight - 110);
+
+                // Spawn Ghost Pirates (withered old grey skeletons, chases nearby, -1 heart)
                 const skeletonCount = 1 + Math.floor((stageNum + 1) / 2);
                 for (let s = 0; s < skeletonCount; s++) {
                     const sx = spanStart + ((s + 0.65) / skeletonCount) * (spanW * 0.92);
@@ -705,7 +822,8 @@
                     });
                 }
 
-                alertText.textContent = `Deck ${stageNum}/7 (${game.roomW}ft deck) — Enemies faster! Jump [SPACE] & Freeze [SHIFT]!`;
+                const pal = SHIP_PALETTES[stageNum % SHIP_PALETTES.length];
+                alertText.textContent = `Deck ${stageNum}/7 (${pal.name}) — Walk around boxes, jump [SPACE] & freeze [SHIFT]!`;
             } else if (stageNum === 8) {
                 // STAGE 8: Reach the Ship's Helm on the Quarterdeck
                 player.x = 135;
@@ -715,9 +833,6 @@
                 const spots = [0.22, 0.42, 0.62, 0.80];
                 spots.forEach((t, idx) => {
                     const x = game.deckLeft + 180 + t * (game.deckRight - game.deckLeft - 280);
-                    addDeckObstacle(x - 30, game.deckTop + 56, 'crate', true);
-                    addDeckObstacle(x - 30, game.deckBottom - 56, 'barrel', true);
-
                     if (idx % 2 === 0) {
                         game.holes.push({ x: x + 24, y: midY - 40, rx: 35, ry: 22 });
                     } else {
@@ -735,6 +850,9 @@
                         });
                     }
                 });
+
+                // Different wooden box arrangement for the Quarterdeck
+                placeRandomWoodenBoxes(14, 240, game.deckRight - 120);
 
                 for (let i = 0; i < 3; i++) {
                     const ex = 430 + i * 330;
@@ -764,7 +882,7 @@
                     });
                 }
 
-                alertText.textContent = "Quarterdeck! Sprint, jump & freeze the guards to seize the Helm!";
+                alertText.textContent = "Quarterdeck! Weave around wooden boxes & freeze the guards to seize the Helm!";
             } else if (stageNum === 9) {
                 // STAGE 9: Sail the Ship to the Nearby Island!
                 ship.x = 145;
@@ -839,19 +957,21 @@
             updateHUD();
 
             if (game.hearts <= 0) {
-                game.state = 'GAME_OVER';
-                game.flashMessage = "YOU LOST ALL 5 HEARTS AND DIED!";
-                alertText.textContent = "Game Over! Click 'Start Over' or press [R] to try again.";
+                // Stickman has 10 lives before getting sent back to the jail!
+                game.state = 'SENT_TO_JAIL';
+                game.flashTimer = 85;
+                game.flashMessage = "ALL 10 LIVES LOST! SENT BACK TO THE BRIG JAIL!";
+                alertText.textContent = "Out of all 10 lives! Sending Stickman back to the jail cell...";
             } else if (restartToCell) {
                 game.state = 'CAUGHT_FLASH';
                 game.flashTimer = 60;
                 game.flashMessage = reason;
-                alertText.textContent = `${reason} (-${amount} Heart! Back to the cell!)`;
+                alertText.textContent = `${reason} (-${amount} Life! ${game.hearts}/10 left)`;
             } else {
                 game.state = 'FALLING_FLASH';
                 game.flashTimer = 46;
                 game.flashMessage = reason;
-                alertText.textContent = `${reason} (-${amount} Heart! ${game.hearts} left)`;
+                alertText.textContent = `${reason} (-${amount} Life! ${game.hearts}/10 left)`;
             }
         }
 
@@ -904,6 +1024,18 @@
             }
 
             // Transient flashes
+            if (game.state === 'SENT_TO_JAIL') {
+                game.flashTimer--;
+                if (game.flashTimer <= 0) {
+                    game.hearts = game.maxHearts;
+                    freezeGun.state = 'READY';
+                    freezeGun.timer = 0;
+                    buildStage(0);
+                    alertText.textContent = "Back in the brig jail with 10 fresh lives! Escape again!";
+                }
+                return;
+            }
+
             if (game.state === 'FALLING_FLASH') {
                 player.fallScale = Math.max(0.05, player.fallScale - 0.024);
                 game.flashTimer--;
@@ -957,12 +1089,13 @@
                         game.hearts = Math.max(0, game.hearts - 1);
                         updateHUD();
                         if (game.hearts <= 0) {
-                            game.state = 'GAME_OVER';
-                            game.flashMessage = "YOUR SHIP SANK! ALL 5 HEARTS LOST!";
-                            alertText.textContent = "Game Over! Press [R] or click 'Start Over'.";
+                            game.state = 'SENT_TO_JAIL';
+                            game.flashTimer = 85;
+                            game.flashMessage = "YOUR SHIP SANK! ALL 10 LIVES LOST — BACK TO JAIL!";
+                            alertText.textContent = "Out of all 10 lives! Sending Stickman back to the jail cell...";
                             return;
                         } else {
-                            alertText.textContent = `Hit a ghost patrol boat! (-1 Heart, ${game.hearts} left)`;
+                            alertText.textContent = `Hit a ghost patrol boat! (-1 Life, ${game.hearts}/10 left)`;
                         }
                     }
                 }
@@ -974,12 +1107,13 @@
                         game.hearts = Math.max(0, game.hearts - 1);
                         updateHUD();
                         if (game.hearts <= 0) {
-                            game.state = 'GAME_OVER';
-                            game.flashMessage = "SHIPWRECKED ON SEA ROCKS! ALL 5 HEARTS LOST!";
-                            alertText.textContent = "Game Over! Press [R] or click 'Start Over'.";
+                            game.state = 'SENT_TO_JAIL';
+                            game.flashTimer = 85;
+                            game.flashMessage = "SHIPWRECKED ON ROCKS! ALL 10 LIVES LOST — BACK TO JAIL!";
+                            alertText.textContent = "Out of all 10 lives! Sending Stickman back to the jail cell...";
                             return;
                         } else {
-                            alertText.textContent = `Scraped against jagged sea rocks! (-1 Heart, ${game.hearts} left)`;
+                            alertText.textContent = `Scraped against jagged sea rocks! (-1 Life, ${game.hearts}/10 left)`;
                         }
                     }
                 }
@@ -1012,7 +1146,7 @@
 
                 for (const sk of game.skeletons) {
                     if (Math.hypot(b.x - sk.x, b.y - sk.y) < sk.touchR + 14) {
-                        sk.frozenTimer = 3.0; // Freezes enemy for 3 seconds!
+                        sk.frozenTimer = 3.0;
                         hit = true;
                     }
                 }
@@ -1054,7 +1188,7 @@
 
             const inLockedCage = (game.stage === 0 && !game.cageUnlocked && player.x < 292);
 
-            // 1. Update Ghost Pirates (Withered old grey skeletons — chase nearby, -2.5 hearts)
+            // 1. Update Ghost Pirates (Withered old grey skeletons — chase nearby, medium speed, -1 heart!)
             for (const sk of game.skeletons) {
                 if (sk.frozenTimer > 0) {
                     sk.frozenTimer = Math.max(0, sk.frozenTimer - dt);
@@ -1063,13 +1197,11 @@
 
                 const distToPlayer = Math.hypot(player.x - sk.x, player.y - sk.y);
                 if (!inLockedCage && distToPlayer < sk.aggroR) {
-                    // Chase Stickman when nearby!
                     const ang = Math.atan2(player.y - sk.y, player.x - sk.x);
                     sk.x += Math.cos(ang) * sk.baseSpeed;
                     sk.y += Math.sin(ang) * sk.baseSpeed * 0.85;
                     sk.facing = Math.cos(ang) >= 0 ? 1 : -1;
                 } else {
-                    // Patrol deck vertically
                     sk.y += sk.vy;
                     if (sk.y < game.deckTop + 26 || sk.y > game.deckBottom - 22) {
                         sk.vy *= -1;
@@ -1079,9 +1211,9 @@
                 sk.x = Math.max(game.deckLeft + 25, Math.min(game.deckRight - 25, sk.x));
                 sk.y = Math.max(game.deckTop + 22, Math.min(game.deckBottom - 18, sk.y));
 
-                // Touch check (Stickman can jump high over grounded skeletons too!)
+                // Touch check: Ghost Pirate takes away 1 heart instead of 2.5!
                 if (!inLockedCage && player.z < 22 && Math.hypot(player.x - sk.x, player.y - sk.y) < sk.touchR) {
-                    damagePlayer(2.5, "GHOST PIRATE SKELETON HIT YOU! (-2.5 HEARTS)", false);
+                    damagePlayer(1.0, "GHOST PIRATE HIT YOU! (-1 HEART)", false);
                     return;
                 }
             }
@@ -1101,7 +1233,6 @@
                     pa.y += Math.sin(ang) * pa.baseSpeed * 0.85;
                     pa.facing = Math.cos(ang) >= 0 ? 1 : -1;
                 } else {
-                    // Figure-eight hover patrol
                     pa.x = pa.homeX + Math.cos(game.time * 1.4 + pa.wingPhase * 0.1) * 34;
                     pa.y = pa.homeY + Math.sin(game.time * 2.1 + pa.wingPhase * 0.1) * 24;
                 }
@@ -1125,10 +1256,8 @@
                 sp.bouncePhase += sp.bounceSpeed;
                 sp.x = web.x + Math.cos(sp.bouncePhase * 0.5) * (web.rx * 0.35);
                 sp.y = web.y + Math.sin(sp.bouncePhase * 0.5) * (web.ry * 0.25);
-                // Vertical bounce arc on the web!
                 sp.z = Math.abs(Math.sin(sp.bouncePhase)) * 34;
 
-                // Touch check in 3D (x, y, and vertical jump height z!)
                 const horizDist = Math.hypot(player.x - sp.x, player.y - sp.y);
                 const vertDist = Math.abs((player.z + 14) - (sp.z + 8));
                 if (!inLockedCage && horizDist < sp.touchR && vertDist < 20) {
@@ -1140,14 +1269,13 @@
             // Stickman vertical jump physics (Spacebar)
             if (player.z > 0 || player.vz !== 0) {
                 player.z += player.vz;
-                player.vz -= 0.46; // Gravity
+                player.vz -= 0.46;
                 if (player.z <= 0) {
                     player.z = 0;
                     player.vz = 0;
                 }
             }
 
-            // If stuck in a sticky cobweb, prevent horizontal movement until broken free
             if (player.stuckWeb) {
                 player.walkFrame += 0.4;
                 updateCamera();
@@ -1177,15 +1305,13 @@
             nextX = Math.max(game.deckLeft + 14, Math.min(game.deckRight - 14, nextX));
             nextY = Math.max(game.deckTop + 14, Math.min(game.deckBottom - 10, nextY));
 
-            // Solid Obstacle Collision (Crates & Barrels — can jump over small obstacles with Spacebar!)
+            // Solid Obstacle Collision (Wooden Boxes to walk around!)
             for (const obs of game.obstacles) {
-                // If Stickman jumped high enough, he clears the small obstacle!
                 if (obs.jumpable && player.z >= obs.h - 4) continue;
 
                 const halfW = obs.w / 2 + 10;
                 const halfD = obs.d / 2 + 8;
 
-                // Separate X and Y axis sliding so tight spaces feel smooth
                 if (Math.abs(nextX - obs.x) < halfW && Math.abs(player.y - obs.y) < halfD) {
                     nextX = player.x;
                 }
@@ -1202,7 +1328,7 @@
                     if (player.x <= cageWallX - 8 && nextX > cageWallX - 8) {
                         if (game.hasCageKey && Math.abs(nextY - midY) <= 38) {
                             game.cageUnlocked = true;
-                            alertText.textContent = "Cage unlocked! Jump [SPACE] over holes & webs to the stairs!";
+                            alertText.textContent = "Cage unlocked! Walk around wooden boxes & jump [SPACE] to the stairs!";
                             updateHUD();
                         } else {
                             nextX = cageWallX - 8;
@@ -1239,7 +1365,6 @@
             if (player.z < 10) {
                 for (const web of game.cobwebs) {
                     if (!web.torn) {
-                        // Elliptical 3/4 perspective check
                         const nx = (player.x - web.x) / (web.rx - 10);
                         const ny = (player.y - web.y) / (web.ry - 6);
                         if (nx * nx + ny * ny < 1.0) {
@@ -1292,7 +1417,6 @@
         // ==========================================
 
         function drawPirateStickman(x, y, z, facing, walkFrame, scale = 1) {
-            // Ground contact shadow (shrinks slightly as Stickman jumps higher!)
             ctx.save();
             const shadowScale = Math.max(0.45, 1 - z / 90);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
@@ -1347,7 +1471,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Tiny skull emblem
             ctx.fillStyle = '#f8fafc';
             ctx.beginPath();
             ctx.arc(facing * 2, -4, 1.8, 0, Math.PI * 2);
@@ -1391,7 +1514,7 @@
             ctx.fillStyle = '#94a3b8';
             ctx.fillRect(-2.4, 0, 4.8, 2.5);
 
-            // 5. Arms + Freeze Gun held in front!
+            // 5. Arms + Freeze Gun held in front
             const armSwing = Math.sin(walkFrame + Math.PI) * 4;
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2.1;
@@ -1405,7 +1528,6 @@
             ctx.lineTo(facing * 7, shoulderY + 3);
             ctx.stroke();
 
-            // Sleek Cryo Freeze Gun in Stickman's hand
             ctx.fillStyle = freezeGun.state === 'REGEN' ? '#475569' : '#0284c7';
             ctx.strokeStyle = freezeGun.state === 'ACTIVE' ? '#67e8f9' : '#bae6fd';
             ctx.lineWidth = 1.2;
@@ -1413,11 +1535,9 @@
             ctx.fillRect(gunX, shoulderY, 10, 4.5);
             ctx.strokeRect(gunX, shoulderY, 10, 4.5);
 
-            // Glowing ice core on Freeze Gun
             ctx.fillStyle = freezeGun.state === 'REGEN' ? '#94a3b8' : '#38bdf8';
             ctx.fillRect(facing === 1 ? 14 : -18, shoulderY + 0.8, 3, 3);
 
-            // Stuck cobweb strands
             if (player.stuckWeb) {
                 ctx.strokeStyle = 'rgba(241, 245, 249, 0.88)';
                 ctx.lineWidth = 1.3;
@@ -1432,7 +1552,76 @@
             ctx.restore();
         }
 
+        function drawCannonPeepHoles(T, backWallH) {
+            // 5 Cannon peep holes along the ship wall with cannon barrels popping out slightly!
+            for (const hole of game.cannonPeepHoles) {
+                const cx = hole.x;
+                const cy = T - backWallH * 0.44;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                // Reinforced dark wood / iron gunport frame
+                ctx.fillStyle = '#18181b';
+                ctx.strokeStyle = '#78716c';
+                ctx.lineWidth = 2;
+                ctx.fillRect(-15, -11, 30, 22);
+                ctx.strokeRect(-15, -11, 30, 22);
+
+                // Open wooden gunport lid flipped upward
+                ctx.fillStyle = '#3f2e21';
+                ctx.strokeStyle = '#1c1917';
+                ctx.lineWidth = 1.4;
+                ctx.fillRect(-15, -19, 30, 8);
+                ctx.strokeRect(-15, -19, 30, 8);
+
+                // Cannon barrel popping out of the peep hole wall a little toward the deck!
+                const barrelLen = hole.barrelOut;
+                const cannonGrad = ctx.createLinearGradient(-7, 0, 7, barrelLen);
+                cannonGrad.addColorStop(0, '#1f2937');
+                cannonGrad.addColorStop(0.5, '#4b5563');
+                cannonGrad.addColorStop(1, '#111827');
+                ctx.fillStyle = cannonGrad;
+                ctx.strokeStyle = '#09090b';
+                ctx.lineWidth = 1.5;
+
+                ctx.beginPath();
+                ctx.moveTo(-6, -2);
+                ctx.lineTo(6, -2);
+                ctx.lineTo(7.5, barrelLen);
+                ctx.lineTo(-7.5, barrelLen);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Cannon muzzle ring & dark bore
+                ctx.fillStyle = '#374151';
+                ctx.beginPath();
+                ctx.ellipse(0, barrelLen, 8.2, 4.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#030712';
+                ctx.beginPath();
+                ctx.ellipse(0, barrelLen, 4.6, 2.4, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Subtle ghostly smoke wisp curling from cannon muzzle
+                const wisp = Math.sin(game.time * 2.2 + hole.smokePhase) * 3;
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.24)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(0, barrelLen + 2);
+                ctx.quadraticCurveTo(wisp, barrelLen + 9, -wisp * 0.8, barrelLen + 15);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
         function drawThreeQuarterShipDeck() {
+            const pal = SHIP_PALETTES[game.stage % SHIP_PALETTES.length];
+
             // Spooky moonlit ocean backdrop
             const bgGrad = ctx.createLinearGradient(0, 0, 0, game.roomH);
             bgGrad.addColorStop(0, '#050914');
@@ -1460,12 +1649,12 @@
             const B = game.deckBottom + 14;
             const bowTipX = game.roomW - 16;
             const midY = (T + B) / 2;
-            const hullDepth = 44; // Three-Quarter visible outer hull wall height!
+            const hullDepth = 44;
 
-            // 1. THREE-QUARTER OUTER LOWER HULL SIDE WALL (Front/Starboard 3D thickness)
+            // 1. THREE-QUARTER OUTER LOWER HULL SIDE WALL (Level-specific Brown/Grey shade)
             ctx.save();
-            ctx.fillStyle = '#291509';
-            ctx.strokeStyle = '#5c371e';
+            ctx.fillStyle = pal.hullFill;
+            ctx.strokeStyle = pal.hullStroke;
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(L, B);
@@ -1479,8 +1668,8 @@
             ctx.fill();
             ctx.stroke();
 
-            // Vertical wooden hull ribs & brass portholes on 3/4 side wall
-            ctx.strokeStyle = '#1b0d05';
+            // Vertical wooden hull ribs & portholes on 3/4 side wall
+            ctx.strokeStyle = pal.ribLine;
             ctx.lineWidth = 2;
             for (let rx = L + 50; rx < R; rx += 85) {
                 ctx.beginPath();
@@ -1488,23 +1677,22 @@
                 ctx.lineTo(rx, B + hullDepth - 2);
                 ctx.stroke();
 
-                // Porthole every second rib
                 if (Math.floor(rx / 85) % 2 === 0) {
                     ctx.fillStyle = '#0f172a';
-                    ctx.strokeStyle = '#b45309';
+                    ctx.strokeStyle = '#78716c';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     ctx.arc(rx + 42, B + hullDepth * 0.5, 7, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
-                    ctx.strokeStyle = '#1b0d05';
+                    ctx.strokeStyle = pal.ribLine;
                 }
             }
 
-            // 2. THREE-QUARTER BACK BULWARK / RAILING WALL (Port side rising behind the deck)
-            const backWallH = 48;
-            ctx.fillStyle = '#331b0c';
-            ctx.strokeStyle = '#6b4226';
+            // 2. THREE-QUARTER BACK BULWARK / WALL (Level-specific Brown/Grey shade)
+            const backWallH = 52;
+            ctx.fillStyle = pal.backWallFill;
+            ctx.strokeStyle = pal.backWallStroke;
             ctx.lineWidth = 2.5;
             ctx.beginPath();
             ctx.moveTo(L, T);
@@ -1517,28 +1705,31 @@
 
             // Railing posts & flickering ghostly lanterns along the back wall
             for (let px = L + 30; px <= R - 20; px += 75) {
-                ctx.fillStyle = '#4a2812';
+                ctx.fillStyle = pal.postFill;
                 ctx.fillRect(px - 4, T - backWallH, 8, backWallH);
 
                 if (Math.floor(px / 75) % 3 === 1) {
                     const flicker = 0.25 + Math.sin(game.time * 4 + px) * 0.08;
                     ctx.fillStyle = `rgba(251, 191, 36, ${flicker})`;
                     ctx.beginPath();
-                    ctx.arc(px, T - backWallH + 18, 22, 0, Math.PI * 2);
+                    ctx.arc(px, T - backWallH + 14, 20, 0, Math.PI * 2);
                     ctx.fill();
 
                     ctx.fillStyle = '#fbbf24';
-                    ctx.fillRect(px - 3, T - backWallH + 13, 6, 9);
+                    ctx.fillRect(px - 3, T - backWallH + 9, 6, 8);
                 }
             }
 
-            // 3. MAIN ANGLED WOODEN DECK FLOOR
+            // 5 CANNON PEEP HOLES IN THE WALL (with cannons popping out a little!)
+            drawCannonPeepHoles(T, backWallH);
+
+            // 3. MAIN ANGLED WOODEN DECK FLOOR (Distinct Brown/Grey shade per level!)
             const deckGrad = ctx.createLinearGradient(0, T, 0, B);
-            deckGrad.addColorStop(0, '#452713');
-            deckGrad.addColorStop(0.5, '#58331a');
-            deckGrad.addColorStop(1, '#4c2b15');
+            deckGrad.addColorStop(0, pal.deckTop);
+            deckGrad.addColorStop(0.5, pal.deckMid);
+            deckGrad.addColorStop(1, pal.deckBot);
             ctx.fillStyle = deckGrad;
-            ctx.strokeStyle = '#784b2a';
+            ctx.strokeStyle = pal.deckBorder;
             ctx.lineWidth = 3;
 
             ctx.beginPath();
@@ -1552,8 +1743,8 @@
             ctx.fill();
             ctx.stroke();
 
-            // Foreshortened horizontal wood planks (perspective spacing)
-            ctx.strokeStyle = '#331b0b';
+            // Foreshortened horizontal wood planks
+            ctx.strokeStyle = pal.plankLine;
             ctx.lineWidth = 1.8;
             for (let py = T + 20; py < B - 8; py += 21) {
                 ctx.beginPath();
@@ -1567,14 +1758,14 @@
                     ctx.lineTo(jx, py + 21);
                     ctx.stroke();
 
-                    ctx.fillStyle = '#1c0e06';
+                    ctx.fillStyle = '#18181b';
                     ctx.fillRect(jx - 4, py + 4, 2, 2);
                     ctx.fillRect(jx + 4, py + 15, 2, 2);
                 }
             }
             ctx.restore();
 
-            // Flat deck debris (nails, planks, ropes, cannonballs)
+            // Flat deck debris
             for (const item of game.debris) {
                 ctx.save();
                 ctx.translate(item.x, item.y);
@@ -1588,7 +1779,7 @@
                     ctx.arc(0, -2, 4, 0, Math.PI * 2);
                     ctx.fill();
                 } else if (item.type === 'plank') {
-                    ctx.fillStyle = '#3b200f';
+                    ctx.fillStyle = pal.hullFill;
                     ctx.fillRect(-14, -2, 28, 4);
                 } else if (item.type === 'rope') {
                     ctx.strokeStyle = '#a18055';
@@ -1610,31 +1801,28 @@
             drawCornerWeb(R - 4, T + 4, -1, 0.75);
             drawCornerWeb(R - 4, B - 4, -1, -0.75);
 
-            // Rotting Wood Holes (with 3/4 cutaway wood thickness rim!)
+            // Rotting Wood Holes
             for (const hole of game.holes) {
                 ctx.save();
                 ctx.translate(hole.x, hole.y);
 
-                // Rotted greenish outer rim
                 ctx.fillStyle = '#252a19';
                 ctx.beginPath();
                 ctx.ellipse(0, 0, hole.rx + 5, hole.ry + 4, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Dark abyss interior
                 ctx.fillStyle = '#03060c';
                 ctx.beginPath();
                 ctx.ellipse(0, 0, hole.rx, hole.ry, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // 3/4 Perspective visible inner wood thickness along top edge of the hole!
-                ctx.strokeStyle = '#784b2a';
+                ctx.strokeStyle = pal.deckBorder;
                 ctx.lineWidth = 3;
                 ctx.beginPath();
                 ctx.ellipse(0, 2, hole.rx - 1, hole.ry - 2, 0, Math.PI * 1.1, Math.PI * 1.9);
                 ctx.stroke();
 
-                ctx.strokeStyle = '#4a2e18';
+                ctx.strokeStyle = pal.hullStroke;
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
                 ctx.ellipse(0, 0, hole.rx, hole.ry, 0, 0, Math.PI * 2);
@@ -1642,7 +1830,7 @@
                 ctx.restore();
             }
 
-            // Sticky Cobwebs (foreshortened 3/4 ellipses)
+            // Sticky Cobwebs
             for (const web of game.cobwebs) {
                 if (web.torn) continue;
                 ctx.save();
@@ -1685,7 +1873,7 @@
                 drawThreeQuarterHelm(exitX, midY);
             }
 
-            // Y-SORTED 3/4 ENTITIES (Obstacles, Stickman, Ghost Pirates, Parrots, Spiders)
+            // Y-SORTED 3/4 ENTITIES (Wooden Boxes, Stickman, Ghost Pirates, Parrots, Spiders)
             const renderList = [];
 
             for (const obs of game.obstacles) {
@@ -1754,36 +1942,52 @@
             ctx.translate(obs.x, obs.y);
 
             // Ground shadow
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
             ctx.beginPath();
             ctx.ellipse(3, 5, obs.w * 0.56, obs.d * 0.55, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            if (obs.type === 'crate') {
+            if (obs.type === 'wooden_box' || obs.type === 'crate') {
                 const hw = obs.w / 2;
                 const hd = obs.d / 2;
                 const h = obs.h;
 
-                // Front vertical face
-                ctx.fillStyle = '#5c361c';
+                // Front vertical wooden box face
+                ctx.fillStyle = '#6b4226';
                 ctx.strokeStyle = '#291509';
-                ctx.lineWidth = 1.6;
+                ctx.lineWidth = 1.8;
                 ctx.fillRect(-hw, -h, obs.w, h);
                 ctx.strokeRect(-hw, -h, obs.w, h);
 
-                // Cross brace on front face
+                // Inner wooden plank trim & diagonal brace
+                ctx.strokeStyle = '#472914';
+                ctx.lineWidth = 1.4;
+                ctx.strokeRect(-hw + 4, -h + 4, obs.w - 8, h - 8);
                 ctx.beginPath();
-                ctx.moveTo(-hw, -h);
-                ctx.lineTo(hw, 0);
+                ctx.moveTo(-hw + 4, -h + 4);
+                ctx.lineTo(hw - 4, -4);
                 ctx.stroke();
 
-                // Top 3/4 face
-                ctx.fillStyle = '#85522f';
+                // Top 3/4 wooden lid face
+                ctx.fillStyle = '#8c5834';
+                ctx.strokeStyle = '#291509';
+                ctx.lineWidth = 1.6;
                 ctx.beginPath();
                 ctx.moveTo(-hw, -h);
-                ctx.lineTo(-hw + 6, -h - hd);
-                ctx.lineTo(hw + 6, -h - hd);
+                ctx.lineTo(-hw + 7, -h - hd);
+                ctx.lineTo(hw + 7, -h - hd);
                 ctx.lineTo(hw, -h);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Right 3/4 side depth face
+                ctx.fillStyle = '#52301a';
+                ctx.beginPath();
+                ctx.moveTo(hw, -h);
+                ctx.lineTo(hw + 7, -h - hd);
+                ctx.lineTo(hw + 7, -hd);
+                ctx.lineTo(hw, 0);
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
@@ -1804,14 +2008,12 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Top barrel lid
                 ctx.fillStyle = '#8c5530';
                 ctx.beginPath();
                 ctx.ellipse(0, -h, rx, ry, 0, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Iron barrel hoop
                 ctx.strokeStyle = '#334155';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -1851,11 +2053,9 @@
             const barH = 38;
 
             ctx.save();
-            // Vertical 3D iron bars along right wall of cage
             for (let by = topY + 6; by <= botY - 4; by += 18) {
                 if (Math.abs(by - midY) < 34) continue;
 
-                // Bar shadow
                 ctx.strokeStyle = 'rgba(0,0,0,0.4)';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -1863,7 +2063,6 @@
                 ctx.lineTo(cageWallX + 3, by - barH + 4);
                 ctx.stroke();
 
-                // Iron bar
                 ctx.strokeStyle = '#94a3b8';
                 ctx.lineWidth = 3.5;
                 ctx.beginPath();
@@ -1872,7 +2071,6 @@
                 ctx.stroke();
             }
 
-            // Top horizontal bar rail
             ctx.strokeStyle = '#cbd5e1';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -1883,7 +2081,6 @@
             ctx.lineTo(cageWallX, botY - barH);
             ctx.stroke();
 
-            // Locked vs Unlocked Gate
             if (!game.cageUnlocked) {
                 ctx.strokeStyle = '#ef4444';
                 ctx.lineWidth = 3.5;
@@ -1904,7 +2101,6 @@
                 ctx.stroke();
             }
 
-            // Rusty Key inside cage
             if (!game.hasCageKey) {
                 const keyX = 215;
                 const keyY = game.deckTop + 62;
@@ -1940,7 +2136,6 @@
             ctx.ellipse(0, 0, 42, 28, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // 3D ascending wooden steps
             for (let step = 0; step < 4; step++) {
                 const sy = 14 - step * 9;
                 const sx = -16 + step * 3;
@@ -1967,11 +2162,9 @@
             ctx.ellipse(0, 4, 46, 30, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Wooden pedestal
             ctx.fillStyle = '#4a2812';
             ctx.fillRect(-5, -18, 10, 22);
 
-            // Rotating Ship's Wheel
             ctx.translate(0, -20);
             ctx.rotate(game.time * 0.5);
             ctx.strokeStyle = '#d97706';
@@ -1995,18 +2188,16 @@
             ctx.fillText('THE HELM', x, y - 52);
         }
 
-        // ENEMY 1: GHOST PIRATE (Withered old grey skeleton, chases nearby, -2.5 hearts)
+        // ENEMY 1: GHOST PIRATE (Withered old grey skeleton, chases nearby, medium speed, -1 heart)
         function drawGhostPirateSkeleton(sk) {
             ctx.save();
             ctx.translate(sk.x, sk.y);
 
-            // Ground shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
             ctx.beginPath();
             ctx.ellipse(0, 12, 12, 5, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Danger aura
             ctx.strokeStyle = sk.frozenTimer > 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.28)';
             ctx.lineWidth = 1;
             ctx.setLineDash([4, 4]);
@@ -2018,7 +2209,6 @@
             const hover = Math.sin(game.time * 4 + sk.x) * 2;
             ctx.translate(0, hover);
 
-            // Withered old grey bones
             ctx.strokeStyle = '#9ca3af';
             ctx.fillStyle = '#9ca3af';
             ctx.lineWidth = 2.4;
@@ -2027,7 +2217,6 @@
             ctx.beginPath();
             ctx.arc(0, -24, 7, 0, Math.PI * 2);
             ctx.fill();
-            // Jawbone
             ctx.fillRect(-4, -19, 8, 4);
 
             // Hollow dark eyes with eerie spectral pinpoints
@@ -2053,7 +2242,6 @@
             ctx.beginPath();
             ctx.moveTo(0, -15);
             ctx.lineTo(0, 1);
-            // Ribs
             ctx.moveTo(-6, -12);
             ctx.lineTo(6, -12);
             ctx.moveTo(-5, -8);
@@ -2081,7 +2269,6 @@
             ctx.lineTo(sk.facing * 18, -21);
             ctx.stroke();
 
-            // Frozen Ice Cube Overlay if hit by Freeze Gun!
             if (sk.frozenTimer > 0) {
                 drawIceBlockOverlay(0, -14, 16, 24, sk.frozenTimer);
             }
@@ -2094,7 +2281,6 @@
             ctx.save();
             ctx.translate(pa.x, pa.y);
 
-            // Ground shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
             ctx.beginPath();
             ctx.ellipse(0, 10, 9, 4, 0, 0, Math.PI * 2);
@@ -2104,8 +2290,7 @@
             ctx.translate(0, bobY);
             ctx.scale(pa.facing, 1);
 
-            // Long Yellow & Blue Tail Feathers
-            ctx.fillStyle = '#facc15'; // Yellow
+            ctx.fillStyle = '#facc15';
             ctx.beginPath();
             ctx.moveTo(-6, 3);
             ctx.lineTo(-18, 10);
@@ -2113,7 +2298,7 @@
             ctx.closePath();
             ctx.fill();
 
-            ctx.fillStyle = '#2563eb'; // Blue tail accent
+            ctx.fillStyle = '#2563eb';
             ctx.beginPath();
             ctx.moveTo(-6, 2);
             ctx.lineTo(-16, 5);
@@ -2121,7 +2306,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Bright Red Body & Head
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.ellipse(0, 0, 8, 6, -0.2, 0, Math.PI * 2);
@@ -2130,7 +2314,6 @@
             ctx.arc(6, -5, 5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Yellow Crest Feather
             ctx.fillStyle = '#facc15';
             ctx.beginPath();
             ctx.moveTo(4, -9);
@@ -2139,9 +2322,8 @@
             ctx.closePath();
             ctx.fill();
 
-            // Flapping Blue & Yellow Wing
             const flap = pa.frozenTimer > 0 ? 0 : Math.sin(pa.wingPhase * 1.4) * 7;
-            ctx.fillStyle = '#2563eb'; // Blue wing
+            ctx.fillStyle = '#2563eb';
             ctx.beginPath();
             ctx.moveTo(1, -1);
             ctx.lineTo(-7, -8 - flap);
@@ -2149,12 +2331,11 @@
             ctx.closePath();
             ctx.fill();
 
-            ctx.fillStyle = '#facc15'; // Yellow wing band
+            ctx.fillStyle = '#facc15';
             ctx.beginPath();
             ctx.arc(-3, -2 - flap * 0.4, 3, 0, Math.PI * 2);
             ctx.fill();
 
-            // Curved Yellow Hooked Beak
             ctx.fillStyle = '#facc15';
             ctx.beginPath();
             ctx.moveTo(10, -6);
@@ -2163,7 +2344,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Eye
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(7, -6, 1.8, 0, Math.PI * 2);
@@ -2186,17 +2366,14 @@
             ctx.save();
             ctx.translate(sp.x, sp.y);
 
-            // Ground shadow on web
             const shScale = Math.max(0.45, 1 - sp.z / 75);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
             ctx.beginPath();
             ctx.ellipse(0, 6, 10 * shScale, 5 * shScale, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Bounce vertically up and down!
             ctx.translate(0, -sp.z - 4);
 
-            // Little gray hairs sticking out all around the black spider body
             ctx.strokeStyle = '#9ca3af';
             ctx.lineWidth = 1.1;
             for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
@@ -2206,7 +2383,6 @@
                 ctx.stroke();
             }
 
-            // 8 Jointed Black Legs
             ctx.strokeStyle = '#09090b';
             ctx.lineWidth = 1.8;
             for (const side of [-1, 1]) {
@@ -2219,7 +2395,6 @@
                 }
             }
 
-            // Fuzzy Black Body
             ctx.fillStyle = '#09090b';
             ctx.strokeStyle = '#4b5563';
             ctx.lineWidth = 1;
@@ -2228,7 +2403,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Glowing Red Eyes!
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.arc(-3, 2, 1.7, 0, Math.PI * 2);
@@ -2250,7 +2424,6 @@
             ctx.fillRect(cx - halfW, cy - halfH, halfW * 2, halfH * 2);
             ctx.strokeRect(cx - halfW, cy - halfH, halfW * 2, halfH * 2);
 
-            // Ice shine diagonal
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
@@ -2258,7 +2431,6 @@
             ctx.lineTo(cx - 2, cy + 2);
             ctx.stroke();
 
-            // Remaining freeze seconds tag
             ctx.fillStyle = '#e0f2fe';
             ctx.font = 'bold 10px Courier New';
             ctx.textAlign = 'center';
@@ -2286,7 +2458,6 @@
                 ctx.stroke();
             }
 
-            // Nearby Island on the right
             const islandX = game.roomW - 140;
             const islandY = game.roomH / 2;
             ctx.save();
@@ -2375,7 +2546,6 @@
                 ctx.restore();
             }
 
-            // Player's Spooky Pirate Ship
             ctx.save();
             ctx.translate(ship.x, ship.y);
             ctx.rotate(ship.angle);
@@ -2408,7 +2578,6 @@
             ctx.restore();
         }
 
-        // Compact 3/4 Deck Mini-Map in top-right corner of viewport
         function drawMiniMap() {
             const mapW = 148;
             const mapH = Math.max(54, Math.round(mapW * (game.roomH / game.roomW)));
@@ -2425,7 +2594,6 @@
             const sx = mapW / game.roomW;
             const sy = mapH / game.roomH;
 
-            // Exit marker
             ctx.fillStyle = '#34d399';
             if (game.stage === 9) {
                 ctx.fillRect(mx + (game.roomW - 140) * sx - 3, my + (game.roomH / 2) * sy - 6, 6, 12);
@@ -2433,13 +2601,17 @@
                 ctx.fillRect(mx + (game.deckRight - 42) * sx - 3, my + ((game.deckTop + game.deckBottom) / 2) * sy - 3, 6, 6);
             }
 
-            // Enemies
+            // Wooden boxes on mini-map
+            ctx.fillStyle = '#b45309';
+            for (const obs of game.obstacles) {
+                ctx.fillRect(mx + obs.x * sx - 1.5, my + obs.y * sy - 1.5, 3, 3);
+            }
+
             ctx.fillStyle = '#f87171';
             for (const sk of game.skeletons) ctx.fillRect(mx + sk.x * sx - 1.5, my + sk.y * sy - 1.5, 3, 3);
             ctx.fillStyle = '#facc15';
             for (const pa of game.parrots) ctx.fillRect(mx + pa.x * sx - 1.5, my + pa.y * sy - 1.5, 3, 3);
 
-            // Player / Ship
             ctx.fillStyle = '#ffffff';
             const px = game.stage === 9 ? ship.x : player.x;
             const py = game.stage === 9 ? ship.y : player.y;
@@ -2485,7 +2657,6 @@
             const scaleY = canvas.height / VIEW_H;
             ctx.scale(scaleX, scaleY);
 
-            // World-space camera transform
             ctx.save();
             ctx.translate(-cam.x, -cam.y);
 
@@ -2507,26 +2678,19 @@
             }
             ctx.restore();
 
-            // Screen-space HUD overlays (Mini-map + alerts)
             drawMiniMap();
 
-            if (game.state === 'FALLING_FLASH' || game.state === 'CAUGHT_FLASH') {
-                ctx.fillStyle = 'rgba(127, 29, 29, 0.84)';
-                ctx.fillRect(120, 225, VIEW_W - 240, 88);
+            if (game.state === 'FALLING_FLASH' || game.state === 'CAUGHT_FLASH' || game.state === 'SENT_TO_JAIL') {
+                ctx.fillStyle = 'rgba(127, 29, 29, 0.86)';
+                ctx.fillRect(100, 225, VIEW_W - 200, 88);
                 ctx.strokeStyle = '#fca5a5';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(120, 225, VIEW_W - 240, 88);
+                ctx.strokeRect(100, 225, VIEW_W - 200, 88);
 
                 ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 19px Courier New';
+                ctx.font = 'bold 18px Courier New';
                 ctx.textAlign = 'center';
                 ctx.fillText(game.flashMessage, VIEW_W / 2, 275);
-            } else if (game.state === 'GAME_OVER') {
-                drawOverlayBanner(
-                    "YOU DIED!",
-                    game.flashMessage,
-                    "#ef4444"
-                );
             } else if (game.state === 'VICTORY') {
                 drawOverlayBanner(
                     "FREEDOM! YOU ESCAPED!",

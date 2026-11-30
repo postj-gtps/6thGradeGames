@@ -33,7 +33,7 @@
                 MB Team 3
             </span>
             <h1 id="hud-level-title" class="text-base md:text-lg font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-sky-300 to-pink-300">
-                Level 1: Northern Lights Ice Skating
+                Level 1: Snowy Mountains (Straight Path)
             </h1>
         </div>
 
@@ -47,6 +47,9 @@
             </div>
             <div id="hud-coins" class="px-3 py-1 rounded-full bg-amber-950/80 border border-amber-400/60 text-amber-300 shadow-sm">
                 🪙 $15
+            </div>
+            <div id="hud-shack" class="px-3 py-1 rounded-full bg-red-950/80 border border-red-400/50 text-red-200 shadow-sm">
+                🏠 Shack: Ready
             </div>
             <div id="hud-snowcone" class="px-3 py-1 rounded-full bg-sky-950/80 border border-sky-400/50 text-sky-200 shadow-sm">
                 🍧 Cone: Blue [SHIFT]
@@ -65,43 +68,43 @@
     <main id="canvas-wrapper" class="relative w-full max-w-[1340px] flex-1 rounded-xl overflow-hidden border-2 border-slate-700/80 shadow-2xl bg-slate-950">
         <canvas id="simCanvas" class="block w-full h-full"></canvas>
 
-        <!-- Dynamic Pop-up THROW Button when Present Monster / Enemy is Close -->
+        <!-- Dynamic Pop-up THROW Button when Enemy is Close & Snowballs Available -->
         <button id="btn-throw-snowball" onclick="triggerThrowSnowball()"
             class="hidden absolute bottom-16 left-1/2 -translate-x-1/2 z-20 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 border-2 border-white text-white font-display font-bold text-lg tracking-wider uppercase throw-btn-glow cursor-pointer">
-            ❄️ THROW SNOWBALL! [E]
+            ❄️ THROW SNOWBALL! [Q]
         </button>
 
-        <!-- Contextual Action Hint Pill (Shop / Snow Bump) -->
+        <!-- Contextual Action Hint Pill (Santa's Shack / Snow Bump) -->
         <div id="context-banner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full bg-slate-900/90 backdrop-blur-md border border-amber-400/70 text-amber-200 font-bold text-xs md:text-sm shadow-lg pointer-events-none">
         </div>
 
-        <!-- Santa's Shop DOM Modal (Upgrades + Spacebar to Customization) -->
+        <!-- Santa's Shack DOM Modal (Upgrades + Spacebar to Customization) -->
         <div id="shop-modal" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
             <div class="w-full max-w-2xl bg-slate-900/95 border-2 border-amber-400/80 rounded-2xl p-6 shadow-2xl text-slate-100">
                 <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-rose-400">North Pole Trading Post</span>
-                        <h2 id="shop-title" class="text-2xl md:text-3xl font-bold text-amber-300">Santa's Shop — What do you want to upgrade?</h2>
+                        <span class="text-xs font-bold uppercase tracking-widest text-rose-400">End-of-Level Upgrade Cabin</span>
+                        <h2 id="shop-title" class="text-2xl md:text-3xl font-bold text-amber-300">Santa's Shack — Choose Your Upgrade!</h2>
                     </div>
                     <div class="flex items-center gap-3">
                         <span id="shop-coin-display" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 font-bold text-base">
                             🪙 $15
                         </span>
                         <button onclick="closeShop()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold uppercase cursor-pointer">
-                            Exit [ESC]
+                            Exit Shack [ESC]
                         </button>
                     </div>
                 </div>
 
-                <!-- Screen 1: Speed & Jump Upgrades -->
+                <!-- Screen 1: Speed & Jump Higher Upgrades -->
                 <div id="shop-screen-upgrades" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
                     <div class="p-4 rounded-xl bg-slate-800/90 border border-sky-400/40 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-lg font-display font-bold text-sky-300">⚡ Skate &amp; Run Speed</span>
+                                <span class="text-lg font-display font-bold text-sky-300">⚡ Speed Upgrade</span>
                                 <span id="shop-speed-lvl" class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">Lv. 1</span>
                             </div>
-                            <p class="text-xs text-slate-300 mb-4">Glide faster across the ice and outrun wolves and polar bears.</p>
+                            <p class="text-xs text-slate-300 mb-4">Skate and run faster across steep mountain hills, caves, and ice glaciers.</p>
                         </div>
                         <button id="btn-buy-speed" onclick="buyUpgrade('speed')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 font-display font-bold text-sm text-white shadow cursor-pointer">
                             Upgrade Speed ($10)
@@ -111,13 +114,13 @@
                     <div class="p-4 rounded-xl bg-slate-800/90 border border-emerald-400/40 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-lg font-display font-bold text-emerald-300">🦘 High Jump Boost</span>
+                                <span class="text-lg font-display font-bold text-emerald-300">🦘 Jump Higher Upgrade</span>
                                 <span id="shop-jump-lvl" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Lv. 1</span>
                             </div>
-                            <p class="text-xs text-slate-300 mb-4">Leap higher over Penguin Punishers, sinking snow, and falling presents.</p>
+                            <p class="text-xs text-slate-300 mb-4">Leap higher over Penguin Punishers, steep drops, and flying glacier fish.</p>
                         </div>
                         <button id="btn-buy-jump" onclick="buyUpgrade('jump')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 font-display font-bold text-sm text-white shadow cursor-pointer">
-                            Upgrade Jump ($10)
+                            Upgrade Jump Higher ($10)
                         </button>
                     </div>
                 </div>
@@ -189,10 +192,10 @@
     <!-- Bottom Controls Footer -->
     <footer class="w-full max-w-[1340px] mt-1.5 text-center text-[11px] md:text-xs text-slate-400">
         <span class="text-slate-200 font-bold">[W A S D]</span> Move &amp; Ice Skate &nbsp;|&nbsp;
+        <span class="text-rose-300 font-bold">[E]</span> Enter Santa's Shack (at End of Level) &nbsp;|&nbsp;
         <span class="text-sky-300 font-bold">[SHIFT]</span> Snow Cone Power &nbsp;|&nbsp;
         <span class="text-indigo-300 font-bold">[F]</span> Pick Up Snowball (Lv 2+) &nbsp;|&nbsp;
-        <span class="text-amber-300 font-bold">[SPACE]</span> Switch Shop Screen &nbsp;|&nbsp;
-        Keep moving so thin ice doesn't break!
+        <span class="text-amber-300 font-bold">[SPACE]</span> Switch Shack Screen
     </footer>
 
     <script>
@@ -204,6 +207,7 @@
         const hudReindeer = document.getElementById('hud-reindeer');
         const hudHearts = document.getElementById('hud-hearts');
         const hudCoins = document.getElementById('hud-coins');
+        const hudShack = document.getElementById('hud-shack');
         const hudSnowcone = document.getElementById('hud-snowcone');
         const hudSnowballs = document.getElementById('hud-snowballs');
         const btnThrowSnowball = document.getElementById('btn-throw-snowball');
@@ -227,8 +231,9 @@
 
         // WORLD CONSTANTS
         const WORLD_WIDTH = 4400;
-        const SHOP_X = 360;
-        const WORKSHOP_X = WORLD_WIDTH - 220;
+        // Santa's Shack is now placed at the END of each level right before Santa's Workshop!
+        const SHACK_X = WORLD_WIDTH - 460;
+        const WORKSHOP_X = WORLD_WIDTH - 210;
 
         // STRICT KEYBOARD ENGINE (WASD exclusive movement + drift prevention)
         const keys = {};
@@ -251,17 +256,30 @@
             if (e.repeat) return;
             keys[e.code] = true;
 
-            // Shop screen switcher with SPACE
+            // Santa's Shack modal controls
             if (gameState === 'shop') {
                 if (e.code === 'Space') {
                     toggleShopScreen();
-                } else if (e.code === 'Escape') {
+                } else if (e.code === 'Escape' || e.code === 'KeyE') {
                     closeShop();
                 }
                 return;
             }
 
             if (gameState === 'playing') {
+                // Key E: Enter Santa's Shack at the end of each level (15s cooldown)
+                if (e.code === 'KeyE') {
+                    const nearShack = Math.abs(player.x - SHACK_X) < 95;
+                    if (nearShack) {
+                        tryEnterSantasShack();
+                    } else if (!btnThrowSnowball.classList.contains('hidden')) {
+                        triggerThrowSnowball();
+                    }
+                }
+                // Key Q or Enter: Throw Snowball when button is visible
+                if ((e.code === 'KeyQ' || e.code === 'Enter') && !btnThrowSnowball.classList.contains('hidden')) {
+                    triggerThrowSnowball();
+                }
                 // Shift: Activate Snow Cone Power
                 if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
                     activateSnowConePower();
@@ -269,10 +287,6 @@
                 // KeyF: Pick up Snowball from snow bump (Level 2+)
                 if (e.code === 'KeyF') {
                     tryPickupSnowball();
-                }
-                // KeyE or Enter: Throw Snowball when button is visible
-                if ((e.code === 'KeyE' || e.code === 'Enter') && !btnThrowSnowball.classList.contains('hidden')) {
-                    triggerThrowSnowball();
                 }
             }
         });
@@ -292,9 +306,10 @@
         let gameState = 'playing'; // 'playing' | 'shop' | 'level_complete' | 'lost'
         let cameraX = 0;
         let time = 0;
-        let presentSpawnTimer = 0.8;
+        let presentSpawnTimer = 1.0;
+        let fishSpawnTimer = 1.4;
         let workshopNoticeTimer = 0;
-        let shopCooldown = 0;
+        let shackCooldown = 0; // 15-second cooldown for Santa's Shack
         let shopScreen = 'upgrades'; // 'upgrades' | 'custom'
 
         // PERSISTENT ECONOMY & UPGRADES
@@ -308,7 +323,7 @@
 
         // PLAYER STICKMAN
         const player = {
-            x: 160,
+            x: 150,
             y: 0,
             vx: 0,
             vy: 0,
@@ -318,12 +333,12 @@
             slopeAngle: 0,
             hearts: 3,
             invulnTimer: 0,
-            stillTimer: 0, // Tracks standing still for thin ice breaking!
+            stillTimer: 0,
             inSinkingSnow: false,
             trail: [],
             // Snow Cone Power State (Lasts 20s, Cooldown 30s)
-            heldCone: 'blue', // 'blue' | 'green' | 'red' | null
-            activeCone: null, // 'blue' | 'red' | null
+            heldCone: 'blue',
+            activeCone: null,
             coneActiveTimer: 0,
             coneCooldown: 0,
             hasSuperJump: false,
@@ -337,8 +352,10 @@
         let snowflakes = [];
         let mountainPeaks = [];
         let caveStalactites = [];
+        let glacierBergs = [];
         let reindeers = [];
         let presents = [];
+        let flyingFishes = [];
         let enemies = []; // Penguin Punisher, Polar Bear, Wolves, Present Monsters
         let fallingIcicles = [];
         let snowCones = [];
@@ -351,35 +368,44 @@
         let popups = [];
 
         const santaSleigh = {
-            x: 350,
+            x: 340,
             y: 88,
             dir: 1
         };
 
-        // TERRAIN FUNCTION
+        // WORLD & TERRAIN SYSTEM (Level 1 straight -> Hills & Drops increase every level!)
+        function getWorldTheme(lvl) {
+            if (lvl === 1) return 'mountains';
+            if (lvl === 2) return 'ice_cave';
+            if (lvl === 3) return 'glaciers';
+            if (lvl === 4) return 'tight_cave';
+            return lvl % 2 === 1 ? 'glaciers' : 'tight_cave';
+        }
+
         function getTerrainY(worldX) {
             const h = canvas.height || 600;
             const base = h * 0.76;
 
-            // Flatten around Spawn, Santa's Shop, and Santa's Workshop
+            // Level 1: Completely straight with NO hills or drops!
+            if (currentLevel === 1) {
+                return base;
+            }
+
+            // Flatten around Spawn (x < 340) and End-of-Level Shack & Workshop (x > WORLD_WIDTH - 620)
             let flatFactor = 1;
-            if (worldX < 480) {
-                flatFactor = Math.max(0, Math.min(1, (worldX - 420) / 120));
-            } else if (worldX > WORLD_WIDTH - 480) {
-                flatFactor = Math.max(0, (WORLD_WIDTH - 260 - worldX) / 220);
+            if (worldX < 360) {
+                flatFactor = Math.max(0, Math.min(1, (worldX - 240) / 120));
+            } else if (worldX > WORLD_WIDTH - 640) {
+                flatFactor = Math.max(0, (WORLD_WIDTH - 520 - worldX) / 120);
             }
 
-            if (currentLevel === 2) {
-                // Ice Cave flatter, technical cavern floor with gentle dips
-                const wave1 = Math.sin(worldX * 0.0045) * 34;
-                const wave2 = Math.cos(worldX * 0.011) * 16;
-                return base + (wave1 + wave2) * flatFactor;
-            }
+            // Hills and drops increase progressively with each higher level
+            const hillScale = Math.min(2.1, 0.55 + (currentLevel - 1) * 0.42);
+            const wave1 = Math.sin((worldX - 240) * 0.0042) * (46 * hillScale);
+            const wave2 = Math.sin((worldX - 240) * 0.0105 + 0.9) * (20 * hillScale);
+            const dropDip = Math.cos((worldX - 240) * 0.0026) * (26 * hillScale);
 
-            const wave1 = Math.sin(worldX * 0.004) * 52;
-            const wave2 = Math.sin(worldX * 0.01 + 1.1) * 22;
-            const wave3 = Math.cos(worldX * 0.0022) * 28;
-            return base + (wave1 + wave2 + wave3) * flatFactor;
+            return base + (wave1 + wave2 + dropDip) * flatFactor;
         }
 
         function getTerrainAngle(worldX) {
@@ -411,26 +437,36 @@
             }
 
             mountainPeaks = [];
-            for (let x = -200; x <= WORLD_WIDTH + 400; x += 240) {
+            for (let x = -200; x <= WORLD_WIDTH + 400; x += 230) {
                 mountainPeaks.push({
-                    x: x + (Math.random() - 0.5) * 60,
+                    x: x + (Math.random() - 0.5) * 55,
                     width: 260 + Math.random() * 140,
-                    height: 170 + Math.random() * 120
+                    height: 185 + Math.random() * 130
                 });
             }
 
             caveStalactites = [];
-            for (let x = 0; x <= WORLD_WIDTH + 200; x += 85) {
+            for (let x = 0; x <= WORLD_WIDTH + 200; x += 82) {
                 caveStalactites.push({
-                    x: x + Math.random() * 40,
+                    x: x + Math.random() * 35,
                     width: 24 + Math.random() * 34,
-                    length: 45 + Math.random() * 85
+                    length: 45 + Math.random() * 80
+                });
+            }
+
+            glacierBergs = [];
+            for (let x = -150; x <= WORLD_WIDTH + 350; x += 260) {
+                glacierBergs.push({
+                    x: x + (Math.random() - 0.5) * 60,
+                    width: 210 + Math.random() * 120,
+                    height: 130 + Math.random() * 95
                 });
             }
         }
 
         function setupLevel(lvl) {
             currentLevel = lvl;
+            const theme = getWorldTheme(currentLevel);
             gameState = 'playing';
             clearAllKeys();
             gameOverlay.classList.add('hidden');
@@ -455,25 +491,26 @@
 
             cameraX = 0;
             presents = [];
+            flyingFishes = [];
             fallingIcicles = [];
             thrownSnowballs = [];
             brokenIceHoles = [];
             particles = [];
             popups = [];
-            presentSpawnTimer = 1.0;
+            presentSpawnTimer = 1.1;
+            fishSpawnTimer = 1.5;
             workshopNoticeTimer = 0;
-            shopCooldown = 0;
 
             santaSleigh.x = 340;
             santaSleigh.dir = 1;
 
-            // 1. Reindeer Count: Level 1 = 1, Level 2 = 2, Level 3 = 3, etc.
+            // 1. Reindeer Count: Level 1 = 1, Level 2 = 2, Level 3 = 3, Level 4 = 4
             const neededReindeer = currentLevel;
             reindeers = [];
-            const startX = 680;
-            const endX = WORLD_WIDTH - 520;
+            const startX = 760;
+            const endX = WORLD_WIDTH - 760;
             for (let i = 0; i < neededReindeer; i++) {
-                const frac = neededReindeer === 1 ? 0.68 : i / (neededReindeer - 1);
+                const frac = neededReindeer === 1 ? 0.65 : i / (neededReindeer - 1);
                 const rx = startX + frac * (endX - startX);
                 reindeers.push({
                     id: i + 1,
@@ -487,63 +524,94 @@
                 });
             }
 
-            // 2. Sinking Snow Spots
+            // 2. Sinking Snow Spots (Only in Level 2+ so Level 1 is clean and approachable)
             sinkingZones = [];
-            for (let sx = 760; sx < WORLD_WIDTH - 650; sx += 680) {
-                const zoneX = sx + (Math.random() - 0.5) * 140;
-                sinkingZones.push({
-                    x: zoneX,
-                    width: 115,
-                    sinkDepth: 0
-                });
+            if (currentLevel >= 2 && theme !== 'glaciers') {
+                for (let sx = 950; sx < WORLD_WIDTH - 850; sx += 950) {
+                    const zoneX = sx + (Math.random() - 0.5) * 120;
+                    sinkingZones.push({
+                        x: zoneX,
+                        width: 110,
+                        sinkDepth: 0
+                    });
+                }
             }
 
-            // 3. Enemies: Penguin Punisher, Polar Bear, Wolves (White/Brown/Black), + Present Monsters in Lv 2+
+            // 3. Enemies: Less Monsters! (Level 1 = 2 monsters, scaling gently by level; Level 4 Tight Cave = few enemies)
             enemies = [];
-            const levelSpeedMult = 1 + (currentLevel - 1) * 0.22;
+            const levelSpeedMult = 1 + (currentLevel - 1) * 0.16;
             const wolfColors = [
                 { name: 'White Wolf', body: '#f8fafc', ear: '#cbd5e1', eye: '#38bdf8' },
                 { name: 'Brown Wolf', body: '#92400e', ear: '#78350f', eye: '#facc15' },
                 { name: 'Black Wolf', body: '#1e293b', ear: '#0f172a', eye: '#f87171' }
             ];
 
-            let enemyIdx = 0;
-            for (let ex = 620; ex < WORLD_WIDTH - 520; ex += 330) {
-                const spawnX = ex + (Math.random() - 0.5) * 70;
-                let type = 'penguin';
-                if (currentLevel >= 2 && enemyIdx % 4 === 3) {
-                    type = 'present_monster';
-                } else if (enemyIdx % 3 === 1) {
-                    type = 'polar_bear';
-                } else if (enemyIdx % 3 === 2) {
-                    type = 'wolf';
+            let enemyPlan = [];
+            if (currentLevel === 1) {
+                // World 1 (Mountains): Exactly 2 monsters (Penguin Punishers patrolling left/right)
+                enemyPlan = [
+                    { x: 1550, type: 'penguin' },
+                    { x: 2850, type: 'penguin' }
+                ];
+            } else if (currentLevel === 2) {
+                // World 2 (Ice Cave with Icicles & Breaking Ice): 3 monsters
+                enemyPlan = [
+                    { x: 1150, type: 'penguin' },
+                    { x: 2250, type: 'present_monster' },
+                    { x: 3250, type: 'wolf' }
+                ];
+            } else if (currentLevel === 3) {
+                // World 3 (Ice Glaciers with Polar Bears & Flying Fish): 4 monsters
+                enemyPlan = [
+                    { x: 1050, type: 'polar_bear' },
+                    { x: 1950, type: 'penguin' },
+                    { x: 2750, type: 'polar_bear' },
+                    { x: 3450, type: 'present_monster' }
+                ];
+            } else if (currentLevel === 4) {
+                // World 4 (Tight Cave with Few Enemies): Only 3 monsters!
+                enemyPlan = [
+                    { x: 1350, type: 'penguin' },
+                    { x: 2450, type: 'wolf' },
+                    { x: 3350, type: 'present_monster' }
+                ];
+            } else {
+                // Level 5+: Progressive enemy count
+                const count = Math.min(8, currentLevel + 1);
+                const types = ['penguin', 'polar_bear', 'wolf', 'present_monster'];
+                for (let i = 0; i < count; i++) {
+                    const ex = 900 + (i / (count - 1)) * (WORLD_WIDTH - 1650);
+                    enemyPlan.push({ x: ex, type: types[i % types.length] });
                 }
+            }
 
-                const wStyle = wolfColors[enemyIdx % wolfColors.length];
-                // Base speeds: Penguin & Polar Bear = Medium (2.4), Wolf = Faster (3.3), Present Monster = Medium-Fast (2.7)
-                const baseSpeed = type === 'wolf' ? 3.3 : (type === 'present_monster' ? 2.7 : 2.4);
+            enemyPlan.forEach((item, idx) => {
+                const wStyle = wolfColors[idx % wolfColors.length];
+                // Penguin Punisher is SLOW (easy to dodge); Polar Bear is Medium; Wolf is faster
+                let baseSpeed = 2.2;
+                if (item.type === 'penguin') baseSpeed = 1.25; // Slow patrol
+                else if (item.type === 'wolf') baseSpeed = 3.0;
+                else if (item.type === 'present_monster') baseSpeed = 2.4;
 
                 enemies.push({
-                    id: enemyIdx,
-                    type,
-                    x: spawnX,
-                    y: getTerrainY(spawnX),
-                    homeX: spawnX,
+                    id: idx,
+                    type: item.type,
+                    x: item.x,
+                    y: getTerrainY(item.x),
+                    homeX: item.x,
                     vx: 0,
                     facing: -1,
-                    speed: baseSpeed * levelSpeedMult,
+                    speed: item.type === 'penguin' ? 1.25 : baseSpeed * levelSpeedMult,
                     wolfStyle: wStyle,
                     animPhase: Math.random() * Math.PI * 2,
                     hp: 1
                 });
-                enemyIdx++;
-            }
+            });
 
             // 4. Snow Cones (Blue = Super Speed, Green = 1 Super Jump, Red = Rare Indestructible)
             snowCones = [];
-            const coneSpots = [540, 1250, 2050, 2850, 3550];
+            const coneSpots = [620, 1480, 2320, 3180];
             coneSpots.forEach((cx, idx) => {
-                // Red is most rare (~15% chance)
                 const roll = Math.random();
                 let color = 'blue';
                 if (roll < 0.16) color = 'red';
@@ -561,7 +629,7 @@
             // 5. Snow Bumps (Level 2+ for picking up Snowballs with Key F)
             snowBumps = [];
             if (currentLevel >= 2) {
-                for (let bx = 520; bx < WORLD_WIDTH - 520; bx += 540) {
+                for (let bx = 650; bx < WORLD_WIDTH - 750; bx += 680) {
                     snowBumps.push({
                         x: bx,
                         y: getTerrainY(bx)
@@ -571,10 +639,10 @@
 
             // 6. Collectible Coins ($)
             coinsList = [];
-            for (let cx = 480; cx < WORLD_WIDTH - 450; cx += 190) {
+            for (let cx = 460; cx < WORLD_WIDTH - 680; cx += 210) {
                 coinsList.push({
                     x: cx,
-                    y: getTerrainY(cx) - (Math.random() < 0.35 ? 65 : 22),
+                    y: getTerrainY(cx) - (currentLevel > 1 && Math.random() < 0.35 ? 62 : 22),
                     value: 5,
                     collected: false,
                     phase: Math.random() * Math.PI * 2
@@ -594,10 +662,110 @@
             player.coneCooldown = 0;
             player.snowballs = 0;
             player.snowballPickupCooldown = 0;
+            shackCooldown = 0;
             setupLevel(1);
         }
 
-        // ==================== POWERS & UPGRADES LOGIC ====================
+        // ==================== SANTA'S SHACK (END OF LEVEL, KEY E, 15s COOLDOWN) ====================
+
+        function tryEnterSantasShack() {
+            if (gameState !== 'playing') return;
+            if (shackCooldown > 0) {
+                addPopup(player.x, player.y - 48, `Santa's Shack Cooldown: ${Math.ceil(shackCooldown)}s`, '#fca5a5');
+                return;
+            }
+            gameState = 'shop';
+            shackCooldown = 15; // 15-second cooldown
+            clearAllKeys();
+            shopScreen = 'upgrades';
+            renderShopUI();
+            shopModal.classList.remove('hidden');
+            updateHUD();
+        }
+
+        function closeShop() {
+            shopModal.classList.add('hidden');
+            gameState = 'playing';
+            clearAllKeys();
+        }
+
+        function toggleShopScreen() {
+            shopScreen = shopScreen === 'upgrades' ? 'custom' : 'upgrades';
+            renderShopUI();
+        }
+
+        function renderShopUI() {
+            shopCoinDisplay.textContent = `🪙 $${progression.coins}`;
+            const speedCost = progression.speedLevel * 10;
+            const jumpCost = progression.jumpLevel * 10;
+
+            shopSpeedLvl.textContent = `Lv. ${progression.speedLevel}`;
+            shopJumpLvl.textContent = `Lv. ${progression.jumpLevel}`;
+            btnBuySpeed.textContent = `Speed Upgrade ($${speedCost})`;
+            btnBuyJump.textContent = `Jump Higher Upgrade ($${jumpCost})`;
+
+            if (shopScreen === 'upgrades') {
+                shopTitle.textContent = "Santa's Shack — Speed & Jump Higher Upgrades";
+                shopScreenUpgrades.classList.remove('hidden');
+                shopScreenCustom.classList.add('hidden');
+                shopFooterHint.textContent = 'Press [SPACE] to switch to Character Customization ($10 / $20 / $30) →';
+            } else {
+                shopTitle.textContent = "Santa's Shack — Customize Your Stickman!";
+                shopScreenUpgrades.classList.add('hidden');
+                shopScreenCustom.classList.remove('hidden');
+                shopFooterHint.textContent = '← Press [SPACE] to return to Speed & Jump Upgrades';
+
+                const tiers = [
+                    { id: 'frost', cost: 10, btn: document.getElementById('btn-outfit-10') },
+                    { id: 'elf', cost: 20, btn: document.getElementById('btn-outfit-20') },
+                    { id: 'royal', cost: 30, btn: document.getElementById('btn-outfit-30') }
+                ];
+                for (const t of tiers) {
+                    if (progression.equippedOutfit === t.id) {
+                        t.btn.textContent = 'EQUIPPED ✓';
+                    } else if (progression.ownedOutfits[t.id]) {
+                        t.btn.textContent = 'EQUIP';
+                    } else {
+                        t.btn.textContent = `BUY — $${t.cost}`;
+                    }
+                }
+            }
+        }
+
+        function buyUpgrade(type) {
+            if (type === 'speed') {
+                const cost = progression.speedLevel * 10;
+                if (progression.coins >= cost) {
+                    progression.coins -= cost;
+                    progression.speedLevel += 1;
+                    addPopup(player.x, player.y - 50, `Speed Upgraded to Lv.${progression.speedLevel}!`, '#38bdf8');
+                }
+            } else if (type === 'jump') {
+                const cost = progression.jumpLevel * 10;
+                if (progression.coins >= cost) {
+                    progression.coins -= cost;
+                    progression.jumpLevel += 1;
+                    addPopup(player.x, player.y - 50, `Jump Higher Upgraded to Lv.${progression.jumpLevel}!`, '#34d399');
+                }
+            }
+            renderShopUI();
+            updateHUD();
+        }
+
+        function buyOutfit(outfitId, cost) {
+            if (progression.ownedOutfits[outfitId]) {
+                progression.equippedOutfit = outfitId;
+            } else if (progression.coins >= cost) {
+                progression.coins -= cost;
+                progression.ownedOutfits[outfitId] = true;
+                progression.equippedOutfit = outfitId;
+                addPopup(player.x, player.y - 50, 'New Stickman Style Equipped!', '#fde047');
+            }
+            renderShopUI();
+            updateHUD();
+        }
+
+        // ==================== POWERS & SNOWBALL LOGIC ====================
 
         function activateSnowConePower() {
             if (player.coneCooldown > 0) {
@@ -611,11 +779,11 @@
 
             const type = player.heldCone;
             player.heldCone = null;
-            player.coneCooldown = 30; // 30 seconds cooldown
+            player.coneCooldown = 30;
 
             if (type === 'blue') {
                 player.activeCone = 'blue';
-                player.coneActiveTimer = 20; // Lasts 20 seconds
+                player.coneActiveTimer = 20;
                 spawnBurst(player.x, player.y - 20, '#38bdf8', 22);
                 addPopup(player.x, player.y - 50, 'BLUE CONE: SUPER SPEED (20s)!', '#38bdf8');
             } else if (type === 'green') {
@@ -624,7 +792,7 @@
                 addPopup(player.x, player.y - 50, 'GREEN CONE: 1 SUPER JUMP READY!', '#34d399');
             } else if (type === 'red') {
                 player.activeCone = 'red';
-                player.coneActiveTimer = 20; // Lasts 20 seconds
+                player.coneActiveTimer = 20;
                 spawnBurst(player.x, player.y - 20, '#f87171', 26);
                 addPopup(player.x, player.y - 50, 'RED CONE: INDESTRUCTIBLE (20s)!', '#fca5a5');
             }
@@ -647,7 +815,6 @@
                 return;
             }
 
-            // 20 seconds cooldown, 0 limit (unlimited carry!)
             player.snowballs += 1;
             player.snowballPickupCooldown = 20;
             spawnBurst(nearBump.x, nearBump.y - 8, '#ffffff', 16);
@@ -690,109 +857,16 @@
             updateHUD();
         }
 
-        // ==================== SANTA'S SHOP LOGIC ====================
-
-        function openShop() {
-            if (gameState !== 'playing' || shopCooldown > 0) return;
-            gameState = 'shop';
-            clearAllKeys();
-            shopScreen = 'upgrades';
-            renderShopUI();
-            shopModal.classList.remove('hidden');
-        }
-
-        function closeShop() {
-            shopModal.classList.add('hidden');
-            gameState = 'playing';
-            shopCooldown = 2.0; // Prevents instant reopen while walking away
-            clearAllKeys();
-        }
-
-        function toggleShopScreen() {
-            shopScreen = shopScreen === 'upgrades' ? 'custom' : 'upgrades';
-            renderShopUI();
-        }
-
-        function renderShopUI() {
-            shopCoinDisplay.textContent = `🪙 $${progression.coins}`;
-            const speedCost = progression.speedLevel * 10;
-            const jumpCost = progression.jumpLevel * 10;
-
-            shopSpeedLvl.textContent = `Lv. ${progression.speedLevel}`;
-            shopJumpLvl.textContent = `Lv. ${progression.jumpLevel}`;
-            btnBuySpeed.textContent = `Upgrade Speed ($${speedCost})`;
-            btnBuyJump.textContent = `Upgrade Jump ($${jumpCost})`;
-
-            if (shopScreen === 'upgrades') {
-                shopTitle.textContent = "Santa's Shop — What do you want to upgrade?";
-                shopScreenUpgrades.classList.remove('hidden');
-                shopScreenCustom.classList.add('hidden');
-                shopFooterHint.textContent = 'Press [SPACE] to switch to Character Customization ($10 / $20 / $30) →';
-            } else {
-                shopTitle.textContent = "Santa's Shop — Customize Your Stickman!";
-                shopScreenUpgrades.classList.add('hidden');
-                shopScreenCustom.classList.remove('hidden');
-                shopFooterHint.textContent = '← Press [SPACE] to return to Speed & Jump Upgrades';
-
-                const tiers = [
-                    { id: 'frost', cost: 10, btn: document.getElementById('btn-outfit-10') },
-                    { id: 'elf', cost: 20, btn: document.getElementById('btn-outfit-20') },
-                    { id: 'royal', cost: 30, btn: document.getElementById('btn-outfit-30') }
-                ];
-                for (const t of tiers) {
-                    if (progression.equippedOutfit === t.id) {
-                        t.btn.textContent = 'EQUIPPED ✓';
-                    } else if (progression.ownedOutfits[t.id]) {
-                        t.btn.textContent = 'EQUIP';
-                    } else {
-                        t.btn.textContent = `BUY — $${t.cost}`;
-                    }
-                }
-            }
-        }
-
-        function buyUpgrade(type) {
-            if (type === 'speed') {
-                const cost = progression.speedLevel * 10;
-                if (progression.coins >= cost) {
-                    progression.coins -= cost;
-                    progression.speedLevel += 1;
-                    addPopup(player.x, player.y - 50, `Speed Upgraded to Lv.${progression.speedLevel}!`, '#38bdf8');
-                }
-            } else if (type === 'jump') {
-                const cost = progression.jumpLevel * 10;
-                if (progression.coins >= cost) {
-                    progression.coins -= cost;
-                    progression.jumpLevel += 1;
-                    addPopup(player.x, player.y - 50, `Jump Upgraded to Lv.${progression.jumpLevel}!`, '#34d399');
-                }
-            }
-            renderShopUI();
-            updateHUD();
-        }
-
-        function buyOutfit(outfitId, cost) {
-            if (progression.ownedOutfits[outfitId]) {
-                progression.equippedOutfit = outfitId;
-            } else if (progression.coins >= cost) {
-                progression.coins -= cost;
-                progression.ownedOutfits[outfitId] = true;
-                progression.equippedOutfit = outfitId;
-                addPopup(player.x, player.y - 50, 'New Stickman Style Equipped!', '#fde047');
-            }
-            renderShopUI();
-            updateHUD();
-        }
-
         // ==================== HUD & OVERLAYS ====================
 
         function updateHUD() {
             const levelNames = {
-                1: 'Level 1: Northern Lights Ice Skating',
-                2: 'Level 2: Crystal Ice Cave',
-                3: 'Level 3: Aurora Blizzard Peaks'
+                1: 'Level 1: Snowy Mountains (Straight Path)',
+                2: 'Level 2: Crystal Ice Cave (Icicles & Thin Ice)',
+                3: 'Level 3: Ice Glaciers (Polar Bears & Flying Fish)',
+                4: 'Level 4: Tight Deep Cavern'
             };
-            hudLevelTitle.textContent = levelNames[currentLevel] || `Level ${currentLevel}: Extreme North Pole`;
+            hudLevelTitle.textContent = levelNames[currentLevel] || `Level ${currentLevel}: Extreme Glacier Cavern`;
 
             const collected = reindeers.filter(r => r.collected).length;
             hudReindeer.textContent = `🦌 Reindeer: ${collected} / ${reindeers.length}`;
@@ -802,6 +876,13 @@
             hudHearts.textContent = `${'♥ '.repeat(fullH)}${'♡ '.repeat(emptyH)}`.trim();
 
             hudCoins.textContent = `🪙 $${progression.coins}`;
+
+            // Santa's Shack Cooldown Badge
+            if (shackCooldown > 0) {
+                hudShack.textContent = `🏠 Shack: ${Math.ceil(shackCooldown)}s`;
+            } else {
+                hudShack.textContent = `🏠 Shack: Ready [E]`;
+            }
 
             // Snow Cone Badge
             if (player.activeCone) {
@@ -870,9 +951,9 @@
 
             player.hearts -= 1;
             player.invulnTimer = 1.5;
-            player.vy = -6.8;
+            player.vy = -6.5;
             if (knockbackDir !== 0) {
-                player.vx = knockbackDir * 8.5;
+                player.vx = knockbackDir * 7.5;
             }
 
             spawnBurst(player.x, player.y - 20, '#f87171', 18);
@@ -884,7 +965,7 @@
                 clearAllKeys();
                 showOverlay(
                     'Out of Hearts!',
-                    'The North Pole hazards got you! Press Try Again to restart this level with your shop upgrades intact.',
+                    'The Arctic hazards got you! Press Try Again to restart this level with your Santa\'s Shack upgrades intact.',
                     'Try Again'
                 );
             }
@@ -894,6 +975,7 @@
 
         function updatePhysics(dt) {
             time += dt;
+            const theme = getWorldTheme(currentLevel);
 
             // Update falling snowflakes
             for (const s of snowflakes) {
@@ -929,7 +1011,11 @@
             // Timers & Cooldowns
             if (player.invulnTimer > 0) player.invulnTimer -= dt;
             if (workshopNoticeTimer > 0) workshopNoticeTimer -= dt;
-            if (shopCooldown > 0) shopCooldown -= dt;
+
+            if (shackCooldown > 0) {
+                shackCooldown = Math.max(0, shackCooldown - dt);
+                updateHUD();
+            }
 
             if (player.coneActiveTimer > 0) {
                 player.coneActiveTimer -= dt;
@@ -956,13 +1042,13 @@
             const jumpPressed = Boolean(keys['KeyW']);
             player.crouching = Boolean(keys['KeyS']);
 
-            // Speed calculation (Shop Upgrades + Blue Snow Cone)
-            const upgradeSpeedBonus = (progression.speedLevel - 1) * 1.1;
+            // Speed calculation (Santa's Shack Speed Upgrades + Blue Snow Cone)
+            const upgradeSpeedBonus = (progression.speedLevel - 1) * 1.15;
             const blueConeMult = player.activeCone === 'blue' ? 1.65 : 1.0;
             const sinkMult = player.inSinkingSnow ? 0.45 : 1.0;
             const maxSpeed = ((player.crouching ? 7.6 : 6.2) + upgradeSpeedBonus) * blueConeMult * sinkMult;
 
-            // Ice Skating glide physics (low friction on ice!)
+            // Ice Skating glide physics
             const accel = player.onGround ? 0.42 : 0.28;
             const iceFriction = player.onGround ? 0.965 : 0.985;
 
@@ -988,9 +1074,9 @@
 
             player.vx = Math.max(-maxSpeed, Math.min(maxSpeed, player.vx));
 
-            // Jump (Shop Jump Upgrade + Green Snow Cone 1 Super Jump)
+            // Jump (Santa's Shack Jump Higher Upgrade + Green Snow Cone 1 Super Jump)
             if (jumpPressed && player.onGround) {
-                const jumpUpgradeBonus = (progression.jumpLevel - 1) * 1.15;
+                const jumpUpgradeBonus = (progression.jumpLevel - 1) * 1.25;
                 if (player.hasSuperJump) {
                     player.vy = -(16.5 + jumpUpgradeBonus);
                     player.hasSuperJump = false;
@@ -1010,6 +1096,15 @@
             player.x += player.vx;
             player.y += player.vy;
             player.x = Math.max(45, Math.min(WORLD_WIDTH - 45, player.x));
+
+            // Tight Cave Low Ceiling (Level 4)
+            if (theme === 'tight_cave') {
+                const ceilingY = 148;
+                if (player.y - 38 < ceilingY) {
+                    player.y = ceilingY + 38;
+                    if (player.vy < 0) player.vy = 1.2;
+                }
+            }
 
             // Check Sinking Snow Spots
             player.inSinkingSnow = false;
@@ -1048,10 +1143,10 @@
                 }
 
                 // Thin Ice Hazard: Standing still too long breaks the ice underneath you!
-                const inSafeZone = Math.abs(player.x - 150) < 90 || Math.abs(player.x - SHOP_X) < 85 || Math.abs(player.x - WORKSHOP_X) < 110;
+                const inSafeZone = Math.abs(player.x - 150) < 95 || Math.abs(player.x - SHACK_X) < 105 || Math.abs(player.x - WORKSHOP_X) < 110;
                 if (!inSafeZone && Math.abs(player.vx) < 0.35) {
                     player.stillTimer += dt;
-                    if (player.stillTimer >= 1.8) {
+                    if (player.stillTimer >= 2.0) {
                         player.stillTimer = 0;
                         brokenIceHoles.push({ x: player.x, width: 68, timer: 4.5 });
                         spawnBurst(player.x, player.y, '#7dd3fc', 24);
@@ -1082,12 +1177,15 @@
             cameraX += (targetCamX - cameraX) * 0.1;
             cameraX = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, cameraX));
 
-            // Contextual Banner (Santa's Shop or Snow Bump)
-            const nearShop = Math.abs(player.x - SHOP_X) < 62;
+            // Contextual Banner (Santa's Shack at end of level OR Snow Bump)
+            const nearShack = Math.abs(player.x - SHACK_X) < 95;
             const nearBump = currentLevel >= 2 && snowBumps.some(b => Math.abs(b.x - player.x) < 65);
 
-            if (nearShop) {
-                openShop();
+            if (nearShack) {
+                contextBanner.textContent = shackCooldown > 0
+                    ? `🏠 Santa's Shack Cooldown: ${Math.ceil(shackCooldown)}s remaining`
+                    : `🏠 Santa's Shack! Press [E] to Enter & Upgrade Speed / Jump Higher`;
+                contextBanner.classList.remove('hidden');
             } else if (nearBump) {
                 contextBanner.textContent = player.snowballPickupCooldown > 0
                     ? `❄️ Snow Bump Ready in ${Math.ceil(player.snowballPickupCooldown)}s`
@@ -1097,7 +1195,7 @@
                 contextBanner.classList.add('hidden');
             }
 
-            // Pop-up THROW Button when Present Monster (or enemy) is close & player has snowballs
+            // Pop-up THROW Button when enemy is close & player has snowballs
             const closeTarget = getClosestMonsterForThrow();
             if (closeTarget) {
                 btnThrowSnowball.classList.remove('hidden');
@@ -1105,47 +1203,50 @@
                 btnThrowSnowball.classList.add('hidden');
             }
 
-            // Santa's Sleigh throwing presents from the sky
-            const sleighMinX = Math.max(460, cameraX + 60);
-            const sleighMaxX = Math.min(WORLD_WIDTH - 360, cameraX + canvas.width - 60);
-            santaSleigh.x += santaSleigh.dir * 3.1;
-            if (santaSleigh.x > sleighMaxX) {
-                santaSleigh.x = sleighMaxX;
-                santaSleigh.dir = -1;
-            } else if (santaSleigh.x < sleighMinX) {
-                santaSleigh.x = sleighMinX;
-                santaSleigh.dir = 1;
-            }
+            const playerCenterY = player.y - (player.crouching ? 14 : 21);
 
-            presentSpawnTimer -= dt;
-            if (presentSpawnTimer <= 0) {
-                presentSpawnTimer = Math.max(0.55, 1.05 - currentLevel * 0.1) + Math.random() * 0.5;
-                const spawnX = Math.random() < 0.6
-                    ? santaSleigh.x
-                    : Math.max(480, Math.min(WORLD_WIDTH - 360, cameraX + 80 + Math.random() * (canvas.width - 160)));
-                const palettes = [
-                    { box: '#ef4444', ribbon: '#fde047' },
-                    { box: '#22c55e', ribbon: '#ffffff' },
-                    { box: '#3b82f6', ribbon: '#f472b6' },
-                    { box: '#a855f7', ribbon: '#34d399' }
-                ];
-                const st = palettes[Math.floor(Math.random() * palettes.length)];
-                presents.push({
-                    x: spawnX,
-                    y: santaSleigh.y + 16,
-                    vx: (Math.random() - 0.5) * 3.0,
-                    vy: 1.6 + Math.random() * 1.5,
-                    size: 22,
-                    angle: 0,
-                    spin: (Math.random() - 0.5) * 0.1,
-                    boxColor: st.box,
-                    ribbonColor: st.ribbon,
-                    landedTimer: 0
-                });
+            // Outdoor Worlds (Mountains & Glaciers): Santa's Sleigh throwing presents
+            if (theme === 'mountains' || theme === 'glaciers') {
+                const sleighMinX = Math.max(380, cameraX + 60);
+                const sleighMaxX = Math.min(WORLD_WIDTH - 560, cameraX + canvas.width - 60);
+                santaSleigh.x += santaSleigh.dir * 3.0;
+                if (santaSleigh.x > sleighMaxX) {
+                    santaSleigh.x = sleighMaxX;
+                    santaSleigh.dir = -1;
+                } else if (santaSleigh.x < sleighMinX) {
+                    santaSleigh.x = sleighMinX;
+                    santaSleigh.dir = 1;
+                }
+
+                presentSpawnTimer -= dt;
+                if (presentSpawnTimer <= 0) {
+                    presentSpawnTimer = Math.max(0.75, 1.35 - currentLevel * 0.1) + Math.random() * 0.55;
+                    const spawnX = Math.random() < 0.6
+                        ? santaSleigh.x
+                        : Math.max(400, Math.min(WORLD_WIDTH - 560, cameraX + 80 + Math.random() * (canvas.width - 160)));
+                    const palettes = [
+                        { box: '#ef4444', ribbon: '#fde047' },
+                        { box: '#22c55e', ribbon: '#ffffff' },
+                        { box: '#3b82f6', ribbon: '#f472b6' },
+                        { box: '#a855f7', ribbon: '#34d399' }
+                    ];
+                    const st = palettes[Math.floor(Math.random() * palettes.length)];
+                    presents.push({
+                        x: spawnX,
+                        y: santaSleigh.y + 16,
+                        vx: (Math.random() - 0.5) * 2.6,
+                        vy: 1.5 + Math.random() * 1.4,
+                        size: 22,
+                        angle: 0,
+                        spin: (Math.random() - 0.5) * 0.1,
+                        boxColor: st.box,
+                        ribbonColor: st.ribbon,
+                        landedTimer: 0
+                    });
+                }
             }
 
             // Update Falling Presents
-            const playerCenterY = player.y - (player.crouching ? 14 : 21);
             for (let i = presents.length - 1; i >= 0; i--) {
                 const pr = presents[i];
                 const pGround = getTerrainY(pr.x);
@@ -1155,7 +1256,7 @@
                     pr.y += pr.vy;
                     pr.angle += pr.spin;
 
-                    if (pr.x > 450 && pr.x < WORLD_WIDTH - 340) {
+                    if (pr.x > 360 && pr.x < WORLD_WIDTH - 540) {
                         if (Math.hypot(pr.x - player.x, pr.y - playerCenterY) < 26) {
                             spawnBurst(pr.x, pr.y, pr.boxColor, 14);
                             presents.splice(i, 1);
@@ -1175,16 +1276,19 @@
                 }
             }
 
-            // Level 2+: Falling Icicles in the Ice Cave!
-            if (currentLevel >= 2 && Math.random() < dt * 1.15) {
-                const ix = Math.max(480, Math.min(WORLD_WIDTH - 420, player.x + (Math.random() - 0.35) * 520));
-                fallingIcicles.push({
-                    x: ix,
-                    y: 72,
-                    vy: 0,
-                    warnTimer: 0.75, // Shakes on ceiling before dropping!
-                    length: 34
-                });
+            // World 2 & 4 (Caves): Falling Icicles from ceiling!
+            if (theme === 'ice_cave' || theme === 'tight_cave') {
+                const icicleRate = theme === 'tight_cave' ? 0.75 : 1.15;
+                if (Math.random() < dt * icicleRate) {
+                    const ix = Math.max(400, Math.min(WORLD_WIDTH - 580, player.x + (Math.random() - 0.35) * 520));
+                    fallingIcicles.push({
+                        x: ix,
+                        y: theme === 'tight_cave' ? 148 : 68,
+                        vy: 0,
+                        warnTimer: 0.8,
+                        length: 34
+                    });
+                }
             }
 
             for (let i = fallingIcicles.length - 1; i >= 0; i--) {
@@ -1192,7 +1296,7 @@
                 if (ic.warnTimer > 0) {
                     ic.warnTimer -= dt;
                 } else {
-                    ic.vy += 0.36;
+                    ic.vy += 0.35;
                     ic.y += ic.vy;
                 }
 
@@ -1209,35 +1313,88 @@
                 }
             }
 
-            // Update Enemies (Penguin Punisher, Polar Bear, Wolves, Present Monsters)
+            // World 3 (Ice Glaciers): Fishes flying at you!
+            if (theme === 'glaciers') {
+                fishSpawnTimer -= dt;
+                if (fishSpawnTimer <= 0 && player.x > 400 && player.x < WORLD_WIDTH - 620) {
+                    fishSpawnTimer = 1.65 + Math.random() * 0.9;
+                    const spawnRight = Math.random() < 0.75;
+                    const fx = spawnRight
+                        ? Math.min(WORLD_WIDTH - 580, player.x + 360 + Math.random() * 140)
+                        : Math.max(380, player.x - 360);
+                    const dir = spawnRight ? -1 : 1;
+                    const fy = getTerrainY(fx) - 18;
+                    flyingFishes.push({
+                        x: fx,
+                        y: fy,
+                        vx: dir * (5.2 + Math.random() * 1.4),
+                        vy: -6.2 - Math.random() * 2.2,
+                        facing: dir,
+                        wiggle: 0
+                    });
+                }
+            }
+
+            for (let i = flyingFishes.length - 1; i >= 0; i--) {
+                const ff = flyingFishes[i];
+                ff.x += ff.vx;
+                ff.y += ff.vy;
+                ff.vy += 0.22; // Arcing leap through the air
+                ff.wiggle += dt * 16;
+
+                if (Math.hypot(ff.x - player.x, ff.y - playerCenterY) < 24) {
+                    spawnBurst(ff.x, ff.y, '#38bdf8', 14);
+                    flyingFishes.splice(i, 1);
+                    hurtPlayer('FLYING GLACIER FISH! -1 Heart', ff.facing);
+                    continue;
+                }
+
+                if (ff.y > getTerrainY(ff.x) + 30) {
+                    flyingFishes.splice(i, 1);
+                }
+            }
+
+            // Update Enemies
             for (const en of enemies) {
                 if (en.hp <= 0) continue;
-                en.animPhase += dt * 7;
-                const distToPlayer = player.x - en.x;
-                const absDist = Math.abs(distToPlayer);
-                const aggroRange = en.type === 'wolf' ? 430 : 360;
+                en.animPhase += dt * (en.type === 'penguin' ? 5 : 7);
 
-                if (absDist < aggroRange && player.x > 440 && player.x < WORLD_WIDTH - 340) {
-                    // Chase Stickman when nearby
-                    const dir = distToPlayer >= 0 ? 1 : -1;
-                    en.facing = dir;
-                    en.x += dir * en.speed;
+                if (en.type === 'penguin') {
+                    // PENGUIN PUNISHER: Patrols back and forth (Left / Right) at a SLOW, easy-to-dodge pace!
+                    en.x += en.facing * en.speed;
+                    if (en.x > en.homeX + 135) {
+                        en.x = en.homeX + 135;
+                        en.facing = -1;
+                    } else if (en.x < en.homeX - 135) {
+                        en.x = en.homeX - 135;
+                        en.facing = 1;
+                    }
                 } else {
-                    // Gentle patrol
-                    en.x += en.facing * (en.speed * 0.45);
-                    if (en.x > en.homeX + 90) en.facing = -1;
-                    if (en.x < en.homeX - 90) en.facing = 1;
+                    // Polar Bear, Wolves, Present Monsters chase when nearby, otherwise patrol
+                    const distToPlayer = player.x - en.x;
+                    const absDist = Math.abs(distToPlayer);
+                    const aggroRange = en.type === 'wolf' ? 410 : 340;
+
+                    if (absDist < aggroRange && player.x > 360 && player.x < WORLD_WIDTH - 560) {
+                        const dir = distToPlayer >= 0 ? 1 : -1;
+                        en.facing = dir;
+                        en.x += dir * en.speed;
+                    } else {
+                        en.x += en.facing * (en.speed * 0.45);
+                        if (en.x > en.homeX + 95) en.facing = -1;
+                        if (en.x < en.homeX - 95) en.facing = 1;
+                    }
                 }
 
                 en.y = getTerrainY(en.x);
 
-                // Collision with Stickman
-                if (Math.hypot(en.x - player.x, (en.y - 18) - playerCenterY) < 30) {
+                // Collision with Stickman (Penguin Punisher takes 1 heart!)
+                if (Math.hypot(en.x - player.x, (en.y - 18) - playerCenterY) < 28) {
                     const kbDir = player.x < en.x ? -1 : 1;
                     if (en.type === 'penguin') {
-                        hurtPlayer('PENGUIN PUNISHER KNOCKBACK! -1 Heart', kbDir * 1.45);
+                        hurtPlayer('PENGUIN PUNISHER! -1 Heart', kbDir * 0.7);
                     } else if (en.type === 'polar_bear') {
-                        hurtPlayer('POLAR BEAR HIT! -1 Heart', kbDir * 0.8);
+                        hurtPlayer('POLAR BEAR HIT! -1 Heart', kbDir * 0.85);
                     } else if (en.type === 'wolf') {
                         hurtPlayer('WOLF SCRATCH! -1 Heart', kbDir * 1.0);
                     } else if (en.type === 'present_monster') {
@@ -1338,12 +1495,17 @@
                     updateHUD();
                     spawnBurst(WORKSHOP_X, getTerrainY(WORKSHOP_X) - 40, '#fde047', 35);
                     const nextReindeerReq = currentLevel + 1;
-                    const nextSetting = currentLevel === 1
-                        ? 'Next up: Level 2 — The Crystal Ice Cave! Watch for falling icicles, Present Monsters, and snow bumps ([F] to scoop snowballs)!'
-                        : `Next up: Level ${nextReindeerReq}! Rescue ${nextReindeerReq} reindeer against faster Arctic enemies!`;
+                    let nextDesc = `Next up: Level ${nextReindeerReq}!`;
+                    if (currentLevel === 1) {
+                        nextDesc = 'Next up: Level 2 — The Crystal Ice Cave! Watch out for falling icicles, thin breaking ice, and hills!';
+                    } else if (currentLevel === 2) {
+                        nextDesc = 'Next up: Level 3 — The Ice Glaciers! Watch for Polar Bears, flying fishes, and steeper glacial drops!';
+                    } else if (currentLevel === 3) {
+                        nextDesc = 'Next up: Level 4 — The Tight Deep Cavern! Navigate the low cave ceiling with steeper drops and few enemies!';
+                    }
                     showOverlay(
                         `Level ${currentLevel} Complete! (+$15 Bonus)`,
-                        `You delivered all ${reindeers.length} reindeer to Santa's Workshop! ${nextSetting}`,
+                        `You delivered all ${reindeers.length} reindeer to Santa's Workshop! ${nextDesc}`,
                         `Start Level ${nextReindeerReq}`
                     );
                 } else if (workshopNoticeTimer <= 0) {
@@ -1363,21 +1525,23 @@
         function drawBackground() {
             const w = canvas.width;
             const h = canvas.height;
+            const theme = getWorldTheme(currentLevel);
 
-            if (currentLevel === 2) {
-                // LEVEL 2: CRYSTAL ICE CAVE BACKGROUND
+            if (theme === 'ice_cave' || theme === 'tight_cave') {
+                // CAVE WORLDS (Level 2 Ice Cave & Level 4 Tight Deep Cavern)
+                const isTight = theme === 'tight_cave';
                 const caveGrad = ctx.createLinearGradient(0, 0, 0, h);
-                caveGrad.addColorStop(0, '#041226');
-                caveGrad.addColorStop(0.5, '#0b2545');
-                caveGrad.addColorStop(1, '#134074');
+                caveGrad.addColorStop(0, isTight ? '#090d16' : '#041226');
+                caveGrad.addColorStop(0.5, isTight ? '#1e1b4b' : '#0b2545');
+                caveGrad.addColorStop(1, isTight ? '#312e81' : '#134074');
                 ctx.fillStyle = caveGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Glowing Ice Crystal Pillars in background
+                // Glowing Crystal Pillars
                 for (let cx = 80; cx < WORLD_WIDTH; cx += 340) {
                     const sx = cx - cameraX * 0.45;
                     if (sx < -80 || sx > w + 80) continue;
-                    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+                    ctx.fillStyle = isTight ? 'rgba(168, 85, 247, 0.15)' : 'rgba(56, 189, 248, 0.14)';
                     ctx.beginPath();
                     ctx.moveTo(sx - 24, h);
                     ctx.lineTo(sx - 10, 90);
@@ -1387,18 +1551,33 @@
                     ctx.fill();
                 }
 
-                // Cave Ceiling & Stalactites
-                ctx.fillStyle = '#071930';
-                ctx.fillRect(0, 0, w, 65);
+                // Cave Ceiling (Lower in Level 4 Tight Cave!)
+                const ceilHeight = isTight ? 148 : 65;
+                ctx.fillStyle = isTight ? '#111827' : '#071930';
+                ctx.fillRect(0, 0, w, ceilHeight);
+
+                // Jagged ceiling rock edge
+                ctx.fillStyle = isTight ? '#1f2937' : '#0f294a';
+                for (let x = 0; x <= w + 60; x += 48) {
+                    const offset = Math.sin((x + cameraX * 0.7) * 0.04) * 10;
+                    ctx.beginPath();
+                    ctx.moveTo(x - 26, ceilHeight - 6);
+                    ctx.lineTo(x, ceilHeight + 8 + offset);
+                    ctx.lineTo(x + 26, ceilHeight - 6);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Stalactites
                 for (const st of caveStalactites) {
                     const sx = st.x - cameraX * 0.85;
                     if (sx < -60 || sx > w + 60) continue;
-                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillStyle = isTight ? '#818cf8' : '#38bdf8';
                     ctx.globalAlpha = 0.55;
                     ctx.beginPath();
-                    ctx.moveTo(sx - st.width * 0.5, 58);
-                    ctx.lineTo(sx, 58 + st.length);
-                    ctx.lineTo(sx + st.width * 0.5, 58);
+                    ctx.moveTo(sx - st.width * 0.5, ceilHeight - 4);
+                    ctx.lineTo(sx, ceilHeight - 4 + (isTight ? st.length * 0.55 : st.length));
+                    ctx.lineTo(sx + st.width * 0.5, ceilHeight - 4);
                     ctx.closePath();
                     ctx.fill();
                     ctx.globalAlpha = 1;
@@ -1406,11 +1585,17 @@
                 return;
             }
 
-            // LEVEL 1 & 3+: ARCTIC SKY + SHIFTING NORTHERN LIGHTS (Pink, Purple, Blue, Green)
+            // OUTDOOR WORLDS: LEVEL 1 (MOUNTAINS) & LEVEL 3 (ICE GLACIERS)
             const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-            skyGrad.addColorStop(0, '#030612');
-            skyGrad.addColorStop(0.5, '#0b1638');
-            skyGrad.addColorStop(1, '#172554');
+            if (theme === 'glaciers') {
+                skyGrad.addColorStop(0, '#020617');
+                skyGrad.addColorStop(0.5, '#0c4a6e');
+                skyGrad.addColorStop(1, '#0284c7');
+            } else {
+                skyGrad.addColorStop(0, '#030612');
+                skyGrad.addColorStop(0.5, '#0b1638');
+                skyGrad.addColorStop(1, '#172554');
+            }
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, w, h);
 
@@ -1425,7 +1610,7 @@
                 ctx.fill();
             }
 
-            // Northern Lights switching dynamically between Pink, Purple, Blue, and Green
+            // Shifting Northern Lights (Pink, Purple, Blue, Green)
             const auroraPalette = [
                 [244, 114, 182], // Pink
                 [168, 85, 247],  // Purple
@@ -1466,33 +1651,58 @@
                 ctx.fill();
             }
 
-            // Distant Snow Mountains
             const horizonY = h * 0.78;
-            for (const peak of mountainPeaks) {
-                const screenX = peak.x - cameraX * 0.35;
-                if (screenX + peak.width < -100 || screenX - peak.width > w + 100) continue;
-                const topY = horizonY - peak.height;
+            if (theme === 'glaciers') {
+                // Jagged Blue/Cyan Ice Glaciers in Background
+                for (const berg of glacierBergs) {
+                    const screenX = berg.x - cameraX * 0.35;
+                    if (screenX + berg.width < -100 || screenX - berg.width > w + 100) continue;
+                    const topY = horizonY - berg.height;
 
-                const mGrad = ctx.createLinearGradient(screenX, topY, screenX, horizonY);
-                mGrad.addColorStop(0, '#e2e8f0');
-                mGrad.addColorStop(0.4, '#64748b');
-                mGrad.addColorStop(1, '#1e293b');
+                    const gGrad = ctx.createLinearGradient(screenX, topY, screenX, horizonY);
+                    gGrad.addColorStop(0, '#e0f2fe');
+                    gGrad.addColorStop(0.45, '#38bdf8');
+                    gGrad.addColorStop(1, '#0369a1');
 
-                ctx.fillStyle = mGrad;
-                ctx.beginPath();
-                ctx.moveTo(screenX - peak.width * 0.5, horizonY);
-                ctx.lineTo(screenX, topY);
-                ctx.lineTo(screenX + peak.width * 0.5, horizonY);
-                ctx.closePath();
-                ctx.fill();
+                    ctx.fillStyle = gGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(screenX - berg.width * 0.5, horizonY);
+                    ctx.lineTo(screenX - berg.width * 0.25, topY + 25);
+                    ctx.lineTo(screenX, topY);
+                    ctx.lineTo(screenX + berg.width * 0.28, topY + 35);
+                    ctx.lineTo(screenX + berg.width * 0.5, horizonY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            } else {
+                // Snowy Mountains (Level 1)
+                for (const peak of mountainPeaks) {
+                    const screenX = peak.x - cameraX * 0.35;
+                    if (screenX + peak.width < -100 || screenX - peak.width > w + 100) continue;
+                    const topY = horizonY - peak.height;
+
+                    const mGrad = ctx.createLinearGradient(screenX, topY, screenX, horizonY);
+                    mGrad.addColorStop(0, '#f8fafc');
+                    mGrad.addColorStop(0.42, '#64748b');
+                    mGrad.addColorStop(1, '#1e293b');
+
+                    ctx.fillStyle = mGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(screenX - peak.width * 0.5, horizonY);
+                    ctx.lineTo(screenX, topY);
+                    ctx.lineTo(screenX + peak.width * 0.5, horizonY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
             }
         }
 
         function drawGroundAndHazards() {
             const w = canvas.width;
             const h = canvas.height;
+            const theme = getWorldTheme(currentLevel);
 
-            // Main Snowy / Icy Terrain
+            // Main Terrain
             ctx.beginPath();
             ctx.moveTo(0, h);
             for (let sx = 0; sx <= w + 16; sx += 12) {
@@ -1503,7 +1713,11 @@
             ctx.closePath();
 
             const groundGrad = ctx.createLinearGradient(0, h * 0.62, 0, h);
-            if (currentLevel === 2) {
+            if (theme === 'glaciers') {
+                groundGrad.addColorStop(0, '#e0f2fe');
+                groundGrad.addColorStop(0.3, '#38bdf8');
+                groundGrad.addColorStop(1, '#0369a1');
+            } else if (theme === 'ice_cave' || theme === 'tight_cave') {
                 groundGrad.addColorStop(0, '#bae6fd');
                 groundGrad.addColorStop(0.35, '#7dd3fc');
                 groundGrad.addColorStop(1, '#0284c7');
@@ -1515,8 +1729,8 @@
             ctx.fillStyle = groundGrad;
             ctx.fill();
 
-            // Glistening Ice Skating Surface Line
-            ctx.strokeStyle = '#38bdf8';
+            // Glistening Ice Surface Line
+            ctx.strokeStyle = theme === 'glaciers' ? '#7dd3fc' : '#38bdf8';
             ctx.lineWidth = 3.5;
             ctx.beginPath();
             for (let sx = 0; sx <= w + 16; sx += 12) {
@@ -1573,44 +1787,61 @@
             }
         }
 
-        function drawSantasShopBuilding() {
-            const sx = SHOP_X - cameraX;
-            const sy = getTerrainY(SHOP_X);
+        function drawSantasShackBuilding() {
+            const sx = SHACK_X - cameraX;
+            const sy = getTerrainY(SHACK_X);
             if (sx < -200 || sx > canvas.width + 200) return;
+
+            const ready = shackCooldown <= 0;
 
             ctx.save();
             ctx.translate(sx, sy);
 
             // Glowing Pad
-            ctx.fillStyle = 'rgba(250, 204, 21, 0.25)';
+            ctx.fillStyle = ready ? 'rgba(250, 204, 21, 0.32)' : 'rgba(148, 163, 184, 0.22)';
             ctx.beginPath();
-            ctx.ellipse(0, 0, 48, 9, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, 54, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Shop Booth
-            ctx.fillStyle = '#b91c1c';
-            ctx.fillRect(-38, -74, 76, 74);
+            // Wooden Log Shack Cabin
+            ctx.fillStyle = '#991b1b';
+            ctx.fillRect(-42, -78, 84, 78);
 
-            // Candy Stripe Awning
+            // Snowy Roof
             ctx.fillStyle = '#facc15';
             ctx.beginPath();
-            ctx.moveTo(-46, -74);
-            ctx.lineTo(0, -104);
-            ctx.lineTo(46, -74);
+            ctx.moveTo(-50, -78);
+            ctx.lineTo(0, -110);
+            ctx.lineTo(50, -78);
             ctx.closePath();
             ctx.fill();
 
-            // Counter Window
-            ctx.fillStyle = '#fef08a';
-            ctx.fillRect(-24, -54, 48, 28);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(-50, -78);
+            ctx.lineTo(0, -110);
+            ctx.lineTo(50, -78);
+            ctx.stroke();
 
-            // Sign
+            // Shack Door & Warm Window
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(-26, -46, 22, 46);
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(6, -52, 24, 24);
+
+            // Signboard
             ctx.fillStyle = '#0f172a';
-            ctx.fillRect(-44, -90, 88, 16);
+            ctx.fillRect(-48, -94, 96, 17);
             ctx.fillStyle = '#fde047';
             ctx.font = 'bold 9.5px Outfit, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText("SANTA'S SHOP", 0, -79);
+            ctx.fillText("SANTA'S SHACK [E]", 0, -82);
+
+            // Status label underneath sign
+            ctx.fillStyle = ready ? '#34d399' : '#fca5a5';
+            ctx.font = 'bold 10px Outfit, sans-serif';
+            ctx.fillText(ready ? 'ENTER FOR UPGRADES!' : `COOLDOWN: ${Math.ceil(shackCooldown)}s`, 0, -116);
 
             ctx.restore();
         }
@@ -1666,7 +1897,7 @@
 
             ctx.fillStyle = ready ? '#34d399' : '#e2e8f0';
             ctx.font = 'bold 11px Outfit, sans-serif';
-            ctx.fillText(ready ? 'DELIVER REINDEER!' : 'DROP-OFF ZONE', -65, -16);
+            ctx.fillText(ready ? 'DELIVER REINDEER!' : 'FINISH GOAL', -65, -16);
 
             ctx.restore();
         }
@@ -1720,20 +1951,35 @@
                 ctx.save();
                 ctx.translate(ex, ey);
                 ctx.scale(en.facing, 1);
-                const bounce = Math.abs(Math.sin(en.animPhase)) * 3;
+                const bounce = Math.abs(Math.sin(en.animPhase)) * 2.5;
 
                 if (en.type === 'penguin') {
-                    // PENGUIN PUNISHER
-                    ctx.fillStyle = '#0f172a';
+                    // PENGUIN PUNISHER: White and Black Penguin patrolling back and forth
+                    // Black Flippers & Body
+                    ctx.fillStyle = '#090d16';
                     ctx.beginPath();
-                    ctx.ellipse(0, -17 - bounce, 12, 16, 0, 0, Math.PI * 2);
+                    ctx.ellipse(0, -17 - bounce, 12.5, 16.5, 0, 0, Math.PI * 2);
                     ctx.fill();
-                    // White Belly
+                    // Black Wing Flipper
+                    ctx.fillStyle = '#1e293b';
+                    ctx.beginPath();
+                    ctx.ellipse(-2, -16 - bounce, 4.5, 10, 0.25, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Crisp White Belly & Face Patch
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
-                    ctx.ellipse(3, -15 - bounce, 7.5, 11, 0, 0, Math.PI * 2);
+                    ctx.ellipse(4, -15 - bounce, 7.5, 11.5, 0, 0, Math.PI * 2);
                     ctx.fill();
-                    // Orange Beak & Feet
+                    // White & Black Eyes
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(6, -24 - bounce, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#090d16';
+                    ctx.beginPath();
+                    ctx.arc(7, -24 - bounce, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Beak & Feet
                     ctx.fillStyle = '#f97316';
                     ctx.beginPath();
                     ctx.moveTo(10, -23 - bounce);
@@ -1742,13 +1988,8 @@
                     ctx.closePath();
                     ctx.fill();
                     ctx.fillRect(-6, -3, 12, 3);
-                    // Angry Eye
-                    ctx.fillStyle = '#ef4444';
-                    ctx.beginPath();
-                    ctx.arc(6, -24 - bounce, 2, 0, Math.PI * 2);
-                    ctx.fill();
                 } else if (en.type === 'polar_bear') {
-                    // POLAR BEAR (White)
+                    // POLAR BEAR (White, Level 3 Ice Glaciers)
                     ctx.fillStyle = '#f8fafc';
                     ctx.strokeStyle = '#94a3b8';
                     ctx.lineWidth = 1.5;
@@ -1756,7 +1997,6 @@
                     ctx.roundRect(-22, -28 - bounce, 42, 22, 10);
                     ctx.fill();
                     ctx.stroke();
-                    // Head & Ears
                     ctx.beginPath();
                     ctx.arc(20, -24 - bounce, 10, 0, Math.PI * 2);
                     ctx.fill();
@@ -1764,10 +2004,8 @@
                     ctx.beginPath();
                     ctx.arc(16, -33 - bounce, 3.5, 0, Math.PI * 2);
                     ctx.fill();
-                    // Legs
                     ctx.fillRect(-16, -8, 7, 8);
                     ctx.fillRect(10, -8, 7, 8);
-                    // Black Nose & Eye
                     ctx.fillStyle = '#0f172a';
                     ctx.beginPath();
                     ctx.arc(29, -23 - bounce, 2.5, 0, Math.PI * 2);
@@ -1779,19 +2017,16 @@
                     ctx.fillStyle = ws.body;
                     ctx.strokeStyle = '#64748b';
                     ctx.lineWidth = 1.2;
-                    // Sleek Body
                     ctx.beginPath();
                     ctx.roundRect(-20, -22 - bounce, 36, 14, 6);
                     ctx.fill();
                     ctx.stroke();
-                    // Bushy Tail
                     ctx.beginPath();
                     ctx.moveTo(-20, -18 - bounce);
                     ctx.lineTo(-32, -24 - bounce);
                     ctx.lineTo(-24, -12 - bounce);
                     ctx.closePath();
                     ctx.fill();
-                    // Snout & Pointed Ears
                     ctx.beginPath();
                     ctx.arc(17, -21 - bounce, 8, 0, Math.PI * 2);
                     ctx.fill();
@@ -1800,10 +2035,8 @@
                     ctx.lineTo(15, -36 - bounce);
                     ctx.lineTo(19, -27 - bounce);
                     ctx.fill();
-                    // Legs
                     ctx.fillRect(-14, -9, 5, 9);
                     ctx.fillRect(10, -9, 5, 9);
-                    // Glowing Eye
                     ctx.fillStyle = ws.eye;
                     ctx.beginPath();
                     ctx.arc(20, -22 - bounce, 1.8, 0, Math.PI * 2);
@@ -1815,7 +2048,6 @@
                     ctx.fillStyle = '#fde047';
                     ctx.fillRect(-3, -32 - bounce, 6, 28);
                     ctx.fillRect(-15, -20 - bounce, 30, 5);
-                    // Monster Eyes & Teeth
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
                     ctx.arc(6, -24 - bounce, 3.5, 0, Math.PI * 2);
@@ -1824,7 +2056,6 @@
                     ctx.beginPath();
                     ctx.arc(7, -24 - bounce, 1.6, 0, Math.PI * 2);
                     ctx.fill();
-                    // Legs
                     ctx.strokeStyle = '#0f172a';
                     ctx.lineWidth = 3;
                     ctx.beginPath();
@@ -1849,7 +2080,6 @@
 
                 ctx.save();
                 ctx.translate(sx, sy);
-                // Cone Cup
                 ctx.fillStyle = '#f8fafc';
                 ctx.beginPath();
                 ctx.moveTo(-8, 0);
@@ -1857,7 +2087,6 @@
                 ctx.lineTo(0, 16);
                 ctx.closePath();
                 ctx.fill();
-                // Shaved Ice Scoop
                 ctx.fillStyle = sc.color === 'blue' ? '#38bdf8' : (sc.color === 'green' ? '#34d399' : '#ef4444');
                 ctx.beginPath();
                 ctx.arc(0, -2, 9, Math.PI, 0);
@@ -1901,7 +2130,43 @@
                 ctx.restore();
             }
 
-            // Falling Icicles (Level 2+)
+            // Flying Glacier Fishes (Level 3)
+            for (const ff of flyingFishes) {
+                const fx = ff.x - cameraX;
+                if (fx < -50 || fx > canvas.width + 50) continue;
+                ctx.save();
+                ctx.translate(fx, ff.y);
+                ctx.scale(ff.facing, 1);
+                ctx.rotate(ff.vy * 0.05);
+
+                // Silver-blue fish body
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 14, 7, 0, 0, Math.PI * 2);
+                ctx.fill();
+                // Tail fin
+                const tailWag = Math.sin(ff.wiggle) * 4;
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.moveTo(-12, 0);
+                ctx.lineTo(-21, -7 + tailWag);
+                ctx.lineTo(-21, 7 + tailWag);
+                ctx.closePath();
+                ctx.fill();
+                // Fish eye
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(8, -2, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(8.5, -2, 1.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Falling Icicles (Level 2 & 4)
             for (const ic of fallingIcicles) {
                 const ix = ic.x - cameraX;
                 const shake = ic.warnTimer > 0 ? (Math.random() - 0.5) * 5 : 0;
@@ -1989,7 +2254,7 @@
 
             // Thin Ice Crack Warning Meter under feet when standing still
             if (player.stillTimer > 0.25) {
-                const pct = Math.min(1, player.stillTimer / 1.8);
+                const pct = Math.min(1, player.stillTimer / 2.0);
                 ctx.strokeStyle = pct > 0.65 ? '#ef4444' : '#38bdf8';
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
@@ -2013,7 +2278,7 @@
                 ctx.stroke();
             }
 
-            // Outfit Colors from Santa's Shop ($10 Frost, $20 Elf, $30 Royal)
+            // Outfit Colors from Santa's Shack ($10 Frost, $20 Elf, $30 Royal)
             const outfit = progression.equippedOutfit;
             const skateColor = outfit === 'royal' ? '#facc15' : (outfit === 'elf' ? '#34d399' : (outfit === 'frost' ? '#38bdf8' : '#e2e8f0'));
             const scarfColor = outfit === 'royal' ? '#dc2626' : (outfit === 'elf' ? '#facc15' : (outfit === 'frost' ? '#38bdf8' : '#ef4444'));
@@ -2110,6 +2375,8 @@
         }
 
         function drawParticlesPopupsAndSnow() {
+            const theme = getWorldTheme(currentLevel);
+
             for (const p of particles) {
                 const px = p.x - cameraX;
                 ctx.fillStyle = p.color;
@@ -2133,7 +2400,7 @@
                 ctx.restore();
             }
 
-            if (currentLevel !== 2) {
+            if (theme === 'mountains' || theme === 'glaciers') {
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
                 for (const s of snowflakes) {
                     ctx.beginPath();
@@ -2144,11 +2411,12 @@
         }
 
         function draw() {
+            const theme = getWorldTheme(currentLevel);
             drawBackground();
             drawGroundAndHazards();
-            drawSantasShopBuilding();
+            drawSantasShackBuilding();
             drawSantasWorkshop();
-            if (currentLevel !== 2) drawSantaSleigh();
+            if (theme === 'mountains' || theme === 'glaciers') drawSantaSleigh();
 
             for (const r of reindeers) {
                 drawReindeer(r);

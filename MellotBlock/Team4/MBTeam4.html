@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haunted Maze — 1920s Edition (Team 4)</title>
+    <title>Escape 1920 Haunted Maze — Team 4</title>
     <style>
         * {
             box-sizing: border-box;
@@ -31,7 +31,7 @@
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 1160px;
+            max-width: 1220px;
             margin-bottom: 8px;
             padding: 8px 14px;
             background: #17120e;
@@ -43,13 +43,13 @@
         .title-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
         h1 {
-            font-size: 17px;
-            letter-spacing: 2.5px;
+            font-size: 15px;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
             font-weight: bold;
             color: #e5c171;
@@ -57,7 +57,7 @@
 
         .era-badge {
             font-size: 11px;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             padding: 2px 7px;
             border: 1px solid #8a6c34;
             color: #c8a256;
@@ -68,8 +68,8 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
-            font-size: 12.5px;
+            gap: 11px;
+            font-size: 11.5px;
             font-weight: bold;
             color: #f2e4c9;
         }
@@ -83,24 +83,28 @@
             letter-spacing: 1px;
         }
 
-        .shield-ready {
+        .status-ready {
             color: #7ee081 !important;
         }
 
-        .shield-active {
+        .status-active {
             color: #ffd166 !important;
         }
 
-        .shield-cooldown {
+        .status-cooldown {
             color: #a68a64 !important;
+        }
+
+        .status-locked {
+            color: #7d6d58 !important;
         }
 
         .btn-reset {
             background: transparent;
             color: #e5c171;
             border: 1px solid #c8a256;
-            padding: 6px 14px;
-            font-size: 12px;
+            padding: 6px 12px;
+            font-size: 11.5px;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
@@ -118,7 +122,7 @@
         #canvas-wrapper {
             position: relative;
             width: 100%;
-            max-width: 1160px;
+            max-width: 1220px;
             flex-grow: 1;
             display: flex;
             justify-content: center;
@@ -134,7 +138,7 @@
             height: 100%;
         }
 
-        /* Overlay Action Button (Next Level / Try Again) */
+        /* Overlay Action Button (Next Level / Retry Level / Play Again) */
         #overlay-actions {
             position: absolute;
             top: 50%;
@@ -166,10 +170,10 @@
 
         .instructions {
             margin-top: 7px;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #b59d76;
             text-align: center;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
         }
     </style>
 </head>
@@ -178,16 +182,18 @@
     <!-- Header Section -->
     <div id="header">
         <div class="title-group">
-            <h1>Haunted Maze</h1>
-            <span class="era-badge" id="hud-level">LVL 1</span>
+            <h1>Escape 1920 Haunted Maze</h1>
+            <span class="era-badge" id="hud-level">LVL 1 / 100</span>
         </div>
 
         <div id="hud">
             <div class="hud-item">HEARTS: <span id="hud-hearts">♥ ♥ ♥ ♥ ♥</span></div>
             <div class="hud-item">CANDLES: <span id="hud-candles">2 (100%)</span></div>
             <div class="hud-item">KEYS: <span id="hud-keys">0 / 5</span></div>
-            <div class="hud-item">SHIELD [SHIFT]: <span id="hud-shield" class="shield-ready">READY</span></div>
-            <div class="hud-item">GENERATORS: <span id="hud-gens">0 / 3</span></div>
+            <div class="hud-item">SHIELD [SHIFT]: <span id="hud-shield" class="status-ready">READY</span></div>
+            <div class="hud-item">BAT FOOD [E]: <span id="hud-batfood" class="status-ready">READY</span></div>
+            <div class="hud-item">RED LIQUID [Q]: <span id="hud-redliquid" class="status-locked">LVL 3+</span></div>
+            <div class="hud-item">GENS: <span id="hud-gens">0 / 3</span></div>
         </div>
 
         <button class="btn-reset" onclick="restartFullGame()">Reset</button>
@@ -198,12 +204,13 @@
         <canvas id="simCanvas"></canvas>
         <div id="overlay-actions">
             <button id="btn-next-level" class="btn-action" onclick="advanceNextLevel()">Next Level</button>
-            <button id="btn-retry" class="btn-action" onclick="restartFullGame()">Try Again</button>
+            <button id="btn-retry-level" class="btn-action" onclick="retryCurrentLevel()">Retry Level</button>
+            <button id="btn-play-again" class="btn-action" onclick="restartFullGame()">Play Again</button>
         </div>
     </div>
 
     <div class="instructions">
-        [WASD / ARROWS] Move &nbsp;|&nbsp; [SHIFT] Candle Shield (Blocks Dracula, Bats &amp; Bear — Not Ghosts!) &nbsp;|&nbsp; [HOLD E / SPACE] Fix Generator &nbsp;|&nbsp; Keys Unlock Keyhole Walls
+        [WASD / ARROWS] Move &nbsp;|&nbsp; [SHIFT] Candle Shield &nbsp;|&nbsp; [E] Bat Food (Distracts Bats, 5s CD) &nbsp;|&nbsp; [Q] Red Liquid (Lvl 3+, Distracts All Monsters 10s) &nbsp;|&nbsp; [HOLD SPACE] Fix Generator
     </div>
 
     <script>
@@ -220,49 +227,49 @@
         // 1920s HAUNTED MAZE LAYOUTS (21 x 13)
         // # = Solid Wall | . = Floor | P = Player Start | G = Generator (3)
         // K = Skeleton Key (5) | D = Unlockable Wall-Gate (5) | E = Exit
-        // V = King Dracula | M = Ghost | B = Green Bat | R = Grizzly Bear
+        // S = Enemy Spawn Points (populated progressively per level)
         const MAZE_LEVELS = [
             [
                 "#####################",
-                "#P..#...G...#...K..V#",
+                "#P..#...G...#...K..S#",
                 "#.#.#.#.#####.#####.#",
                 "#.#...#..K..#.....#.#",
                 "#.#####.###.#.#D###.#",
                 "#...K...#...D.....#.#",
                 "#.#####.#.#.#####.#.#",
-                "#...B.......#...G..R#",
+                "#...S.......#...G..S#",
                 "#.###D#.###.#.###D#.#",
-                "#.#...#..K........M.#",
+                "#.#...#..K........S.#",
                 "#.#.#.#######.###.#.#",
-                "#G..#...K...D...B..E#",
+                "#G..#...K...D...S..E#",
                 "#####################"
             ],
             [
                 "#####################",
-                "#P....#..K..#...G..R#",
+                "#P....#..K..#...G..S#",
                 "#.###.#.###.#.#####.#",
                 "#...#...#...#.....#.#",
                 "###D#####.#.#####D#.#",
                 "#..K..#...#...D...#.#",
                 "#.###.#.#####.###.#.#",
-                "#...B.....G.......M.#",
+                "#...S.....G.......S.#",
                 "#.#####.###D#####.#.#",
-                "#.#..K..#.......#..V#",
+                "#.#..K..#.......#..S#",
                 "#.#.###.#.#####D###.#",
-                "#G....#..K....B....E#",
+                "#G....#..K....S....E#",
                 "#####################"
             ],
             [
                 "#####################",
-                "#P..#...K...#...G..M#",
+                "#P..#...K...#...G..S#",
                 "#.#.#.#####.#.#####.#",
                 "#.#.....#...#..K..#.#",
                 "#.#####D#.###.###.#.#",
-                "#...B...#...D.....#R#",
+                "#...S...#...D.....#S#",
                 "#.###.#####.#.#####.#",
-                "#..K..#..G..#...B...#",
+                "#..K..#..G..#...S...#",
                 "#.###D#.###D#.#####.#",
-                "#.#...#.....#..K..#V#",
+                "#.#...#.....#..K..#S#",
                 "#.#.#######.#.###D#.#",
                 "#G........#........E#",
                 "#####################"
@@ -271,6 +278,7 @@
 
         const ROWS = MAZE_LEVELS[0].length;
         const COLS = MAZE_LEVELS[0][0].length;
+        const MAX_LEVEL = 100;
 
         // Maze viewport metrics
         let tileSize = 40;
@@ -287,6 +295,8 @@
         let ghosts = [];
         let bats = [];
         let bears = [];
+        let batFoods = [];      // Active Bat Food distractions dropped via [E]
+        let redLiquids = [];    // Active Edible Red Liquid distractions via [Q] (Level 3+)
         let particles = [];
         let floatingTexts = [];
         let exitPos = { gx: 19.5, gy: 11.5 };
@@ -304,18 +314,24 @@
             facing: 1,
             walkFrame: 0,
             keysHeld: 0,
-            maxHearts: 5,
-            hearts: 5,
+            maxHearts: 5.0,
+            hearts: 5.0,
             candlesLeft: 2,
-            candleFuel: 1.0, // 1.0 -> 0.0 per candle as stickman runs
+            candleFuel: 1.0,
             shieldActiveTimer: 0,
             shieldCooldownTimer: 0,
+            batFoodCooldownTimer: 0,
+            redLiquidCooldownTimer: 0,
             invulnTimer: 0,
             repairingGen: null
         };
 
-        const SHIELD_DURATION = 4.0;   // seconds active when Shift is pressed
-        const SHIELD_COOLDOWN = 10.0;  // 10-second cooldown per student spec
+        const SHIELD_DURATION = 4.0;
+        const SHIELD_COOLDOWN = 10.0;
+        const BAT_FOOD_DURATION = 6.0;
+        const BAT_FOOD_COOLDOWN = 5.0;     // 5-second cooldown per student spec
+        const RED_LIQUID_DURATION = 10.0;  // 10-second distraction per student spec
+        const RED_LIQUID_COOLDOWN = 14.0;
 
         function getDifficultyMultiplier() {
             // Levels get harder by 1/2% (0.5%) per level
@@ -342,13 +358,19 @@
 
         // CONTROLS HANDLERS
         window.addEventListener('keydown', (e) => {
-            if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
+            if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'KeyQ'].includes(e.code)) {
                 e.preventDefault();
             }
             keys[e.code] = true;
 
-            if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && gameState === 'playing') {
-                activateCandleShield();
+            if (gameState === 'playing') {
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+                    activateCandleShield();
+                } else if (e.code === 'KeyE') {
+                    useBatFood();
+                } else if (e.code === 'KeyQ') {
+                    useRedLiquid();
+                }
             }
 
             if (e.code === 'KeyR') {
@@ -370,14 +392,141 @@
             }
         }
 
+        function useBatFood() {
+            if (player.batFoodCooldownTimer <= 0) {
+                player.batFoodCooldownTimer = BAT_FOOD_COOLDOWN;
+                // Toss Bat Food slightly ahead of Stickman to lure bats around corners
+                let dropX = player.gx + player.facing * 0.55;
+                let dropY = player.gy;
+                if (!canMoveTo(dropX, dropY, 0.18)) {
+                    dropX = player.gx;
+                    dropY = player.gy;
+                }
+                batFoods.push({
+                    gx: dropX,
+                    gy: dropY,
+                    timer: BAT_FOOD_DURATION
+                });
+                spawnSparks(dropX, dropY, '#4ade80', 18);
+                addFloatingText(dropX, dropY - 0.45, 'BAT FOOD TOSSED!', '#4ade80');
+                updateHUD();
+            }
+        }
+
+        function useRedLiquid() {
+            if (currentLevel < 3) {
+                addFloatingText(player.gx, player.gy - 0.5, 'UNLOCKS AT LEVEL 3!', '#b59d76');
+                return;
+            }
+            if (player.redLiquidCooldownTimer <= 0) {
+                player.redLiquidCooldownTimer = RED_LIQUID_COOLDOWN;
+                redLiquids.push({
+                    gx: player.gx,
+                    gy: player.gy,
+                    timer: RED_LIQUID_DURATION
+                });
+                spawnSparks(player.gx, player.gy, '#ff4d6d', 28);
+                addFloatingText(player.gx, player.gy - 0.55, 'EDIBLE RED LIQUID! (10s)', '#ff4d6d');
+                updateHUD();
+            }
+        }
+
         function restartFullGame() {
             currentLevel = 1;
             loadLevel(currentLevel);
         }
 
-        function advanceNextLevel() {
-            currentLevel++;
+        function retryCurrentLevel() {
+            // Stay on the exact level you were on when you lost
             loadLevel(currentLevel);
+        }
+
+        function advanceNextLevel() {
+            if (currentLevel < MAX_LEVEL) {
+                currentLevel++;
+            }
+            loadLevel(currentLevel);
+        }
+
+        function spawnEnemyRosterForLevel(levelNum, spawnPoints, speedMult) {
+            // Level 1: No enemies!
+            // Level 2: 1 Bat
+            // Level 3: 1 Bat + 1 Ghost
+            // Level 4: 1 Bat + 1 Ghost + 1 Grizzly Bear
+            // Level 5+: Adds King Dracula and scales up progressively
+            const roster = [];
+
+            if (levelNum === 1) {
+                return;
+            }
+            if (levelNum >= 2) roster.push('bat');
+            if (levelNum >= 3) roster.push('ghost');
+            if (levelNum >= 4) roster.push('bear');
+            if (levelNum >= 5) roster.push('dracula');
+
+            // Add 1 extra monster every 4 levels after Level 5
+            const extraCount = levelNum > 5 ? Math.min(8, Math.floor((levelNum - 2) / 4)) : 0;
+            const cycleTypes = ['bat', 'ghost', 'bear', 'dracula'];
+            for (let i = 0; i < extraCount; i++) {
+                roster.push(cycleTypes[i % cycleTypes.length]);
+            }
+
+            // Pick spawn points farthest from player start first
+            const sortedSpawns = [...spawnPoints].sort((a, b) => {
+                const da = Math.hypot(a.gx - player.gx, a.gy - player.gy);
+                const db = Math.hypot(b.gx - player.gx, b.gy - player.gy);
+                return db - da;
+            });
+
+            roster.forEach((type, idx) => {
+                const sp = sortedSpawns[idx % sortedSpawns.length];
+                // Slight offset if more enemies than spawn markers
+                const jitterX = idx >= sortedSpawns.length ? ((idx % 2 === 0 ? 1 : -1) * 0.15) : 0;
+                const gx = sp.gx + jitterX;
+                const gy = sp.gy;
+
+                if (type === 'bat') {
+                    bats.push({
+                        type: 'bat',
+                        gx,
+                        gy,
+                        dirX: 1,
+                        dirY: 0,
+                        speed: 0.044 * speedMult,
+                        wingPhase: Math.random() * 6
+                    });
+                } else if (type === 'ghost') {
+                    ghosts.push({
+                        type: 'ghost',
+                        gx,
+                        gy,
+                        dirX: 0,
+                        dirY: 1,
+                        speed: 0.064 * speedMult,
+                        anim: Math.random() * 6
+                    });
+                } else if (type === 'bear') {
+                    bears.push({
+                        type: 'bear',
+                        gx,
+                        gy,
+                        dirX: 0,
+                        dirY: 1,
+                        speed: 0.040 * speedMult,
+                        anim: Math.random() * 6
+                    });
+                } else if (type === 'dracula') {
+                    draculas.push({
+                        type: 'dracula',
+                        gx,
+                        gy,
+                        dirX: -1,
+                        dirY: 0,
+                        speed: 0.068 * speedMult,
+                        anim: Math.random() * 6
+                    });
+                }
+            });
         }
 
         function loadLevel(levelNum) {
@@ -389,15 +538,19 @@
             ghosts = [];
             bats = [];
             bears = [];
+            batFoods = [];
+            redLiquids = [];
             particles = [];
             floatingTexts = [];
 
             player.keysHeld = 0;
-            player.hearts = player.maxHearts; // 5 hearts
+            player.hearts = player.maxHearts; // 5.0 hearts (10 half-heart hits from normal monsters)
             player.candlesLeft = 2;           // 2 candles per level
             player.candleFuel = 1.0;
             player.shieldActiveTimer = 0;
             player.shieldCooldownTimer = 0;
+            player.batFoodCooldownTimer = 0;
+            player.redLiquidCooldownTimer = 0;
             player.invulnTimer = 0;
             player.facing = 1;
             player.walkFrame = 0;
@@ -411,6 +564,7 @@
 
             const template = MAZE_LEVELS[(levelNum - 1) % MAZE_LEVELS.length];
             const speedMult = getDifficultyMultiplier();
+            const spawnPoints = [];
 
             for (let r = 0; r < ROWS; r++) {
                 const row = [];
@@ -453,57 +607,30 @@
                             });
                         } else if (ch === 'E') {
                             exitPos = { gx: cx, gy: cy };
-                        } else if (ch === 'V') {
-                            // King Dracula: Fast (Tricky!), half red half blue with smiley face, 2 hearts damage
-                            draculas.push({
-                                type: 'dracula',
-                                gx: cx,
-                                gy: cy,
-                                dirX: -1,
-                                dirY: 0,
-                                speed: 0.068 * speedMult,
-                                anim: Math.random() * 6
-                            });
-                        } else if (ch === 'M') {
-                            // Ghost: Faster (per balance update), ignores Candle Shield, 1 heart damage
-                            ghosts.push({
-                                type: 'ghost',
-                                gx: cx,
-                                gy: cy,
-                                dirX: 0,
-                                dirY: 1,
-                                speed: 0.064 * speedMult,
-                                anim: Math.random() * 6
-                            });
-                        } else if (ch === 'B') {
-                            // All-Green Bat: Medium pace (slowed slightly per balance), wanders randomly, 1 heart damage
-                            bats.push({
-                                type: 'bat',
-                                gx: cx,
-                                gy: cy,
-                                dirX: 1,
-                                dirY: 0,
-                                speed: 0.044 * speedMult,
-                                wingPhase: Math.random() * 6
-                            });
-                        } else if (ch === 'R') {
-                            // Grizzly Bear: Slower pace (per balance update), chases when nearby, 1 heart damage
-                            bears.push({
-                                type: 'bear',
-                                gx: cx,
-                                gy: cy,
-                                dirX: 0,
-                                dirY: 1,
-                                speed: 0.040 * speedMult,
-                                anim: Math.random() * 6
-                            });
+                        } else if (ch === 'S') {
+                            spawnPoints.push({ gx: cx, gy: cy });
                         }
                     }
                 }
                 grid.push(row);
             }
 
+            spawnEnemyRosterForLevel(levelNum, spawnPoints, speedMult);
+
+            if (levelNum === 3) {
+                addFloatingText(player.gx, player.gy - 0.65, 'BACKPACK UNLOCKED: [Q] RED LIQUID!', '#ff4d6d');
+            }
+
             updateHUD();
+        }
+
+        function formatHeartsDisplay(heartsVal) {
+            const full = Math.floor(heartsVal);
+            const hasHalf = (heartsVal - full) >= 0.49;
+            const tokens = [];
+            for (let i = 0; i < full; i++) tokens.push('♥');
+            if (hasHalf) tokens.push('½♥');
+            return tokens.length > 0 ? tokens.join(' ') : '0';
         }
 
         function updateHUD() {
@@ -512,12 +639,16 @@
             const candlesEl = document.getElementById('hud-candles');
             const keysEl = document.getElementById('hud-keys');
             const shieldEl = document.getElementById('hud-shield');
+            const batFoodEl = document.getElementById('hud-batfood');
+            const redLiquidEl = document.getElementById('hud-redliquid');
             const gensEl = document.getElementById('hud-gens');
 
             const bonusPct = ((getDifficultyMultiplier() - 1) * 100).toFixed(1);
-            levelEl.textContent = currentLevel > 1 ? `LVL ${currentLevel} (+${bonusPct}%)` : `LVL 1`;
+            levelEl.textContent = currentLevel > 1
+                ? `LVL ${currentLevel}/${MAX_LEVEL} (+${bonusPct}%)`
+                : `LVL 1/${MAX_LEVEL}`;
 
-            heartsEl.textContent = player.hearts > 0 ? '♥ '.repeat(player.hearts).trim() : '0';
+            heartsEl.textContent = formatHeartsDisplay(player.hearts);
 
             if (player.candlesLeft > 0) {
                 candlesEl.textContent = `${player.candlesLeft} (${Math.ceil(player.candleFuel * 100)}%)`;
@@ -527,15 +658,43 @@
 
             keysEl.textContent = `${player.keysHeld} / ${mazeKeys.length}`;
 
+            // Candle Shield status
             if (player.shieldActiveTimer > 0) {
-                shieldEl.textContent = `ACTIVE (${player.shieldActiveTimer.toFixed(1)}s)`;
-                shieldEl.className = 'shield-active';
+                shieldEl.textContent = `${player.shieldActiveTimer.toFixed(1)}s`;
+                shieldEl.className = 'status-active';
             } else if (player.shieldCooldownTimer > 0) {
                 shieldEl.textContent = `${player.shieldCooldownTimer.toFixed(1)}s`;
-                shieldEl.className = 'shield-cooldown';
+                shieldEl.className = 'status-cooldown';
             } else {
                 shieldEl.textContent = 'READY';
-                shieldEl.className = 'shield-ready';
+                shieldEl.className = 'status-ready';
+            }
+
+            // Bat Food [E] status (5s cooldown)
+            if (batFoods.length > 0) {
+                batFoodEl.textContent = `ACTIVE (${batFoods[0].timer.toFixed(1)}s)`;
+                batFoodEl.className = 'status-active';
+            } else if (player.batFoodCooldownTimer > 0) {
+                batFoodEl.textContent = `${player.batFoodCooldownTimer.toFixed(1)}s`;
+                batFoodEl.className = 'status-cooldown';
+            } else {
+                batFoodEl.textContent = 'READY';
+                batFoodEl.className = 'status-ready';
+            }
+
+            // Edible Red Liquid [Q] status (Unlocks Level 3, lasts 10s)
+            if (currentLevel < 3) {
+                redLiquidEl.textContent = 'LVL 3+';
+                redLiquidEl.className = 'status-locked';
+            } else if (redLiquids.length > 0) {
+                redLiquidEl.textContent = `ACTIVE (${redLiquids[0].timer.toFixed(1)}s)`;
+                redLiquidEl.className = 'status-active';
+            } else if (player.redLiquidCooldownTimer > 0) {
+                redLiquidEl.textContent = `${player.redLiquidCooldownTimer.toFixed(1)}s`;
+                redLiquidEl.className = 'status-cooldown';
+            } else {
+                redLiquidEl.textContent = 'READY';
+                redLiquidEl.className = 'status-ready';
             }
 
             const fixedCount = generators.filter(g => g.fixed).length;
@@ -607,7 +766,7 @@
                 player.invulnTimer = Math.max(0, player.invulnTimer - dt);
             }
 
-            // Update Candle Shield timers
+            // Update Power Timers & Active Distractions
             let hudNeedsRefresh = false;
             if (player.shieldActiveTimer > 0) {
                 player.shieldActiveTimer = Math.max(0, player.shieldActiveTimer - dt);
@@ -616,6 +775,33 @@
             if (player.shieldCooldownTimer > 0) {
                 player.shieldCooldownTimer = Math.max(0, player.shieldCooldownTimer - dt);
                 hudNeedsRefresh = true;
+            }
+            if (player.batFoodCooldownTimer > 0) {
+                player.batFoodCooldownTimer = Math.max(0, player.batFoodCooldownTimer - dt);
+                hudNeedsRefresh = true;
+            }
+            if (player.redLiquidCooldownTimer > 0) {
+                player.redLiquidCooldownTimer = Math.max(0, player.redLiquidCooldownTimer - dt);
+                hudNeedsRefresh = true;
+            }
+
+            for (let i = batFoods.length - 1; i >= 0; i--) {
+                batFoods[i].timer -= dt;
+                hudNeedsRefresh = true;
+                if (batFoods[i].timer <= 0) {
+                    batFoods.splice(i, 1);
+                }
+            }
+
+            for (let i = redLiquids.length - 1; i >= 0; i--) {
+                redLiquids[i].timer -= dt;
+                hudNeedsRefresh = true;
+                if (frameTick % 12 === 0) {
+                    spawnSparks(redLiquids[i].gx, redLiquids[i].gy, '#ff4d6d', 2);
+                }
+                if (redLiquids[i].timer <= 0) {
+                    redLiquids.splice(i, 1);
+                }
             }
 
             // 1. PLAYER MOVEMENT (WASD + Arrow keys)
@@ -647,7 +833,7 @@
             if (dx !== 0 || dy !== 0) {
                 player.walkFrame += 0.26;
                 if (player.candlesLeft > 0) {
-                    player.candleFuel -= dt * 0.022; // ~45s of continuous running per candle
+                    player.candleFuel -= dt * 0.022;
                     if (player.candleFuel <= 0) {
                         player.candlesLeft--;
                         if (player.candlesLeft > 0) {
@@ -692,8 +878,8 @@
                 }
             }
 
-            // 4. FIX GENERATORS ([E] or [SPACE])
-            const isInteracting = keys['KeyE'] || keys['Space'];
+            // 4. FIX GENERATORS (Hold [SPACE] — [E] is dedicated to Bat Food power)
+            const isInteracting = keys['Space'];
             player.repairingGen = null;
 
             for (const g of generators) {
@@ -719,10 +905,10 @@
             }
 
             // 5. UPDATE ALL ENEMIES
-            updateEnemies(draculas, 0.23, 'dracula'); // Chases when nearby, fast, 2 hearts, shield blocks
-            updateEnemies(ghosts, 0.22, 'ghost');     // Chases when nearby, fast, 1 heart, ignores shield!
-            updateEnemies(bats, 0.20, 'bat');         // Wanders randomly, medium, 1 heart, shield blocks
-            updateEnemies(bears, 0.24, 'bear');       // Chases when nearby, slower, 1 heart, shield blocks
+            updateEnemies(draculas, 0.23, 'dracula'); // 2.0 hearts damage
+            updateEnemies(ghosts, 0.22, 'ghost');     // 0.5 hearts damage
+            updateEnemies(bats, 0.20, 'bat');         // 0.5 hearts damage, distracted by Bat Food [E]
+            updateEnemies(bears, 0.24, 'bear');       // 0.5 hearts damage
 
             if (hudNeedsRefresh) {
                 updateHUD();
@@ -742,15 +928,26 @@
         function showEndOverlay(didWin) {
             const actionsEl = document.getElementById('overlay-actions');
             const nextBtn = document.getElementById('btn-next-level');
-            const retryBtn = document.getElementById('btn-retry');
+            const retryLevelBtn = document.getElementById('btn-retry-level');
+            const playAgainBtn = document.getElementById('btn-play-again');
 
             actionsEl.style.display = 'flex';
             if (didWin) {
-                nextBtn.style.display = 'inline-block';
-                retryBtn.style.display = 'none';
+                if (currentLevel < MAX_LEVEL) {
+                    nextBtn.style.display = 'inline-block';
+                    retryLevelBtn.style.display = 'none';
+                    playAgainBtn.style.display = 'none';
+                } else {
+                    nextBtn.style.display = 'none';
+                    retryLevelBtn.style.display = 'none';
+                    playAgainBtn.style.display = 'inline-block';
+                }
             } else {
+                // Stay on the exact level you lost on when retrying
                 nextBtn.style.display = 'none';
-                retryBtn.style.display = 'inline-block';
+                retryLevelBtn.style.display = 'inline-block';
+                retryLevelBtn.textContent = `Retry Level ${currentLevel}`;
+                playAgainBtn.style.display = 'none';
             }
         }
 
@@ -769,14 +966,42 @@
                     enemy.anim += 0.09;
                 }
 
+                // Check for active distractions!
+                // 1) Edible Red Liquid [Q] distracts ALL monsters within range for 10s
+                // 2) Bat Food [E] distracts BATS around corners/nearby
+                let targetX = player.gx;
+                let targetY = player.gy;
+                let chasingTarget = false;
+                let distracted = false;
+
+                if (redLiquids.length > 0) {
+                    const rl = redLiquids[0];
+                    if (Math.hypot(rl.gx - enemy.gx, rl.gy - enemy.gy) < 8.5) {
+                        targetX = rl.gx;
+                        targetY = rl.gy;
+                        chasingTarget = true;
+                        distracted = true;
+                    }
+                }
+
+                if (!distracted && enemyType === 'bat' && batFoods.length > 0) {
+                    const bf = batFoods[0];
+                    if (Math.hypot(bf.gx - enemy.gx, bf.gy - enemy.gy) < 7.5) {
+                        targetX = bf.gx;
+                        targetY = bf.gy;
+                        chasingTarget = true;
+                        distracted = true;
+                    }
+                }
+
                 const distToPlayer = Math.hypot(player.gx - enemy.gx, player.gy - enemy.gy);
 
-                // Bats wander randomly around the screen; Dracula, Ghosts, and Grizzly Bears chase when nearby
-                let chasing = false;
-                if (enemyType === 'dracula') chasing = distToPlayer < 6.5;
-                else if (enemyType === 'ghost') chasing = distToPlayer < 6.8;
-                else if (enemyType === 'bear') chasing = distToPlayer < 5.6;
-                else if (enemyType === 'bat') chasing = false;
+                if (!distracted) {
+                    if (enemyType === 'dracula') chasingTarget = distToPlayer < 6.5;
+                    else if (enemyType === 'ghost') chasingTarget = distToPlayer < 6.8;
+                    else if (enemyType === 'bear') chasingTarget = distToPlayer < 5.6;
+                    else if (enemyType === 'bat') chasingTarget = false; // Bats wander randomly unless lured by Bat Food
+                }
 
                 // Choose direction at tile intersections or when blocked
                 const cx = Math.floor(enemy.gx) + 0.5;
@@ -795,16 +1020,15 @@
                     );
 
                     if (choices.length > 0) {
-                        if (chasing) {
+                        if (chasingTarget) {
                             choices.sort((a, b) => {
-                                const da = Math.hypot((cx + a.x) - player.gx, (cy + a.y) - player.gy);
-                                const db = Math.hypot((cx + b.x) - player.gx, (cy + b.y) - player.gy);
+                                const da = Math.hypot((cx + a.x) - targetX, (cy + a.y) - targetY);
+                                const db = Math.hypot((cx + b.x) - targetX, (cy + b.y) - targetY);
                                 return da - db;
                             });
                             enemy.dirX = choices[0].x;
                             enemy.dirY = choices[0].y;
                         } else {
-                            // Random wandering
                             const pick = choices[Math.floor(Math.random() * choices.length)];
                             enemy.dirX = pick.x;
                             enemy.dirY = pick.y;
@@ -812,20 +1036,24 @@
                     }
                 }
 
-                const moveSpeed = chasing ? enemy.speed * 1.12 : enemy.speed * 0.90;
+                // Slow down slightly while snacking right on top of Bat Food / Red Liquid
+                const onBait = distracted && Math.hypot(targetX - enemy.gx, targetY - enemy.gy) < 0.45;
+                const moveSpeed = onBait
+                    ? enemy.speed * 0.25
+                    : (chasingTarget ? enemy.speed * 1.12 : enemy.speed * 0.90);
+
                 const nextX = enemy.gx + enemy.dirX * moveSpeed;
                 const nextY = enemy.gy + enemy.dirY * moveSpeed;
 
                 if (canMoveTo(nextX, enemy.gy, radius)) enemy.gx = nextX;
                 if (canMoveTo(enemy.gx, nextY, radius)) enemy.gy = nextY;
 
-                // Player collision check
-                if (distToPlayer < 0.46 && gameState === 'playing') {
+                // Player collision check (distracted monsters won't bite while distracted!)
+                if (!distracted && distToPlayer < 0.46 && gameState === 'playing') {
                     const shieldActive = player.shieldActiveTimer > 0;
-                    const blockedByShield = shieldActive && enemyType !== 'ghost'; // Candle shield protects from Dracula, Bats & Bears, NOT Ghosts
+                    const blockedByShield = shieldActive && enemyType !== 'ghost';
 
                     if (blockedByShield) {
-                        // Bounce enemy back and protect Stickman
                         enemy.dirX = -enemy.dirX;
                         enemy.dirY = -enemy.dirY;
                         const pushAngle = Math.atan2(enemy.gy - player.gy, enemy.gx - player.gx);
@@ -839,16 +1067,18 @@
                             addFloatingText(enemy.gx, enemy.gy - 0.3, 'SHIELD BLOCK!', '#ffd166');
                         }
                     } else if (player.invulnTimer <= 0) {
-                        // King Dracula takes 2 hearts; Bats, Ghosts, and Grizzly Bears take 1 heart
-                        const damage = enemyType === 'dracula' ? 2 : 1;
-                        player.hearts = Math.max(0, player.hearts - damage);
-                        player.invulnTimer = 1.5;
+                        // Balance fix: Ghosts, Grizzly Bears, and Bats deal 0.5 hearts (10 bites to lose);
+                        // King Dracula deals 2.0 hearts!
+                        const damage = enemyType === 'dracula' ? 2.0 : 0.5;
+                        player.hearts = Math.max(0, Number((player.hearts - damage).toFixed(2)));
+                        player.invulnTimer = 1.25;
 
                         spawnSparks(player.gx, player.gy, '#ff5947', 22);
+                        const dmgLabel = damage === 0.5 ? '-½ ♥' : `-${damage} ♥`;
                         if (shieldActive && enemyType === 'ghost') {
-                            addFloatingText(player.gx, player.gy - 0.45, 'GHOST PIERCED SHIELD! -1 ♥', '#a5f3fc');
+                            addFloatingText(player.gx, player.gy - 0.45, `GHOST PIERCED SHIELD! ${dmgLabel}`, '#a5f3fc');
                         } else {
-                            addFloatingText(player.gx, player.gy - 0.45, `-${damage} ♥`, '#ff595e');
+                            addFloatingText(player.gx, player.gy - 0.45, dmgLabel, '#ff595e');
                         }
                         updateHUD();
 
@@ -910,7 +1140,6 @@
                     const y = offsetY + r * tileSize;
 
                     if (grid[r][c] === '#') {
-                        // 1920s Dark Mahogany & Brass Art Deco Wall
                         ctx.fillStyle = '#15100c';
                         ctx.fillRect(x, y, tileSize, tileSize);
 
@@ -922,7 +1151,6 @@
                         ctx.lineWidth = 1;
                         ctx.strokeRect(x + 5, y + 5, tileSize - 10, tileSize - 10);
                     } else {
-                        // Vintage 1920s Checkered Parquet Floor
                         const isAlt = (r + c) % 2 === 0;
                         ctx.fillStyle = fixedCount > 0
                             ? (isAlt ? '#2c231a' : '#241c15')
@@ -968,7 +1196,6 @@
         }
 
         function drawDoors() {
-            // Unlockable Keyhole Walls (some maze walls can be unlocked with keys to escape monsters!)
             for (const d of doors) {
                 if (d.openAnim >= 1) continue;
 
@@ -986,7 +1213,6 @@
                 ctx.lineWidth = 2;
                 ctx.strokeRect(-tileSize * 0.46 + slide, -tileSize * 0.46, tileSize * 0.92 - slide * 2, tileSize * 0.92);
 
-                // Golden Keyhole Emblem
                 ctx.fillStyle = '#ffd166';
                 ctx.beginPath();
                 ctx.arc(0, -2, tileSize * 0.10, 0, Math.PI * 2);
@@ -1025,6 +1251,70 @@
                 ctx.moveTo(r * 1.3, 0);
                 ctx.lineTo(r * 1.3, r * 0.55);
                 ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        function drawDistractions() {
+            // 1. Bat Food [E]
+            for (const bf of batFoods) {
+                const x = toScreenX(bf.gx);
+                const y = toScreenY(bf.gy);
+                const pulse = 1 + Math.sin(frameTick * 0.25) * 0.12;
+
+                ctx.save();
+                ctx.translate(x, y);
+
+                ctx.fillStyle = 'rgba(74, 222, 128, 0.22)';
+                ctx.beginPath();
+                ctx.arc(0, 0, tileSize * 0.36 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Green glowing bowl & berries/treats
+                ctx.fillStyle = '#15803d';
+                ctx.strokeStyle = '#86efac';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(0, 2, tileSize * 0.18, 0, Math.PI);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#bbf7d0';
+                ctx.beginPath();
+                ctx.arc(-3, 0, 2.3, 0, Math.PI * 2);
+                ctx.arc(3, 0, 2.3, 0, Math.PI * 2);
+                ctx.arc(0, -2, 2.3, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // 2. Edible Red Liquid [Q] (Unlocked Level 3+)
+            for (const rl of redLiquids) {
+                const x = toScreenX(rl.gx);
+                const y = toScreenY(rl.gy);
+                const pulse = 1 + Math.sin(frameTick * 0.22) * 0.15;
+
+                ctx.save();
+                ctx.translate(x, y);
+
+                ctx.fillStyle = 'rgba(255, 77, 109, 0.26)';
+                ctx.beginPath();
+                ctx.arc(0, 0, tileSize * 0.44 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Vintage Glass Flask filled with glowing Edible Red Liquid
+                ctx.fillStyle = '#e63946';
+                ctx.strokeStyle = '#ffb3c1';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.arc(0, 3, tileSize * 0.18, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillRect(-3, -tileSize * 0.22, 6, tileSize * 0.12);
 
                 ctx.restore();
             }
@@ -1077,7 +1367,6 @@
         }
 
         function drawStickman(x, y, facing, walkFrame) {
-            // Draw Candle Shield barrier if active
             if (player.shieldActiveTimer > 0) {
                 const shieldR = tileSize * (0.64 + Math.sin(frameTick * 0.25) * 0.04);
                 ctx.save();
@@ -1166,22 +1455,31 @@
             ctx.lineTo(legSwing, 4 + legLength);
             ctx.stroke();
 
-            // 4. Back Arm
+            // 4. Back Arm (plus red backpack pouch from Level 3+)
             const armSwing = Math.sin(walkFrame + Math.PI) * 3.5;
             ctx.beginPath();
             ctx.moveTo(0, shoulderY);
             ctx.lineTo(-facing * 4 - armSwing, shoulderY + 6);
             ctx.stroke();
 
+            if (currentLevel >= 3) {
+                ctx.fillStyle = '#9e2a2b';
+                ctx.strokeStyle = '#e5c171';
+                ctx.lineWidth = 1;
+                ctx.fillRect(-facing * 4.5 - 2.5, shoulderY - 1, 5, 7);
+                ctx.strokeRect(-facing * 4.5 - 2.5, shoulderY - 1, 5, 7);
+            }
+
             // 5. Front Arm holding 1920s Candle
             const handX = facing * 7;
             const handY = shoulderY + 2;
+            ctx.strokeStyle = '#f7ebd2';
+            ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(0, shoulderY);
             ctx.lineTo(handX, handY);
             ctx.stroke();
 
-            // Brass Candleholder & Wax Candle (height reflects remaining candleFuel)
             ctx.fillStyle = '#d4af63';
             ctx.fillRect(handX - 2.5, handY - 1, 5, 2);
 
@@ -1207,7 +1505,7 @@
         }
 
         function drawAllEnemies() {
-            // 1. KING DRACULA (Half red, half blue with a smiley face!)
+            // 1. KING DRACULA (Half red, half blue with a smiley face)
             for (const d of draculas) {
                 const x = toScreenX(d.gx);
                 const y = toScreenY(d.gy);
@@ -1217,28 +1515,24 @@
                 ctx.save();
                 ctx.translate(x, y + bob);
 
-                // Left Half: Red
                 ctx.fillStyle = '#e63946';
                 ctx.beginPath();
                 ctx.arc(0, 0, r, Math.PI * 0.5, Math.PI * 1.5);
                 ctx.closePath();
                 ctx.fill();
 
-                // Right Half: Blue
                 ctx.fillStyle = '#2563eb';
                 ctx.beginPath();
                 ctx.arc(0, 0, r, -Math.PI * 0.5, Math.PI * 0.5);
                 ctx.closePath();
                 ctx.fill();
 
-                // Outline
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
                 ctx.arc(0, 0, r, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // King Crown on top
                 ctx.fillStyle = '#ffd166';
                 ctx.beginPath();
                 ctx.moveTo(-r * 0.55, -r * 0.85);
@@ -1249,14 +1543,12 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Smiley Face Eyes
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.arc(-r * 0.32, -r * 0.2, 2.3, 0, Math.PI * 2);
                 ctx.arc(r * 0.32, -r * 0.2, 2.3, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Big Smiley Face Mouth
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -1266,7 +1558,7 @@
                 ctx.restore();
             }
 
-            // 2. GHOSTS (Translucent pale spectral ghosts — bypass Candle Shield!)
+            // 2. GHOSTS
             for (const g of ghosts) {
                 const x = toScreenX(g.gx);
                 const y = toScreenY(g.gy);
@@ -1290,7 +1582,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Hollow Ghost Eyes & Mouth
                 ctx.fillStyle = '#0d1b2a';
                 ctx.beginPath();
                 ctx.arc(-r * 0.28, -r * 0.28, 2.3, 0, Math.PI * 2);
@@ -1301,7 +1592,7 @@
                 ctx.restore();
             }
 
-            // 3. ALL-GREEN BATS (Wandering randomly)
+            // 3. ALL-GREEN BATS
             for (const b of bats) {
                 const x = toScreenX(b.gx);
                 const y = toScreenY(b.gy);
@@ -1315,7 +1606,6 @@
                 ctx.fillStyle = '#16a34a';
                 ctx.lineWidth = 1.8;
 
-                // All-green wings & body
                 ctx.beginPath();
                 ctx.moveTo(0, -3);
                 ctx.quadraticCurveTo(-span * 0.5, -span * 0.65 - flap, -span, flap * 0.5);
@@ -1328,12 +1618,10 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Green bat head & ears
                 ctx.beginPath();
                 ctx.arc(0, -1, 4, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Bright lime eyes
                 ctx.fillStyle = '#bbf7d0';
                 ctx.fillRect(-2.5, -2.5, 1.8, 1.8);
                 ctx.fillRect(0.8, -2.5, 1.8, 1.8);
@@ -1341,7 +1629,7 @@
                 ctx.restore();
             }
 
-            // 4. GRIZZLY BEARS (Slower brown bear chasing Stickman)
+            // 4. GRIZZLY BEARS
             for (const bear of bears) {
                 const x = toScreenX(bear.gx);
                 const y = toScreenY(bear.gy);
@@ -1351,7 +1639,6 @@
                 ctx.save();
                 ctx.translate(x, y + step);
 
-                // Round Bear Ears
                 ctx.fillStyle = '#6b4226';
                 ctx.strokeStyle = '#3d2312';
                 ctx.lineWidth = 1.5;
@@ -1361,19 +1648,16 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Bear Head / Body
                 ctx.beginPath();
                 ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Tan Snout
                 ctx.fillStyle = '#b07d56';
                 ctx.beginPath();
                 ctx.ellipse(0, r * 0.22, r * 0.45, r * 0.34, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Nose & Fierce Eyes
                 ctx.fillStyle = '#1c110a';
                 ctx.beginPath();
                 ctx.arc(0, r * 0.1, r * 0.14, 0, Math.PI * 2);
@@ -1420,7 +1704,7 @@
 
             lightCtx.globalCompositeOperation = 'destination-out';
 
-            // 1. Player's Candle Light (dims slightly if both candles burn out)
+            // 1. Player's Candle Light
             const px = toScreenX(player.gx);
             const py = toScreenY(player.gy);
             const hasCandleLight = player.candlesLeft > 0;
@@ -1433,7 +1717,6 @@
             candleGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             lightCtx.fillStyle = candleGrad;
             lightCtx.beginPath();
-            ctx.arc(px, py, candleRadius, 0, Math.PI * 2);
             lightCtx.arc(px, py, candleRadius, 0, Math.PI * 2);
             lightCtx.fill();
 
@@ -1452,7 +1735,7 @@
                 lightCtx.fill();
             }
 
-            // 3. Subtle glints on uncollected keys & keyhole walls
+            // 3. Subtle glints on uncollected keys
             for (const k of mazeKeys) {
                 if (!k.collected) {
                     const kx = toScreenX(k.gx);
@@ -1487,7 +1770,7 @@
                 ctx.fillStyle = '#ffe599';
                 ctx.font = 'bold 12px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillText('HOLD [E / SPACE] TO FIX GENERATOR', gx, gy);
+                ctx.fillText('HOLD [SPACE] TO FIX GENERATOR', gx, gy);
             }
         }
 
@@ -1497,7 +1780,7 @@
             ctx.fillStyle = 'rgba(10, 8, 6, 0.84)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            const boxW = Math.min(560, canvas.width - 40);
+            const boxW = Math.min(580, canvas.width - 40);
             const boxH = 230;
             const bx = (canvas.width - boxW) / 2;
             const by = (canvas.height - boxH) / 2;
@@ -1516,27 +1799,37 @@
             if (gameState === 'won') {
                 ctx.fillStyle = '#f3cf7a';
                 ctx.font = 'bold 23px Courier New';
-                ctx.fillText(`LEVEL ${currentLevel} COMPLETE!`, canvas.width / 2, by + 62);
+                ctx.fillText(
+                    currentLevel >= MAX_LEVEL ? 'ALL 100 LEVELS ESCAPED!' : `LEVEL ${currentLevel} COMPLETE!`,
+                    canvas.width / 2,
+                    by + 62
+                );
 
                 ctx.fillStyle = '#d9c8a9';
                 ctx.font = '14px Courier New';
-                ctx.fillText(`You escaped the haunted monsters in ${elapsedSeconds.toFixed(1)}s!`, canvas.width / 2, by + 100);
+                ctx.fillText(`You escaped the 1920 Haunted Maze in ${elapsedSeconds.toFixed(1)}s!`, canvas.width / 2, by + 100);
 
                 ctx.fillStyle = '#9cd68a';
                 ctx.font = '12px Courier New';
-                ctx.fillText('Click NEXT LEVEL below (monsters get +0.5% faster)', canvas.width / 2, by + 128);
+                if (currentLevel === 2) {
+                    ctx.fillText('Level 3 unlocks a Grizzly Bear & [Q] Edible Red Liquid!', canvas.width / 2, by + 128);
+                } else if (currentLevel < MAX_LEVEL) {
+                    ctx.fillText(`Click NEXT LEVEL below (monsters get +0.5% faster)`, canvas.width / 2, by + 128);
+                } else {
+                    ctx.fillText('Master of the 1920 Haunted Maze!', canvas.width / 2, by + 128);
+                }
             } else {
                 ctx.fillStyle = '#ff6b5b';
                 ctx.font = 'bold 23px Courier New';
-                ctx.fillText('OUT OF HEARTS!', canvas.width / 2, by + 62);
+                ctx.fillText(`DEFEATED ON LEVEL ${currentLevel}!`, canvas.width / 2, by + 62);
 
                 ctx.fillStyle = '#d9c8a9';
                 ctx.font = '14px Courier New';
-                ctx.fillText('King Dracula and the haunted monsters caught you.', canvas.width / 2, by + 102);
+                ctx.fillText('The haunted monsters caught Stickman.', canvas.width / 2, by + 102);
 
                 ctx.fillStyle = '#b59d76';
                 ctx.font = '12px Courier New';
-                ctx.fillText('Use [SHIFT] Candle Shield and Keys to escape!', canvas.width / 2, by + 128);
+                ctx.fillText(`Click RETRY LEVEL ${currentLevel} below to keep your level progress!`, canvas.width / 2, by + 128);
             }
         }
 
@@ -1548,6 +1841,7 @@
             drawExitDoor();
             drawDoors();
             drawKeys();
+            drawDistractions();
             drawGenerators();
             drawAllEnemies();
             drawStickman(toScreenX(player.gx), toScreenY(player.gy), player.facing, player.walkFrame);
