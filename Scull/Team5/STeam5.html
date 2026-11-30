@@ -23,6 +23,7 @@
             height: 100vh;
             overflow: hidden;
             padding: 10px 14px;
+            transition: background 0.5s ease;
         }
 
         /* Top Header Bar */
@@ -34,7 +35,7 @@
             max-width: 1180px;
             margin-bottom: 8px;
             padding: 7px 14px;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             border: 2px solid #e5b869;
             border-radius: 12px;
             box-shadow: 0 3px 10px rgba(186, 104, 145, 0.16);
@@ -60,8 +61,8 @@
         .hud-stats {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 13px;
+            gap: 8px;
+            font-size: 12.5px;
             font-weight: bold;
             flex-wrap: wrap;
         }
@@ -152,11 +153,11 @@
             cursor: crosshair;
         }
 
-        /* Shop & End Overlays */
+        /* Tutorial, Shop & End Overlays */
         .overlay-panel {
             position: absolute;
             inset: 0;
-            background: rgba(65, 25, 55, 0.65);
+            background: rgba(65, 25, 55, 0.68);
             backdrop-filter: blur(3px);
             display: none;
             justify-content: center;
@@ -169,12 +170,17 @@
             display: flex;
         }
 
+        #tutorial-overlay {
+            cursor: pointer;
+            z-index: 20;
+        }
+
         .modal-card {
             background: linear-gradient(180deg, #fff9fb 0%, #fce4ec 100%);
             border: 3px solid #d4af37;
             border-radius: 18px;
-            padding: 20px 24px;
-            max-width: 540px;
+            padding: 22px 26px;
+            max-width: 560px;
             width: 100%;
             text-align: center;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
@@ -182,15 +188,33 @@
 
         .modal-card h2 {
             color: #ad1457;
-            font-size: 21px;
-            margin-bottom: 6px;
+            font-size: 22px;
+            margin-bottom: 10px;
         }
 
         .modal-card p {
-            font-size: 13.5px;
+            font-size: 14.5px;
             color: #5d3a58;
-            margin-bottom: 12px;
-            line-height: 1.4;
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+
+        .tutorial-tap-hint {
+            display: inline-block;
+            background: linear-gradient(180deg, #fff8e1 0%, #ffd54f 100%);
+            border: 2px solid #d4af37;
+            color: #6d4c13;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+            animation: pulseHint 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
         }
 
         .shop-grid {
@@ -256,10 +280,10 @@
         </div>
 
         <div class="hud-stats">
-            <div class="hud-pill" id="hud-level">Level 1/5: Pastel Entry Hall</div>
+            <div class="hud-pill" id="hud-level">Level 1/5: Pastel Pink Hall</div>
             <div class="hud-pill" id="hud-hearts">❤️❤️❤️❤️❤️ (5.0)</div>
             <div class="hud-pill gold" id="hud-diamonds">💎 0 (Total: 0)</div>
-            <div class="hud-pill lightning" id="hud-lightning">⚡ Lightning [SPACE]: Ready</div>
+            <div class="hud-pill lightning" id="hud-lightning">⚡ Zap [Q]: Ready</div>
             <div class="hud-pill" id="hud-checkpoint">🚩 Checkpoint: Ahead</div>
         </div>
 
@@ -273,6 +297,20 @@
     <div id="canvas-wrapper">
         <canvas id="simCanvas"></canvas>
 
+        <!-- Start-of-Game Tutorial Pop-Up (Click Anywhere to Exit) -->
+        <div id="tutorial-overlay" class="overlay-panel active" onclick="dismissTutorial()">
+            <div class="modal-card">
+                <h2>👑 Welcome Inside the Princess Palace!</h2>
+                <p>
+                    "You have to defeat the Phony Princess. The space bar is to shoot stars and make the phony princess lose health. Collect diamonds to buy things in the shop and power ups"
+                </p>
+                <p style="font-size: 12.5px; color: #7b4b72; margin-bottom: 14px;">
+                    <strong>Controls:</strong> [WASD] Move &nbsp;•&nbsp; [SHIFT / F] Jump Obstacle Course &nbsp;•&nbsp; [SPACE] Shoot Pink-Gold Stars &nbsp;•&nbsp; [Q] Lightning Freeze &nbsp;•&nbsp; [E] Shop
+                </p>
+                <div class="tutorial-tap-hint">✨ Press Anywhere on the Screen to Start ✨</div>
+            </div>
+        </div>
+
         <!-- Royal Palace Shop Modal -->
         <div id="shop-overlay" class="overlay-panel">
             <div class="modal-card">
@@ -285,18 +323,18 @@
                         <button class="shop-buy-btn" id="buy-heart" onclick="buyUpgrade('heart')">Buy (3 💎)</button>
                     </div>
                     <div class="shop-item">
-                        <strong>🌟 Triple Star & Lightning</strong>
-                        <span>Supercharges your auto-firing stars & lightning bolts!</span>
+                        <strong>🌟 Triple Pink-Gold Stars</strong>
+                        <span>Supercharges your Spacebar star shots into a 3-star spread!</span>
                         <button class="shop-buy-btn" id="buy-stars" onclick="buyUpgrade('stars')">Buy (5 💎)</button>
                     </div>
                     <div class="shop-item">
                         <strong>🦋 Summon Butterflies</strong>
-                        <span>Releases 3 colorful butterflies to freeze the Fake Princess!</span>
+                        <span>Releases 3 colorful butterflies to freeze the Phony Princess!</span>
                         <button class="shop-buy-btn" id="buy-butterflies" onclick="buyUpgrade('butterflies')">Buy (4 💎)</button>
                     </div>
                     <div class="shop-item">
                         <strong>🛡️ Tiara Shield & Obby Boots</strong>
-                        <span>Blocks the next hit + boosts jump height for the obby!</span>
+                        <span>Blocks the next hit + boosts jump height for the obstacle course!</span>
                         <button class="shop-buy-btn" id="buy-shield" onclick="buyUpgrade('shield')">Buy (4 💎)</button>
                     </div>
                 </div>
@@ -318,7 +356,7 @@
     </div>
 
     <div class="instructions">
-        [WASD] Move &nbsp;|&nbsp; [SHIFT / F] Jump (Royal Obby!) &nbsp;|&nbsp; [SPACE] Lightning Slash (10s Freeze / 5s Cooldown) &nbsp;|&nbsp; [Auto / Click] Constant Stars & Lightning &nbsp;|&nbsp; [E] Shop
+        [WASD] Move &nbsp;|&nbsp; [SHIFT / F] Jump (Obstacle Course!) &nbsp;|&nbsp; [SPACE] Shoot Pink-Gold Stars &nbsp;|&nbsp; [Q] Lightning Freeze &nbsp;|&nbsp; [E] Shop
     </div>
 
     <script>
@@ -329,83 +367,169 @@
         const keys = {};
         let mousePos = { x: 600, y: 250 };
         let mouseAimTimer = 0;
+        let tutorialSeen = false;
 
-        // 5 LEVELS: Easy -> Challenging (Not Too Hard) + Obby Course, Checkpoints & Shops in Every Level
+        // 5 LEVELS WITH UNIQUE PASTEL COLOR PALETTES & EXACT LEVEL HAZARDS:
+        // Level 1: All pink pastel palace (easy mode) — only maids & chandeliers (+ pink-gold stars)
+        // Level 2: Pastel blue — maids, chandeliers, and butterflies (+ pink-gold stars)
+        // Level 3: Pastel yellow — sparkly heels and maids (+ pink-gold stars)
+        // Level 4: Pastel lavender — falling chandeliers, sparkly heels, and MORE maids (+ pink-gold stars)
+        // Level 5: Pastel mint & rose — Phony Princess uses dark silver stars & glitter bombs + full hazards
         const LEVELS = [
             {
-                name: "Pastel Entry Hall",
-                fakeMaxHp: 7,
-                fakeSpeed: 1.55,
+                name: "Pastel Pink Hall (Easy)",
+                difficulty: 1,
+                palette: {
+                    bodyBg: "linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #fff0f5 100%)",
+                    wallTop: "#f8bbd0",
+                    wallMid: "#fce4ec",
+                    wallBot: "#f48fb1",
+                    floorTop: "#fff5f8",
+                    floorMid: "#fce4ec",
+                    floorBot: "#f8bbd0",
+                    carpet: "rgba(244, 143, 177, 0.38)",
+                    windowSky: "#fff0f6",
+                    bannerColor: "#ff80ab",
+                    flowerPetal: "#f06292",
+                    accent: "#ad1457"
+                },
+                fakeMaxHp: 6,
+                fakeSpeed: 1.4,
                 chasingMaids: 1,
                 wanderingMaids: 1,
-                failedClones: 1,
-                heels: 4,
+                failedClones: 0,
+                heels: 0,
                 chandeliers: 2,
+                butterflies: 0,
+                fakeShootsSilverStars: false,
+                fakeThrowsGlitterBombs: false,
                 diamonds: 10,
-                butterflies: 3,
-                vases: 4,
-                obbyType: 0
+                vases: 5
             },
             {
-                name: "Rosewater Fountain Courtyard",
-                fakeMaxHp: 9,
-                fakeSpeed: 1.75,
+                name: "Pastel Blue Fountain Room",
+                difficulty: 2,
+                palette: {
+                    bodyBg: "linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 50%, #f3e5f5 100%)",
+                    wallTop: "#b3e5fc",
+                    wallMid: "#e1f5fe",
+                    wallBot: "#81d4fa",
+                    floorTop: "#f4fbff",
+                    floorMid: "#e1f5fe",
+                    floorBot: "#cceeff",
+                    carpet: "rgba(129, 212, 250, 0.36)",
+                    windowSky: "#e0f7fa",
+                    bannerColor: "#4fc3f7",
+                    flowerPetal: "#f48fb1",
+                    accent: "#0277bd"
+                },
+                fakeMaxHp: 8,
+                fakeSpeed: 1.65,
                 chasingMaids: 1,
                 wanderingMaids: 1,
-                failedClones: 2,
-                heels: 5,
+                failedClones: 0,
+                heels: 0,
                 chandeliers: 3,
+                butterflies: 4,
+                fakeShootsSilverStars: false,
+                fakeThrowsGlitterBombs: false,
                 diamonds: 12,
-                butterflies: 3,
-                vases: 5,
-                obbyType: 1
+                vases: 5
             },
             {
-                name: "Crystal Mirror Ballroom",
-                fakeMaxHp: 11,
-                fakeSpeed: 1.95,
+                name: "Pastel Yellow Sunlit Ballroom",
+                difficulty: 3,
+                palette: {
+                    bodyBg: "linear-gradient(135deg, #fffde7 0%, #fff9c4 50%, #fce4ec 100%)",
+                    wallTop: "#fff59d",
+                    wallMid: "#fffde7",
+                    wallBot: "#ffe082",
+                    floorTop: "#fffff4",
+                    floorMid: "#fffde7",
+                    floorBot: "#fff9c4",
+                    carpet: "rgba(255, 213, 79, 0.34)",
+                    windowSky: "#fff8e1",
+                    bannerColor: "#ffd54f",
+                    flowerPetal: "#f48fb1",
+                    accent: "#b28704"
+                },
+                fakeMaxHp: 10,
+                fakeSpeed: 1.85,
                 chasingMaids: 2,
                 wanderingMaids: 1,
-                failedClones: 2,
+                failedClones: 0,
                 heels: 6,
-                chandeliers: 3,
+                chandeliers: 0,
+                butterflies: 0,
+                fakeShootsSilverStars: false,
+                fakeThrowsGlitterBombs: false,
                 diamonds: 13,
-                butterflies: 4,
-                vases: 5,
-                obbyType: 2
+                vases: 6
             },
             {
-                name: "Velvet Clockwork Gallery",
-                fakeMaxHp: 13,
-                fakeSpeed: 2.15,
-                chasingMaids: 2,
+                name: "Pastel Lavender Mirror Gallery",
+                difficulty: 4,
+                palette: {
+                    bodyBg: "linear-gradient(135deg, #f3e5f5 0%, #e1bee7 50%, #fce4ec 100%)",
+                    wallTop: "#e1bee7",
+                    wallMid: "#f3e5f5",
+                    wallBot: "#ce93d8",
+                    floorTop: "#fcf6fd",
+                    floorMid: "#f3e5f5",
+                    floorBot: "#e8d3ee",
+                    carpet: "rgba(206, 147, 216, 0.36)",
+                    windowSky: "#ede7f6",
+                    bannerColor: "#ba68c8",
+                    flowerPetal: "#f06292",
+                    accent: "#6a1b9a"
+                },
+                fakeMaxHp: 12,
+                fakeSpeed: 2.05,
+                chasingMaids: 3,
                 wanderingMaids: 2,
-                failedClones: 3,
+                failedClones: 1,
                 heels: 7,
                 chandeliers: 4,
+                butterflies: 0,
+                fakeShootsSilverStars: false,
+                fakeThrowsGlitterBombs: false,
                 diamonds: 14,
-                butterflies: 4,
-                vases: 6,
-                obbyType: 3
+                vases: 6
             },
             {
-                name: "Royal Diamond Throne Room",
-                fakeMaxHp: 16,
-                fakeSpeed: 2.35,
+                name: "Pastel Mint & Rose Throne Room",
+                difficulty: 5,
+                palette: {
+                    bodyBg: "linear-gradient(135deg, #e0f2f1 0%, #fce4ec 50%, #fff8e1 100%)",
+                    wallTop: "#b2dfdb",
+                    wallMid: "#e0f2f1",
+                    wallBot: "#f8bbd0",
+                    floorTop: "#f4fbfa",
+                    floorMid: "#e8f5e9",
+                    floorBot: "#fce4ec",
+                    carpet: "rgba(244, 143, 177, 0.38)",
+                    windowSky: "#e0f7fa",
+                    bannerColor: "#80cbc4",
+                    flowerPetal: "#ec407a",
+                    accent: "#ad1457"
+                },
+                fakeMaxHp: 15,
+                fakeSpeed: 2.3,
                 chasingMaids: 2,
                 wanderingMaids: 2,
-                failedClones: 3,
-                heels: 8,
+                failedClones: 2,
+                heels: 7,
                 chandeliers: 4,
+                butterflies: 4,
+                fakeShootsSilverStars: true,
+                fakeThrowsGlitterBombs: true,
                 diamonds: 16,
-                butterflies: 5,
-                vases: 6,
-                obbyType: 4
+                vases: 6
             }
         ];
 
         // GAME STATE
-        let gameState = 'playing'; // 'playing', 'shop', 'gameover', 'victory'
+        let gameState = 'tutorial'; // 'tutorial', 'playing', 'shop', 'gameover', 'victory'
         let currentLevelIdx = 0;
         let diamondsWallet = 0;
         let totalDiamondsCollected = 0;
@@ -432,20 +556,22 @@
             safeX: 90,
             safeY: 280,
             speed: 4.3,
-            jumpPower: 9.4,
+            jumpPower: 9.6,
             facing: 1,
             walkFrame: 0,
             hearts: 5.0,
             maxHearts: 5.0,
             invulnTimer: 0,
-            autoShootTimer: 0,
-            clickCooldown: 0,
+            shootCooldown: 0,
             starUpgradeTimer: 0,
             hasShield: false,
-            obbyBoots: false
+            obbyBoots: false,
+            slipTimer: 0,
+            slipVx: 0,
+            slipVy: 0
         };
 
-        // PHONY FAKE PRINCESS STATE (Black, grey, dark opposite of Real Princess)
+        // PHONY FAKE PRINCESS STATE
         const fakePrincess = {
             x: 880,
             y: 260,
@@ -453,8 +579,8 @@
             vy: 1.8,
             facing: -1,
             walkFrame: 0,
-            hp: 7,
-            maxHp: 7,
+            hp: 6,
+            maxHp: 6,
             frozenTimer: 0,
             hitFlash: 0,
             starTimer: 90,
@@ -469,6 +595,8 @@
         let shopBooth = { x: 480, y: 420 };
         let obbyPlatforms = [];
         let obbyHazards = [];
+        let obbyLasers = [];
+        let easyObstacles = []; // Ramps, barrels, thrones, bouncy crowns, slippery ice cream cones
         let obbyRewardCrystal = null;
         let diamonds = [];
         let sparklyHeels = [];
@@ -484,6 +612,17 @@
         let sparkles = [];
         let floatingTexts = [];
         let wallFlowers = [];
+        let roomDecor = [];
+
+        function dismissTutorial() {
+            const tutEl = document.getElementById('tutorial-overlay');
+            if (tutEl.classList.contains('active')) {
+                tutEl.classList.remove('active');
+                tutorialSeen = true;
+                gameState = 'playing';
+                levelBannerTimer = 140;
+            }
+        }
 
         function resizeCanvas() {
             const wrapper = document.getElementById('canvas-wrapper');
@@ -493,15 +632,15 @@
             canvas.height = wrapper.clientHeight;
 
             if (prevW === 0 || prevH === 0) {
-                resetSimulation();
+                resetSimulation(true);
             } else {
                 player.x = Math.max(30, Math.min(canvas.width - 30, player.x));
                 player.y = Math.max(92, Math.min(canvas.height - 28, player.y));
                 fakePrincess.x = Math.max(120, Math.min(canvas.width - 50, fakePrincess.x));
                 fakePrincess.y = Math.max(96, Math.min(canvas.height - 40, fakePrincess.y));
-                checkpoint.x = canvas.width * 0.56;
-                shopBooth.x = canvas.width * 0.56;
-                shopBooth.y = canvas.height - 58;
+                checkpoint.x = canvas.width * 0.58;
+                shopBooth.x = canvas.width * 0.58;
+                shopBooth.y = canvas.height - 56;
             }
         }
 
@@ -512,17 +651,31 @@
 
         // CONTROLS HANDLERS
         window.addEventListener('keydown', (e) => {
+            if (gameState === 'tutorial') {
+                e.preventDefault();
+                dismissTutorial();
+                return;
+            }
+
             if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
                 e.preventDefault();
             }
             keys[e.code] = true;
 
-            // Spacebar triggers Lightning Slash (10s freeze, 5s cooldown)
+            // NO AUTO-SHOOT: Only shoot pink-gold stars when pressing SPACEBAR!
             if (e.code === 'Space' && gameState === 'playing') {
+                if (player.shootCooldown <= 0) {
+                    firePrincessStar();
+                    player.shootCooldown = 11;
+                }
+            }
+
+            // Q triggers Lightning Slash (10s freeze, 5s cooldown)
+            if (e.code === 'KeyQ' && gameState === 'playing') {
                 triggerLightningSlash();
             }
 
-            // Shift or F triggers Jump for the Royal Obby & dodging ground heels
+            // Shift or F triggers Jump for the Obstacle Course & Easy Obstacles
             if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyF') && gameState === 'playing') {
                 jumpRealPrincess();
             }
@@ -549,16 +702,20 @@
         });
 
         canvas.addEventListener('mousedown', (e) => {
+            if (gameState === 'tutorial') {
+                dismissTutorial();
+                return;
+            }
             if (gameState !== 'playing') return;
             const rect = canvas.getBoundingClientRect();
             mousePos.x = e.clientX - rect.left;
             mousePos.y = e.clientY - rect.top;
             mouseAimTimer = 120;
-            if (player.clickCooldown <= 0) {
+            if (player.shootCooldown <= 0) {
                 const angle = Math.atan2(mousePos.y - (player.y - player.z - 12), mousePos.x - player.x);
                 player.facing = Math.cos(angle) >= 0 ? 1 : -1;
-                firePrincessStarAndLightning(angle, true);
-                player.clickCooldown = 10;
+                firePrincessStar(angle);
+                player.shootCooldown = 11;
             }
         });
 
@@ -581,98 +738,136 @@
             }
         }
 
-        function generateDecorativeFlowers() {
+        // Rich palace room decor so the room never looks plain!
+        function buildRichRoomDecor(W, H) {
             wallFlowers = [];
-            const cols = Math.floor(canvas.width / 135);
+            const cols = Math.floor(W / 120);
             for (let i = 0; i <= cols; i++) {
                 wallFlowers.push({
-                    x: 65 + i * 135,
+                    x: 55 + i * 120,
                     y: 66,
-                    scale: 0.92 + (i % 2) * 0.2
+                    scale: 0.95 + (i % 2) * 0.2
                 });
             }
+
+            roomDecor = [];
+            // Grand royal tapestries, mirrors, and gold-trimmed columns along the back wall
+            for (let x = 160; x < W - 140; x += 220) {
+                roomDecor.push({ type: 'column', x, y: 78 });
+                roomDecor.push({ type: 'tapestry', x: x + 110, y: 42 });
+            }
+            // Potted pastel rose bushes along the room edges
+            roomDecor.push({ type: 'rosebush', x: 52, y: 108 });
+            roomDecor.push({ type: 'rosebush', x: 52, y: H - 48 });
+            roomDecor.push({ type: 'rosebush', x: W - 76, y: 108 });
+            roomDecor.push({ type: 'rosebush', x: W - 76, y: H - 48 });
         }
 
-        // BUILD ROYAL OBBY / OBSTACLE COURSE FOR EACH LEVEL
-        function buildLevelObby(levelIdx, W, H) {
+        // RANDOMIZED OBSTACLE COURSE FOR EACH LEVEL (Scales from Easy in Level 1 to Hard in Level 5)
+        function buildRandomizedLevelObby(levelIdx, W, H) {
             obbyPlatforms = [];
             obbyHazards = [];
+            obbyLasers = [];
+            easyObstacles = [];
 
-            const startX = 165;
-            const spanW = Math.min(350, W * 0.32);
-            const topY = 126;
-            const midY = Math.max(210, H * 0.44);
+            const startX = 148;
+            const spanW = Math.min(390, W * 0.36);
+            const topY = 122;
 
-            // Rosewater shimmering pit beneath the obby bridge (Jump across the platforms!)
+            // Rosewater shimmering pit beneath the obstacle course bridge
             obbyHazards.push({
-                x: startX + 35,
-                y: topY + 12,
-                w: spanW - 45,
-                h: 92,
-                label: "🌸 Rosewater Pit (Jump!)"
+                x: startX + 30,
+                y: topY + 10,
+                w: spanW - 36,
+                h: 96,
+                label: levelIdx === 0 ? "🌸 Easy Obby Bridge (Jump!)" : `⚡ Level ${levelIdx + 1} Obstacle Course`
             });
 
-            const stepCount = 3 + Math.min(2, Math.floor(levelIdx / 2));
-            const stepW = 66;
+            // Step count, platform width, moving platforms, and lasers scale with levelIdx (0..4)
+            const stepCount = 3 + Math.floor(levelIdx * 0.75); // 3 on L1 -> 6 on L5
+            const stepW = Math.max(46, 74 - levelIdx * 6);
             const stepGap = (spanW - stepW) / Math.max(1, stepCount - 1);
 
+            // Randomize platform heights & order each level!
+            const heightOrder = [];
             for (let i = 0; i < stepCount; i++) {
-                const px = startX + i * stepGap;
-                const py = topY + (i % 2 === 0 ? 18 : 48);
-                const isMoving = levelIdx >= 2 && i === Math.floor(stepCount / 2);
+                heightOrder.push(14 + Math.floor(Math.random() * (14 + levelIdx * 4)));
+            }
+
+            for (let i = 0; i < stepCount; i++) {
+                const px = startX + i * stepGap + (Math.random() - 0.5) * 10;
+                const py = topY + (i % 2 === 0 ? 14 : 44) + (Math.random() - 0.5) * 12;
+                // Moving platforms appear starting Level 2 and increase up to Level 5
+                const isMoving = levelIdx >= 1 && (i % 2 === 1 || levelIdx >= 4);
+                const moveRange = 16 + levelIdx * 5;
+                const speedMult = 0.024 + levelIdx * 0.007;
+
                 obbyPlatforms.push({
                     x: px,
                     y: py,
                     w: stepW,
-                    h: 44,
-                    elevation: 18 + (i % 2) * 8,
+                    h: 42,
+                    elevation: heightOrder[i],
                     isMoving,
                     baseY: py,
-                    moveRange: 26,
-                    phase: i * 1.3,
+                    moveRange,
+                    phase: Math.random() * Math.PI * 2,
+                    speedMult,
                     dy: 0
                 });
 
-                // Place a diamond above each obby platform!
+                // Place a diamond above each obstacle platform
                 diamonds.push({
                     x: px + stepW / 2,
                     y: py + 14,
-                    z: 24 + (i % 2) * 8,
+                    z: heightOrder[i] + 6,
                     bob: i * 0.9,
                     collected: false
                 });
             }
 
-            // Secondary lower marble stepping stones for extra jumping fun
-            obbyPlatforms.push({
-                x: startX + 45,
-                y: midY + 55,
-                w: 78,
-                h: 44,
-                elevation: 16,
-                isMoving: false,
-                baseY: midY + 55,
-                moveRange: 0,
-                phase: 0,
-                dy: 0
-            });
-
-            if (levelIdx >= 1) {
-                obbyPlatforms.push({
-                    x: startX + 165,
-                    y: midY + 75,
-                    w: 78,
-                    h: 44,
-                    elevation: 22,
-                    isMoving: levelIdx >= 3,
-                    baseY: midY + 75,
-                    moveRange: 22,
-                    phase: 0.7,
-                    dy: 0
+            // Add randomized moving/pulsing Royal Lasers on Levels 2–5 (Harder & faster on Level 5)
+            const laserCount = levelIdx === 0 ? 0 : Math.min(3, Math.ceil(levelIdx * 0.75));
+            for (let l = 0; l < laserCount; l++) {
+                const lx = startX + 75 + l * ((spanW - 110) / Math.max(1, laserCount));
+                obbyLasers.push({
+                    x: lx,
+                    y1: topY + 6,
+                    y2: topY + 104,
+                    phase: l * 2.1 + Math.random(),
+                    cycleSpeed: 0.032 + levelIdx * 0.007,
+                    active: true,
+                    sweepRange: levelIdx >= 3 ? 28 : 0,
+                    baseX: lx
                 });
             }
 
-            // Golden Obby Crown Gem at the end of the upper obby bridge
+            // Randomized Easy Obstacles on the main palace floor (at least 2–4 randomized each level!):
+            // Ramps, Barrels, Thrones, Bouncy Crowns, and Slippery Ice Cream Cones
+            const obstaclePool = ['ramp', 'barrel', 'throne', 'crown', 'icecream'];
+            // Shuffle pool so every level gets different combinations and positions
+            for (let i = obstaclePool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [obstaclePool[i], obstaclePool[j]] = [obstaclePool[j], obstaclePool[i]];
+            }
+
+            const easyCount = 3 + Math.min(2, Math.floor(levelIdx / 2)); // 3 to 5 randomized easy obstacles
+            for (let i = 0; i < easyCount; i++) {
+                const kind = obstaclePool[i % obstaclePool.length];
+                let ox = 175 + ((i + 0.4) / easyCount) * (W - 350) + (Math.random() - 0.5) * 45;
+                let oy = 250 + ((i * 79 + Math.floor(Math.random() * 50)) % Math.max(115, H - 325));
+                if (Math.hypot(ox - shopBooth.x, oy - shopBooth.y) < 85) oy -= 85;
+
+                easyObstacles.push({
+                    kind,
+                    x: ox,
+                    y: oy,
+                    bob: Math.random() * Math.PI * 2,
+                    cooldown: 0
+                });
+            }
+
+            // Golden Obby Crown Gem at the end of the upper obstacle course
             obbyRewardCrystal = {
                 x: startX + spanW + 18,
                 y: topY + 34,
@@ -688,16 +883,19 @@
             const W = canvas.width || 1060;
             const H = canvas.height || 540;
 
-            generateDecorativeFlowers();
+            // Update outer page pastel palette to match the current level!
+            document.body.style.background = cfg.palette.bodyBg;
+
+            buildRichRoomDecor(W, H);
 
             // Place Checkpoint & Shop in every level
             checkpoint = {
-                x: W * 0.58,
-                y: 132,
+                x: W * 0.60,
+                y: 130,
                 activated: fromCheckpoint
             };
             shopBooth = {
-                x: W * 0.58,
+                x: W * 0.60,
                 y: H - 56
             };
 
@@ -725,15 +923,17 @@
             player.facing = 1;
             player.walkFrame = 0;
             player.invulnTimer = 45;
-            player.autoShootTimer = 0;
-            player.clickCooldown = 0;
+            player.shootCooldown = 0;
+            player.slipTimer = 0;
+            player.slipVx = 0;
+            player.slipVy = 0;
 
             // Reset Lightning Slash timers per level start
             lightningSlash.activeTimer = 0;
             lightningSlash.cooldownTimer = 0;
             lightningSlash.bolts = [];
 
-            // Position Phony Fake Princess (Black, grey, dark opposite of Real Princess)
+            // Position Phony Fake Princess
             fakePrincess.x = W - 125;
             fakePrincess.y = H * 0.52;
             fakePrincess.vx = 0;
@@ -756,8 +956,8 @@
             floatingTexts = [];
             diamonds = [];
 
-            // Build the Level's Obby Course (adds obby platform diamonds too)
-            buildLevelObby(levelIdx, W, H);
+            // Build Randomized Level Obstacle Course & Easy Obstacles
+            buildRandomizedLevelObby(levelIdx, W, H);
 
             // Spawn Floor Diamonds across the palace
             for (let i = 0; i < cfg.diamonds; i++) {
@@ -772,7 +972,7 @@
                 });
             }
 
-            // Spawn Sparkly Heels on the ground (Jump over or dodge!)
+            // Spawn Sparkly Heels on the ground (Only on levels configured with heels: Levels 3, 4, 5)
             sparklyHeels = [];
             for (let i = 0; i < cfg.heels; i++) {
                 let hx = 190 + Math.random() * (W - 350);
@@ -787,16 +987,16 @@
                 });
             }
 
-            // Spawn Evil Maids (Both Chasing Broom-Attack Maids & Wandering Sweeper Maids!)
+            // Spawn Evil Maids (Chasing & Wandering)
             maids = [];
             for (let i = 0; i < cfg.chasingMaids; i++) {
                 maids.push({
                     type: 'chaser',
-                    x: W * 0.52 + i * 110,
-                    y: 230 + i * 120,
+                    x: W * 0.50 + i * 95,
+                    y: 225 + i * 95,
                     vx: 0,
                     vy: 0,
-                    speed: 1.25 + levelIdx * 0.08, // Slow (Easy to dodge)
+                    speed: 1.2 + levelIdx * 0.08,
                     sweepPhase: Math.random() * 6.28,
                     attackTimer: 0,
                     hp: 3,
@@ -805,11 +1005,11 @@
             }
             for (let i = 0; i < cfg.wanderingMaids; i++) {
                 const ang = Math.random() * Math.PI * 2;
-                const spd = 1.15 + levelIdx * 0.07; // Slow (Easy to dodge)
+                const spd = 1.1 + levelIdx * 0.07;
                 maids.push({
                     type: 'wanderer',
-                    x: W * 0.65 + i * 85,
-                    y: 170 + i * 170,
+                    x: W * 0.66 + i * 80,
+                    y: 175 + i * 155,
                     vx: Math.cos(ang) * spd,
                     vy: Math.sin(ang) * spd,
                     speed: spd,
@@ -821,49 +1021,48 @@
                 });
             }
 
-            // Spawn Failed Clones (Grey drooping melting candle skin, kid-drawn ghost face, disguised as maid or knight)
+            // Spawn Failed Clones (Only on higher levels 4 & 5)
             failedClones = [];
             for (let i = 0; i < cfg.failedClones; i++) {
                 failedClones.push({
-                    x: W * 0.62 + (i % 2) * 130,
-                    y: 165 + i * 115,
+                    x: W * 0.64 + (i % 2) * 120,
+                    y: 170 + i * 125,
                     disguise: i % 2 === 0 ? 'maid' : 'knight',
-                    speed: 0.85 + levelIdx * 0.05, // Very slow due to heavy melting skin!
+                    speed: 0.85 + levelIdx * 0.05,
                     animPhase: Math.random() * 6.28,
                     hp: 4,
                     hitFlash: 0
                 });
             }
 
-            // Spawn Fancy Gold & Pink Chandeliers (Float/bounce up and down slowly, fall for half a heart)
+            // Spawn Fancy Gold & Pink Chandeliers (Levels 1, 2, 4, 5)
             chandeliers = [];
             for (let i = 0; i < cfg.chandeliers; i++) {
-                const cx = 250 + ((i + 0.5) / cfg.chandeliers) * (W - 420);
+                const cx = 240 + ((i + 0.5) / cfg.chandeliers) * (W - 400);
                 chandeliers.push({
                     x: cx,
                     ceilingY: 76,
                     baseY: 98,
                     y: 98,
-                    targetY: 230 + ((i * 89) % Math.max(120, H - 300)),
-                    state: 'floating', // 'floating', 'warning', 'falling', 'shattered'
-                    timer: 110 + i * 80,
+                    targetY: 235 + ((i * 89) % Math.max(120, H - 300)),
+                    state: 'floating',
+                    timer: 110 + i * 75,
                     bobPhase: i * 1.7
                 });
             }
 
-            // Spawn Colorful Butterflies (Freeze the Phony Fake Princess!)
+            // Spawn Colorful Butterflies (Levels 2 & 5, plus Shop summons!)
             butterflies = [];
             const butterflyPalettes = [
                 ['#ff80ab', '#ffd54f'],
                 ['#80d8ff', '#ea80fc'],
                 ['#b9f6ca', '#ff8a80'],
-                ['#ffe57f', '#8c9eff'],
-                ['#f48fb1', '#84ffff']
+                ['#ffe57f', '#8c9eff']
             ];
             for (let i = 0; i < cfg.butterflies; i++) {
                 butterflies.push({
-                    x: 220 + i * 145,
-                    y: 180 + (i % 2) * 165,
+                    x: 210 + i * 150,
+                    y: 185 + (i % 2) * 160,
                     vx: (Math.random() - 0.5) * 1.4,
                     vy: (Math.random() - 0.5) * 1.4,
                     wingPhase: Math.random() * 6.28,
@@ -876,7 +1075,7 @@
             fragileItems = [];
             for (let i = 0; i < cfg.vases; i++) {
                 fragileItems.push({
-                    x: 200 + i * ((W - 360) / Math.max(1, cfg.vases - 1)),
+                    x: 195 + i * ((W - 350) / Math.max(1, cfg.vases - 1)),
                     y: i % 2 === 0 ? 112 : H - 96,
                     intact: true,
                     hasDiamond: i % 2 === 0
@@ -888,15 +1087,24 @@
             updateHUD();
         }
 
-        function resetSimulation() {
+        function resetSimulation(keepTutorial = false) {
             document.getElementById('shop-overlay').classList.remove('active');
             document.getElementById('end-overlay').classList.remove('active');
-            gameState = 'playing';
+
+            if (keepTutorial && !tutorialSeen) {
+                gameState = 'tutorial';
+                document.getElementById('tutorial-overlay').classList.add('active');
+            } else {
+                document.getElementById('tutorial-overlay').classList.remove('active');
+                tutorialSeen = true;
+                gameState = 'playing';
+            }
+
             checkpointSaved = null;
             player.starUpgradeTimer = 0;
             player.hasShield = false;
             player.obbyBoots = false;
-            player.jumpPower = 9.4;
+            player.jumpPower = 9.6;
             setupLevel(0, false);
         }
 
@@ -937,8 +1145,8 @@
                 addFloatingText(player.x, player.y - 32, '+1 ❤️ Heart!', '#e91e63');
             } else if (type === 'stars' && diamondsWallet >= 5) {
                 diamondsWallet -= 5;
-                player.starUpgradeTimer = 960; // 16 seconds of triple pink-gold stars & lightning
-                addFloatingText(player.x, player.y - 32, '🌟 Triple Stars & Lightning!', '#d4af37');
+                player.starUpgradeTimer = 960;
+                addFloatingText(player.x, player.y - 32, '🌟 Triple Pink-Gold Stars!', '#d4af37');
             } else if (type === 'butterflies' && diamondsWallet >= 4) {
                 diamondsWallet -= 4;
                 for (let i = 0; i < 3; i++) {
@@ -957,7 +1165,7 @@
                 diamondsWallet -= 4;
                 player.hasShield = true;
                 player.obbyBoots = true;
-                player.jumpPower = 11.0;
+                player.jumpPower = 11.2;
                 addFloatingText(player.x, player.y - 32, '🛡️ Shield + High-Jump Boots!', '#0288d1');
             }
             spawnSparkles(player.x, player.y - 12, ['#ffd54f', '#f48fb1', '#ffffff'], 16);
@@ -969,7 +1177,6 @@
             const cfg = LEVELS[currentLevelIdx];
             document.getElementById('hud-level').textContent = `Level ${currentLevelIdx + 1}/5: ${cfg.name}`;
 
-            // Render exact full & half hearts cleanly
             let heartsStr = '';
             for (let i = 0; i < player.maxHearts; i++) {
                 if (player.hearts >= i + 1) heartsStr += '❤️';
@@ -989,10 +1196,10 @@
                 zapPill.classList.add('active-zap');
             } else if (lightningSlash.cooldownTimer > 0) {
                 const sec = (lightningSlash.cooldownTimer / 60).toFixed(1);
-                zapPill.textContent = `⏳ Cooldown: ${sec}s`;
+                zapPill.textContent = `⏳ Zap CD: ${sec}s`;
                 zapPill.classList.remove('active-zap');
             } else {
-                zapPill.textContent = `⚡ Lightning [SPACE]: Ready`;
+                zapPill.textContent = `⚡ Zap [Q]: Ready`;
                 zapPill.classList.remove('active-zap');
             }
 
@@ -1011,12 +1218,12 @@
             }
         }
 
-        // LIGHTNING SLASH POWER (Spacebar: Zaps & freezes enemies for 10s, then 5s cooldown)
+        // LIGHTNING SLASH POWER (Key Q: Zaps & freezes enemies for 10s, then 5s cooldown)
         function triggerLightningSlash() {
             if (lightningSlash.activeTimer > 0 || lightningSlash.cooldownTimer > 0) return;
 
-            lightningSlash.activeTimer = 600; // 10 seconds at 60 FPS
-            screenFlashAlpha = 0.38;
+            lightningSlash.activeTimer = 600;
+            screenFlashAlpha = 0.36;
             lightningSlash.bolts = [];
 
             const targets = [];
@@ -1048,7 +1255,7 @@
             }
 
             spawnSparkles(player.x, player.y - player.z - 12, ['#ffd54f', '#80deea', '#ffffff'], 26);
-            addFloatingText(player.x, player.y - player.z - 36, '⚡ LIGHTNING SLASH! Enemies Frozen 10s!', '#6a1b9a');
+            addFloatingText(player.x, player.y - player.z - 36, '⚡ LIGHTNING FREEZE! 10s!', '#6a1b9a');
             updateHUD();
         }
 
@@ -1090,59 +1297,37 @@
             gameState = 'victory';
             document.getElementById('end-title').textContent = '👑 All 5 Levels Cleared! Palace Saved!';
             document.getElementById('end-message').textContent =
-                `Incredible! You conquered every Royal Obby, zapped the palace enemies, booted the Phony Fake Princess out of the palace, and collected ${totalDiamondsCollected} diamonds!`;
+                `Incredible! You conquered all 5 pastel palace rooms, defeated the Phony Princess with your pink-gold stars, and collected ${totalDiamondsCollected} diamonds!`;
             document.getElementById('btn-checkpoint-retry').style.display = 'none';
             document.getElementById('end-overlay').classList.add('active');
         }
 
-        // CONSTANT AUTO-SHOOTING: Stickman shoots out lightning and pink-gold stars constantly!
-        function firePrincessStarAndLightning(customAngle, isBurst = false) {
+        // MANUAL SHOOTING ONLY (Triggered by SPACEBAR or Click — No Auto-Shoot!)
+        function firePrincessStar(customAngle) {
             let baseAngle;
             if (typeof customAngle === 'number') {
                 baseAngle = customAngle;
-            } else if (mouseAimTimer > 0) {
-                baseAngle = Math.atan2(mousePos.y - (player.y - player.z - 12), mousePos.x - player.x);
-                player.facing = Math.cos(baseAngle) >= 0 ? 1 : -1;
+            } else if (!fakePrincess.kickedOut && Math.sign(fakePrincess.x - player.x) === player.facing) {
+                // Soft aim assist toward the Phony Princess when facing her direction
+                baseAngle = Math.atan2((fakePrincess.y - 10) - (player.y - player.z - 12), fakePrincess.x - player.x);
             } else {
-                // Soft auto-aim toward closest enemy in front of Stickman, or straight ahead
-                let bestDist = 360;
-                let bestTarget = null;
-                const candidates = [
-                    ...(!fakePrincess.kickedOut ? [fakePrincess] : []),
-                    ...maids,
-                    ...failedClones
-                ];
-                for (const c of candidates) {
-                    const dx = c.x - player.x;
-                    const dy = c.y - player.y;
-                    if (Math.sign(dx) === player.facing || Math.abs(dx) < 55) {
-                        const d = Math.hypot(dx, dy);
-                        if (d < bestDist) {
-                            bestDist = d;
-                            bestTarget = c;
-                        }
-                    }
-                }
-                baseAngle = bestTarget
-                    ? Math.atan2((bestTarget.y - 10) - (player.y - player.z - 12), bestTarget.x - player.x)
-                    : (player.facing >= 0 ? 0 : Math.PI);
+                baseAngle = player.facing >= 0 ? 0 : Math.PI;
             }
 
-            const upgraded = player.starUpgradeTimer > 0 || isBurst;
+            const upgraded = player.starUpgradeTimer > 0;
             const angles = upgraded ? [baseAngle - 0.16, baseAngle, baseAngle + 0.16] : [baseAngle];
 
-            for (let idx = 0; idx < angles.length; idx++) {
-                const ang = angles[idx];
+            for (const ang of angles) {
                 pinkGoldStars.push({
                     x: player.x + player.facing * 10,
                     y: player.y - player.z - 12,
-                    vx: Math.cos(ang) * 7.8,
-                    vy: Math.sin(ang) * 7.8,
+                    vx: Math.cos(ang) * 8.4,
+                    vy: Math.sin(ang) * 8.4,
                     rot: 0,
-                    big: upgraded,
-                    isLightningBolt: idx % 2 === 1 || Math.random() < 0.45
+                    big: upgraded
                 });
             }
+            spawnSparkles(player.x + player.facing * 12, player.y - player.z - 12, ['#ffd54f', '#f48fb1'], 6);
         }
 
         function updatePhysics() {
@@ -1153,7 +1338,7 @@
 
             if (levelBannerTimer > 0) levelBannerTimer--;
             if (player.invulnTimer > 0) player.invulnTimer--;
-            if (player.clickCooldown > 0) player.clickCooldown--;
+            if (player.shootCooldown > 0) player.shootCooldown--;
             if (player.starUpgradeTimer > 0) player.starUpgradeTimer--;
             if (mouseAimTimer > 0) mouseAimTimer--;
             if (screenFlashAlpha > 0) screenFlashAlpha = Math.max(0, screenFlashAlpha - 0.02);
@@ -1162,7 +1347,7 @@
             if (lightningSlash.activeTimer > 0) {
                 lightningSlash.activeTimer--;
                 if (lightningSlash.activeTimer === 0) {
-                    lightningSlash.cooldownTimer = 300; // 5-second cooldown after 10s effect
+                    lightningSlash.cooldownTimer = 300;
                 }
                 if (lightningSlash.activeTimer % 6 === 0) updateHUD();
             } else if (lightningSlash.cooldownTimer > 0) {
@@ -1177,18 +1362,11 @@
 
             const enemiesFrozenByLightning = lightningSlash.activeTimer > 0;
 
-            // Constant automatic shooting of stars & lightning bolts!
-            player.autoShootTimer--;
-            if (player.autoShootTimer <= 0) {
-                player.autoShootTimer = player.starUpgradeTimer > 0 ? 12 : 18;
-                firePrincessStarAndLightning();
-            }
-
-            // 1. UPDATE MOVING OBBY PLATFORMS
+            // 1. UPDATE MOVING OBBY PLATFORMS & TIMED LASERS
             for (const plat of obbyPlatforms) {
                 if (plat.isMoving) {
                     const prevY = plat.y;
-                    plat.phase += 0.032;
+                    plat.phase += plat.speedMult;
                     plat.y = plat.baseY + Math.sin(plat.phase) * plat.moveRange;
                     plat.dy = plat.y - prevY;
                 } else {
@@ -1196,7 +1374,15 @@
                 }
             }
 
-            // 2. REAL PRINCESS MOVEMENT (WASD) & 3D JUMPING (z)
+            for (const laser of obbyLasers) {
+                laser.phase += laser.cycleSpeed;
+                laser.active = Math.sin(laser.phase) > -0.15;
+                if (laser.sweepRange > 0) {
+                    laser.x = laser.baseX + Math.cos(laser.phase * 0.7) * laser.sweepRange;
+                }
+            }
+
+            // 2. REAL PRINCESS MOVEMENT (WASD), ICE CREAM SLIP & 3D JUMPING (z)
             let dx = 0;
             let dy = 0;
             if (keys['KeyW'] || keys['ArrowUp']) dy -= 1;
@@ -1209,8 +1395,14 @@
                 dy *= 0.7071;
             }
 
-            player.x += dx * player.speed;
-            player.y += dy * player.speed;
+            if (player.slipTimer > 0) {
+                player.slipTimer--;
+                player.x += player.slipVx;
+                player.y += player.slipVy;
+            } else {
+                player.x += dx * player.speed;
+                player.y += dy * player.speed;
+            }
 
             const margin = 24;
             player.x = Math.max(margin, Math.min(W - margin, player.x));
@@ -1224,7 +1416,7 @@
 
             // Apply Gravity & Obby Platform Elevation Support
             player.z += player.vz;
-            player.vz -= 0.52; // Gravity
+            player.vz -= 0.52;
 
             let supportElevation = 0;
             let activePlatform = null;
@@ -1250,7 +1442,62 @@
                 player.grounded = false;
             }
 
-            // Check Obby Rosewater Pit (Must jump or ride platforms across!)
+            // Check Obby Lasers (Jump over or time your crossing!)
+            for (const laser of obbyLasers) {
+                if (!laser.active) continue;
+                if (Math.abs(player.x - laser.x) < 9 && player.y >= laser.y1 && player.y <= laser.y2 && player.z < 26) {
+                    damageRealPrincess(0.5, 'Palace Laser!');
+                }
+            }
+
+            // Check Easy Obstacles: Ramps, Barrels, Thrones, Jumping on Crowns, Slippery Ice Cream Cones!
+            for (const obs of easyObstacles) {
+                obs.bob += 0.08;
+                if (obs.cooldown > 0) obs.cooldown--;
+                const dist = Math.hypot(player.x - obs.x, player.y - obs.y);
+
+                if (obs.kind === 'ramp') {
+                    // Ramp boosts the princess upward & forward!
+                    if (dist < 24 && player.z < 14 && obs.cooldown <= 0) {
+                        player.vz = 11.4;
+                        player.grounded = false;
+                        obs.cooldown = 35;
+                        spawnSparkles(obs.x, obs.y - 8, ['#ffd54f', '#f48fb1', '#ffffff'], 12);
+                        addFloatingText(obs.x, obs.y - 24, '🚀 Royal Ramp Boost!', '#ad1457');
+                    }
+                } else if (obs.kind === 'crown') {
+                    // Jumping on crowns bounces the princess extra high!
+                    if (dist < 22 && player.z < 18 && obs.cooldown <= 0) {
+                        player.vz = 12.2;
+                        player.grounded = false;
+                        obs.cooldown = 30;
+                        spawnSparkles(obs.x, obs.y - 10, ['#ffd54f', '#fff9c4'], 14);
+                        addFloatingText(obs.x, obs.y - 26, '👑 Crown Bounce!', '#c79a00');
+                    }
+                } else if (obs.kind === 'icecream') {
+                    // Ice cream cone makes you slip and slide!
+                    if (dist < 20 && player.z < 10 && obs.cooldown <= 0 && player.slipTimer <= 0) {
+                        obs.cooldown = 65;
+                        player.slipTimer = 26;
+                        const dirX = dx !== 0 ? dx : player.facing;
+                        const dirY = dy !== 0 ? dy : (Math.random() - 0.5);
+                        const len = Math.hypot(dirX, dirY) || 1;
+                        player.slipVx = (dirX / len) * 6.8;
+                        player.slipVy = (dirY / len) * 6.8;
+                        spawnSparkles(obs.x, obs.y, ['#f8bbd0', '#80deea', '#fff9c4'], 12);
+                        addFloatingText(obs.x, obs.y - 22, '🍦 Whoa! Slippery Ice Cream!', '#00838f');
+                    }
+                } else if (obs.kind === 'barrel' || obs.kind === 'throne') {
+                    // Solid step-up / bump obstacle you can jump onto or walk around
+                    if (dist < 22 && player.z < 14) {
+                        const pushAng = Math.atan2(player.y - obs.y, player.x - obs.x);
+                        player.x = obs.x + Math.cos(pushAng) * 22;
+                        player.y = obs.y + Math.sin(pushAng) * 22;
+                    }
+                }
+            }
+
+            // Check Obby Rosewater Pit
             let inPit = false;
             if (player.z < 5) {
                 for (const pit of obbyHazards) {
@@ -1268,7 +1515,7 @@
                 player.y = player.safeY;
                 player.z = 0;
                 player.vz = 0;
-                damageRealPrincess(0.5, 'Splashed in Obby Pit!');
+                damageRealPrincess(0.5, 'Fell in Obstacle Pit!');
             } else if (player.grounded && supportElevation === 0) {
                 player.safeX = player.x;
                 player.safeY = player.y;
@@ -1283,13 +1530,13 @@
                     diamondsWallet += 3;
                     totalDiamondsCollected += 3;
                     spawnSparkles(obbyRewardCrystal.x, obbyRewardCrystal.y - 18, ['#ffd54f', '#80deea', '#f48fb1'], 24);
-                    addFloatingText(obbyRewardCrystal.x, obbyRewardCrystal.y - 34, '🏆 Obby Cleared! +3 💎!', '#ad1457');
+                    addFloatingText(obbyRewardCrystal.x, obbyRewardCrystal.y - 34, '🏆 Course Cleared! +3 💎!', '#ad1457');
                     updateHUD();
                 }
             }
 
             // Ambient silver & gold palace sparkles
-            if (Math.random() < 0.24) {
+            if (Math.random() < 0.28) {
                 sparkles.push({
                     x: Math.random() * W,
                     y: 80 + Math.random() * (H - 95),
@@ -1351,7 +1598,7 @@
                 }
             }
 
-            // 6. SPARKLY HEELS ON THE GROUND (Jump over or dodge! Deals 0.5 heart)
+            // 6. SPARKLY HEELS ON THE GROUND (Levels 3, 4, 5)
             for (const heel of sparklyHeels) {
                 if (heel.broken) continue;
                 heel.sparklePhase += 0.12;
@@ -1361,7 +1608,7 @@
                 }
             }
 
-            // 7. EVIL MAIDS (Chasing Broom-Attack Maids = 0.5 heart, Wandering Sweeper Maids = 1.0 heart)
+            // 7. EVIL MAIDS
             for (let i = maids.length - 1; i >= 0; i--) {
                 const maid = maids[i];
                 if (maid.hitFlash > 0) maid.hitFlash--;
@@ -1371,7 +1618,6 @@
                     const distToPlayer = Math.hypot(player.x - maid.x, player.y - maid.y);
 
                     if (maid.type === 'chaser') {
-                        // Chase Stickman when nearby at slow speed
                         if (distToPlayer < 260 && distToPlayer > 14) {
                             const ang = Math.atan2(player.y - maid.y, player.x - maid.x);
                             maid.x += Math.cos(ang) * maid.speed;
@@ -1381,7 +1627,6 @@
                             maid.attackTimer = 18;
                         }
                     } else {
-                        // Wander randomly around the screen at slow speed
                         maid.wanderTimer--;
                         if (maid.wanderTimer <= 0) {
                             maid.wanderTimer = 65 + Math.floor(Math.random() * 60);
@@ -1397,7 +1642,6 @@
 
                     if (maid.attackTimer > 0) maid.attackTimer--;
 
-                    // Broom & touch damage check (when player isn't jumping high above them)
                     if (player.z < 18) {
                         const broomTipX = maid.x + Math.sin(maid.sweepPhase) * 18;
                         const broomTipY = maid.y + 8;
@@ -1406,7 +1650,7 @@
 
                         if (hitBody || hitBroom) {
                             if (maid.type === 'chaser') {
-                                damageRealPrincess(0.5, 'Evil Maid Broom Attack!');
+                                damageRealPrincess(0.5, 'Evil Maid Broom!');
                             } else {
                                 damageRealPrincess(1.0, 'Sweeper Maid\'s Broom!');
                             }
@@ -1415,7 +1659,7 @@
                 }
             }
 
-            // 8. FAILED CLONES (Grey drooping melting candle skin, kid-drawn ghost face, disguised as maid or knight)
+            // 8. FAILED CLONES
             for (let i = failedClones.length - 1; i >= 0; i--) {
                 const fc = failedClones[i];
                 if (fc.hitFlash > 0) fc.hitFlash--;
@@ -1423,7 +1667,6 @@
                 if (!enemiesFrozenByLightning) {
                     fc.animPhase += 0.1;
                     const dist = Math.hypot(player.x - fc.x, player.y - fc.y);
-                    // Slowly chase Stickman when nearby because of heavy melting skin
                     if (dist < 280 && dist > 12) {
                         const ang = Math.atan2(player.y - fc.y, player.x - fc.x);
                         fc.x += Math.cos(ang) * fc.speed;
@@ -1436,13 +1679,12 @@
                 }
             }
 
-            // 9. FANCY GOLD & PINK CHANDELIERS (Float/bounce up and down slowly, fall for half a heart)
+            // 9. FANCY GOLD & PINK CHANDELIERS
             for (const ch of chandeliers) {
                 if (enemiesFrozenByLightning && ch.state !== 'shattered') continue;
 
                 ch.bobPhase += 0.05;
                 if (ch.state === 'floating') {
-                    // Gently float / bounce up and down
                     ch.y = ch.baseY + Math.sin(ch.bobPhase) * 14;
                     ch.timer--;
                     if (ch.timer <= 0 || Math.abs(player.x - ch.x) < 52) {
@@ -1455,7 +1697,7 @@
                         ch.state = 'falling';
                     }
                 } else if (ch.state === 'falling') {
-                    ch.y += 6.2; // Easy to dodge fall speed
+                    ch.y += 6.2;
                     if (ch.y >= ch.targetY) {
                         ch.y = ch.targetY;
                         ch.state = 'shattered';
@@ -1497,14 +1739,15 @@
                 }
 
                 if (!fakePrincess.kickedOut && Math.hypot(b.x - fakePrincess.x, b.y - (fakePrincess.y - 10)) < 28) {
-                    fakePrincess.frozenTimer = Math.max(fakePrincess.frozenTimer, 270); // 4.5s frozen!
+                    fakePrincess.frozenTimer = Math.max(fakePrincess.frozenTimer, 270);
                     spawnSparkles(fakePrincess.x, fakePrincess.y - 12, ['#80deea', '#ea80fc', '#ffd54f', '#ffffff'], 24);
                     addFloatingText(fakePrincess.x, fakePrincess.y - 36, '❄️ PHONY PRINCESS FROZEN!', '#00838f');
                     butterflies.splice(i, 1);
                 }
             }
 
-            // 11. PHONY FAKE PRINCESS AI (Chases at Medium speed when nearby; steals 3 diamonds & 0.5 heart on touch)
+            // 11. PHONY FAKE PRINCESS AI (Dark Silver Stars & Glitter Bombs unlocked on Level 5!)
+            const lvlCfg = LEVELS[currentLevelIdx];
             if (fakePrincess.kickedOut) {
                 fakePrincess.kickX += 11;
                 fakePrincess.kickY -= 4.5;
@@ -1524,7 +1767,6 @@
 
                 if (!isFrozen) {
                     const distToPlayer = Math.hypot(player.x - fakePrincess.x, player.y - fakePrincess.y);
-                    // Chase Stickman when nearby at Medium speed!
                     if (distToPlayer < 290 && distToPlayer > 14) {
                         const ang = Math.atan2(player.y - fakePrincess.y, player.x - fakePrincess.x);
                         fakePrincess.x += Math.cos(ang) * (fakePrincess.vy * 1.15);
@@ -1543,31 +1785,35 @@
                     fakePrincess.facing = player.x < fakePrincess.x ? -1 : 1;
                     fakePrincess.walkFrame += 0.22;
 
-                    // Fire Dark Silver Stars
-                    fakePrincess.starTimer--;
-                    if (fakePrincess.starTimer <= 0) {
-                        fakePrincess.starTimer = Math.max(60, 110 - currentLevelIdx * 12);
-                        const ang = Math.atan2((player.y - 10) - (fakePrincess.y - 12), player.x - fakePrincess.x);
-                        darkSilverStars.push({
-                            x: fakePrincess.x - 10,
-                            y: fakePrincess.y - 12,
-                            vx: Math.cos(ang) * (4.4 + currentLevelIdx * 0.35),
-                            vy: Math.sin(ang) * (4.4 + currentLevelIdx * 0.35),
-                            rot: 0
-                        });
+                    // Fire Dark Silver Stars (Level 5)
+                    if (lvlCfg.fakeShootsSilverStars) {
+                        fakePrincess.starTimer--;
+                        if (fakePrincess.starTimer <= 0) {
+                            fakePrincess.starTimer = 68;
+                            const ang = Math.atan2((player.y - 10) - (fakePrincess.y - 12), player.x - fakePrincess.x);
+                            darkSilverStars.push({
+                                x: fakePrincess.x - 10,
+                                y: fakePrincess.y - 12,
+                                vx: Math.cos(ang) * 5.2,
+                                vy: Math.sin(ang) * 5.2,
+                                rot: 0
+                            });
+                        }
                     }
 
-                    // Throw Glitter Bombs
-                    fakePrincess.bombTimer--;
-                    if (fakePrincess.bombTimer <= 0) {
-                        fakePrincess.bombTimer = Math.max(105, 165 - currentLevelIdx * 14);
-                        glitterBombs.push({
-                            startX: fakePrincess.x,
-                            startY: fakePrincess.y - 12,
-                            targetX: Math.max(95, Math.min(W - 95, player.x + (Math.random() - 0.5) * 70)),
-                            targetY: Math.max(105, Math.min(H - 45, player.y + (Math.random() - 0.5) * 70)),
-                            progress: 0
-                        });
+                    // Throw Glitter Bombs (Level 5)
+                    if (lvlCfg.fakeThrowsGlitterBombs) {
+                        fakePrincess.bombTimer--;
+                        if (fakePrincess.bombTimer <= 0) {
+                            fakePrincess.bombTimer = 115;
+                            glitterBombs.push({
+                                startX: fakePrincess.x,
+                                startY: fakePrincess.y - 12,
+                                targetX: Math.max(95, Math.min(W - 95, player.x + (Math.random() - 0.5) * 70)),
+                                targetY: Math.max(105, Math.min(H - 45, player.y + (Math.random() - 0.5) * 70)),
+                                progress: 0
+                            });
+                        }
                     }
 
                     // Touch check: Takes half a heart (0.5) AND steals 3 diamonds!
@@ -1583,7 +1829,7 @@
                 }
             }
 
-            // 12. PINK-GOLD STARS & AUTO-LIGHTNING (Real Princess Projectiles)
+            // 12. PINK-GOLD STARS (Real Princess Spacebar Projectiles — Available Levels 1–5)
             for (let i = pinkGoldStars.length - 1; i >= 0; i--) {
                 const s = pinkGoldStars[i];
                 s.x += s.vx;
@@ -1736,17 +1982,18 @@
             const W = canvas.width;
             const H = canvas.height;
             const wallH = 82;
+            const pal = LEVELS[currentLevelIdx].palette;
 
-            // Pastel marble floor with subtle 3/4 depth gradient
+            // Pastel marble floor with subtle 3/4 depth gradient matching current level palette
             const floorGrad = ctx.createLinearGradient(0, wallH, 0, H);
-            floorGrad.addColorStop(0, '#fff5f8');
-            floorGrad.addColorStop(0.55, '#fce4ec');
-            floorGrad.addColorStop(1, '#f3e5f5');
+            floorGrad.addColorStop(0, pal.floorTop);
+            floorGrad.addColorStop(0.55, pal.floorMid);
+            floorGrad.addColorStop(1, pal.floorBot);
             ctx.fillStyle = floorGrad;
             ctx.fillRect(0, 0, W, H);
 
             // Three-quarter perspective diagonal & horizontal marble floor tiles
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.16)';
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.2)';
             ctx.lineWidth = 1;
             const tileH = 54;
             for (let y = wallH; y < H; y += tileH) {
@@ -1765,9 +2012,9 @@
                 ctx.stroke();
             }
 
-            // Royal Pastel Pink & Gold Carpet Runner
+            // Royal Pastel & Gold Carpet Runner
             const carpetY = H * 0.54 - 36;
-            ctx.fillStyle = 'rgba(248, 187, 208, 0.36)';
+            ctx.fillStyle = pal.carpet;
             ctx.fillRect(0, carpetY, W, 72);
             ctx.strokeStyle = '#d4af37';
             ctx.lineWidth = 2;
@@ -1775,17 +2022,17 @@
 
             // Three-Quarter Back Palace Wall with Molding & Arched Windows
             const wallGrad = ctx.createLinearGradient(0, 0, 0, wallH);
-            wallGrad.addColorStop(0, '#f8bbd0');
-            wallGrad.addColorStop(0.75, '#f3e5f5');
-            wallGrad.addColorStop(1, '#e1bee7');
+            wallGrad.addColorStop(0, pal.wallTop);
+            wallGrad.addColorStop(0.75, pal.wallMid);
+            wallGrad.addColorStop(1, pal.wallBot);
             ctx.fillStyle = wallGrad;
             ctx.fillRect(0, 0, W, wallH);
 
             // Arched palace windows showing pastel sky
-            for (let wx = 120; wx < W - 120; wx += 220) {
-                ctx.fillStyle = '#e1f5fe';
+            for (let wx = 110; wx < W - 110; wx += 220) {
+                ctx.fillStyle = pal.windowSky;
                 ctx.strokeStyle = '#d4af37';
-                ctx.lineWidth = 2;
+                ctx.lineWidth = 2.2;
                 ctx.beginPath();
                 ctx.arc(wx, 34, 20, Math.PI, 0);
                 ctx.lineTo(wx + 20, 62);
@@ -1793,6 +2040,56 @@
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
+            }
+
+            // Rich room decor (Gold-trimmed columns, tapestries, potted rose bushes)
+            for (const dec of roomDecor) {
+                if (dec.type === 'column') {
+                    ctx.fillStyle = '#fffdf7';
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 1.6;
+                    ctx.fillRect(dec.x - 9, 10, 18, wallH - 12);
+                    ctx.strokeRect(dec.x - 9, 10, 18, wallH - 12);
+                    ctx.fillStyle = '#ffd54f';
+                    ctx.fillRect(dec.x - 12, 8, 24, 6);
+                    ctx.fillRect(dec.x - 12, wallH - 8, 24, 6);
+                } else if (dec.type === 'tapestry') {
+                    ctx.fillStyle = pal.bannerColor;
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(dec.x - 14, 12);
+                    ctx.lineTo(dec.x + 14, 12);
+                    ctx.lineTo(dec.x + 14, 54);
+                    ctx.lineTo(dec.x, 64);
+                    ctx.lineTo(dec.x - 14, 54);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    drawStarShape(dec.x, 36, 5, 7, 3, 0, '#ffd54f', null);
+                } else if (dec.type === 'rosebush') {
+                    ctx.save();
+                    ctx.translate(dec.x, dec.y);
+                    ctx.fillStyle = '#fff8e1';
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(-12, 0);
+                    ctx.lineTo(12, 0);
+                    ctx.lineTo(9, 14);
+                    ctx.lineTo(-9, 14);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#a5d6a7';
+                    ctx.beginPath();
+                    ctx.arc(0, -6, 13, 0, Math.PI * 2);
+                    ctx.fill();
+                    drawPinkGoldFlower(-5, -9, 0.75);
+                    drawPinkGoldFlower(6, -6, 0.75);
+                    drawPinkGoldFlower(0, -1, 0.7);
+                    ctx.restore();
+                }
             }
 
             // 3D Gold Baseboard & Wainscoting Trim
@@ -1865,7 +2162,144 @@
                 ctx.fillStyle = '#ad1457';
                 ctx.font = 'bold 9.5px sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(plat.isMoving ? 'OBBY ↕' : 'OBBY', plat.x + plat.w / 2, plat.y - topOffset + 20);
+                ctx.fillText(plat.isMoving ? 'MOVE ↕' : 'STEP', plat.x + plat.w / 2, plat.y - topOffset + 20);
+                ctx.restore();
+            }
+
+            // Draw Timed Obstacle Course Lasers
+            for (const laser of obbyLasers) {
+                ctx.save();
+                // Emitter posts
+                ctx.fillStyle = '#455a64';
+                ctx.strokeStyle = '#ffd54f';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(laser.x, laser.y1, 5, 0, Math.PI * 2);
+                ctx.arc(laser.x, laser.y2, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                if (laser.active) {
+                    ctx.strokeStyle = 'rgba(255, 23, 68, 0.35)';
+                    ctx.lineWidth = 8;
+                    ctx.beginPath();
+                    ctx.moveTo(laser.x, laser.y1);
+                    ctx.lineTo(laser.x, laser.y2);
+                    ctx.stroke();
+
+                    ctx.strokeStyle = '#ff1744';
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath();
+                    ctx.moveTo(laser.x, laser.y1);
+                    ctx.lineTo(laser.x, laser.y2);
+                    ctx.stroke();
+                } else {
+                    ctx.strokeStyle = 'rgba(255, 23, 68, 0.25)';
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineWidth = 1.4;
+                    ctx.beginPath();
+                    ctx.moveTo(laser.x, laser.y1);
+                    ctx.lineTo(laser.x, laser.y2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+                ctx.restore();
+            }
+
+            // Draw Randomized Easy Obstacles (Ramps, Barrels, Thrones, Crowns, Slippery Ice Cream Cones)
+            for (const obs of easyObstacles) {
+                ctx.save();
+                ctx.translate(obs.x, obs.y);
+
+                // Ground drop shadow
+                ctx.fillStyle = 'rgba(74, 20, 60, 0.16)';
+                ctx.beginPath();
+                ctx.ellipse(0, 12, 16, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (obs.kind === 'ramp') {
+                    // Pink & Gold Royal Jump Ramp
+                    ctx.fillStyle = '#f48fb1';
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(-16, 10);
+                    ctx.lineTo(16, 10);
+                    ctx.lineTo(16, -8);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#880e4f';
+                    ctx.font = 'bold 9px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('RAMP', 3, 7);
+                } else if (obs.kind === 'barrel') {
+                    // Pastel Lavender & Gold Royal Barrel
+                    ctx.fillStyle = '#ce93d8';
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-11, -13, 22, 24, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(-11, -5);
+                    ctx.lineTo(11, -5);
+                    ctx.moveTo(-11, 3);
+                    ctx.lineTo(11, 3);
+                    ctx.stroke();
+                } else if (obs.kind === 'throne') {
+                    // Velvet Pink & Gold Royal Throne
+                    ctx.fillStyle = '#ad1457';
+                    ctx.strokeStyle = '#ffd54f';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-12, -20, 24, 22, [8, 8, 0, 0]);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#f06292';
+                    ctx.fillRect(-14, -2, 28, 12);
+                    ctx.strokeRect(-14, -2, 28, 12);
+                } else if (obs.kind === 'crown') {
+                    // Bouncy Gold Crown Springboard
+                    const bounceY = Math.sin(obs.bob * 1.4) * 2.5;
+                    ctx.translate(0, bounceY);
+                    ctx.fillStyle = '#ffd54f';
+                    ctx.strokeStyle = '#ad1457';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(-13, 7);
+                    ctx.lineTo(-15, -7);
+                    ctx.lineTo(-6, 0);
+                    ctx.lineTo(0, -10);
+                    ctx.lineTo(6, 0);
+                    ctx.lineTo(15, -7);
+                    ctx.lineTo(13, 7);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (obs.kind === 'icecream') {
+                    // Slippery Pastel Ice Cream Cone
+                    ctx.fillStyle = '#ffe082';
+                    ctx.strokeStyle = '#c79a00';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(-7, -2);
+                    ctx.lineTo(7, -2);
+                    ctx.lineTo(0, 12);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#ff80ab';
+                    ctx.beginPath();
+                    ctx.arc(0, -5, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#80deea';
+                    ctx.beginPath();
+                    ctx.arc(0, -11, 5.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
                 ctx.restore();
             }
 
@@ -1879,12 +2313,13 @@
                 ctx.fillStyle = '#ad1457';
                 ctx.font = 'bold 10px sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('OBBY GEM', 0, -16);
+                ctx.fillText('COURSE GEM', 0, -16);
                 ctx.restore();
             }
         }
 
         function drawPinkGoldFlower(x, y, scale = 1) {
+            const petalColor = LEVELS[currentLevelIdx].palette.flowerPetal;
             ctx.save();
             ctx.translate(x, y);
             ctx.scale(scale, scale);
@@ -1893,7 +2328,7 @@
             ctx.ellipse(-9, 4, 6, 3, -0.4, 0, Math.PI * 2);
             ctx.ellipse(9, 4, 6, 3, 0.4, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = '#f48fb1';
+            ctx.fillStyle = petalColor;
             for (let i = 0; i < 5; i++) {
                 const a = (i * Math.PI * 2) / 5;
                 ctx.beginPath();
@@ -1988,7 +2423,7 @@
         function drawPrincessStickman(x, groundY, zOffset, facing, walkFrame, isRealPrincess, frozen = false) {
             ctx.save();
 
-            // Three-quarter perspective ground drop shadow (stays on floor while jumping!)
+            // Three-quarter perspective ground drop shadow
             const shadowScale = Math.max(0.55, 1 - zOffset / 90);
             ctx.fillStyle = 'rgba(74, 20, 60, 0.22)';
             ctx.beginPath();
@@ -2001,7 +2436,6 @@
                 ctx.globalAlpha = 0.45;
             }
 
-            // Real Princess: Pink & Gold | Phony Fake Princess: Black, Grey, Dark Opposite
             const mainColor = isRealPrincess ? '#ad1457' : '#1c1f24';
             const dressColor = isRealPrincess ? '#f48fb1' : '#373b42';
             const trimColor = isRealPrincess ? '#ffd54f' : '#90a4ae';
@@ -2020,7 +2454,6 @@
             const headY = neckY - headRadius;
             const shoulderY = neckY + 4;
 
-            // Tiara Shield Aura
             if (isRealPrincess && player.hasShield) {
                 ctx.strokeStyle = 'rgba(79, 195, 247, 0.78)';
                 ctx.lineWidth = 2;
@@ -2038,7 +2471,7 @@
             ctx.fill();
             ctx.stroke();
 
-            // Royal Crown (Gold for Real Princess, Dark Grey/Silver for Phony Princess)
+            // Royal Crown
             ctx.fillStyle = trimColor;
             ctx.strokeStyle = isRealPrincess ? '#c79a00' : '#111317';
             ctx.lineWidth = 1.2;
@@ -2054,13 +2487,13 @@
             ctx.fill();
             ctx.stroke();
 
-            // Eye direction indicator
+            // Eye
             ctx.fillStyle = mainColor;
             ctx.beginPath();
             ctx.arc(x + facing * 2.5, headY - 0.5, 1.15, 0, Math.PI * 2);
             ctx.fill();
 
-            // 2. Torso & Princess Skirt
+            // 2. Torso & Skirt
             ctx.strokeStyle = mainColor;
             ctx.lineWidth = 2.2;
             ctx.beginPath();
@@ -2105,7 +2538,7 @@
             ctx.lineTo(x + facing * 6 + armSwing, shoulderY + 5);
             ctx.stroke();
 
-            // Frozen Ice/Lightning Crystal Overlay if frozen by Butterflies or Lightning Slash!
+            // Frozen Overlay
             if (frozen) {
                 ctx.fillStyle = 'rgba(128, 222, 234, 0.48)';
                 ctx.strokeStyle = '#00acc1';
@@ -2121,7 +2554,7 @@
                 ctx.fillStyle = '#263238';
                 ctx.font = 'bold 10px sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(frozen ? '⚡❄️ FROZEN!' : 'Phony Fake Princess', x, headY - 17);
+                ctx.fillText(frozen ? '❄️ FROZEN!' : 'Phony Fake Princess', x, headY - 17);
 
                 const barW = 44;
                 ctx.fillStyle = '#cfd8dc';
@@ -2137,13 +2570,11 @@
             ctx.save();
             ctx.translate(maid.x, maid.y);
 
-            // Ground shadow
             ctx.fillStyle = 'rgba(55, 71, 79, 0.2)';
             ctx.beginPath();
             ctx.ellipse(0, 12, 12, 4.5, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Black and white maid outfit
             ctx.fillStyle = maid.hitFlash > 0 ? '#f48fb1' : '#212121';
             ctx.beginPath();
             ctx.moveTo(0, -10);
@@ -2152,11 +2583,9 @@
             ctx.closePath();
             ctx.fill();
 
-            // White frilly apron
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(-4.5, -3, 9, 10);
 
-            // Head & white maid cap
             ctx.beginPath();
             ctx.arc(0, -15, 5, 0, Math.PI * 2);
             ctx.fill();
@@ -2169,7 +2598,6 @@
             ctx.arc(0, -20, 4, Math.PI, 0);
             ctx.fill();
 
-            // Broom (swings forward when attacking!)
             const swingExtra = maid.attackTimer > 0 ? -12 : 0;
             const sweepOffset = Math.sin(maid.sweepPhase) * 14 + swingExtra;
             ctx.strokeStyle = '#8d6e63';
@@ -2195,12 +2623,10 @@
             ctx.restore();
         }
 
-        // Draw Failed Clone: Grey drooping melting candle skin, kid-drawn ghost face, disguised as maid or knight!
         function drawFailedClone(fc, frozen) {
             ctx.save();
             ctx.translate(fc.x, fc.y);
 
-            // Heavy melting grey wax puddle shadow on floor
             ctx.fillStyle = 'rgba(120, 144, 156, 0.42)';
             ctx.beginPath();
             ctx.ellipse(0, 13, 16, 6, 0, 0, Math.PI * 2);
@@ -2209,9 +2635,7 @@
             const drip = Math.sin(fc.animPhase) * 2.5;
             const baseGrey = fc.hitFlash > 0 ? '#f8bbd0' : '#9e9e9e';
 
-            // Disguise layer (pretending to be a maid or knight!)
             if (fc.disguise === 'maid') {
-                // Crooked black maid dress & tilted white apron
                 ctx.fillStyle = '#37474f';
                 ctx.beginPath();
                 ctx.moveTo(-1, -10);
@@ -2222,19 +2646,16 @@
                 ctx.fillStyle = '#eceff1';
                 ctx.fillRect(-4, -2, 7, 9);
             } else {
-                // Crooked tin knight tunic & tilted shield
                 ctx.fillStyle = '#78909c';
                 ctx.fillRect(-8, -10, 16, 18);
                 ctx.strokeStyle = '#455a64';
                 ctx.strokeRect(-8, -10, 16, 18);
-                // Crooked knight helmet visor
                 ctx.fillStyle = '#b0bec5';
                 ctx.beginPath();
                 ctx.arc(0, -17, 7, Math.PI, 0);
                 ctx.fill();
             }
 
-            // Melting grey candle-wax skin drooping over the disguise!
             ctx.fillStyle = baseGrey;
             ctx.strokeStyle = '#616161';
             ctx.lineWidth = 1.4;
@@ -2252,7 +2673,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Kid-drawn ghost face (2 hollow dark oval eyes & wavy ghost O mouth)
             ctx.fillStyle = '#212121';
             ctx.beginPath();
             ctx.ellipse(-2.8, -15, 1.8, 2.7, 0, 0, Math.PI * 2);
@@ -2335,7 +2755,7 @@
                 ctx.restore();
             }
 
-            // Draw Diamonds (accounting for 3D elevation on obby platforms!)
+            // Draw Diamonds
             for (const d of diamonds) {
                 if (d.collected) continue;
                 const dElev = d.z || 0;
@@ -2356,7 +2776,7 @@
                 ctx.restore();
             }
 
-            // Depth-sort characters (Maids, Failed Clones, Real Princess, Fake Princess) by Y coordinate for true 3/4 perspective!
+            // Depth-sort characters by Y coordinate for true 3/4 perspective
             const renderables = [];
             for (const m of maids) {
                 renderables.push({ y: m.y, draw: () => drawEvilMaid(m, enemiesFrozen) });
@@ -2396,7 +2816,6 @@
                 ctx.save();
                 const shake = ch.state === 'warning' ? Math.sin(Date.now() * 0.08) * 4 : 0;
 
-                // Gold chain
                 ctx.strokeStyle = '#d4af37';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -2404,7 +2823,6 @@
                 ctx.lineTo(ch.x + shake, ch.y);
                 ctx.stroke();
 
-                // Warning target circle on ground
                 if (ch.state === 'warning' || ch.state === 'falling') {
                     ctx.strokeStyle = 'rgba(233, 30, 99, 0.55)';
                     ctx.setLineDash([4, 4]);
@@ -2414,7 +2832,6 @@
                     ctx.setLineDash([]);
                 }
 
-                // Ornate Gold & Pink Chandelier Body
                 ctx.translate(ch.x + shake, ch.y);
                 ctx.strokeStyle = '#d4af37';
                 ctx.lineWidth = 2.6;
@@ -2422,7 +2839,6 @@
                 ctx.arc(0, 0, 19, 0, Math.PI);
                 ctx.stroke();
 
-                // Pink rose filigree accents & glowing candles
                 ctx.fillStyle = '#f48fb1';
                 ctx.beginPath();
                 ctx.arc(-11, 2, 4, 0, Math.PI * 2);
@@ -2435,7 +2851,6 @@
                 ctx.fillRect(-2, -5, 4, 8);
                 ctx.fillRect(12, -7, 4, 8);
 
-                // Pink crystal teardrops
                 ctx.fillStyle = '#ff80ab';
                 ctx.beginPath();
                 ctx.arc(-10, 17, 3, 0, Math.PI * 2);
@@ -2471,20 +2886,9 @@
                 ctx.stroke();
             }
 
-            // Draw Constant Pink-Gold Stars & Sparkle Lightning Bolts
+            // Draw Pink-Gold Stars (Spacebar shots)
             for (const s of pinkGoldStars) {
-                drawStarShape(s.x, s.y, 5, s.big ? 10.5 : 7.5, s.big ? 4.8 : 3.2, s.rot, '#ffd54f', '#f06292');
-                if (s.isLightningBolt) {
-                    ctx.save();
-                    ctx.strokeStyle = '#80deea';
-                    ctx.lineWidth = 1.6;
-                    ctx.beginPath();
-                    ctx.moveTo(s.x - s.vx * 1.4, s.y - s.vy * 1.4);
-                    ctx.lineTo(s.x - s.vx * 0.7 + 3, s.y - s.vy * 0.7 - 3);
-                    ctx.lineTo(s.x, s.y);
-                    ctx.stroke();
-                    ctx.restore();
-                }
+                drawStarShape(s.x, s.y, 5, s.big ? 11 : 8, s.big ? 5 : 3.5, s.rot, '#ffd54f', '#f06292');
             }
 
             // Draw Dark Silver Stars
@@ -2554,19 +2958,19 @@
             }
 
             // Level Announcement Banner
-            if (levelBannerTimer > 0) {
+            if (levelBannerTimer > 0 && gameState === 'playing') {
                 ctx.save();
                 ctx.globalAlpha = Math.min(1, levelBannerTimer / 30);
                 ctx.fillStyle = 'rgba(255, 248, 225, 0.94)';
                 ctx.strokeStyle = '#d4af37';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.roundRect(canvas.width / 2 - 205, 92, 410, 38, 18);
+                ctx.roundRect(canvas.width / 2 - 220, 92, 440, 38, 18);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.fillStyle = '#ad1457';
-                ctx.font = 'bold 15.5px sans-serif';
+                ctx.font = 'bold 15px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText(`✨ ${levelBannerText} ✨`, canvas.width / 2, 116);
                 ctx.restore();
