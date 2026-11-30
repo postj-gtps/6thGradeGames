@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Cheese Maze - Team 2</title>
+    <title>Burger Maze - Team 2</title>
     <style>
         * {
             box-sizing: border-box;
@@ -22,7 +22,7 @@
             justify-content: flex-start;
             height: 100vh;
             overflow: hidden;
-            padding: 12px 16px;
+            padding: 10px 14px;
         }
 
         /* Top Header Bar */
@@ -31,16 +31,16 @@
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 1180px;
-            margin-bottom: 10px;
+            max-width: 1220px;
+            margin-bottom: 8px;
             padding-bottom: 8px;
             border-bottom: 2px solid #f4b400;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         h1 {
-            font-size: 20px;
+            font-size: 19px;
             letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: bold;
@@ -50,8 +50,8 @@
 
         #hud-stats {
             display: flex;
-            gap: 10px;
-            font-size: 13px;
+            gap: 8px;
+            font-size: 12px;
             font-weight: bold;
             color: #fff3c4;
             flex-wrap: wrap;
@@ -60,16 +60,21 @@
         .hud-badge {
             background: #2e1f05;
             border: 1px solid #f4b400;
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 4px;
         }
 
-        .btn-reset {
+        .header-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-ui {
             background: #f4b400;
             color: #1a1103;
             border: 1px solid #ffe082;
-            padding: 6px 16px;
-            font-size: 14px;
+            padding: 5px 12px;
+            font-size: 13px;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
@@ -78,16 +83,22 @@
             border-radius: 4px;
         }
 
-        .btn-reset:hover {
+        .btn-ui:hover {
             background: #ffe082;
             color: #000000;
+        }
+
+        .btn-shop {
+            background: #ff9800;
+            color: #1a0d00;
+            border-color: #ffcc80;
         }
 
         /* Main Canvas Container */
         #canvas-wrapper {
             position: relative;
             width: 100%;
-            max-width: 1180px;
+            max-width: 1220px;
             flex-grow: 1;
             display: flex;
             justify-content: center;
@@ -103,8 +114,136 @@
             border-radius: 4px;
         }
 
+        /* Cheese Shop & Boss Mode Modal Overlay */
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 11, 2, 0.92);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #2b1b04;
+            border: 3px solid #ffca28;
+            border-radius: 8px;
+            padding: 20px 26px;
+            max-width: 760px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 193, 7, 0.35);
+        }
+
+        .modal-box h2 {
+            font-size: 24px;
+            color: #ffca28;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .modal-sub {
+            font-size: 13px;
+            color: #ffe082;
+            margin-bottom: 14px;
+        }
+
+        .shop-coins-banner {
+            display: inline-block;
+            background: #1a1002;
+            border: 1px solid #ffd54f;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffea00;
+            margin-bottom: 16px;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .shop-card {
+            background: #1d1203;
+            border: 2px solid #b27800;
+            border-radius: 6px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .shop-card h3 {
+            font-size: 14px;
+            color: #ffd54f;
+        }
+
+        .shop-card p {
+            font-size: 11px;
+            color: #e0c080;
+            line-height: 1.35;
+        }
+
+        .shop-buy-btn {
+            background: #ffca28;
+            color: #1a1103;
+            border: none;
+            padding: 7px 10px;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .shop-buy-btn:hover:not(:disabled) {
+            background: #fff59d;
+        }
+
+        .shop-buy-btn:disabled {
+            background: #4e3b18;
+            color: #8d7850;
+            cursor: not-allowed;
+        }
+
+        .boss-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .boss-choice-card {
+            background: #1d1203;
+            border: 2px solid #ff9800;
+            border-radius: 6px;
+            padding: 16px;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .boss-choice-card:hover {
+            transform: translateY(-2px);
+            border-color: #76ff03;
+            background: #261804;
+        }
+
         .instructions {
-            margin-top: 8px;
+            margin-top: 6px;
             font-size: 12px;
             color: #e0b44c;
             text-align: center;
@@ -115,23 +254,61 @@
 
     <!-- Header Section -->
     <div id="header">
-        <h1>The Cheese Maze</h1>
+        <h1>Burger Maze</h1>
         <div id="hud-stats">
-            <span class="hud-badge" id="hud-level">LEVEL 1/8: BOTTOM BUN</span>
+            <span class="hud-badge" id="hud-level">LEVEL 1/7: BOTTOM BUN</span>
             <span class="hud-badge" id="hud-items">COLLECTED: 0 / 4</span>
-            <span class="hud-badge" id="hud-boost">SPEED BOOST: READY</span>
+            <span class="hud-badge" id="hud-coins">CHEESE COINS: 0</span>
+            <span class="hud-badge" id="hud-boost">5s BOOST: READY [SHIFT]</span>
+            <span class="hud-badge" id="hud-hp">HP: 100 / 100</span>
             <span class="hud-badge" id="hud-goal">GOAL: COLLECT 4 BOTTOM BUNS</span>
         </div>
-        <button class="btn-reset" onclick="resetSimulation()">Reset</button>
+        <div class="header-btns">
+            <button class="btn-ui btn-shop" onclick="toggleShop(true)">Cheese Shop [P]</button>
+            <button class="btn-ui" onclick="resetSimulation()">Reset</button>
+        </div>
     </div>
 
     <!-- Canvas Container -->
     <div id="canvas-wrapper">
         <canvas id="simCanvas"></canvas>
+
+        <!-- CHEESE SHOP OVERLAY (AFTER EVERY LEVEL) -->
+        <div id="shop-modal" class="modal-overlay">
+            <div class="modal-box">
+                <h2>🧀 The Melted Cheese Shop 🧀</h2>
+                <div class="modal-sub" id="shop-subtitle">Level Complete! Spend your Cheese Coins before entering the next burger layer!</div>
+                <div class="shop-coins-banner" id="shop-coins-display">Cheese Coins: 0</div>
+                <div class="shop-grid" id="shop-items-container"></div>
+                <button class="btn-ui" style="padding: 10px 26px; font-size: 15px;" onclick="closeShopAndContinue()">Continue to Next Level &rarr;</button>
+            </div>
+        </div>
+
+        <!-- FINAL BOSS TEAM-UP SELECTOR (LEVEL 7) -->
+        <div id="boss-choice-modal" class="modal-overlay">
+            <div class="modal-box">
+                <h2>🍔 Final Boss Showdown! 🐀</h2>
+                <div class="modal-sub">You collected all 6 Burger Layers! Choose which teammate fights by your side with the Melted Cheese Gun:</div>
+                <div class="boss-choice-grid">
+                    <div class="boss-choice-card" onclick="selectBossMode('vs_burger')">
+                        <h3 style="color:#ffca28; margin-bottom:8px;">1. Fight the Burger Monster!</h3>
+                        <p style="font-size:12px; color:#fff3c4; line-height:1.4;">
+                            The <strong>Big Rat</strong> teams up with you! Blast the giant living <strong>Burger Monster</strong> with your Melted Cheese Blaster while the Big Rat shoots cheese alongside you.
+                        </p>
+                    </div>
+                    <div class="boss-choice-card" onclick="selectBossMode('vs_rat')">
+                        <h3 style="color:#76ff03; margin-bottom:8px;">2. Fight the Angry Rat!</h3>
+                        <p style="font-size:12px; color:#fff3c4; line-height:1.4;">
+                            Your completed <strong>Burger Monster</strong> comes alive on your side! Defeat the <strong>Angry Giant Rat</strong> together using your Melted Cheese Gun.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div class="instructions" id="controls-bar">
-        [Arrow Keys / WASD] Move &bull; [SPACE] Jump over Bear Traps, Cheese Walls &amp; Melted Cheese &bull; [E / Click] Swing Spatula (Melted Cheese Gun on Final Boss!)
+        [Arrow Keys / WASD] Move &bull; [SPACE] Jump Bear Traps &amp; Melted Cheese &bull; [SHIFT / B] 5-Second Speed Boost &bull; [E / Click] Spatula / Melted Cheese Gun &bull; [P] Cheese Shop
     </div>
 
     <script>
@@ -141,44 +318,63 @@
         // HUD ELEMENTS
         const hudLevel = document.getElementById('hud-level');
         const hudItems = document.getElementById('hud-items');
+        const hudCoins = document.getElementById('hud-coins');
         const hudBoost = document.getElementById('hud-boost');
+        const hudHp = document.getElementById('hud-hp');
         const hudGoal = document.getElementById('hud-goal');
 
-        // KEYBOARD & MOUSE INPUT STATE
+        const shopModal = document.getElementById('shop-modal');
+        const shopSubtitle = document.getElementById('shop-subtitle');
+        const shopCoinsDisplay = document.getElementById('shop-coins-display');
+        const shopItemsContainer = document.getElementById('shop-items-container');
+        const bossChoiceModal = document.getElementById('boss-choice-modal');
+
+        // INPUT STATE
         const keys = {};
 
         // 2.5D MAZE CONFIGURATION
         const TILE_SIZE = 78;
-        const WALL_EXTRUDE_H = 26; // 2.5D vertical extrusion height for tall walls
+        const WALL_EXTRUDE_H = 26;
         let mazeCols = 15;
         let mazeRows = 11;
-        let mazeGrid = []; // 1 = tall cheese wall, 0 = floor
+        let mazeGrid = [];
         let wallHoles = [];
 
-        // 8 BURGER TOPPING LEVELS + LEVEL 9 LIVING BURGER BOSS
+        // 6 BURGER TOPPING LEVELS + LEVEL 7 BOSS SHOWDOWN
         const BURGER_LEVELS = [
-            { id: 1, key: 'bottom_bun', name: 'BOTTOM BUN', plural: 'BOTTOM BUNS', color: '#e69c3a', trim: '#b8731e', floorA: '#2d1e08', floorB: '#36240a' },
-            { id: 2, key: 'patty',      name: 'BEEF PATTY', plural: 'BEEF PATTIES', color: '#6d3b22', trim: '#4a2513', floorA: '#2b190e', floorB: '#331e11' },
-            { id: 3, key: 'cheese',     name: 'CHEDDAR CHEESE', plural: 'CHEESE SLICES', color: '#ffca28', trim: '#e69500', floorA: '#2e2206', floorB: '#382a08' },
-            { id: 4, key: 'lettuce',    name: 'CRISP LETTUCE', plural: 'LETTUCE LEAVES', color: '#66bb6a', trim: '#2e7d32', floorA: '#182914', floorB: '#1f331a' },
-            { id: 5, key: 'onions',     name: 'RED ONIONS', plural: 'ONION RINGS', color: '#ce93d8', trim: '#8e24aa', floorA: '#261629', floorB: '#2f1c33' },
-            { id: 6, key: 'tomatoes',   name: 'TOMATO SLICE', plural: 'TOMATO SLICES', color: '#ef5350', trim: '#b71c1c', floorA: '#2c1414', floorB: '#361919' },
-            { id: 7, key: 'pickles',    name: 'CRUNCHY PICKLE', plural: 'PICKLE CHIPS', color: '#9ccc65', trim: '#558b2f', floorA: '#1e2812', floorB: '#263317' },
-            { id: 8, key: 'top_bun',    name: 'TOP BUN', plural: 'TOP BUNS', color: '#f0a843', trim: '#c27b1c', floorA: '#2f2009', floorB: '#38270c' }
+            { id: 1, key: 'bottom_bun', name: 'BOTTOM BUN',    plural: 'BOTTOM BUNS',    color: '#e69c3a', trim: '#b8731e', floorA: '#2d1e08', floorB: '#36240a', wallTop: '#e6a132', wallSide: '#b57618' },
+            { id: 2, key: 'patty',      name: 'BEEF PATTY',    plural: 'BEEF PATTIES',   color: '#6d3b22', trim: '#4a2513', floorA: '#2b190e', floorB: '#331e11', wallTop: '#8d4c2c', wallSide: '#5c2f18' },
+            { id: 3, key: 'cheese',     name: 'CHEDDAR CHEESE',plural: 'CHEESE SLICES',  color: '#ffca28', trim: '#e69500', floorA: '#2e2206', floorB: '#382a08', wallTop: '#f4b400', wallSide: '#c48600' },
+            { id: 4, key: 'lettuce',    name: 'CRISP LETTUCE', plural: 'LETTUCE LEAVES', color: '#66bb6a', trim: '#2e7d32', floorA: '#182914', floorB: '#1f331a', wallTop: '#57b85c', wallSide: '#2e7d32' },
+            { id: 5, key: 'tomatoes',   name: 'TOMATO SLICE',  plural: 'TOMATO SLICES',  color: '#ef5350', trim: '#b71c1c', floorA: '#2c1414', floorB: '#361919', wallTop: '#e54845', wallSide: '#9e1c1c' },
+            { id: 6, key: 'top_bun',    name: 'TOP BUN',       plural: 'TOP BUNS',       color: '#f0a843', trim: '#c27b1c', floorA: '#2f2009', floorB: '#38270c', wallTop: '#f5b041', wallSide: '#b9770e' }
         ];
-        const BOSS_LEVEL = 9;
+        const BOSS_LEVEL = 7;
+
+        // SHOP UPGRADES STATE
+        let cheeseCoins = 0;
+        let pendingNextLevel = null;
+        const upgrades = {
+            speedLvl: 0,      // +0.45 base speed per level
+            boostLvl: 0,      // faster 5s boost cooldown & stronger burst
+            cheeseGunLvl: 0,  // higher melted cheese blaster damage & fire rate
+            antiStickLvl: 0,  // less slowdown in melted cheese & quicker trap escape
+            maxHpBonus: 0     // +25 max HP per level
+        };
 
         // GAME STATE
         let initialized = false;
         let currentLevel = 1;
         let gameOver = false;
         let gameWon = false;
+        let pausedForModal = false;
         let loseReason = '';
         let levelBannerTimer = 0;
         let graceTimer = 0;
         let globalTime = 0;
         let lastTimestamp = 0;
-        let builtLayers = []; // Burger layers collected so far
+        let builtLayers = [];
+        let bossMode = 'vs_burger'; // 'vs_burger' (Rat helps vs Burger) or 'vs_rat' (Burger helps vs Rat)
 
         // CAMERA STATE
         const camera = { x: 0, y: 0 };
@@ -187,19 +383,23 @@
         const player = {
             x: 0,
             y: 0,
-            z: 0,       // Vertical jump height in 2.5D
-            vz: 0,      // Vertical velocity
+            z: 0,
+            vz: 0,
             radius: 15,
             baseSpeed: 4.15,
             facing: 1,
             facingAngle: 0,
             walkFrame: 0,
-            speedBoostTimer: 0, // 15 seconds when boost pad triggered
-            trapStunTimer: 0,   // Stuck in bear trap timer
-            spatulaTimer: 0,    // Swing animation timer
+            speedBoostTimer: 0,    // 5-second speed boost!
+            speedBoostCooldown: 0, // Cooldown for manual [Shift/B] activation
+            trapStunTimer: 0,
+            spatulaTimer: 0,
             spatulaCooldown: 0,
             gunCooldown: 0,
-            invulnTimer: 0
+            hp: 100,
+            maxHp: 100,
+            invulnTimer: 0,
+            respawnsLeft: 2
         };
 
         // LEVEL ENTITIES & HAZARDS
@@ -208,21 +408,23 @@
         let collectedToppings = 0;
         let exitTile = { col: 1, row: 1 };
 
-        let bearTraps = [];      // Jump over with Spacebar
-        let meltedCheeses = [];  // Slows down Stickman unless jumped over
-        let lowCheeseWalls = []; // Low cheese walls to jump over
-        let boostPads = [];      // 15-second speed boost pads
-        let cheeseProjectiles = []; // Melted cheese gun shots on Boss level
-        let shockwaves = [];     // Boss slam shockwaves to jump over
+        let bearTraps = [];
+        let meltedCheeses = [];
+        let lowCheeseWalls = [];
+        let boostPads = [];
+        let cheeseProjectiles = [];
+        let enemyProjectiles = [];
+        let shockwaves = [];
         let floatingTexts = [];
         let particles = [];
 
-        // ENEMY #1: BIG RAT (HUNGRY HUMAN REMOVED!)
+        // MAZE CHASER / BOSS OR ALLY: BIG RAT
         const bigRat = {
             x: 0,
             y: 0,
             z: 0,
-            radius: 17,
+            vz: 0,
+            radius: 18,
             speed: 2.55,
             facing: -1,
             animFrame: 0,
@@ -230,21 +432,24 @@
             maxHp: 100,
             stunTimer: 0,
             knockbackVx: 0,
-            knockbackVy: 0
+            knockbackVy: 0,
+            shootCooldown: 1.2,
+            hurtFlash: 0
         };
 
-        // ENEMY #2 (FINAL LEVEL 9): LIVING MONSTER BURGER BOSS
-        const burgerBoss = {
+        // LIVING MONSTER BURGER (BOSS OR ALLY IN LEVEL 7)
+        const burgerMonster = {
             active: false,
             x: 0,
             y: 0,
             z: 0,
             vz: 0,
             radius: 38,
-            hp: 240,
-            maxHp: 240,
+            hp: 260,
+            maxHp: 260,
             speed: 2.15,
             jumpCooldown: 2.5,
+            shootCooldown: 1.3,
             hurtFlash: 0,
             chompPhase: 0
         };
@@ -262,12 +467,19 @@
 
         window.addEventListener('resize', resizeCanvas);
 
-        // CONTROLS HANDLERS (Arrow Keys + WASD + Spacebar Jump + E/Click Attack)
+        // CONTROLS HANDLERS
         window.addEventListener('keydown', (e) => {
             if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
                 e.preventDefault();
             }
             keys[e.code] = true;
+
+            if (e.code === 'KeyP' && !gameOver && !gameWon && !bossChoiceModal.classList.contains('active')) {
+                toggleShop(!shopModal.classList.contains('active'));
+                return;
+            }
+
+            if (pausedForModal) return;
 
             if ((gameOver || gameWon) && (e.code === 'Space' || e.code === 'Enter')) {
                 resetSimulation();
@@ -277,12 +489,17 @@
             if (!gameOver && !gameWon) {
                 // Jump with Spacebar
                 if (e.code === 'Space' && player.z === 0 && player.trapStunTimer <= 0) {
-                    player.vz = 9.2;
+                    player.vz = 9.4;
                     spawnJumpDust(player.x, player.y);
                 }
 
-                // Attack: Spatula or Melted Cheese Gun
-                if (e.code === 'KeyE' || e.code === 'KeyF' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+                // Trigger 5-Second Speed Boost with Shift or B
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyB') {
+                    activateFiveSecondBoost();
+                }
+
+                // Attack: Spatula (Mazes) or Melted Cheese Gun (Boss Level)
+                if (e.code === 'KeyE' || e.code === 'KeyF') {
                     triggerPlayerAction();
                 }
             }
@@ -293,7 +510,7 @@
         });
 
         canvas.addEventListener('mousedown', (e) => {
-            if (gameOver || gameWon) return;
+            if (gameOver || gameWon || pausedForModal) return;
             const rect = canvas.getBoundingClientRect();
             const mx = (e.clientX - rect.left) * (canvas.width / rect.width) + camera.x;
             const my = (e.clientY - rect.top) * (canvas.height / rect.height) + camera.y;
@@ -302,14 +519,28 @@
             triggerPlayerAction();
         });
 
+        function activateFiveSecondBoost() {
+            if (player.speedBoostTimer > 0 || player.speedBoostCooldown > 0) return;
+            player.speedBoostTimer = 5.0; // Exact 5-second speed boost!
+            player.speedBoostCooldown = Math.max(4.5, 9.0 - upgrades.boostLvl * 1.5);
+            floatingTexts.push({
+                x: player.x,
+                y: player.y - 28,
+                text: '5s SPEED BOOST!',
+                color: '#00e5ff',
+                life: 50
+            });
+            spawnBurst(player.x, player.y, '#00e5ff', 14);
+        }
+
         function triggerPlayerAction() {
             if (currentLevel === BOSS_LEVEL) {
-                fireMeltedCheeseGun();
+                fireMeltedCheeseGun(player.x, player.y, 14 + player.z, player.facingAngle, true);
             }
             swingSpatula();
         }
 
-        // SWING SPATULA TO HURT & KNOCK BACK THE BIG RAT (OR BOSS)
+        // SWING SPATULA TO HURT & KNOCK BACK ENEMIES
         function swingSpatula() {
             if (player.spatulaCooldown > 0) return;
             player.spatulaTimer = 0.26;
@@ -319,11 +550,13 @@
             const hitX = player.x + Math.cos(player.facingAngle) * 28;
             const hitY = player.y + Math.sin(player.facingAngle) * 28;
 
-            // Check hit against Big Rat
-            if (bigRat.hp > 0 && Math.hypot(hitX - bigRat.x, hitY - bigRat.y) < reach + bigRat.radius) {
-                const dmg = 25;
+            // Hit Big Rat if enemy
+            const ratIsEnemy = currentLevel < BOSS_LEVEL || bossMode === 'vs_rat';
+            if (ratIsEnemy && bigRat.hp > 0 && Math.hypot(hitX - bigRat.x, hitY - bigRat.y) < reach + bigRat.radius) {
+                const dmg = 25 + upgrades.cheeseGunLvl * 5;
                 bigRat.hp = Math.max(0, bigRat.hp - dmg);
-                bigRat.stunTimer = 1.4;
+                bigRat.stunTimer = currentLevel < BOSS_LEVEL ? 1.4 : 0.4;
+                bigRat.hurtFlash = 0.15;
                 const ang = Math.atan2(bigRat.y - player.y, bigRat.x - player.x);
                 bigRat.knockbackVx = Math.cos(ang) * 9;
                 bigRat.knockbackVy = Math.sin(ang) * 9;
@@ -331,58 +564,242 @@
                 floatingTexts.push({
                     x: bigRat.x,
                     y: bigRat.y - 26,
-                    text: bigRat.hp === 0 ? 'RAT BONKED! (DIZZY 7s)' : `SPATULA WHACK! -${dmg} HP`,
+                    text: (currentLevel < BOSS_LEVEL && bigRat.hp === 0) ? 'RAT BONKED! (DIZZY 6s)' : `SPATULA WHACK! -${dmg} HP`,
                     color: '#80deea',
                     life: 55
                 });
                 spawnBurst(bigRat.x, bigRat.y, '#ffd54f', 10);
+
+                if (currentLevel === BOSS_LEVEL && bossMode === 'vs_rat' && bigRat.hp <= 0) {
+                    winBossFight('YOU & THE BURGER MONSTER DEFEATED THE ANGRY RAT!');
+                }
             }
 
-            // Also allow close-range spatula smack on Monster Burger Boss
-            if (burgerBoss.active && Math.hypot(hitX - burgerBoss.x, hitY - burgerBoss.y) < reach + burgerBoss.radius) {
-                damageBoss(12, 'SPATULA FLIP! -12');
+            // Hit Burger Monster if enemy
+            if (currentLevel === BOSS_LEVEL && bossMode === 'vs_burger' && burgerMonster.active) {
+                if (Math.hypot(hitX - burgerMonster.x, hitY - burgerMonster.y) < reach + burgerMonster.radius) {
+                    damageBurgerBoss(14 + upgrades.cheeseGunLvl * 4, 'SPATULA FLIP!');
+                }
             }
         }
 
-        // FIRE MELTED CHEESE GUN ON FINAL BOSS LEVEL
-        function fireMeltedCheeseGun() {
-            if (player.gunCooldown > 0) return;
-            player.gunCooldown = 0.22;
+        // FIRE MELTED CHEESE GUN
+        function fireMeltedCheeseGun(originX, originY, originZ, angle, isPlayer) {
+            if (isPlayer) {
+                if (player.gunCooldown > 0) return;
+                player.gunCooldown = Math.max(0.11, 0.22 - upgrades.cheeseGunLvl * 0.03);
+            }
 
-            const speed = 10.5;
-            const ang = player.facingAngle;
+            const speed = isPlayer ? 11.0 : 8.5;
+            const dmg = isPlayer ? (18 + upgrades.cheeseGunLvl * 6) : 10;
             cheeseProjectiles.push({
-                x: player.x + Math.cos(ang) * 22,
-                y: player.y + Math.sin(ang) * 22,
-                z: 14 + player.z,
-                vx: Math.cos(ang) * speed,
-                vy: Math.sin(ang) * speed,
-                life: 1.5
+                x: originX + Math.cos(angle) * 22,
+                y: originY + Math.sin(angle) * 22,
+                z: originZ,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                dmg,
+                fromAlly: !isPlayer,
+                life: 1.6
             });
-            spawnBurst(player.x + Math.cos(ang) * 20, player.y + Math.sin(ang) * 20, '#ffca28', 4);
+            spawnBurst(originX + Math.cos(angle) * 20, originY + Math.sin(angle) * 20, '#ffca28', 4);
         }
 
-        function damageBoss(amount, label) {
-            burgerBoss.hp = Math.max(0, burgerBoss.hp - amount);
-            burgerBoss.hurtFlash = 0.16;
+        function damageBurgerBoss(amount, label) {
+            burgerMonster.hp = Math.max(0, burgerMonster.hp - amount);
+            burgerMonster.hurtFlash = 0.16;
             floatingTexts.push({
-                x: burgerBoss.x + (Math.random() - 0.5) * 30,
-                y: burgerBoss.y - 48,
-                text: label,
+                x: burgerMonster.x + (Math.random() - 0.5) * 30,
+                y: burgerMonster.y - 48,
+                text: `${label} -${amount}`,
                 color: '#ffeb3b',
                 life: 45
             });
-            spawnBurst(burgerBoss.x, burgerBoss.y - 16, '#ffca28', 8);
+            spawnBurst(burgerMonster.x, burgerMonster.y - 16, '#ffca28', 8);
 
-            if (burgerBoss.hp <= 0) {
-                burgerBoss.active = false;
-                gameWon = true;
-                spawnBurst(burgerBoss.x, burgerBoss.y, '#ffd54f', 45);
-                updateHUD();
+            if (burgerMonster.hp <= 0) {
+                burgerMonster.active = false;
+                winBossFight('YOU & THE BIG RAT DEFEATED THE BURGER MONSTER!');
             }
         }
 
-        // PROCEDURAL CHEESE MAZE GENERATOR
+        function damageRatBoss(amount, label) {
+            bigRat.hp = Math.max(0, bigRat.hp - amount);
+            bigRat.hurtFlash = 0.16;
+            floatingTexts.push({
+                x: bigRat.x + (Math.random() - 0.5) * 24,
+                y: bigRat.y - 34,
+                text: `${label} -${amount}`,
+                color: '#76ff03',
+                life: 45
+            });
+            spawnBurst(bigRat.x, bigRat.y - 10, '#ffca28', 8);
+
+            if (bigRat.hp <= 0) {
+                winBossFight('YOU & THE BURGER MONSTER DEFEATED THE ANGRY RAT!');
+            }
+        }
+
+        function winBossFight(message) {
+            gameWon = true;
+            loseReason = message;
+            cheeseCoins += 100;
+            spawnBurst(player.x, player.y, '#ffd54f', 45);
+            updateHUD();
+        }
+
+        function damagePlayer(amount, sourceText) {
+            if (player.invulnTimer > 0 || gameOver || gameWon) return;
+
+            player.hp = Math.max(0, player.hp - amount);
+            player.invulnTimer = 1.15;
+            spawnBurst(player.x, player.y, '#ff5252', 12);
+
+            if (player.hp > 0) {
+                floatingTexts.push({
+                    x: player.x,
+                    y: player.y - 30,
+                    text: `${sourceText} (-${amount} HP)`,
+                    color: '#ff5252',
+                    life: 55
+                });
+            } else if (currentLevel === BOSS_LEVEL && player.respawnsLeft > 0) {
+                // Respawn back during the boss fight!
+                player.respawnsLeft--;
+                player.hp = player.maxHp;
+                player.x = 2.5 * TILE_SIZE;
+                player.y = (mazeRows / 2) * TILE_SIZE;
+                player.z = 0;
+                player.invulnTimer = 2.2;
+                floatingTexts.push({
+                    x: player.x,
+                    y: player.y - 34,
+                    text: `RESPAWNED! (${player.respawnsLeft} LEFT)`,
+                    color: '#00e5ff',
+                    life: 75
+                });
+                spawnBurst(player.x, player.y, '#00e5ff', 22);
+            } else {
+                gameOver = true;
+                loseReason = sourceText;
+            }
+            updateHUD();
+        }
+
+        // ==================== CHEESE SHOP LOGIC ====================
+        const SHOP_CATALOG = [
+            {
+                id: 'speedLvl',
+                name: 'Cheddar Running Shoes',
+                desc: 'Permanently increases your base movement speed through the burger maze.',
+                baseCost: 15,
+                stepCost: 10,
+                maxLvl: 4
+            },
+            {
+                id: 'boostLvl',
+                name: '5s Turbo Cheese Boost',
+                desc: 'Makes your 5-second speed boost even faster and cuts recharge cooldown.',
+                baseCost: 15,
+                stepCost: 10,
+                maxLvl: 4
+            },
+            {
+                id: 'cheeseGunLvl',
+                name: 'Melted Cheese Blaster+',
+                desc: 'Supercharges your Melted Cheese Gun damage & fire rate for the boss fight!',
+                baseCost: 20,
+                stepCost: 15,
+                maxLvl: 4
+            },
+            {
+                id: 'antiStickLvl',
+                name: 'Non-Stick Butter Boots',
+                desc: 'Slip right through Melted Cheese puddles and break out of Bear Traps faster.',
+                baseCost: 15,
+                stepCost: 10,
+                maxLvl: 3
+            },
+            {
+                id: 'maxHpBonus',
+                name: 'Extra Burger Armor',
+                desc: 'Adds +25 Max HP and restores full health for surviving the Boss Battle.',
+                baseCost: 20,
+                stepCost: 15,
+                maxLvl: 4
+            }
+        ];
+
+        function renderShop() {
+            shopCoinsDisplay.textContent = `Cheese Coins: ${cheeseCoins}`;
+            shopItemsContainer.innerHTML = '';
+
+            for (const item of SHOP_CATALOG) {
+                const lvl = upgrades[item.id];
+                const maxed = lvl >= item.maxLvl;
+                const cost = item.baseCost + lvl * item.stepCost;
+
+                const card = document.createElement('div');
+                card.className = 'shop-card';
+                card.innerHTML = `
+                    <div>
+                        <h3>${item.name} (Lv ${lvl}/${item.maxLvl})</h3>
+                        <p style="margin-top:4px;">${item.desc}</p>
+                    </div>
+                    <button class="shop-buy-btn" ${maxed || cheeseCoins < cost ? 'disabled' : ''}>
+                        ${maxed ? 'MAXED OUT' : `BUY - ${cost} COINS`}
+                    </button>
+                `;
+
+                const btn = card.querySelector('button');
+                btn.onclick = () => {
+                    if (!maxed && cheeseCoins >= cost) {
+                        cheeseCoins -= cost;
+                        upgrades[item.id]++;
+                        if (item.id === 'maxHpBonus') {
+                            player.maxHp = 100 + upgrades.maxHpBonus * 25;
+                            player.hp = player.maxHp;
+                        }
+                        renderShop();
+                        updateHUD();
+                    }
+                };
+                shopItemsContainer.appendChild(card);
+            }
+        }
+
+        function toggleShop(open, fromLevelClear = false) {
+            if (open) {
+                pausedForModal = true;
+                shopSubtitle.textContent = fromLevelClear
+                    ? `Burger Layer Collected! Spend your Cheese Coins before the next level!`
+                    : `Welcome to the Cheese Shop! Upgrade your gear anytime.`;
+                renderShop();
+                shopModal.classList.add('active');
+            } else {
+                shopModal.classList.remove('active');
+                pausedForModal = false;
+                if (pendingNextLevel !== null) {
+                    const next = pendingNextLevel;
+                    pendingNextLevel = null;
+                    setupLevel(next);
+                }
+            }
+        }
+
+        function closeShopAndContinue() {
+            toggleShop(false);
+        }
+
+        function selectBossMode(mode) {
+            bossMode = mode;
+            bossChoiceModal.classList.remove('active');
+            pausedForModal = false;
+            configureBossEntities();
+            updateHUD();
+        }
+
+        // PROCEDURAL BURGER MAZE GENERATOR
         function generateMaze(cols, rows) {
             const grid = Array.from({ length: rows }, () => Array(cols).fill(1));
             const holes = Array.from({ length: rows }, () => Array(cols).fill(null));
@@ -408,7 +825,6 @@
 
             carve(1, 1);
 
-            // Create ~18% corridor loops so players can outmaneuver the Big Rat
             for (let r = 2; r < rows - 2; r++) {
                 for (let c = 2; c < cols - 2; c++) {
                     if (grid[r][c] === 1 && Math.random() < 0.18) {
@@ -447,7 +863,6 @@
             );
             const holes = Array.from({ length: rows }, () => Array(cols).fill(null));
 
-            // Add 4 symmetric cheese pillars for cover in the boss arena
             const pillars = [
                 [3, 3], [cols - 4, 3],
                 [3, rows - 4], [cols - 4, rows - 4]
@@ -481,6 +896,48 @@
             return cells;
         }
 
+        function configureBossEntities() {
+            player.maxHp = 100 + upgrades.maxHpBonus * 25;
+            player.hp = player.maxHp;
+            player.respawnsLeft = 2;
+
+            if (bossMode === 'vs_burger') {
+                // Big Rat is your ally! Fight the giant Burger Monster!
+                burgerMonster.active = true;
+                burgerMonster.x = (mazeCols - 3.5) * TILE_SIZE;
+                burgerMonster.y = (mazeRows / 2) * TILE_SIZE;
+                burgerMonster.z = 0;
+                burgerMonster.vz = 0;
+                burgerMonster.hp = 260;
+                burgerMonster.maxHp = 260;
+                burgerMonster.jumpCooldown = 2.4;
+
+                bigRat.x = 2.5 * TILE_SIZE;
+                bigRat.y = (mazeRows / 2 - 1.5) * TILE_SIZE;
+                bigRat.hp = 999;
+                bigRat.maxHp = 999;
+                bigRat.shootCooldown = 1.1;
+            } else {
+                // Burger Monster is your ally! Fight the Angry Giant Rat!
+                burgerMonster.active = true;
+                burgerMonster.x = 2.5 * TILE_SIZE;
+                burgerMonster.y = (mazeRows / 2 - 1.6) * TILE_SIZE;
+                burgerMonster.z = 0;
+                burgerMonster.vz = 0;
+                burgerMonster.hp = 999;
+                burgerMonster.maxHp = 999;
+                burgerMonster.shootCooldown = 1.1;
+
+                bigRat.x = (mazeCols - 3.5) * TILE_SIZE;
+                bigRat.y = (mazeRows / 2) * TILE_SIZE;
+                bigRat.hp = 240;
+                bigRat.maxHp = 240;
+                bigRat.speed = 2.95;
+                bigRat.stunTimer = 0;
+                bigRat.shootCooldown = 1.8;
+            }
+        }
+
         function setupLevel(level) {
             currentLevel = level;
             const isBoss = level === BOSS_LEVEL;
@@ -492,7 +949,6 @@
             mazeGrid = generated.grid;
             wallHoles = generated.holes;
 
-            // Reset player position & timers
             player.x = isBoss ? 2.5 * TILE_SIZE : 1.5 * TILE_SIZE;
             player.y = isBoss ? (mazeRows / 2) * TILE_SIZE : 1.5 * TILE_SIZE;
             player.z = 0;
@@ -502,6 +958,8 @@
             player.walkFrame = 0;
             player.trapStunTimer = 0;
             player.spatulaTimer = 0;
+            player.maxHp = 100 + upgrades.maxHpBonus * 25;
+            player.hp = player.maxHp;
 
             toppings = [];
             collectedToppings = 0;
@@ -510,6 +968,7 @@
             lowCheeseWalls = [];
             boostPads = [];
             cheeseProjectiles = [];
+            enemyProjectiles = [];
             shockwaves = [];
             floatingTexts = [];
             particles = [];
@@ -517,20 +976,6 @@
             const openCells = getOpenFloorCells();
 
             if (isBoss) {
-                // FINAL LEVEL 9: LIVING MONSTER BURGER BOSS BATTLE!
-                burgerBoss.active = true;
-                burgerBoss.x = (mazeCols - 3.5) * TILE_SIZE;
-                burgerBoss.y = (mazeRows / 2) * TILE_SIZE;
-                burgerBoss.z = 0;
-                burgerBoss.vz = 0;
-                burgerBoss.hp = 240;
-                burgerBoss.maxHp = 240;
-                burgerBoss.jumpCooldown = 2.2;
-
-                // Keep Big Rat out of boss arena so focus is on defeating the Living Burger with the Melted Cheese Gun
-                bigRat.hp = 0;
-
-                // Place 4 Speed Boost Pads around the boss arena
                 const padSpots = [
                     [2, 2], [mazeCols - 3, 2],
                     [2, mazeRows - 3], [mazeCols - 3, mazeRows - 3]
@@ -543,7 +988,6 @@
                     });
                 }
 
-                // Place 4 Melted Cheese puddles & 3 Bear Traps in the arena
                 const hazardSpots = [
                     [5, 2], [9, 2], [5, mazeRows - 3], [9, mazeRows - 3]
                 ];
@@ -560,30 +1004,30 @@
                     { x: 6.5 * TILE_SIZE, y: (mazeRows - 4.5) * TILE_SIZE, sprungTimer: 0 }
                 );
 
+                configureBossEntities();
+                pausedForModal = true;
+                bossChoiceModal.classList.add('active');
                 levelBannerTimer = 170;
                 graceTimer = 60;
                 updateHUD();
                 return;
             }
 
-            // LEVELS 1 - 8: BURGER TOPPING COLLECTION MAZES
-            burgerBoss.active = false;
+            // LEVELS 1 - 6: BURGER TOPPING COLLECTION MAZES
+            burgerMonster.active = false;
 
-            // Place Exit far from player (bottom-right area)
             openCells.sort((a, b) => (b.col + b.row) - (a.col + a.row));
             exitTile = openCells[0];
 
-            // Spawn Big Rat in top-right open area
             const topRightCells = [...openCells].sort((a, b) => (b.col - b.row) - (a.col - a.row));
             const ratStart = topRightCells[0];
             bigRat.x = (ratStart.col + 0.5) * TILE_SIZE;
             bigRat.y = (ratStart.row + 0.5) * TILE_SIZE;
-            bigRat.speed = Math.min(3.35, 2.35 + level * 0.11);
+            bigRat.speed = Math.min(3.3, 2.35 + level * 0.13);
             bigRat.hp = 100;
             bigRat.maxHp = 100;
             bigRat.stunTimer = 0;
 
-            // Filter safe cells away from start (1,1) and exit
             const available = openCells.filter(cell => {
                 const dStart = Math.hypot(cell.col - 1, cell.row - 1);
                 const isExit = cell.col === exitTile.col && cell.row === exitTile.row;
@@ -602,9 +1046,8 @@
                 });
             }
 
-            // 2. Place 4 Speed Boost Pads (15-second speed boost!)
-            const padCount = 4;
-            for (let i = 0; i < padCount && idx < available.length; i++, idx++) {
+            // 2. Place 4 Speed Boost Pads (5-second speed boost)
+            for (let i = 0; i < 4 && idx < available.length; i++, idx++) {
                 boostPads.push({
                     x: (available[idx].col + 0.5) * TILE_SIZE,
                     y: (available[idx].row + 0.5) * TILE_SIZE,
@@ -612,7 +1055,7 @@
                 });
             }
 
-            // 3. Place Bear Traps (to jump over with Spacebar)
+            // 3. Place Bear Traps (jump over with Spacebar)
             const trapCount = Math.min(6, 2 + Math.floor(level * 0.6));
             for (let i = 0; i < trapCount && idx < available.length; i++, idx++) {
                 bearTraps.push({
@@ -622,7 +1065,7 @@
                 });
             }
 
-            // 4. Place Melted Cheese Puddles (slows you down if stepped in)
+            // 4. Place Melted Cheese Puddles (get stuck/slowed in)
             const cheeseCount = Math.min(7, 3 + Math.floor(level * 0.6));
             for (let i = 0; i < cheeseCount && idx < available.length; i++, idx++) {
                 meltedCheeses.push({
@@ -633,7 +1076,7 @@
                 });
             }
 
-            // 5. Place Low Cheese Walls (jumpable hurdles in corridors!)
+            // 5. Place Low Jumpable Hurdles
             const hurdleCandidates = available.slice(idx).filter(cell => {
                 const c = cell.col;
                 const r = cell.row;
@@ -663,22 +1106,42 @@
         function resetSimulation() {
             gameOver = false;
             gameWon = false;
+            pausedForModal = false;
+            pendingNextLevel = null;
+            shopModal.classList.remove('active');
+            bossChoiceModal.classList.remove('active');
             loseReason = '';
             builtLayers = [];
+            cheeseCoins = 0;
+            upgrades.speedLvl = 0;
+            upgrades.boostLvl = 0;
+            upgrades.cheeseGunLvl = 0;
+            upgrades.antiStickLvl = 0;
+            upgrades.maxHpBonus = 0;
             player.speedBoostTimer = 0;
+            player.speedBoostCooldown = 0;
             setupLevel(1);
         }
 
         function updateHUD() {
+            hudCoins.textContent = `CHEESE COINS: ${cheeseCoins}`;
+            hudHp.textContent = `HP: ${Math.max(0, Math.ceil(player.hp))}/${player.maxHp}`;
+
             if (currentLevel === BOSS_LEVEL) {
-                hudLevel.textContent = 'FINAL LEVEL 9: LIVING BURGER BOSS!';
-                hudItems.textContent = `BURGER HP: ${Math.max(0, Math.ceil(burgerBoss.hp))} / ${burgerBoss.maxHp}`;
-                hudGoal.textContent = 'GOAL: BLAST THE BURGER WITH MELTED CHEESE GUN [E/CLICK]!';
+                if (bossMode === 'vs_burger') {
+                    hudLevel.textContent = 'LEVEL 7: VS BURGER MONSTER (RAT ALLY)';
+                    hudItems.textContent = `BURGER HP: ${Math.max(0, Math.ceil(burgerMonster.hp))} / ${burgerMonster.maxHp}`;
+                    hudGoal.textContent = 'GOAL: BLAST BURGER MONSTER WITH RAT ALLY [E/CLICK]!';
+                } else {
+                    hudLevel.textContent = 'LEVEL 7: VS ANGRY RAT (BURGER ALLY)';
+                    hudItems.textContent = `ANGRY RAT HP: ${Math.max(0, Math.ceil(bigRat.hp))} / ${bigRat.maxHp}`;
+                    hudGoal.textContent = 'GOAL: DEFEAT ANGRY RAT WITH BURGER ALLY [E/CLICK]!';
+                }
                 hudGoal.style.color = '#ffeb3b';
                 hudGoal.style.borderColor = '#ffeb3b';
             } else {
                 const info = BURGER_LEVELS[currentLevel - 1];
-                hudLevel.textContent = `LEVEL ${currentLevel}/8: ${info.name}`;
+                hudLevel.textContent = `LEVEL ${currentLevel}/7: ${info.name}`;
                 hudItems.textContent = `${info.plural}: ${collectedToppings} / ${REQUIRED_TOPPINGS}`;
                 if (collectedToppings >= REQUIRED_TOPPINGS) {
                     hudGoal.textContent = 'GOAL: ESCAPE THROUGH EXIT!';
@@ -692,17 +1155,21 @@
             }
 
             if (player.speedBoostTimer > 0) {
-                hudBoost.textContent = `SPEED BOOST: ${player.speedBoostTimer.toFixed(1)}s!`;
+                hudBoost.textContent = `5s BOOST: ${player.speedBoostTimer.toFixed(1)}s!`;
                 hudBoost.style.color = '#00e5ff';
                 hudBoost.style.borderColor = '#00e5ff';
-            } else {
-                hudBoost.textContent = 'SPEED BOOST: STEP ON PAD';
-                hudBoost.style.color = '#fff3c4';
+            } else if (player.speedBoostCooldown > 0) {
+                hudBoost.textContent = `BOOST CD: ${player.speedBoostCooldown.toFixed(1)}s`;
+                hudBoost.style.color = '#b0bec5';
                 hudBoost.style.borderColor = '#f4b400';
+            } else {
+                hudBoost.textContent = '5s BOOST: READY [SHIFT]';
+                hudBoost.style.color = '#76ff03';
+                hudBoost.style.borderColor = '#76ff03';
             }
         }
 
-        // TALL WALL COLLISION CHECK
+        // COLLISION HELPERS
         function collidesWithWall(x, y, r) {
             const left = Math.floor((x - r) / TILE_SIZE);
             const right = Math.floor((x + r) / TILE_SIZE);
@@ -711,26 +1178,19 @@
 
             for (let row = top; row <= bottom; row++) {
                 for (let col = left; col <= right; col++) {
-                    if (row < 0 || row >= mazeRows || col < 0 || col >= mazeCols) {
-                        return true;
-                    }
-                    if (mazeGrid[row][col] === 1) {
-                        return true;
-                    }
+                    if (row < 0 || row >= mazeRows || col < 0 || col >= mazeCols) return true;
+                    if (mazeGrid[row][col] === 1) return true;
                 }
             }
             return false;
         }
 
-        // LOW JUMPABLE CHEESE WALL COLLISION CHECK
         function collidesWithLowCheeseWall(x, y, r, z) {
             for (const lw of lowCheeseWalls) {
-                if (z >= lw.jumpHeight) continue; // Jumping cleanly over the cheese wall!
+                if (z >= lw.jumpHeight) continue;
                 const halfW = lw.w / 2 + r * 0.75;
                 const halfH = lw.h / 2 + r * 0.75;
-                if (Math.abs(x - lw.x) < halfW && Math.abs(y - lw.y) < halfH) {
-                    return true;
-                }
+                if (Math.abs(x - lw.x) < halfW && Math.abs(y - lw.y) < halfH) return true;
             }
             return false;
         }
@@ -785,20 +1245,43 @@
         }
 
         function updateBigRat(dt) {
-            // Apply knockback from Spatula
+            if (bigRat.hurtFlash > 0) bigRat.hurtFlash -= dt;
+
+            // Knockback from spatula
             if (Math.hypot(bigRat.knockbackVx, bigRat.knockbackVy) > 0.2) {
-                if (!collidesWithWall(bigRat.x + bigRat.knockbackVx, bigRat.y, bigRat.radius)) {
-                    bigRat.x += bigRat.knockbackVx;
-                }
-                if (!collidesWithWall(bigRat.x, bigRat.y + bigRat.knockbackVy, bigRat.radius)) {
-                    bigRat.y += bigRat.knockbackVy;
-                }
+                if (!collidesWithWall(bigRat.x + bigRat.knockbackVx, bigRat.y, bigRat.radius)) bigRat.x += bigRat.knockbackVx;
+                if (!collidesWithWall(bigRat.x, bigRat.y + bigRat.knockbackVy, bigRat.radius)) bigRat.y += bigRat.knockbackVy;
                 bigRat.knockbackVx *= 0.82;
                 bigRat.knockbackVy *= 0.82;
             }
 
-            // Dizzy recovery if Rat HP reached 0 from Spatula whacks
-            if (bigRat.hp <= 0) {
+            // BOSS LEVEL ALLY MODE: Big Rat helps you defeat the Burger Monster!
+            if (currentLevel === BOSS_LEVEL && bossMode === 'vs_burger') {
+                const targetX = player.x - 45;
+                const targetY = player.y - 38;
+                const dx = targetX - bigRat.x;
+                const dy = targetY - bigRat.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 18) {
+                    const vx = (dx / dist) * 3.4;
+                    const vy = (dy / dist) * 3.4;
+                    if (!collidesWithWall(bigRat.x + vx, bigRat.y, bigRat.radius)) bigRat.x += vx;
+                    if (!collidesWithWall(bigRat.x, bigRat.y + vy, bigRat.radius)) bigRat.y += vy;
+                    bigRat.animFrame += 0.25;
+                }
+                bigRat.facing = burgerMonster.x >= bigRat.x ? 1 : -1;
+
+                bigRat.shootCooldown -= dt;
+                if (bigRat.shootCooldown <= 0 && burgerMonster.active) {
+                    bigRat.shootCooldown = 1.15;
+                    const ang = Math.atan2(burgerMonster.y - bigRat.y, burgerMonster.x - bigRat.x);
+                    fireMeltedCheeseGun(bigRat.x, bigRat.y, 12, ang, false);
+                }
+                return;
+            }
+
+            // Dizzy recovery in maze levels
+            if (currentLevel < BOSS_LEVEL && bigRat.hp <= 0) {
                 bigRat.stunTimer -= dt;
                 if (bigRat.stunTimer <= 0) {
                     bigRat.hp = bigRat.maxHp;
@@ -812,7 +1295,10 @@
                 return;
             }
 
-            const waypoint = getNextStepToward(bigRat.x, bigRat.y, player.x, player.y);
+            // Chase player (in maze levels or as Level 7 Angry Rat Boss)
+            const waypoint = currentLevel < BOSS_LEVEL
+                ? getNextStepToward(bigRat.x, bigRat.y, player.x, player.y)
+                : { x: player.x, y: player.y };
             const dx = waypoint.x - bigRat.x;
             const dy = waypoint.y - bigRat.y;
             const dist = Math.hypot(dx, dy);
@@ -821,78 +1307,107 @@
                 const vx = (dx / dist) * bigRat.speed;
                 const vy = (dy / dist) * bigRat.speed;
 
-                if (!collidesWithWall(bigRat.x + vx, bigRat.y, bigRat.radius)) {
-                    bigRat.x += vx;
-                }
-                if (!collidesWithWall(bigRat.x, bigRat.y + vy, bigRat.radius)) {
-                    bigRat.y += vy;
-                }
+                if (!collidesWithWall(bigRat.x + vx, bigRat.y, bigRat.radius)) bigRat.x += vx;
+                if (!collidesWithWall(bigRat.x, bigRat.y + vy, bigRat.radius)) bigRat.y += vy;
 
-                if (Math.abs(dx) > 0.2) {
-                    bigRat.facing = dx >= 0 ? 1 : -1;
-                }
+                if (Math.abs(dx) > 0.2) bigRat.facing = dx >= 0 ? 1 : -1;
                 bigRat.animFrame += 0.26;
             }
 
-            // Check if Big Rat caught the Cheese Stickman
+            // Angry Rat Boss lunges / fires cheese crumbs in Level 7
+            if (currentLevel === BOSS_LEVEL && bossMode === 'vs_rat') {
+                bigRat.shootCooldown -= dt;
+                if (bigRat.shootCooldown <= 0) {
+                    bigRat.shootCooldown = 2.0;
+                    const ang = Math.atan2(player.y - bigRat.y, player.x - bigRat.x);
+                    enemyProjectiles.push({
+                        x: bigRat.x,
+                        y: bigRat.y,
+                        vx: Math.cos(ang) * 6.5,
+                        vy: Math.sin(ang) * 6.5,
+                        life: 2.0
+                    });
+                }
+            }
+
+            // Check if Big Rat caught / bit the Stickman
             if (Math.hypot(player.x - bigRat.x, player.y - bigRat.y) < player.radius + bigRat.radius - 4 && player.z < 18) {
-                gameOver = true;
-                loseReason = 'THE BIG RAT GOT YOU!';
+                if (currentLevel < BOSS_LEVEL) {
+                    gameOver = true;
+                    loseReason = 'YOU GOT EATEN BY THE ANGRY RAT!';
+                } else {
+                    damagePlayer(35, 'BITTEN BY THE ANGRY RAT!');
+                }
             }
         }
 
-        function updateBurgerBoss(dt) {
-            if (!burgerBoss.active) return;
+        function updateBurgerMonster(dt) {
+            if (!burgerMonster.active) return;
 
-            burgerBoss.chompPhase += dt * 7;
-            if (burgerBoss.hurtFlash > 0) burgerBoss.hurtFlash -= dt;
+            burgerMonster.chompPhase += dt * 7;
+            if (burgerMonster.hurtFlash > 0) burgerMonster.hurtFlash -= dt;
 
-            // Boss Hop Attack
-            burgerBoss.jumpCooldown -= dt;
-            if (burgerBoss.jumpCooldown <= 0 && burgerBoss.z === 0) {
-                burgerBoss.vz = 10.5;
-                burgerBoss.jumpCooldown = 3.2;
+            // ALLY MODE: Completed Burger Monster fights alongside you against the Angry Rat!
+            if (bossMode === 'vs_rat') {
+                const targetX = player.x - 52;
+                const targetY = player.y + 42;
+                const dx = targetX - burgerMonster.x;
+                const dy = targetY - burgerMonster.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 24) {
+                    const vx = (dx / dist) * 3.1;
+                    const vy = (dy / dist) * 3.1;
+                    if (!collidesWithWall(burgerMonster.x + vx, burgerMonster.y, burgerMonster.radius * 0.7)) burgerMonster.x += vx;
+                    if (!collidesWithWall(burgerMonster.x, burgerMonster.y + vy, burgerMonster.radius * 0.7)) burgerMonster.y += vy;
+                }
+
+                burgerMonster.shootCooldown -= dt;
+                if (burgerMonster.shootCooldown <= 0 && bigRat.hp > 0) {
+                    burgerMonster.shootCooldown = 1.05;
+                    const ang = Math.atan2(bigRat.y - burgerMonster.y, bigRat.x - burgerMonster.x);
+                    fireMeltedCheeseGun(burgerMonster.x, burgerMonster.y, 16, ang, false);
+                }
+                return;
             }
 
-            if (burgerBoss.z > 0 || burgerBoss.vz > 0) {
-                burgerBoss.z += burgerBoss.vz;
-                burgerBoss.vz -= 0.45;
-                if (burgerBoss.z <= 0) {
-                    burgerBoss.z = 0;
-                    burgerBoss.vz = 0;
-                    // Burger Slam creates a ring shockwave you can jump over with Spacebar!
+            // BOSS MODE: Giant Burger Monster attacks you!
+            burgerMonster.jumpCooldown -= dt;
+            if (burgerMonster.jumpCooldown <= 0 && burgerMonster.z === 0) {
+                burgerMonster.vz = 10.5;
+                burgerMonster.jumpCooldown = 3.2;
+            }
+
+            if (burgerMonster.z > 0 || burgerMonster.vz > 0) {
+                burgerMonster.z += burgerMonster.vz;
+                burgerMonster.vz -= 0.45;
+                if (burgerMonster.z <= 0) {
+                    burgerMonster.z = 0;
+                    burgerMonster.vz = 0;
                     shockwaves.push({
-                        x: burgerBoss.x,
-                        y: burgerBoss.y,
+                        x: burgerMonster.x,
+                        y: burgerMonster.y,
                         radius: 25,
                         maxRadius: 210,
                         speed: 195
                     });
-                    spawnBurst(burgerBoss.x, burgerBoss.y, '#ff9800', 14);
+                    spawnBurst(burgerMonster.x, burgerMonster.y, '#ff9800', 14);
                 }
             }
 
-            // Move Living Burger toward player
-            const dx = player.x - burgerBoss.x;
-            const dy = player.y - burgerBoss.y;
+            const dx = player.x - burgerMonster.x;
+            const dy = player.y - burgerMonster.y;
             const dist = Math.hypot(dx, dy);
-            const moveSpd = burgerBoss.z > 0 ? burgerBoss.speed * 1.45 : burgerBoss.speed;
+            const moveSpd = burgerMonster.z > 0 ? burgerMonster.speed * 1.4 : burgerMonster.speed;
 
             if (dist > 4) {
                 const vx = (dx / dist) * moveSpd;
                 const vy = (dy / dist) * moveSpd;
-                if (!collidesWithWall(burgerBoss.x + vx, burgerBoss.y, burgerBoss.radius * 0.75)) {
-                    burgerBoss.x += vx;
-                }
-                if (!collidesWithWall(burgerBoss.x, burgerBoss.y + vy, burgerBoss.radius * 0.75)) {
-                    burgerBoss.y += vy;
-                }
+                if (!collidesWithWall(burgerMonster.x + vx, burgerMonster.y, burgerMonster.radius * 0.75)) burgerMonster.x += vx;
+                if (!collidesWithWall(burgerMonster.x, burgerMonster.y + vy, burgerMonster.radius * 0.75)) burgerMonster.y += vy;
             }
 
-            // Check collision with Living Burger
-            if (Math.hypot(player.x - burgerBoss.x, player.y - burgerBoss.y) < player.radius + burgerBoss.radius - 8 && player.z < 26) {
-                gameOver = true;
-                loseReason = 'THE LIVING BURGER CHOMPED YOU!';
+            if (Math.hypot(player.x - burgerMonster.x, player.y - burgerMonster.y) < player.radius + burgerMonster.radius - 8 && player.z < 26) {
+                damagePlayer(40, 'CHOMPED BY THE BURGER MONSTER!');
             }
         }
 
@@ -924,15 +1439,18 @@
         }
 
         function updatePhysics(dt) {
+            if (pausedForModal) return;
+
             globalTime += dt * 3;
             if (levelBannerTimer > 0) levelBannerTimer--;
 
             if (gameOver || gameWon) return;
 
-            // Update Cooldowns & 15-Second Speed Boost Timer
             if (player.spatulaTimer > 0) player.spatulaTimer = Math.max(0, player.spatulaTimer - dt);
             if (player.spatulaCooldown > 0) player.spatulaCooldown = Math.max(0, player.spatulaCooldown - dt);
             if (player.gunCooldown > 0) player.gunCooldown = Math.max(0, player.gunCooldown - dt);
+            if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+            if (player.speedBoostCooldown > 0) player.speedBoostCooldown = Math.max(0, player.speedBoostCooldown - dt);
 
             if (player.speedBoostTimer > 0) {
                 player.speedBoostTimer = Math.max(0, player.speedBoostTimer - dt);
@@ -958,12 +1476,11 @@
                 }
             }
 
-            // Bear Trap Stun Check
             if (player.trapStunTimer > 0) {
                 player.trapStunTimer = Math.max(0, player.trapStunTimer - dt);
             }
 
-            // Check Melted Cheese Slowdown (only when grounded / not jumping over it!)
+            // Melted Cheese Puddle Stickiness Check
             let inMeltedCheese = false;
             if (player.z < 6) {
                 for (const mc of meltedCheeses) {
@@ -975,11 +1492,10 @@
                 }
             }
 
-            // Calculate Effective Speed
-            let currentSpeed = player.baseSpeed;
-            if (player.speedBoostTimer > 0) currentSpeed *= 1.6;
-            if (inMeltedCheese) currentSpeed *= 0.42;
-            if (player.trapStunTimer > 0) currentSpeed *= 0.12;
+            let currentSpeed = player.baseSpeed + upgrades.speedLvl * 0.45;
+            if (player.speedBoostTimer > 0) currentSpeed *= (1.62 + upgrades.boostLvl * 0.1);
+            if (inMeltedCheese) currentSpeed *= Math.min(0.85, 0.38 + upgrades.antiStickLvl * 0.15);
+            if (player.trapStunTimer > 0) currentSpeed *= 0.1;
 
             // Player Movement (Arrow Keys + WASD)
             let dx = 0;
@@ -1013,7 +1529,7 @@
                 player.walkFrame = 0;
             }
 
-            // Check Bear Traps (jump over them with Spacebar!)
+            // Bear Traps (Jump over with Spacebar!)
             for (const trap of bearTraps) {
                 if (trap.sprungTimer > 0) {
                     trap.sprungTimer = Math.max(0, trap.sprungTimer - dt);
@@ -1021,7 +1537,7 @@
                 }
                 if (player.z < 10 && Math.hypot(player.x - trap.x, player.y - trap.y) < player.radius + 12) {
                     trap.sprungTimer = 4.0;
-                    player.trapStunTimer = 1.35;
+                    player.trapStunTimer = Math.max(0.45, 1.35 - upgrades.antiStickLvl * 0.28);
                     floatingTexts.push({
                         x: trap.x,
                         y: trap.y - 22,
@@ -1033,19 +1549,19 @@
                 }
             }
 
-            // Check 15-Second Speed Boost Pads
+            // Floor 5-Second Speed Boost Pads
             for (const pad of boostPads) {
                 if (pad.cooldown > 0) {
                     pad.cooldown = Math.max(0, pad.cooldown - dt);
                     continue;
                 }
                 if (player.z < 14 && Math.hypot(player.x - pad.x, player.y - pad.y) < player.radius + 18) {
-                    player.speedBoostTimer = 15.0; // Full 15-second speed boost!
+                    player.speedBoostTimer = 5.0; // 5-second speed boost!
                     pad.cooldown = 6.0;
                     floatingTexts.push({
                         x: pad.x,
                         y: pad.y - 24,
-                        text: '15s SPEED BOOST!',
+                        text: '5s SPEED BOOST!',
                         color: '#00e5ff',
                         life: 55
                     });
@@ -1053,7 +1569,7 @@
                 }
             }
 
-            // Collect 4 Burger Toppings on Levels 1-8
+            // Collect 4 Burger Toppings on Levels 1-6
             if (currentLevel < BOSS_LEVEL) {
                 const info = BURGER_LEVELS[currentLevel - 1];
                 for (const item of toppings) {
@@ -1062,10 +1578,11 @@
                         if (Math.hypot(player.x - item.x, player.y - item.y) < player.radius + 18) {
                             item.collected = true;
                             collectedToppings++;
+                            cheeseCoins += 5;
                             floatingTexts.push({
                                 x: item.x,
                                 y: item.y - 18,
-                                text: `+1 ${info.name} (${collectedToppings}/${REQUIRED_TOPPINGS})`,
+                                text: `+1 ${info.name} (+5 COINS)`,
                                 color: '#fff59d',
                                 life: 50
                             });
@@ -1074,13 +1591,15 @@
                     }
                 }
 
-                // Check Exit Portal
+                // Exit Portal -> Opens Cheese Shop before next level!
                 if (collectedToppings >= REQUIRED_TOPPINGS) {
                     const exitX = (exitTile.col + 0.5) * TILE_SIZE;
                     const exitY = (exitTile.row + 0.5) * TILE_SIZE;
                     if (Math.hypot(player.x - exitX, player.y - exitY) < player.radius + 22) {
                         builtLayers.push(info);
-                        setupLevel(currentLevel + 1);
+                        cheeseCoins += 15; // Level completion bonus!
+                        pendingNextLevel = currentLevel + 1;
+                        toggleShop(true, true);
                         return;
                     }
                 }
@@ -1099,9 +1618,33 @@
                     continue;
                 }
 
-                if (burgerBoss.active && Math.hypot(p.x - burgerBoss.x, p.y - burgerBoss.y) < burgerBoss.radius + 10) {
-                    damageBoss(16, 'MELTED CHEESE HIT! -16');
-                    cheeseProjectiles.splice(i, 1);
+                if (currentLevel === BOSS_LEVEL) {
+                    if (bossMode === 'vs_burger' && burgerMonster.active &&
+                        Math.hypot(p.x - burgerMonster.x, p.y - burgerMonster.y) < burgerMonster.radius + 10) {
+                        damageBurgerBoss(p.dmg, p.fromAlly ? 'RAT CHEESE HIT!' : 'MELTED CHEESE!');
+                        cheeseProjectiles.splice(i, 1);
+                    } else if (bossMode === 'vs_rat' && bigRat.hp > 0 &&
+                        Math.hypot(p.x - bigRat.x, p.y - bigRat.y) < bigRat.radius + 12) {
+                        damageRatBoss(p.dmg, p.fromAlly ? 'BURGER CHEESE HIT!' : 'MELTED CHEESE!');
+                        cheeseProjectiles.splice(i, 1);
+                    }
+                }
+            }
+
+            // Enemy Projectiles (Rat Boss in Level 7)
+            for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
+                const ep = enemyProjectiles[i];
+                ep.x += ep.vx;
+                ep.y += ep.vy;
+                ep.life -= dt;
+
+                if (ep.life <= 0 || collidesWithWall(ep.x, ep.y, 5)) {
+                    enemyProjectiles.splice(i, 1);
+                    continue;
+                }
+                if (Math.hypot(ep.x - player.x, ep.y - player.y) < player.radius + 8 && player.z < 16) {
+                    damagePlayer(20, 'HIT BY RAT PROJECTILE!');
+                    enemyProjectiles.splice(i, 1);
                 }
             }
 
@@ -1110,27 +1653,25 @@
                 const sw = shockwaves[i];
                 sw.radius += sw.speed * dt;
                 const d = Math.hypot(player.x - sw.x, player.y - sw.y);
-                if (Math.abs(d - sw.radius) < 12 && player.z < 14 && player.trapStunTimer <= 0) {
-                    player.trapStunTimer = 0.7;
-                    floatingTexts.push({ x: player.x, y: player.y - 25, text: 'BURGER SHOCKWAVE! JUMP IT!', color: '#ff9800', life: 45 });
+                if (Math.abs(d - sw.radius) < 12 && player.z < 14) {
+                    damagePlayer(20, 'BURGER SHOCKWAVE! JUMP IT!');
                 }
                 if (sw.radius >= sw.maxRadius) {
                     shockwaves.splice(i, 1);
                 }
             }
 
-            // Update Enemies
+            // Update Enemies & Allies
             if (graceTimer > 0) {
                 graceTimer--;
             } else {
-                if (currentLevel < BOSS_LEVEL) {
-                    updateBigRat(dt);
-                } else {
-                    updateBurgerBoss(dt);
+                updateBigRat(dt);
+                if (currentLevel === BOSS_LEVEL) {
+                    updateBurgerMonster(dt);
                 }
             }
 
-            // Update Floating Texts & Particles
+            // Floating Texts & Particles
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 floatingTexts[i].y -= 0.7;
                 floatingTexts[i].life--;
@@ -1173,7 +1714,6 @@
             const startRow = Math.max(0, Math.floor(camera.y / TILE_SIZE));
             const endRow = Math.min(mazeRows - 1, Math.ceil((camera.y + canvas.height + WALL_EXTRUDE_H) / TILE_SIZE));
 
-            // 1. Floor Tiles
             for (let r = startRow; r <= endRow; r++) {
                 for (let c = startCol; c <= endCol; c++) {
                     if (mazeGrid[r][c] === 0) {
@@ -1187,7 +1727,7 @@
                 }
             }
 
-            // 2. Exit Portal (Levels 1-8)
+            // Exit Portal (Levels 1-6)
             if (currentLevel < BOSS_LEVEL) {
                 const ex = (exitTile.col + 0.5) * TILE_SIZE;
                 const ey = (exitTile.row + 0.5) * TILE_SIZE;
@@ -1195,7 +1735,7 @@
 
                 ctx.save();
                 ctx.translate(ex, ey);
-                ctx.scale(1, 0.78); // 2.5D oval perspective
+                ctx.scale(1, 0.78);
                 ctx.beginPath();
                 ctx.arc(0, 0, 28, 0, Math.PI * 2);
                 ctx.fillStyle = unlocked ? 'rgba(118, 255, 3, 0.28)' : 'rgba(255, 82, 82, 0.18)';
@@ -1211,7 +1751,7 @@
                 ctx.fillText(unlocked ? 'EXIT OPEN' : 'LOCKED', ex, ey + 4);
             }
 
-            // 3. Speed Boost Pads (15 Seconds)
+            // 5-Second Speed Boost Pads
             for (const pad of boostPads) {
                 const ready = pad.cooldown <= 0;
                 ctx.save();
@@ -1226,7 +1766,6 @@
                 ctx.strokeStyle = ready ? '#00e5ff' : '#546e7a';
                 ctx.stroke();
 
-                // Animated chevrons
                 if (ready) {
                     const pulse = (globalTime * 2) % 1;
                     ctx.strokeStyle = '#e0f7fa';
@@ -1242,15 +1781,14 @@
                 ctx.fillStyle = ready ? '#00e5ff' : '#90a4ae';
                 ctx.font = 'bold 10px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillText(ready ? '15s BOOST' : `${pad.cooldown.toFixed(0)}s`, pad.x, pad.y + 22);
+                ctx.fillText(ready ? '5s BOOST' : `${pad.cooldown.toFixed(0)}s`, pad.x, pad.y + 22);
             }
 
-            // 4. Melted Cheese Puddles
+            // Sticky Melted Cheese Puddles
             for (const mc of meltedCheeses) {
                 ctx.save();
                 ctx.translate(mc.x, mc.y);
 
-                // Gooey melted cheese blob
                 ctx.beginPath();
                 ctx.ellipse(0, 2, mc.rx + 2, mc.ry + 2, 0, 0, Math.PI * 2);
                 ctx.fillStyle = '#e65100';
@@ -1261,7 +1799,6 @@
                 ctx.fillStyle = '#ffca28';
                 ctx.fill();
 
-                // Bubbling melted highlights
                 const b = Math.sin(globalTime * 1.4 + mc.x) * 2;
                 ctx.fillStyle = '#fff59d';
                 ctx.beginPath();
@@ -1272,14 +1809,13 @@
                 ctx.restore();
             }
 
-            // 5. Bear Traps
+            // Bear Traps
             for (const trap of bearTraps) {
                 const sprung = trap.sprungTimer > 0;
                 ctx.save();
                 ctx.translate(trap.x, trap.y);
                 ctx.scale(1, 0.78);
 
-                // Iron base ring
                 ctx.beginPath();
                 ctx.arc(0, 0, 16, 0, Math.PI * 2);
                 ctx.fillStyle = '#263238';
@@ -1288,7 +1824,6 @@
                 ctx.strokeStyle = sprung ? '#ff5252' : '#b0bec5';
                 ctx.stroke();
 
-                // Sharp steel teeth
                 ctx.fillStyle = '#eceff1';
                 for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
                     const rIn = sprung ? 4 : 10;
@@ -1300,7 +1835,6 @@
                     ctx.fill();
                 }
 
-                // Red pressure plate in center
                 ctx.beginPath();
                 ctx.arc(0, 0, 5, 0, Math.PI * 2);
                 ctx.fillStyle = sprung ? '#78909c' : '#ff1744';
@@ -1309,7 +1843,7 @@
                 ctx.restore();
             }
 
-            // 6. Boss Shockwaves
+            // Boss Shockwaves
             for (const sw of shockwaves) {
                 ctx.save();
                 ctx.translate(sw.x, sw.y);
@@ -1323,89 +1857,72 @@
             }
         }
 
-        // DRAW 2.5D EXTRUDED SWISS CHEESE WALL TILE
+        // DRAW 2.5D EXTRUDED LEVEL-THEMED WALL TILE
         function draw25DWallTile(c, r) {
+            const theme = currentLevel < BOSS_LEVEL
+                ? BURGER_LEVELS[currentLevel - 1]
+                : { wallTop: '#f4b400', wallSide: '#c88700' };
+
             const x = c * TILE_SIZE;
             const y = r * TILE_SIZE;
             const topY = y - WALL_EXTRUDE_H;
 
-            // Ground drop shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
             ctx.fillRect(x + 4, y + 6, TILE_SIZE, 10);
 
-            // 2.5D Front Vertical Wall Face (shaded gold)
-            ctx.fillStyle = '#c88700';
+            // Front Vertical Wall Face
+            ctx.fillStyle = theme.wallSide;
             ctx.fillRect(x, topY + TILE_SIZE, TILE_SIZE, WALL_EXTRUDE_H);
-            ctx.strokeStyle = '#8c5d00';
+            ctx.strokeStyle = 'rgba(0,0,0,0.4)';
             ctx.lineWidth = 1.5;
             ctx.strokeRect(x, topY + TILE_SIZE, TILE_SIZE, WALL_EXTRUDE_H);
 
-            // Swiss holes on front 2.5D face
-            ctx.fillStyle = '#8c5d00';
-            ctx.beginPath();
-            ctx.arc(x + 20, topY + TILE_SIZE + 13, 4.5, 0, Math.PI * 2);
-            ctx.arc(x + 54, topY + TILE_SIZE + 11, 5, 0, Math.PI * 2);
-            ctx.fill();
-
-            // 2.5D Top Cheese Face
-            ctx.fillStyle = '#f4b400';
+            // Top Face
+            ctx.fillStyle = theme.wallTop;
             ctx.fillRect(x, topY, TILE_SIZE, TILE_SIZE);
 
-            // Bevel highlight on top face
-            ctx.fillStyle = '#ffe082';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
             ctx.fillRect(x, topY, TILE_SIZE, 4);
             ctx.fillRect(x, topY, 4, TILE_SIZE);
 
-            // Swiss Cheese Holes on top face
             const holes = wallHoles[r][c];
             if (holes) {
                 for (const h of holes) {
                     ctx.beginPath();
                     ctx.arc(x + h.ox, topY + h.oy, h.rad, 0, Math.PI * 2);
-                    ctx.fillStyle = '#c48600';
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.arc(x + h.ox + 1, topY + h.oy + 1, h.rad * 0.7, 0, Math.PI * 2);
-                    ctx.fillStyle = '#8c5d00';
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
                     ctx.fill();
                 }
             }
         }
 
-        // DRAW 2.5D JUMPABLE LOW CHEESE HURDLE WALL
         function drawLowCheeseWall(lw) {
             const h25d = 15;
             const x = lw.x - lw.w / 2;
             const y = lw.y - lw.h / 2;
 
-            // Shadow
             ctx.fillStyle = 'rgba(0,0,0,0.35)';
             ctx.fillRect(x + 3, y + lw.h, lw.w, 6);
 
-            // Front face
             ctx.fillStyle = '#d49000';
             ctx.fillRect(x, y + lw.h - h25d, lw.w, h25d);
 
-            // Top face
             ctx.fillStyle = '#ffdf6b';
             ctx.fillRect(x, y - h25d, lw.w, lw.h);
             ctx.strokeStyle = '#ff6f00';
             ctx.lineWidth = 2;
             ctx.strokeRect(x, y - h25d, lw.w, lw.h);
 
-            // Label hint
             ctx.fillStyle = '#5d3a00';
             ctx.font = 'bold 9px Courier New';
             ctx.textAlign = 'center';
             ctx.fillText('JUMP', lw.x, y - h25d + lw.h / 2 + 3);
         }
 
-        // DRAW BURGER TOPPING COLLECTIBLE IN 2.5D
         function drawBurgerTopping(item) {
             const info = BURGER_LEVELS[currentLevel - 1];
             const bob = Math.sin(item.bob) * 3.5;
 
-            // Ground shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
             ctx.beginPath();
             ctx.ellipse(item.x, item.y + 10, 14, 6, 0, 0, Math.PI * 2);
@@ -1414,7 +1931,6 @@
             ctx.save();
             ctx.translate(item.x, item.y - 6 + bob);
 
-            // Glow halo
             ctx.beginPath();
             ctx.arc(0, 0, 20, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
@@ -1476,19 +1992,6 @@
                     ctx.fill();
                     break;
 
-                case 'onions':
-                    ctx.strokeStyle = '#ab47bc';
-                    ctx.lineWidth = 4;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, 14, 9, 0, 0, Math.PI * 2);
-                    ctx.stroke();
-                    ctx.strokeStyle = '#f3e5f5';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, 9, 5.5, 0, 0, Math.PI * 2);
-                    ctx.stroke();
-                    break;
-
                 case 'tomatoes':
                     ctx.fillStyle = '#e53935';
                     ctx.beginPath();
@@ -1504,28 +2007,12 @@
                     ctx.fill();
                     break;
 
-                case 'pickles':
-                    ctx.fillStyle = '#7cb342';
-                    ctx.beginPath();
-                    ctx.ellipse(-5, -2, 10, 7, -0.2, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.strokeStyle = '#33691e';
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                    ctx.fillStyle = '#9ccc65';
-                    ctx.beginPath();
-                    ctx.ellipse(6, 3, 10, 7, 0.2, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-                    break;
-
                 case 'top_bun':
                     ctx.fillStyle = '#e0912b';
                     ctx.beginPath();
                     ctx.arc(0, 3, 16, Math.PI, 0);
                     ctx.ellipse(0, 3, 16, 6, 0, 0, Math.PI);
                     ctx.fill();
-                    // Sesame seeds
                     ctx.fillStyle = '#fffde7';
                     ctx.fillRect(-6, -6, 3, 2);
                     ctx.fillRect(2, -8, 3, 2);
@@ -1537,24 +2024,24 @@
             ctx.restore();
         }
 
-        // DRAW 2.5D CHEESE STICKMAN WITH SPATULA OR MELTED CHEESE GUN
         function drawCheeseStickman() {
-            // 1. Ground Shadow (shrinks as you jump higher!)
             const shadowScale = Math.max(0.45, 1 - player.z / 70);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
             ctx.beginPath();
             ctx.ellipse(player.x, player.y + 14, 15 * shadowScale, 7 * shadowScale, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // 2. Character body elevated by 2.5D Z-height
             ctx.save();
             ctx.translate(player.x, player.y - player.z);
 
-            // Speed Boost aura
+            if (player.invulnTimer > 0 && Math.floor(globalTime * 8) % 2 === 0) {
+                ctx.globalAlpha = 0.5;
+            }
+
             if (player.speedBoostTimer > 0) {
                 ctx.beginPath();
                 ctx.arc(0, 0, 22, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(0, 229, 255, 0.7)';
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
             }
@@ -1562,7 +2049,6 @@
             const legSwing = player.z > 0 ? 5 : Math.sin(player.walkFrame) * 6;
             const armSwing = Math.sin(player.walkFrame + Math.PI) * 4;
 
-            // Stickman Legs
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2.6;
             ctx.lineCap = 'round';
@@ -1573,14 +2059,12 @@
             ctx.lineTo(4 + legSwing, 17);
             ctx.stroke();
 
-            // Back Arm
             ctx.beginPath();
             ctx.moveTo(-8 * player.facing, 0);
             ctx.lineTo(-15 * player.facing, 5 + armSwing);
             ctx.stroke();
 
-            // 2.5D Extruded Triangular Cheese Wedge Body
-            // Side depth edge
+            // 2.5D Cheese Wedge Body
             ctx.beginPath();
             if (player.facing === 1) {
                 ctx.moveTo(-14, -15);
@@ -1597,7 +2081,6 @@
             ctx.fillStyle = '#e09600';
             ctx.fill();
 
-            // Front Cheese Wedge Face
             ctx.beginPath();
             if (player.facing === 1) {
                 ctx.moveTo(-14, -17);
@@ -1615,14 +2098,12 @@
             ctx.strokeStyle = '#e65100';
             ctx.stroke();
 
-            // Swiss Cheese Holes
             ctx.fillStyle = '#d48800';
             ctx.beginPath();
             ctx.arc(-4 * player.facing, 2, 2.5, 0, Math.PI * 2);
             ctx.arc(-8 * player.facing, -6, 2, 0, Math.PI * 2);
             ctx.fill();
 
-            // Stickman Eye
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(3 * player.facing, -6, 3.4, 0, Math.PI * 2);
@@ -1632,24 +2113,21 @@
             ctx.arc(4.2 * player.facing, -6, 1.6, 0, Math.PI * 2);
             ctx.fill();
 
-            // Weapon Arm: Spatula (Levels 1-8) or Melted Cheese Gun (Level 9 Boss)
+            // Weapon Arm: Spatula (Mazes) or Melted Cheese Gun (Boss Level)
             ctx.save();
             const swingOffset = player.spatulaTimer > 0 ? Math.sin((player.spatulaTimer / 0.26) * Math.PI) * 1.3 : 0;
             ctx.rotate(player.facingAngle + (player.facing === 1 ? -swingOffset : swingOffset));
 
             if (currentLevel === BOSS_LEVEL) {
-                // MELTED CHEESE GUN!
                 ctx.fillStyle = '#ff9100';
                 ctx.fillRect(8, -4, 18, 8);
                 ctx.fillStyle = '#ffe082';
                 ctx.fillRect(22, -5, 6, 10);
-                // Dripping cheese nozzle
                 ctx.fillStyle = '#ffea00';
                 ctx.beginPath();
                 ctx.arc(26, 6, 3, 0, Math.PI * 2);
                 ctx.fill();
             } else {
-                // METAL SPATULA!
                 ctx.strokeStyle = '#5d4037';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -1665,7 +2143,6 @@
             }
             ctx.restore();
 
-            // Bear Trap clamped on leg if stunned!
             if (player.trapStunTimer > 0) {
                 ctx.fillStyle = '#ff1744';
                 ctx.font = 'bold 11px Courier New';
@@ -1676,31 +2153,33 @@
             ctx.restore();
         }
 
-        // DRAW 2.5D BIG RAT CHASER
         function drawBigRat() {
-            if (currentLevel === BOSS_LEVEL) return;
+            const isAlly = currentLevel === BOSS_LEVEL && bossMode === 'vs_burger';
+            const scaleMult = (currentLevel === BOSS_LEVEL && bossMode === 'vs_rat') ? 1.45 : 1.0;
 
-            // Shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
             ctx.beginPath();
-            ctx.ellipse(bigRat.x, bigRat.y + 12, 18, 7, 0, 0, Math.PI * 2);
+            ctx.ellipse(bigRat.x, bigRat.y + 12 * scaleMult, 18 * scaleMult, 7 * scaleMult, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.save();
             ctx.translate(bigRat.x, bigRat.y);
 
-            // Rat HP Bar above head if hurt or dizzy
-            if (bigRat.hp < bigRat.maxHp) {
+            if (isAlly) {
+                ctx.fillStyle = '#76ff03';
+                ctx.font = 'bold 10px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText('RAT ALLY', 0, -24);
+            } else if (bigRat.hp < bigRat.maxHp) {
                 ctx.fillStyle = '#000';
-                ctx.fillRect(-18, -24, 36, 5);
+                ctx.fillRect(-22, -26 * scaleMult, 44, 6);
                 ctx.fillStyle = bigRat.hp > 0 ? '#ff5252' : '#80deea';
-                ctx.fillRect(-17, -23, 34 * (bigRat.hp / bigRat.maxHp), 3);
+                ctx.fillRect(-21, -25 * scaleMult, 42 * (bigRat.hp / bigRat.maxHp), 4);
             }
 
-            ctx.scale(bigRat.facing, 1);
+            ctx.scale(bigRat.facing * scaleMult, scaleMult);
             const scurry = Math.sin(bigRat.animFrame) * 3;
 
-            // Tail
             ctx.strokeStyle = '#f48fb1';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -1708,21 +2187,18 @@
             ctx.quadraticCurveTo(-28, -5 + scurry, -34, 5 - scurry);
             ctx.stroke();
 
-            // Feet
             ctx.fillStyle = '#f48fb1';
             ctx.fillRect(-10 + scurry, 9, 6, 4);
             ctx.fillRect(6 - scurry, 9, 6, 4);
 
-            // 2.5D Rat Body
             ctx.beginPath();
             ctx.ellipse(0, 1, 18, 13, 0, 0, Math.PI * 2);
-            ctx.fillStyle = bigRat.hp <= 0 ? '#90a4ae' : '#616161';
+            ctx.fillStyle = bigRat.hurtFlash > 0 ? '#ffffff' : (bigRat.hp <= 0 ? '#90a4ae' : '#616161');
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = '#212121';
+            ctx.strokeStyle = isAlly ? '#76ff03' : '#212121';
             ctx.stroke();
 
-            // Snout
             ctx.beginPath();
             ctx.moveTo(12, -6);
             ctx.lineTo(24, 2);
@@ -1731,7 +2207,6 @@
             ctx.fillStyle = '#757575';
             ctx.fill();
 
-            // Ears
             ctx.beginPath();
             ctx.arc(5, -11, 6, 0, Math.PI * 2);
             ctx.fillStyle = '#757575';
@@ -1741,7 +2216,6 @@
             ctx.fillStyle = '#f48fb1';
             ctx.fill();
 
-            // Nose & Red Eye
             ctx.beginPath();
             ctx.arc(24, 2, 2.5, 0, Math.PI * 2);
             ctx.fillStyle = '#ff4081';
@@ -1749,41 +2223,37 @@
 
             ctx.beginPath();
             ctx.arc(13, -3, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = bigRat.hp <= 0 ? '#80deea' : '#ff1744';
+            ctx.fillStyle = isAlly ? '#76ff03' : (bigRat.hp <= 0 ? '#80deea' : '#ff1744');
             ctx.fill();
 
             ctx.restore();
         }
 
-        // DRAW LEVEL 9 LIVING MONSTER BURGER BOSS!
-        function drawLivingBurgerBoss() {
-            if (!burgerBoss.active) return;
+        function drawLivingBurgerMonster() {
+            if (!burgerMonster.active) return;
 
-            // Shadow
-            const s = Math.max(0.5, 1 - burgerBoss.z / 90);
+            const isAlly = bossMode === 'vs_rat';
+            const s = Math.max(0.5, 1 - burgerMonster.z / 90);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
             ctx.beginPath();
-            ctx.ellipse(burgerBoss.x, burgerBoss.y + 18, 40 * s, 15 * s, 0, 0, Math.PI * 2);
+            ctx.ellipse(burgerMonster.x, burgerMonster.y + 18, 40 * s, 15 * s, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.save();
-            ctx.translate(burgerBoss.x, burgerBoss.y - burgerBoss.z);
+            ctx.translate(burgerMonster.x, burgerMonster.y - burgerMonster.z);
 
-            const chomp = Math.sin(burgerBoss.chompPhase) * 5;
+            const chomp = Math.sin(burgerMonster.chompPhase) * 5;
 
-            // Bottom Bun
             ctx.fillStyle = '#d98a26';
             ctx.beginPath();
             ctx.ellipse(0, 14, 36, 12, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Beef Patty
             ctx.fillStyle = '#5d2e17';
             ctx.beginPath();
             ctx.ellipse(0, 7, 38, 11, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Dripping Cheddar Cheese
             ctx.fillStyle = '#ffca28';
             ctx.beginPath();
             ctx.moveTo(-36, 2);
@@ -1794,7 +2264,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Lettuce & Tomato
             ctx.fillStyle = '#43a047';
             ctx.beginPath();
             ctx.ellipse(0, -2, 39, 9, 0, 0, Math.PI * 2);
@@ -1804,20 +2273,18 @@
             ctx.ellipse(0, -6, 34, 8, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Top Sesame Bun (chomping!)
             ctx.save();
             ctx.translate(0, -10 - Math.abs(chomp));
-            ctx.fillStyle = burgerBoss.hurtFlash > 0 ? '#ffffff' : '#f0a843';
+            ctx.fillStyle = burgerMonster.hurtFlash > 0 ? '#ffffff' : '#f0a843';
             ctx.beginPath();
             ctx.arc(0, 0, 36, Math.PI, 0);
             ctx.ellipse(0, 0, 36, 10, 0, 0, Math.PI);
             ctx.fill();
-            ctx.strokeStyle = '#8d4e08';
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = isAlly ? '#76ff03' : '#8d4e08';
+            ctx.lineWidth = 2.5;
             ctx.stroke();
 
-            // Angry Boss Eyes
-            ctx.fillStyle = '#ff1744';
+            ctx.fillStyle = isAlly ? '#00e5ff' : '#ff1744';
             ctx.beginPath();
             ctx.arc(-13, -12, 5.5, 0, Math.PI * 2);
             ctx.arc(13, -12, 5.5, 0, Math.PI * 2);
@@ -1829,18 +2296,23 @@
             ctx.fill();
             ctx.restore();
 
-            // Boss Health Bar
-            ctx.fillStyle = '#1a0a00';
-            ctx.fillRect(-46, -62, 92, 10);
-            ctx.fillStyle = '#ff1744';
-            ctx.fillRect(-44, -60, 88 * (burgerBoss.hp / burgerBoss.maxHp), 6);
-            ctx.strokeStyle = '#ffd54f';
-            ctx.strokeRect(-46, -62, 92, 10);
+            if (isAlly) {
+                ctx.fillStyle = '#76ff03';
+                ctx.font = 'bold 11px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText('BURGER MONSTER ALLY', 0, -56);
+            } else {
+                ctx.fillStyle = '#1a0a00';
+                ctx.fillRect(-46, -62, 92, 10);
+                ctx.fillStyle = '#ff1744';
+                ctx.fillRect(-44, -60, 88 * (burgerMonster.hp / burgerMonster.maxHp), 6);
+                ctx.strokeStyle = '#ffd54f';
+                ctx.strokeRect(-46, -62, 92, 10);
+            }
 
             ctx.restore();
         }
 
-        // DIRECTIONAL ARROW TO EXIT WHEN ALL 4 TOPPINGS ARE COLLECTED
         function drawExitPointer() {
             if (currentLevel >= BOSS_LEVEL || collectedToppings < REQUIRED_TOPPINGS) return;
 
@@ -1863,12 +2335,12 @@
             ctx.restore();
         }
 
-        // VISUAL BURGER BUILDER STACK ON LEFT HUD
+        // VISUAL 6-LAYER BURGER BUILDER STACK ON LEFT HUD
         function drawBurgerBuilderStack() {
             const boxX = 14;
             const boxY = 14;
-            const boxW = 132;
-            const boxH = 196;
+            const boxW = 136;
+            const boxH = 176;
 
             ctx.save();
             ctx.fillStyle = 'rgba(20, 12, 2, 0.85)';
@@ -1881,12 +2353,12 @@
             ctx.font = 'bold 11px Courier New';
             ctx.textAlign = 'center';
             ctx.fillText('BURGER STACK', boxX + boxW / 2, boxY + 16);
-            ctx.fillText(`${builtLayers.length} / 8 LAYERS`, boxX + boxW / 2, boxY + 30);
+            ctx.fillText(`${builtLayers.length} / 6 LAYERS`, boxX + boxW / 2, boxY + 30);
 
             const baseY = boxY + boxH - 18;
             for (let i = 0; i < builtLayers.length; i++) {
                 const layer = builtLayers[i];
-                const ly = baseY - i * 16;
+                const ly = baseY - i * 18;
                 ctx.fillStyle = layer.color;
                 ctx.beginPath();
                 ctx.ellipse(boxX + boxW / 2, ly, 42, 8, 0, 0, Math.PI * 2);
@@ -1899,14 +2371,13 @@
             if (builtLayers.length === 0) {
                 ctx.fillStyle = '#a1887f';
                 ctx.font = '10px Courier New';
-                ctx.fillText('Collect 4 buns', boxX + boxW / 2, boxY + 100);
-                ctx.fillText('to start burger!', boxX + boxW / 2, boxY + 114);
+                ctx.fillText('Collect 4 buns', boxX + boxW / 2, boxY + 92);
+                ctx.fillText('to build burger!', boxX + boxW / 2, boxY + 106);
             }
 
             ctx.restore();
         }
 
-        // CORNER MINIMAP
         function drawMinimap() {
             const scale = 6;
             const mapW = mazeCols * scale;
@@ -1943,20 +2414,20 @@
                         ctx.fillRect(ox + zc * scale + 1, oy + zr * scale + 1, scale - 2, scale - 2);
                     }
                 }
+            }
 
-                // Big Rat dot
-                ctx.fillStyle = '#9e9e9e';
+            ctx.fillStyle = (currentLevel === BOSS_LEVEL && bossMode === 'vs_burger') ? '#76ff03' : '#9e9e9e';
+            ctx.beginPath();
+            ctx.arc(ox + (bigRat.x / TILE_SIZE) * scale, oy + (bigRat.y / TILE_SIZE) * scale, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (burgerMonster.active) {
+                ctx.fillStyle = bossMode === 'vs_rat' ? '#76ff03' : '#ff9800';
                 ctx.beginPath();
-                ctx.arc(ox + (bigRat.x / TILE_SIZE) * scale, oy + (bigRat.y / TILE_SIZE) * scale, 3, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (burgerBoss.active) {
-                ctx.fillStyle = '#ff9800';
-                ctx.beginPath();
-                ctx.arc(ox + (burgerBoss.x / TILE_SIZE) * scale, oy + (burgerBoss.y / TILE_SIZE) * scale, 4, 0, Math.PI * 2);
+                ctx.arc(ox + (burgerMonster.x / TILE_SIZE) * scale, oy + (burgerMonster.y / TILE_SIZE) * scale, 4, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            // Player dot
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(ox + (player.x / TILE_SIZE) * scale, oy + (player.y / TILE_SIZE) * scale, 3.2, 0, Math.PI * 2);
@@ -1972,10 +2443,8 @@
             ctx.save();
             ctx.translate(-camera.x, -camera.y);
 
-            // 1. Floor + flat ground hazards (melted cheese, bear traps, boost pads, exit)
             drawFloorAndGroundDecals();
 
-            // 2. Collect 2.5D Depth-Sorted Renderables (walls, low cheese walls, toppings, rat, player, boss)
             const renderables = [];
 
             const startCol = Math.max(0, Math.floor(camera.x / TILE_SIZE));
@@ -2010,17 +2479,15 @@
                 }
             }
 
-            if (currentLevel < BOSS_LEVEL) {
-                renderables.push({
-                    sortY: bigRat.y,
-                    draw: drawBigRat
-                });
-            }
+            renderables.push({
+                sortY: bigRat.y,
+                draw: drawBigRat
+            });
 
-            if (burgerBoss.active) {
+            if (burgerMonster.active) {
                 renderables.push({
-                    sortY: burgerBoss.y,
-                    draw: drawLivingBurgerBoss
+                    sortY: burgerMonster.y,
+                    draw: drawLivingBurgerMonster
                 });
             }
 
@@ -2029,13 +2496,12 @@
                 draw: drawCheeseStickman
             });
 
-            // Painter's algorithm sort by Y ground coordinate for authentic 2.5D depth!
             renderables.sort((a, b) => a.sortY - b.sortY);
             for (const obj of renderables) {
                 obj.draw();
             }
 
-            // 3. Melted Cheese Gun Projectiles
+            // Melted Cheese Gun Projectiles
             for (const p of cheeseProjectiles) {
                 ctx.fillStyle = '#ffea00';
                 ctx.beginPath();
@@ -2046,7 +2512,14 @@
                 ctx.stroke();
             }
 
-            // 4. Particles & Floating Popups
+            // Enemy Projectiles
+            for (const ep of enemyProjectiles) {
+                ctx.fillStyle = '#ff1744';
+                ctx.beginPath();
+                ctx.arc(ep.x, ep.y - 10, 6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
             for (const pt of particles) {
                 ctx.fillStyle = pt.color;
                 ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
@@ -2063,39 +2536,41 @@
 
             ctx.restore();
 
-            // Screen-space HUD Overlays
             drawBurgerBuilderStack();
             drawMinimap();
 
-            if (levelBannerTimer > 0 && !gameOver && !gameWon) {
+            if (levelBannerTimer > 0 && !gameOver && !gameWon && !pausedForModal) {
                 ctx.save();
                 ctx.fillStyle = 'rgba(22, 14, 2, 0.88)';
-                ctx.fillRect(canvas.width / 2 - 260, 20, 520, 50);
+                ctx.fillRect(canvas.width / 2 - 270, 20, 540, 50);
                 ctx.strokeStyle = '#ffd54f';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(canvas.width / 2 - 260, 20, 520, 50);
+                ctx.strokeRect(canvas.width / 2 - 270, 20, 540, 50);
 
                 ctx.fillStyle = '#ffd54f';
                 ctx.font = 'bold 15px Courier New';
                 ctx.textAlign = 'center';
                 if (currentLevel === BOSS_LEVEL) {
-                    ctx.fillText('FINAL BOSS: THE BURGER CAME ALIVE!', canvas.width / 2, 41);
+                    ctx.fillText(
+                        bossMode === 'vs_burger' ? 'FINAL BOSS: FIGHT THE BURGER WITH RAT ALLY!' : 'FINAL BOSS: FIGHT THE RAT WITH BURGER ALLY!',
+                        canvas.width / 2, 41
+                    );
                     ctx.font = 'bold 12px Courier New';
                     ctx.fillStyle = '#ffeb3b';
                     ctx.fillText('Press [E] or [CLICK] to fire your MELTED CHEESE GUN!', canvas.width / 2, 59);
                 } else {
                     const info = BURGER_LEVELS[currentLevel - 1];
-                    ctx.fillText(`LEVEL ${currentLevel}/8 — ${info.name}`, canvas.width / 2, 41);
+                    ctx.fillText(`LEVEL ${currentLevel}/7 — ${info.name}`, canvas.width / 2, 41);
                     ctx.font = 'bold 12px Courier New';
                     ctx.fillStyle = '#fff3c4';
-                    ctx.fillText(`Collect 4 ${info.plural} & escape the Big Rat!`, canvas.width / 2, 59);
+                    ctx.fillText(`Collect 4 ${info.plural} & outrun the Angry Rat!`, canvas.width / 2, 59);
                 }
                 ctx.restore();
             }
 
             if (gameOver) {
                 ctx.save();
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.82)';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
                 ctx.fillStyle = '#ff5252';
@@ -2115,17 +2590,17 @@
 
             if (gameWon) {
                 ctx.save();
-                ctx.fillStyle = 'rgba(18, 12, 2, 0.85)';
+                ctx.fillStyle = 'rgba(18, 12, 2, 0.86)';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
                 ctx.fillStyle = '#76ff03';
-                ctx.font = 'bold 34px Courier New';
+                ctx.font = 'bold 28px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillText('YOU DEFEATED THE LIVING BURGER!', canvas.width / 2, canvas.height / 2 - 36);
+                ctx.fillText(loseReason, canvas.width / 2, canvas.height / 2 - 36);
 
                 ctx.fillStyle = '#ffd54f';
                 ctx.font = 'bold 18px Courier New';
-                ctx.fillText('You built all 8 burger layers and conquered The Cheese Maze!', canvas.width / 2, canvas.height / 2 + 4);
+                ctx.fillText('You built the full 6-layer burger and conquered the Burger Maze!', canvas.width / 2, canvas.height / 2 + 4);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '14px Courier New';

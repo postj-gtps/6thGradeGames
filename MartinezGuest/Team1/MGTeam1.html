@@ -47,16 +47,17 @@
             background: rgba(15, 23, 42, 0.94);
             border: 2px solid #334155;
             border-radius: 14px;
-            padding: 7px 14px;
+            padding: 6px 12px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
             flex-shrink: 0;
-            gap: 10px;
+            gap: 8px;
         }
 
         .title-group {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .badge-team {
@@ -64,17 +65,17 @@
             color: #ffffff;
             font-weight: 800;
             font-size: 11px;
-            padding: 4px 9px;
+            padding: 4px 8px;
             border-radius: 999px;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
             box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
         }
 
         h1 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 19px;
-            letter-spacing: 0.4px;
+            font-size: 17px;
+            letter-spacing: 0.3px;
             color: #ffffff;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
         }
@@ -82,26 +83,28 @@
         .hud-stats {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 7px;
             flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .stat-pill {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: #1e293b;
             border: 1px solid #475569;
-            padding: 5px 11px;
+            padding: 4px 9px;
             border-radius: 10px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .hearts-row {
             display: flex;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
         }
 
         .btn-reset {
@@ -109,11 +112,11 @@
             color: #ffffff;
             border: none;
             border-radius: 10px;
-            padding: 7px 14px;
+            padding: 6px 12px;
             font-family: 'Fredoka', sans-serif;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             box-shadow: 0 3px 0 #7f1d1d;
             transition: transform 0.1s ease, filter 0.15s ease;
         }
@@ -151,7 +154,7 @@
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(5, 8, 18, 0.84);
+            background: rgba(5, 8, 18, 0.85);
             backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
@@ -168,25 +171,27 @@
             background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
             border: 2px solid #475569;
             border-radius: 20px;
-            padding: 20px 26px;
-            max-width: 780px;
+            padding: 18px 24px;
+            max-width: 820px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+            max-height: 94%;
+            overflow-y: auto;
         }
 
         .modal-card h2 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 27px;
+            font-size: 25px;
             margin-bottom: 6px;
             color: #ffffff;
         }
 
         .modal-card p {
             color: #cbd5e1;
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.45;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .level-pill-row {
@@ -194,7 +199,7 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
         }
 
@@ -214,20 +219,20 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 10px;
-            margin: 12px 0 14px;
+            margin: 10px 0 12px;
         }
 
         .monster-card {
             background: rgba(15, 23, 42, 0.92);
             border: 2px solid #334155;
             border-radius: 14px;
-            padding: 10px 8px;
+            padding: 8px 6px;
             cursor: pointer;
             transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .monster-card:hover {
@@ -242,37 +247,115 @@
         }
 
         .monster-card canvas {
-            width: 64px;
-            height: 64px;
+            width: 58px;
+            height: 58px;
             cursor: pointer;
         }
 
         .monster-card-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #f8fafc;
             line-height: 1.15;
         }
 
         .monster-card-perk {
-            font-size: 11px;
+            font-size: 10.5px;
             color: #93c5fd;
             font-weight: 700;
             line-height: 1.2;
         }
 
-        /* Random Map Roulette Box */
+        /* Shop Grid */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 12px 0 14px;
+        }
+
+        .shop-item {
+            background: rgba(15, 23, 42, 0.94);
+            border: 2px solid #334155;
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .shop-item.owned {
+            border-color: #38bdf8;
+            background: rgba(14, 116, 144, 0.2);
+        }
+
+        .shop-item.equipped {
+            border-color: #4ade80;
+            background: rgba(22, 101, 52, 0.28);
+        }
+
+        .shop-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .shop-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 14px;
+            color: #f8fafc;
+        }
+
+        .shop-desc {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.25;
+        }
+
+        .btn-shop {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            padding: 6px 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 12.5px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #92400e;
+        }
+
+        .btn-shop:disabled {
+            background: #334155;
+            color: #94a3b8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-shop.equip-btn {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            box-shadow: 0 3px 0 #075985;
+        }
+
+        .btn-shop.equipped-btn {
+            background: #15803d;
+            color: #bbf7d0;
+            box-shadow: none;
+        }
+
+        /* World Roll Box */
         .map-roll-box {
             background: rgba(15, 23, 42, 0.9);
             border: 1.5px dashed #64748b;
             border-radius: 12px;
-            padding: 9px 14px;
-            margin-bottom: 14px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #fde047;
         }
@@ -280,9 +363,9 @@
         .controls-strip {
             display: flex;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             font-size: 12px;
             color: #cbd5e1;
         }
@@ -292,9 +375,9 @@
             color: #ffffff;
             border: none;
             border-radius: 14px;
-            padding: 11px 28px;
+            padding: 10px 26px;
             font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
+            font-size: 17px;
             cursor: pointer;
             box-shadow: 0 4px 0 #14532d;
             transition: transform 0.1s ease, filter 0.15s ease;
@@ -315,7 +398,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #94a3b8;
             padding: 0 6px;
             flex-shrink: 0;
@@ -325,10 +408,10 @@
             background: #1e293b;
             border: 1px solid #475569;
             border-radius: 5px;
-            padding: 1px 6px;
+            padding: 1px 5px;
             color: #f8fafc;
             font-weight: 700;
-            font-size: 11px;
+            font-size: 10.5px;
         }
     </style>
 </head>
@@ -343,7 +426,7 @@
         </div>
 
         <div class="hud-stats">
-            <div class="stat-pill" title="Current Level & Random Map">
+            <div class="stat-pill" title="Current Level & World">
                 <span>🗺️</span>
                 <span id="levelMapDisplay" style="color: #38bdf8;">Lv 1 • Festive City</span>
             </div>
@@ -351,11 +434,23 @@
                 <span>HP:</span>
                 <div class="hearts-row" id="heartsDisplay"></div>
             </div>
-            <div class="stat-pill" title="Small Buildings Smashed">
-                <span>🏢</span>
+            <div class="stat-pill" title="Coins for the Upgrade Shop (Every 3 Levels)">
+                <span>🪙</span>
+                <span id="coinsDisplay" style="color: #fde047;">0</span>
+            </div>
+            <div class="stat-pill" title="Equipped Friendly Weapon (2s Refresh)">
+                <span id="weaponIconDisplay">👊</span>
+                <span id="weaponStatusDisplay" style="color: #a5f3fc;">Fists (Ready)</span>
+            </div>
+            <div class="stat-pill" title="Fire Bomb (Max 1 — 1/6 Houses, 1/10 Enemies) & Lightning Beam (10s CD)">
+                <span>💣</span>
+                <span id="powerStatusDisplay" style="color: #fb923c;">Bomb: 0/1 | ⚡Ready</span>
+            </div>
+            <div class="stat-pill" title="Small Houses Smashed">
+                <span>🏠</span>
                 <span id="buildingsDisplay" style="color: #fbbf24;">0 / 0</span>
             </div>
-            <div class="stat-pill" title="City Monsters Defeated">
+            <div class="stat-pill" title="Monsters Defeated">
                 <span>👾</span>
                 <span id="monstersDisplay" style="color: #4ade80;">0 / 2</span>
             </div>
@@ -367,44 +462,65 @@
     <div id="canvas-wrapper">
         <canvas id="simCanvas"></canvas>
 
-        <!-- Pre-Level Monster Select & Random Map Roll Overlay -->
+        <!-- Upgrade Shop Modal (Opens Every 3 Levels!) -->
+        <div id="shopOverlay" class="overlay hidden" style="z-index: 11;">
+            <div class="modal-card" style="border-color: #f59e0b;">
+                <h2 style="color: #fde047;">🎄 Friendly Upgrade Shop! 🪙</h2>
+                <div class="level-pill-row">
+                    <span class="diff-badge" style="background: rgba(245, 158, 11, 0.2); border-color: #fbbf24; color: #fde047;" id="shopCoinsBadge">Your Coins: 0 🪙</span>
+                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #7dd3fc;">Friendly Weapons: 2-Second Refresh</span>
+                </div>
+                <p>
+                    Unlocked every 3 levels! Spend your coins on <strong>friendly weapons</strong> (like the <strong>Christmas Tree</strong> to whack monsters!) or stat boosts. All shop weapons have a <strong>2-second refresh</strong> when used.
+                </p>
+
+                <div class="shop-grid" id="shopGrid"></div>
+
+                <button class="btn-primary" onclick="closeShopAndContinue()">
+                    CONTINUE TO NEXT LEVEL →
+                </button>
+            </div>
+        </div>
+
+        <!-- Pre-Level Monster Select & World Roll Overlay -->
         <div id="selectOverlay" class="overlay">
             <div class="modal-card">
-                <h2 id="selectTitle">🎄 Level 1: Select Your Monster! 👾</h2>
+                <h2 id="selectTitle">🎄 Level 1: Dark City with Green &amp; Red Lights 👾</h2>
                 <div class="level-pill-row">
-                    <span class="diff-badge" id="difficultyBadge">Level 1 • Easy (Starter Monsters)</span>
-                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #7dd3fc;" id="enemyPreviewBadge">Enemies: Purple-Black Mech &amp; Blue-Eye Skeleton Golem</span>
+                    <span class="diff-badge" id="difficultyBadge">Level 1 • Dark Festive City</span>
+                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #7dd3fc;" id="enemyPreviewBadge">Enemies: Dragon, Aliens, Mech &amp; Golem</span>
                 </div>
                 <p id="selectSubtitle">
-                    Choose which monster you want to play as for this level! Then a <strong>random snowy nighttime city map</strong> will be selected and the battle begins.
+                    Choose your playable character below! <strong>Level 1</strong> takes place in a <strong>dark city lit with green and red lights</strong>, and <strong>every level after rolls a random new world!</strong>
                 </p>
 
                 <div class="monster-select-grid" id="monsterSelectGrid"></div>
 
                 <div class="map-roll-box" id="mapRollBox">
-                    <span>🎲 Next Map:</span>
-                    <span id="mapRollText">Random Nighttime City Map (Rolls on Start!)</span>
+                    <span>🗺️ World:</span>
+                    <span id="mapRollText">Level 1: Dark City (Green &amp; Red Lights)</span>
                 </div>
 
                 <div class="controls-strip">
                     <span><span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">←</span><span class="keycap">→</span> Move</span>
-                    <span><span class="keycap">SPACE</span> Attack Monsters &amp; Smash Buildings</span>
+                    <span><span class="keycap">SPACE</span> Attack / Use Weapon</span>
+                    <span><span class="keycap">E</span> Throw Fire Bomb (if held) / Lightning Beam (10s)</span>
                 </div>
 
                 <button class="btn-primary" id="btnStartLevel" onclick="confirmMonsterAndRollMap()">
-                    SELECT MONSTER &amp; ROLL RANDOM MAP
+                    START LEVEL 1 IN DARK FESTIVE CITY
                 </button>
             </div>
         </div>
 
         <!-- Game Over Overlay -->
         <div id="gameOverOverlay" class="overlay hidden" style="z-index: 12;">
-            <div class="modal-card" style="max-width: 500px; border-color: #ef4444;">
+            <div class="modal-card" style="max-width: 520px; border-color: #ef4444;">
                 <h2 style="color: #f87171;">💥 Knocked Out!</h2>
                 <p id="gameOverText">
-                    The nighttime city monsters defeated you on Level 1! Smash small buildings for healing hearts and attack with [SPACE] before they touch you!
+                    The monsters defeated you! Watch out for exploding Blue Aliens (-2 hearts) and use [E] for Fire Bombs and Lightning Beams!
                 </p>
-                <button class="btn-primary" onclick="resetToLevelOne()">Back to Level 1 Select</button>
+                <button class="btn-primary" onclick="resetToLevelOne()">Back to Level 1</button>
             </div>
         </div>
     </div>
@@ -413,9 +529,10 @@
     <div id="footer-bar">
         <div>
             Controls: <span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">←</span><span class="keycap">→</span> Move &nbsp;|&nbsp;
-            <span class="keycap">SPACE</span> Attack &amp; Smash
+            <span class="keycap">SPACE</span> Attack / Weapon &nbsp;|&nbsp;
+            <span class="keycap">E</span> Fire Bomb (1/6 House, 1/10 Kill) &amp; Lightning Beam (10s)
         </div>
-        <div>Nighttime City • Red &amp; Green Festive Lights • Progressive Levels</div>
+        <div>Shop Every 3 Levels • Random Worlds After Level 1</div>
     </div>
 </div>
 
@@ -426,8 +543,16 @@
     // UI Elements
     const levelMapDisplay = document.getElementById('levelMapDisplay');
     const heartsDisplay = document.getElementById('heartsDisplay');
+    const coinsDisplay = document.getElementById('coinsDisplay');
+    const weaponIconDisplay = document.getElementById('weaponIconDisplay');
+    const weaponStatusDisplay = document.getElementById('weaponStatusDisplay');
+    const powerStatusDisplay = document.getElementById('powerStatusDisplay');
     const buildingsDisplay = document.getElementById('buildingsDisplay');
     const monstersDisplay = document.getElementById('monstersDisplay');
+
+    const shopOverlay = document.getElementById('shopOverlay');
+    const shopCoinsBadge = document.getElementById('shopCoinsBadge');
+    const shopGrid = document.getElementById('shopGrid');
 
     const selectOverlay = document.getElementById('selectOverlay');
     const selectTitle = document.getElementById('selectTitle');
@@ -444,12 +569,12 @@
     // Input State
     const keys = {};
     const BLOCKED_KEYS = new Set([
-        'KeyW', 'KeyA', 'KeyS', 'KeyD',
+        'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE',
         'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
         'Space'
     ]);
 
-    // Selectable Playable Monsters (Feature Request: Monster & Map Select Every Level)
+    // Selectable Playable Characters
     const PLAYABLE_MONSTERS = [
         {
             id: 'STICKMAN',
@@ -498,48 +623,133 @@
         }
     ];
 
-    // Random Nighttime City Maps (All feature nighttime city, snow, red & green lights)
+    // Worlds: Level 1 is ALWAYS Dark City with Green & Red Lights; Level 2+ picks Random Worlds!
     const CITY_MAPS = [
         {
-            id: 'FESTIVE_DOWNTOWN',
-            name: 'Snowy Festive Downtown',
-            skyTop: '#040712',
-            skyBottom: '#111b38',
-            groundTop: '#161e31',
-            groundBottom: '#0e1424',
-            accent: '#ef4444'
+            id: 'DARK_FESTIVE_CITY',
+            name: 'Dark Festive City',
+            skyTop: '#03050c',
+            skyBottom: '#0b1224',
+            groundTop: '#111827',
+            groundBottom: '#080c16',
+            accent: '#22c55e',
+            themeLights: 'RED_GREEN'
         },
         {
             id: 'FROZEN_HARBOR',
-            name: 'Frozen Harbor & Pier',
+            name: 'Frozen Harbor World',
             skyTop: '#030b17',
             skyBottom: '#0c2742',
             groundTop: '#152b3c',
             groundBottom: '#0b1926',
-            accent: '#22c55e'
+            accent: '#38bdf8',
+            themeLights: 'CYAN_BLUE'
         },
         {
             id: 'NEON_ALLEY',
-            name: 'Midnight Neon Alley',
+            name: 'Cyber Neon World',
             skyTop: '#090416',
             skyBottom: '#1e1038',
             groundTop: '#1b162e',
             groundBottom: '#0f0c1d',
-            accent: '#a855f7'
+            accent: '#a855f7',
+            themeLights: 'PURPLE_PINK'
         },
         {
-            id: 'HOLIDAY_PARK',
-            name: 'Holiday Central Plaza',
-            skyTop: '#040a14',
-            skyBottom: '#0f242c',
-            groundTop: '#182635',
-            groundBottom: '#0d1622',
-            accent: '#38bdf8'
+            id: 'CANDY_CANE_LAND',
+            name: 'Candy Cane Wonderland',
+            skyTop: '#180510',
+            skyBottom: '#310d20',
+            groundTop: '#291522',
+            groundBottom: '#160b12',
+            accent: '#f43f5e',
+            themeLights: 'RED_GREEN'
+        },
+        {
+            id: 'EMERALD_FOREST_TOWN',
+            name: 'Emerald Forest Outpost',
+            skyTop: '#02120a',
+            skyBottom: '#092b1b',
+            groundTop: '#102e20',
+            groundBottom: '#081a12',
+            accent: '#4ade80',
+            themeLights: 'GREEN_GOLD'
+        },
+        {
+            id: 'STARLIGHT_OBSERVATORY',
+            name: 'Starlight Moon World',
+            skyTop: '#060818',
+            skyBottom: '#172047',
+            groundTop: '#1c2541',
+            groundBottom: '#0b132b',
+            accent: '#fde047',
+            themeLights: 'GOLD_BLUE'
+        }
+    ];
+
+    // Friendly Weapons & Shop Items (2-second refresh = 120 frames at 60fps!)
+    const SHOP_WEAPONS = [
+        {
+            id: 'CHRISTMAS_TREE',
+            type: 'WEAPON',
+            icon: '🎄',
+            name: 'Christmas Tree Club',
+            desc: 'Swing a festive decorated Christmas tree to hit monsters! (+3 Dmg, Wide Swing, 2s Refresh)',
+            cost: 15,
+            damageBonus: 3,
+            reachBonus: 34,
+            refreshFrames: 120
+        },
+        {
+            id: 'CANDY_CANE',
+            type: 'WEAPON',
+            icon: '🍬',
+            name: 'Giant Candy Cane',
+            desc: 'Sweet peppermint hook that bonks enemies hard! (+2 Dmg, +24 Reach, 2s Refresh)',
+            cost: 10,
+            damageBonus: 2,
+            reachBonus: 24,
+            refreshFrames: 120
+        },
+        {
+            id: 'SNOWMAN_STAFF',
+            type: 'WEAPON',
+            icon: '⛄',
+            name: 'Frosty Snowman Wand',
+            desc: 'Shoots friendly snow bursts at monsters! (+4 Dmg, Ranged Blast, 2s Refresh)',
+            cost: 22,
+            damageBonus: 4,
+            reachBonus: 45,
+            refreshFrames: 120
+        },
+        {
+            id: 'HEART_POTION',
+            type: 'UPGRADE',
+            icon: '💖',
+            name: '+1 Max Heart & Full Heal',
+            desc: 'Increases your maximum hearts by +1 and restores full health!',
+            cost: 12
+        },
+        {
+            id: 'SPEED_BOOTS',
+            type: 'UPGRADE',
+            icon: '👟',
+            name: 'Jingle Speed Boots',
+            desc: 'Increases movement speed permanently by +12%!',
+            cost: 10
+        },
+        {
+            id: 'FIRE_BOMB_PACK',
+            type: 'UPGRADE',
+            icon: '💣',
+            name: 'Ready Fire Bomb (1/1)',
+            desc: 'Fills your Fire Bomb slot right away so [E] is ready to launch!',
+            cost: 8
         }
     ];
 
     // Game State
-    let gameState = 'SELECT'; // SELECT | ROLLING | PLAYING | GAMEOVER
+    let gameState = 'SELECT'; // SELECT | ROLLING | PLAYING | SHOP | GAMEOVER
     let currentLevel = 1;
     let selectedMonsterId = 'STICKMAN';
     let currentMap = CITY_MAPS[0];
@@ -548,6 +758,18 @@
     let screenShake = 0;
     let initialized = false;
     let levelBannerTimer = 0;
+
+    // Economy & Upgrades
+    let coins = 0;
+    let ownedWeapons = ['FISTS'];
+    let equippedWeaponId = 'FISTS';
+    let extraMaxHearts = 0;
+    let extraSpeedBonus = 0;
+
+    // Powers State (Key E: Fire Bomb + Lightning Beam)
+    let hasFireBomb = false; // Max 1! 1/6 from houses, 1/10 from enemy kills
+    let lightningCooldown = 0; // 10 seconds = 600 frames
+    const LIGHTNING_MAX_CD = 600;
 
     // Player State
     const player = {
@@ -562,6 +784,7 @@
         maxHp: 5,
         invulnTimer: 0,
         attackCooldown: 0,
+        weaponRefreshTimer: 0, // 2-second (120 frames) refresh for shop weapons
         attackAnimTimer: 0,
         knockbackX: 0,
         knockbackY: 0,
@@ -576,11 +799,36 @@
     let streetLamps = [];
     let smallBuildings = [];
     let monsters = [];
+    let enemyProjectiles = []; // Alien Lasers
+    let fireBombs = [];        // Thrown Fire Bombs
+    let fireZones = [];        // Burning ground patches
+    let lightningBolts = [];   // Lightning beam visuals
     let particles = [];
     let floatingTexts = [];
     let pickups = [];
     let totalBuildingsCount = 0;
     let totalMonstersCount = 0;
+
+    function getEquippedWeaponObj() {
+        if (equippedWeaponId === 'FISTS') {
+            return {
+                id: 'FISTS',
+                icon: '👊',
+                name: 'Fists',
+                damageBonus: 0,
+                reachBonus: 0,
+                refreshFrames: 16
+            };
+        }
+        return SHOP_WEAPONS.find(w => w.id === equippedWeaponId) || {
+            id: 'FISTS',
+            icon: '👊',
+            name: 'Fists',
+            damageBonus: 0,
+            reachBonus: 0,
+            refreshFrames: 16
+        };
+    }
 
     function resizeCanvas() {
         const wrapper = document.getElementById('canvas-wrapper');
@@ -616,7 +864,7 @@
 
     window.addEventListener('resize', resizeCanvas);
 
-    // Keyboard Controls (Arrow Keys primary + WASD supported, Space Attack)
+    // Keyboard Controls
     window.addEventListener('keydown', (e) => {
         if (BLOCKED_KEYS.has(e.code)) {
             e.preventDefault();
@@ -630,6 +878,10 @@
                 confirmMonsterAndRollMap();
             } else if (gameState === 'PLAYING') {
                 triggerAttack();
+            }
+        } else if (e.code === 'KeyE') {
+            if (gameState === 'PLAYING') {
+                triggerKeyEPower();
             }
         }
     });
@@ -663,7 +915,93 @@
         }
     });
 
-    // ==================== MONSTER & MAP SELECT UI ====================
+    // ==================== UPGRADE SHOP (EVERY 3 LEVELS) ====================
+
+    function openUpgradeShop() {
+        gameState = 'SHOP';
+        renderShopItems();
+        shopOverlay.classList.remove('hidden');
+    }
+
+    function renderShopItems() {
+        shopCoinsBadge.textContent = `Your Coins: ${coins} 🪙`;
+        shopGrid.innerHTML = '';
+
+        SHOP_WEAPONS.forEach(item => {
+            const card = document.createElement('div');
+            const isWeapon = item.type === 'WEAPON';
+            const isOwned = isWeapon && ownedWeapons.includes(item.id);
+            const isEquipped = isWeapon && equippedWeaponId === item.id;
+
+            card.className = 'shop-item' + (isEquipped ? ' equipped' : (isOwned ? ' owned' : ''));
+
+            const icon = document.createElement('div');
+            icon.className = 'shop-icon';
+            icon.textContent = item.icon;
+
+            const title = document.createElement('div');
+            title.className = 'shop-title';
+            title.textContent = item.name;
+
+            const desc = document.createElement('div');
+            desc.className = 'shop-desc';
+            desc.textContent = item.desc;
+
+            const btn = document.createElement('button');
+            btn.className = 'btn-shop';
+
+            if (isEquipped) {
+                btn.textContent = '✅ Equipped (2s Refresh)';
+                btn.classList.add('equipped-btn');
+                btn.disabled = true;
+            } else if (isOwned) {
+                btn.textContent = 'Equip Weapon';
+                btn.classList.add('equip-btn');
+                btn.onclick = () => {
+                    equippedWeaponId = item.id;
+                    renderShopItems();
+                    updateHUD();
+                };
+            } else if (item.id === 'FIRE_BOMB_PACK' && hasFireBomb) {
+                btn.textContent = 'Holding Max (1/1)';
+                btn.disabled = true;
+            } else {
+                btn.textContent = `Buy • ${item.cost} 🪙`;
+                btn.disabled = coins < item.cost;
+                btn.onclick = () => {
+                    if (coins < item.cost) return;
+                    coins -= item.cost;
+                    if (isWeapon) {
+                        ownedWeapons.push(item.id);
+                        equippedWeaponId = item.id;
+                    } else if (item.id === 'HEART_POTION') {
+                        extraMaxHearts += 1;
+                        player.maxHp = 5 + player.form.bonusHp + extraMaxHearts;
+                        player.hp = player.maxHp;
+                    } else if (item.id === 'SPEED_BOOTS') {
+                        extraSpeedBonus += 0.12;
+                    } else if (item.id === 'FIRE_BOMB_PACK') {
+                        hasFireBomb = true;
+                    }
+                    renderShopItems();
+                    updateHUD();
+                };
+            }
+
+            card.appendChild(icon);
+            card.appendChild(title);
+            card.appendChild(desc);
+            card.appendChild(btn);
+            shopGrid.appendChild(card);
+        });
+    }
+
+    function closeShopAndContinue() {
+        shopOverlay.classList.add('hidden');
+        openLevelSelectScreen(currentLevel + 1);
+    }
+
+    // ==================== MONSTER & WORLD SELECT UI ====================
 
     function buildMonsterSelectCards() {
         monsterSelectGrid.innerHTML = '';
@@ -792,27 +1130,27 @@
     function getLevelDifficultyInfo(level) {
         if (level === 1) {
             return {
-                label: 'Level 1 • Easy (Starter Monsters)',
+                label: 'Level 1 • Dark City (Green & Red Lights)',
                 color: '#4ade80',
-                enemiesText: 'Enemies: Purple-Black Mech & Blue-Eye Skeleton Golem'
+                enemiesText: 'Enemies: Googly-Eye Dragon, Green Laser Alien & Blue Exploding Alien'
             };
         } else if (level === 2) {
             return {
-                label: 'Level 2 • Medium (3 Monsters)',
+                label: 'Level 2 • Random World Mode',
                 color: '#facc15',
-                enemiesText: 'Enemies: Mech, Skeleton Golem & Giant Lizard'
+                enemiesText: 'Enemies: Dragon, Laser & Bomb Aliens, Mech & Golem'
             };
         } else if (level === 3) {
             return {
-                label: 'Level 3 • Hard (All 4 Monsters)',
+                label: 'Level 3 • Random World (Shop Opens After!)',
                 color: '#fb923c',
-                enemiesText: 'Enemies: Mech, Skeleton Golem, Giant Lizard & Red-Eye Monster'
+                enemiesText: 'Enemies: Full Horde + Upgrade Shop Unlocked Upon Clear!'
             };
         } else {
             return {
-                label: `Level ${level} • Extreme (+${(level - 3) * 20}% Monster Power)`,
+                label: `Level ${level} • Random World (+${(level - 3) * 18}% Power)`,
                 color: '#f87171',
-                enemiesText: `Enemies: Powered-Up City Horde (${Math.min(6, 3 + Math.floor(level / 2))} Monsters)`
+                enemiesText: `Enemies: Powered-Up Horde (Shop Every 3 Levels!)`
             };
         }
     }
@@ -821,31 +1159,47 @@
         currentLevel = level;
         gameState = 'SELECT';
         btnStartLevel.disabled = false;
-        btnStartLevel.textContent = 'SELECT MONSTER & ROLL RANDOM MAP';
 
         const diff = getLevelDifficultyInfo(level);
         selectTitle.textContent = level === 1
-            ? '🎄 Level 1: Select Your Monster! 👾'
-            : `🏆 Level ${level - 1} Cleared! Select Your Monster for Level ${level}!`;
+            ? '🎄 Level 1: Dark City with Green & Red Lights 👾'
+            : `🏆 Level ${level - 1} Cleared! Choose Character for Level ${level}`;
         difficultyBadge.textContent = diff.label;
         difficultyBadge.style.color = diff.color;
         difficultyBadge.style.borderColor = diff.color;
         enemyPreviewBadge.textContent = diff.enemiesText;
 
-        selectSubtitle.innerHTML = level === 1
-            ? 'Pick your playable monster below! Then a <strong>random snowy nighttime city map</strong> will be selected before the battle begins.'
-            : 'Every level starts by choosing your monster, followed by a <strong>new random nighttime city map</strong> with stronger enemies!';
+        if (level === 1) {
+            selectSubtitle.innerHTML = 'Level 1 is set in a <strong>dark city glowing with green and red lights</strong>! Smash houses (<strong>1/6 chance</strong> for a Fire Bomb) and defeat enemies (<strong>1/10 chance</strong> for a Fire Bomb).';
+            mapRollText.textContent = 'Level 1 Fixed World: Dark Festive City (Green & Red Lights)';
+            btnStartLevel.textContent = 'START LEVEL 1 IN DARK FESTIVE CITY';
+        } else {
+            selectSubtitle.innerHTML = 'Starting at Level 2, <strong>every level rolls a brand-new random world</strong>! Clear every 3 levels to visit the <strong>Upgrade Shop</strong>.';
+            mapRollText.textContent = 'Ready to roll a random world...';
+            btnStartLevel.textContent = 'SELECT CHARACTER & ROLL RANDOM WORLD';
+        }
 
-        mapRollText.textContent = 'Ready to roll random map...';
         selectOverlay.classList.remove('hidden');
+        shopOverlay.classList.add('hidden');
         gameOverOverlay.classList.add('hidden');
     }
 
     function confirmMonsterAndRollMap() {
         if (gameState !== 'SELECT') return;
+
+        // Level 1 is ALWAYS the Dark City with Green & Red Lights!
+        if (currentLevel === 1) {
+            currentMap = CITY_MAPS[0];
+            lastMapId = currentMap.id;
+            selectOverlay.classList.add('hidden');
+            startLevel(1);
+            return;
+        }
+
+        // Level 2+ rolls a random world each level!
         gameState = 'ROLLING';
         btnStartLevel.disabled = true;
-        btnStartLevel.textContent = '🎲 ROLLING RANDOM MAP...';
+        btnStartLevel.textContent = '🎲 ROLLING RANDOM WORLD...';
 
         const pool = CITY_MAPS.filter(m => m.id !== lastMapId);
         const chosenMap = pool[Math.floor(Math.random() * pool.length)];
@@ -861,7 +1215,7 @@
             if (ticks >= maxTicks) {
                 clearInterval(interval);
                 currentMap = chosenMap;
-                mapRollText.textContent = `✅ Map Selected: ${chosenMap.name}!`;
+                mapRollText.textContent = `✅ World Selected: ${chosenMap.name}!`;
 
                 setTimeout(() => {
                     selectOverlay.classList.add('hidden');
@@ -872,6 +1226,13 @@
     }
 
     function resetToLevelOne() {
+        coins = 0;
+        ownedWeapons = ['FISTS'];
+        equippedWeaponId = 'FISTS';
+        extraMaxHearts = 0;
+        extraSpeedBonus = 0;
+        hasFireBomb = false;
+        lightningCooldown = 0;
         openLevelSelectScreen(1);
     }
 
@@ -881,7 +1242,7 @@
         buildScenery();
         spawnCityEntities(level);
         updateHUD();
-        levelBannerTimer = 110;
+        levelBannerTimer = 115;
         gameState = 'PLAYING';
     }
 
@@ -903,13 +1264,13 @@
         }
 
         snowflakes = [];
-        for (let i = 0; i < 95; i++) {
+        for (let i = 0; i < 85; i++) {
             snowflakes.push({
                 x: Math.random() * w,
                 y: Math.random() * h,
-                r: 1.4 + Math.random() * 2.4,
-                vy: 0.7 + Math.random() * 1.3,
-                vx: -0.4 + Math.random() * 0.8,
+                r: 1.4 + Math.random() * 2.2,
+                vy: 0.65 + Math.random() * 1.2,
+                vx: -0.35 + Math.random() * 0.7,
                 wobble: Math.random() * Math.PI * 2
             });
         }
@@ -927,12 +1288,18 @@
             for (let r = 0; r < rows; r++) {
                 for (let c = 0; c < cols; c++) {
                     const lit = ((idx + r * 3 + c * 5) % 3 !== 0);
-                    const colorType = (r + c + idx) % 4;
+                    const isEven = (r + c + idx) % 2 === 0;
+                    let winCol = isEven ? '#ef4444' : '#22c55e';
+                    if (currentMap.themeLights === 'CYAN_BLUE') winCol = isEven ? '#38bdf8' : '#818cf8';
+                    else if (currentMap.themeLights === 'PURPLE_PINK') winCol = isEven ? '#c084fc' : '#f472b6';
+                    else if (currentMap.themeLights === 'GOLD_BLUE') winCol = isEven ? '#fde047' : '#60a5fa';
+                    else if (currentMap.themeLights === 'GREEN_GOLD') winCol = isEven ? '#4ade80' : '#facc15';
+
                     windows.push({
                         rx: 10 + c * 16,
                         ry: 14 + r * 18,
                         lit,
-                        color: colorType === 0 ? '#ef4444' : (colorType === 1 ? '#22c55e' : '#fde047')
+                        color: winCol
                     });
                 }
             }
@@ -941,7 +1308,7 @@
                 y: by,
                 w: bw,
                 h: bh,
-                shade: idx % 2 === 0 ? '#0f172a' : '#131c33',
+                shade: idx % 2 === 0 ? '#0b1120' : '#111827',
                 windows,
                 lightStyle: idx % 3
             });
@@ -950,22 +1317,34 @@
         }
 
         snowPatches = [];
-        const patchCoords = currentMap.id === 'FROZEN_HARBOR'
-            ? [[0.10, 0.36, 95, 26], [0.26, 0.88, 115, 30], [0.50, 0.90, 120, 28], [0.78, 0.86, 105, 27], [0.89, 0.36, 85, 24]]
-            : currentMap.id === 'HOLIDAY_PARK'
-            ? [[0.14, 0.40, 105, 30], [0.32, 0.85, 110, 28], [0.50, 0.48, 95, 26], [0.68, 0.85, 110, 28], [0.86, 0.40, 105, 30]]
-            : [[0.08, 0.34, 75, 24], [0.22, 0.88, 95, 28], [0.48, 0.91, 110, 26], [0.76, 0.87, 90, 25], [0.91, 0.36, 70, 22], [0.50, 0.30, 85, 22]];
+        const patchCoords = [
+            [0.10, 0.35, 85, 24],
+            [0.25, 0.88, 100, 26],
+            [0.50, 0.90, 115, 28],
+            [0.77, 0.87, 95, 25],
+            [0.90, 0.36, 80, 22]
+        ];
         patchCoords.forEach(([px, py, rx, ry]) => {
             snowPatches.push({ x: w * px, y: h * py, rx, ry });
         });
 
+        // Street lamps with strong Green and Red lights on Level 1!
+        const c1 = currentMap.themeLights === 'CYAN_BLUE' ? '#38bdf8'
+            : currentMap.themeLights === 'PURPLE_PINK' ? '#c084fc'
+            : currentMap.themeLights === 'GOLD_BLUE' ? '#fde047'
+            : '#ef4444';
+        const c2 = currentMap.themeLights === 'CYAN_BLUE' ? '#818cf8'
+            : currentMap.themeLights === 'PURPLE_PINK' ? '#f472b6'
+            : currentMap.themeLights === 'GOLD_BLUE' ? '#60a5fa'
+            : '#22c55e';
+
         streetLamps = [
-            { x: w * 0.14, y: horizonY + 18, color: '#ef4444' },
-            { x: w * 0.36, y: horizonY + 18, color: '#22c55e' },
-            { x: w * 0.64, y: horizonY + 18, color: '#ef4444' },
-            { x: w * 0.86, y: horizonY + 18, color: '#22c55e' },
-            { x: w * 0.25, y: h - 22, color: '#22c55e' },
-            { x: w * 0.75, y: h - 22, color: '#ef4444' }
+            { x: w * 0.14, y: horizonY + 18, color: c1 },
+            { x: w * 0.36, y: horizonY + 18, color: c2 },
+            { x: w * 0.64, y: horizonY + 18, color: c1 },
+            { x: w * 0.86, y: horizonY + 18, color: c2 },
+            { x: w * 0.25, y: h - 22, color: c2 },
+            { x: w * 0.75, y: h - 22, color: c1 }
         ];
     }
 
@@ -977,63 +1356,35 @@
         const playH = h - playTop - 24;
 
         player.x = w * 0.5;
-        player.y = playTop + playH * 0.83;
+        player.y = playTop + playH * 0.84;
         player.facing = 1;
         player.aimAngle = -Math.PI / 2;
         player.walkFrame = 0;
-        player.maxHp = 5 + player.form.bonusHp;
+        player.maxHp = 5 + player.form.bonusHp + extraMaxHearts;
         player.hp = player.maxHp;
         player.invulnTimer = 0;
         player.attackCooldown = 0;
+        player.weaponRefreshTimer = 0;
         player.attackAnimTimer = 0;
         player.knockbackX = 0;
         player.knockbackY = 0;
 
-        const bw = Math.max(54, Math.min(70, w * 0.054));
-        const bh = Math.max(46, Math.min(62, playH * 0.125));
+        const bw = Math.max(54, Math.min(68, w * 0.052));
+        const bh = Math.max(46, Math.min(60, playH * 0.12));
 
-        const mapLayouts = {
-            FESTIVE_DOWNTOWN: [
-                { nx: 0.27, ny: 0.24, roof: '#991b1b', body: '#334155' },
-                { nx: 0.30, ny: 0.48, roof: '#166534', body: '#3f3f46' },
-                { nx: 0.23, ny: 0.68, roof: '#991b1b', body: '#334155' },
-                { nx: 0.44, ny: 0.56, roof: '#166534', body: '#334155' },
-                { nx: 0.56, ny: 0.56, roof: '#991b1b', body: '#3f3f46' },
-                { nx: 0.73, ny: 0.24, roof: '#166534', body: '#334155' },
-                { nx: 0.70, ny: 0.48, roof: '#991b1b', body: '#3f3f46' },
-                { nx: 0.77, ny: 0.68, roof: '#166534', body: '#334155' }
-            ],
-            FROZEN_HARBOR: [
-                { nx: 0.22, ny: 0.32, roof: '#166534', body: '#1e3a5f' },
-                { nx: 0.36, ny: 0.32, roof: '#991b1b', body: '#334155' },
-                { nx: 0.30, ny: 0.62, roof: '#166534', body: '#1e3a5f' },
-                { nx: 0.50, ny: 0.50, roof: '#991b1b', body: '#334155' },
-                { nx: 0.64, ny: 0.32, roof: '#166534', body: '#1e3a5f' },
-                { nx: 0.78, ny: 0.32, roof: '#991b1b', body: '#334155' },
-                { nx: 0.70, ny: 0.62, roof: '#166534', body: '#1e3a5f' }
-            ],
-            NEON_ALLEY: [
-                { nx: 0.20, ny: 0.44, roof: '#991b1b', body: '#2e1065' },
-                { nx: 0.35, ny: 0.26, roof: '#166534', body: '#3b0764' },
-                { nx: 0.38, ny: 0.62, roof: '#991b1b', body: '#2e1065' },
-                { nx: 0.62, ny: 0.62, roof: '#166534', body: '#3b0764' },
-                { nx: 0.65, ny: 0.26, roof: '#991b1b', body: '#2e1065' },
-                { nx: 0.80, ny: 0.44, roof: '#166534', body: '#3b0764' }
-            ],
-            HOLIDAY_PARK: [
-                { nx: 0.26, ny: 0.28, roof: '#166534', body: '#334155' },
-                { nx: 0.22, ny: 0.58, roof: '#991b1b', body: '#3f3f46' },
-                { nx: 0.42, ny: 0.44, roof: '#166534', body: '#334155' },
-                { nx: 0.58, ny: 0.44, roof: '#991b1b', body: '#3f3f46' },
-                { nx: 0.74, ny: 0.28, roof: '#166534', body: '#334155' },
-                { nx: 0.78, ny: 0.58, roof: '#991b1b', body: '#3f3f46' }
-            ]
-        };
+        const layout = [
+            { nx: 0.25, ny: 0.25, roof: '#991b1b', body: '#1e293b' },
+            { nx: 0.29, ny: 0.50, roof: '#166534', body: '#27272a' },
+            { nx: 0.22, ny: 0.70, roof: '#991b1b', body: '#1e293b' },
+            { nx: 0.43, ny: 0.56, roof: '#166534', body: '#1e293b' },
+            { nx: 0.57, ny: 0.56, roof: '#991b1b', body: '#27272a' },
+            { nx: 0.75, ny: 0.25, roof: '#166534', body: '#1e293b' },
+            { nx: 0.71, ny: 0.50, roof: '#991b1b', body: '#27272a' },
+            { nx: 0.78, ny: 0.70, roof: '#166534', body: '#1e293b' }
+        ];
 
-        const chosenLayout = mapLayouts[currentMap.id] || mapLayouts.FESTIVE_DOWNTOWN;
         const buildingHp = level === 1 ? 2 : 3;
-
-        smallBuildings = chosenLayout.map((item, i) => ({
+        smallBuildings = layout.map((item, i) => ({
             id: i,
             x: w * item.nx - bw / 2,
             y: playTop + playH * item.ny - bh / 2,
@@ -1048,12 +1399,57 @@
 
         totalBuildingsCount = smallBuildings.length;
 
-        // Progressive Difficulty Monster Scaling (Easy on Level 1, progressively harder each level!)
-        const hpScale = level === 1 ? 0.55 : (1 + (level - 2) * 0.22);
-        const speedScale = level === 1 ? 0.68 : Math.min(1.45, 0.88 + (level - 2) * 0.12);
-        const cooldownScale = level === 1 ? 1.55 : Math.max(0.65, 1.15 - (level - 2) * 0.1);
+        const hpScale = level === 1 ? 0.7 : (1 + (level - 2) * 0.2);
+        const speedScale = level === 1 ? 0.85 : Math.min(1.4, 0.95 + (level - 2) * 0.1);
 
         monsters = [];
+
+        // NEW ENEMY 1: Dragon (Green & yellow scales, medium tail, googly eyes, chase nearby at medium pace, -0.5 heart on touch)
+        const createDragon = (nx, ny) => ({
+            type: 'DRAGON',
+            name: 'Dragon',
+            x: w * nx,
+            y: playTop + playH * ny,
+            homeX: w * nx,
+            homeY: playTop + playH * ny,
+            radius: 26,
+            hp: Math.max(6, Math.round(9 * hpScale)),
+            maxHp: Math.max(6, Math.round(9 * hpScale)),
+            speed: 2.05 * speedScale, // Medium pace
+            touchDamage: 0.5,          // Half a heart on touch!
+            detectRange: 390,
+            facing: nx < 0.5 ? 1 : -1,
+            animPhase: Math.random() * 4,
+            hitFlash: 0,
+            burnTimer: 0,
+            burnTickTimer: 0,
+            googlyOffset: { lx: 0, ly: 0, rx: 0, ry: 0 }
+        });
+
+        // NEW ENEMY 2: Alien (Green-to-blue skin, Patrol Left/Right at Slow speed; Green shoots lasers, Blue self-destructs for 2 hearts)
+        const createAlien = (nx, ny, variant) => ({
+            type: 'ALIEN',
+            variant: variant, // 'GREEN_LASER' | 'BLUE_BOMB'
+            name: variant === 'GREEN_LASER' ? 'Green Laser Alien' : 'Blue Bomb Alien',
+            x: w * nx,
+            y: playTop + playH * ny,
+            homeX: w * nx,
+            homeY: playTop + playH * ny,
+            radius: 24,
+            hp: Math.max(5, Math.round(8 * hpScale)),
+            maxHp: Math.max(5, Math.round(8 * hpScale)),
+            speed: 1.15 * speedScale, // Slow (Easy to dodge)
+            patrolDir: nx < 0.5 ? 1 : -1,
+            patrolSpan: 135,
+            touchDamage: variant === 'BLUE_BOMB' ? 2.0 : 0.5, // 2 hearts when explode!
+            facing: nx < 0.5 ? 1 : -1,
+            animPhase: Math.random() * 4,
+            hitFlash: 0,
+            burnTimer: 0,
+            burnTickTimer: 0,
+            shootTimer: 120 + Math.floor(Math.random() * 60),
+            fuseTimer: 0 // Used by Blue Alien when self-destructing
+        });
 
         const createMech = (nx, ny) => ({
             type: 'MECH',
@@ -1063,15 +1459,17 @@
             homeX: w * nx,
             homeY: playTop + playH * ny,
             radius: 26,
-            hp: Math.max(5, Math.round(9 * hpScale)),
-            maxHp: Math.max(5, Math.round(9 * hpScale)),
+            hp: Math.max(6, Math.round(9 * hpScale)),
+            maxHp: Math.max(6, Math.round(9 * hpScale)),
             speed: 1.65 * speedScale,
             touchDamage: 0.5,
-            detectRange: level === 1 ? 340 : 460,
+            detectRange: 380,
             facing: nx < 0.5 ? 1 : -1,
             animPhase: Math.random() * 3,
             hitFlash: 0,
-            attackTimer: Math.round(170 * cooldownScale),
+            burnTimer: 0,
+            burnTickTimer: 0,
+            attackTimer: 180,
             telegraphTimer: 0,
             pulseTimer: 0
         });
@@ -1088,87 +1486,41 @@
             maxHp: Math.max(6, Math.round(10 * hpScale)),
             speed: 1.55 * speedScale,
             touchDamage: 0.5,
-            detectRange: level === 1 ? 340 : 460,
+            detectRange: 380,
             facing: nx < 0.5 ? 1 : -1,
             animPhase: Math.random() * 3,
             hitFlash: 0,
-            attackTimer: Math.round(180 * cooldownScale),
+            burnTimer: 0,
+            burnTickTimer: 0,
+            attackTimer: 190,
             telegraphTimer: 0,
             slamTimer: 0
         });
 
-        const createLizard = (nx, ny) => ({
-            type: 'LIZARD',
-            name: 'Giant Lizard Monster',
-            x: w * nx,
-            y: playTop + playH * ny,
-            homeX: w * nx,
-            homeY: playTop + playH * ny,
-            radius: 29,
-            hp: Math.max(7, Math.round(11 * hpScale)),
-            maxHp: Math.max(7, Math.round(11 * hpScale)),
-            speed: 1.65 * speedScale,
-            touchDamage: 1.0,
-            detectRange: 460,
-            facing: nx < 0.5 ? 1 : -1,
-            animPhase: 0,
-            hitFlash: 0,
-            attackTimer: Math.round(155 * cooldownScale),
-            telegraphTimer: 0,
-            dashVx: 0,
-            dashVy: 0,
-            dashTimer: 0
-        });
-
-        const createEyesMonster = (nx, ny) => ({
-            type: 'EYES_MONSTER',
-            name: 'Pale Red-Eye Monster',
-            x: w * nx,
-            y: playTop + playH * ny,
-            homeX: w * nx,
-            homeY: playTop + playH * ny,
-            radius: 25,
-            hp: Math.max(7, Math.round(11 * hpScale)),
-            maxHp: Math.max(7, Math.round(11 * hpScale)),
-            speed: 1.72 * speedScale,
-            touchDamage: 1.0,
-            detectRange: 470,
-            facing: -1,
-            animPhase: 1.5,
-            hitFlash: 0,
-            attackTimer: Math.round(165 * cooldownScale),
-            telegraphTimer: 0,
-            beamAngle: 0,
-            beamActiveTimer: 0,
-            eyes: Array.from({ length: 14 }, (_, idx) => ({
-                ox: ((idx % 4) - 1.5) * 6.5 + (Math.sin(idx * 3) * 2),
-                oy: -56 + Math.floor(idx / 4) * 14 + (idx % 2) * 3,
-                r: idx < 4 ? 3.2 : 2.5,
-                blinkOffset: idx * 0.7
-            }))
-        });
-
+        // Spawn Enemies
         if (level === 1) {
-            monsters.push(createMech(0.15, 0.25));
-            monsters.push(createSkeletonGolem(0.85, 0.25));
+            monsters.push(createDragon(0.50, 0.16));
+            monsters.push(createAlien(0.22, 0.14, 'GREEN_LASER'));
+            monsters.push(createAlien(0.78, 0.14, 'BLUE_BOMB'));
         } else if (level === 2) {
-            monsters.push(createMech(0.14, 0.24));
-            monsters.push(createSkeletonGolem(0.86, 0.24));
-            monsters.push(createLizard(0.50, 0.14));
+            monsters.push(createDragon(0.20, 0.18));
+            monsters.push(createAlien(0.50, 0.14, 'GREEN_LASER'));
+            monsters.push(createAlien(0.80, 0.24, 'BLUE_BOMB'));
+            monsters.push(createMech(0.16, 0.72));
         } else {
-            monsters.push(createMech(0.14, 0.22));
-            monsters.push(createSkeletonGolem(0.86, 0.22));
-            monsters.push(createLizard(0.16, 0.76));
-            monsters.push(createEyesMonster(0.84, 0.76));
-            if (level >= 4) {
-                monsters.push(createMech(0.50, 0.14));
-            }
-            if (level >= 5) {
-                monsters.push(createSkeletonGolem(0.50, 0.26));
-            }
+            monsters.push(createDragon(0.18, 0.18));
+            monsters.push(createDragon(0.82, 0.18));
+            monsters.push(createAlien(0.38, 0.14, 'GREEN_LASER'));
+            monsters.push(createAlien(0.62, 0.34, 'BLUE_BOMB'));
+            monsters.push(createMech(0.15, 0.74));
+            monsters.push(createSkeletonGolem(0.85, 0.74));
         }
 
         totalMonstersCount = monsters.length;
+        enemyProjectiles = [];
+        fireBombs = [];
+        fireZones = [];
+        lightningBolts = [];
         particles = [];
         floatingTexts = [];
         pickups = [];
@@ -1176,15 +1528,34 @@
 
     function updateHUD() {
         levelMapDisplay.textContent = `Lv ${currentLevel} • ${currentMap.name}`;
+        coinsDisplay.textContent = `${coins}`;
+
+        const wpn = getEquippedWeaponObj();
+        weaponIconDisplay.textContent = wpn.icon;
+        if (player.weaponRefreshTimer > 0) {
+            const secs = (player.weaponRefreshTimer / 60).toFixed(1);
+            weaponStatusDisplay.textContent = `${wpn.name} (${secs}s)`;
+            weaponStatusDisplay.style.color = '#f87171';
+        } else {
+            weaponStatusDisplay.textContent = `${wpn.name} (Ready)`;
+            weaponStatusDisplay.style.color = '#4ade80';
+        }
+
+        const bombStr = hasFireBomb ? 'Bomb: 1/1 [E]' : 'Bomb: 0/1';
+        const boltStr = lightningCooldown > 0
+            ? `⚡${Math.ceil(lightningCooldown / 60)}s`
+            : '⚡Ready';
+        powerStatusDisplay.textContent = `${bombStr} | ${boltStr}`;
+        powerStatusDisplay.style.color = hasFireBomb ? '#fde047' : '#fb923c';
 
         let heartsHTML = '';
         for (let i = 0; i < player.maxHp; i++) {
             const rem = player.hp - i;
             if (rem >= 1) {
-                heartsHTML += `<svg width="17" height="17" viewBox="0 0 24 24"><path fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                heartsHTML += `<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
             } else if (rem >= 0.5) {
                 const gradId = `halfHeart_${i}`;
-                heartsHTML += `<svg width="17" height="17" viewBox="0 0 24 24">
+                heartsHTML += `<svg width="16" height="16" viewBox="0 0 24 24">
                     <defs>
                         <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="50%" stop-color="#ef4444"/>
@@ -1194,7 +1565,7 @@
                     <path fill="url(#${gradId})" stroke="#fde047" stroke-width="1.6" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>`;
             } else {
-                heartsHTML += `<svg width="17" height="17" viewBox="0 0 24 24"><path fill="#1e293b" stroke="#475569" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                heartsHTML += `<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1e293b" stroke="#475569" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
             }
         }
         heartsDisplay.innerHTML = heartsHTML;
@@ -1206,23 +1577,120 @@
         monstersDisplay.textContent = `${defeated} / ${totalMonstersCount}`;
     }
 
+    // ==================== KEY E POWERS: FIRE BOMB & LIGHTNING BEAM ====================
+
+    function triggerKeyEPower() {
+        // 1. If holding a Fire Bomb (Max 1), throw it to your chosen spot!
+        if (hasFireBomb) {
+            hasFireBomb = false;
+            const throwDist = 175;
+            const targetX = Math.max(40, Math.min(canvas.width - 40, player.x + Math.cos(player.aimAngle) * throwDist));
+            const targetY = Math.max(150, Math.min(canvas.height - 30, player.y + Math.sin(player.aimAngle) * throwDist));
+
+            fireBombs.push({
+                x: player.x,
+                y: player.y - 12,
+                startX: player.x,
+                startY: player.y - 12,
+                targetX,
+                targetY,
+                timer: 26,
+                maxTimer: 26
+            });
+            addFloatingText(player.x, player.y - 32, '🔥 FIRE BOMB THROWN!', '#fb923c');
+            updateHUD();
+            return;
+        }
+
+        // 2. Otherwise, fire Lightning Beam (10-second cooldown)
+        if (lightningCooldown > 0) {
+            addFloatingText(player.x, player.y - 28, `⚡ RECHARGING (${Math.ceil(lightningCooldown / 60)}s)`, '#94a3b8');
+            return;
+        }
+
+        lightningCooldown = LIGHTNING_MAX_CD; // 10 seconds
+        screenShake = 11;
+
+        const startX = player.x;
+        const startY = player.y - 14;
+        const endX = startX + Math.cos(player.aimAngle) * 720;
+        const endY = startY + Math.sin(player.aimAngle) * 720;
+
+        lightningBolts.push({
+            x1: startX,
+            y1: startY,
+            x2: endX,
+            y2: endY,
+            life: 18
+        });
+
+        addFloatingText(player.x, player.y - 34, '⚡ LIGHTNING BEAM!', '#38bdf8');
+        spawnDebris(startX, startY, ['#38bdf8', '#fde047', '#ffffff'], 16);
+
+        // Damage any monsters hit by the Lightning Beam
+        for (let i = monsters.length - 1; i >= 0; i--) {
+            const m = monsters[i];
+            if (pointToSegmentDist(m.x, m.y - 12, startX, startY, endX, endY) <= m.radius + 26) {
+                damageMonster(m, 5, '#38bdf8', '⚡ ZAPPED!');
+            }
+        }
+
+        updateHUD();
+    }
+
+    function detonateFireBomb(bx, by) {
+        screenShake = 14;
+        addFloatingText(bx, by - 25, '💥 FIRE BOMB EXPLOSION!', '#f97316');
+        spawnDebris(bx, by, ['#ef4444', '#f97316', '#fde047', '#ffffff'], 34);
+
+        // Create burning patch at chosen spot for 5 seconds (300 frames)
+        fireZones.push({
+            x: bx,
+            y: by,
+            radius: 105,
+            life: 300
+        });
+
+        // Small explosion damage to the WHOLE map & set enemies on fire for 5s (3-10% max HP/sec)
+        for (let i = monsters.length - 1; i >= 0; i--) {
+            const m = monsters[i];
+            const dist = Math.hypot(m.x - bx, m.y - by);
+            const mapSplashDmg = dist < 130 ? 3 : 1; // Small explosion damage across the whole map!
+            m.burnTimer = 300; // 5 seconds
+            m.burnTickTimer = 60;
+            damageMonster(m, mapSplashDmg, '#fb923c', `🔥 BURNING!`);
+        }
+    }
+
     // ==================== COMBAT & SMASH ([SPACE]) ====================
 
     function triggerAttack() {
-        if (player.attackCooldown > 0) return;
+        const wpn = getEquippedWeaponObj();
+        const isShopWeapon = wpn.id !== 'FISTS';
 
-        player.attackCooldown = 16;
-        player.attackAnimTimer = 12;
+        if (isShopWeapon && player.weaponRefreshTimer > 0) {
+            return;
+        }
+        if (!isShopWeapon && player.attackCooldown > 0) {
+            return;
+        }
 
-        const reach = 36 + player.form.reachBonus;
+        if (isShopWeapon) {
+            player.weaponRefreshTimer = wpn.refreshFrames; // 2-second refresh (120 frames)
+        } else {
+            player.attackCooldown = 16;
+        }
+        player.attackAnimTimer = 14;
+
+        const reach = 38 + player.form.reachBonus + wpn.reachBonus;
         const hitX = player.x + Math.cos(player.aimAngle) * reach;
         const hitY = player.y + Math.sin(player.aimAngle) * reach;
-        const hitRadius = 46 + player.form.reachBonus * 0.5;
-        const damage = 1 + player.form.damageBonus;
+        const hitRadius = 46 + (player.form.reachBonus + wpn.reachBonus) * 0.45;
+        const damage = 1 + player.form.damageBonus + wpn.damageBonus;
 
         let hitSomething = false;
 
-        // 1. Smash Small Buildings in the way
+        // 1. Smash Small Houses / Buildings
         for (let i = smallBuildings.length - 1; i >= 0; i--) {
             const b = smallBuildings[i];
             const closestX = Math.max(b.x, Math.min(hitX, b.x + b.w));
@@ -1242,15 +1710,23 @@
                 const cy = b.y + b.h / 2;
 
                 if (b.hp > 0) {
-                    spawnDebris(cx, cy, ['#cbd5e1', '#94a3b8', '#ef4444', '#22c55e', '#ffffff'], 10);
+                    spawnDebris(cx, cy, ['#cbd5e1', '#94a3b8', '#ef4444', '#22c55e'], 10);
                     addFloatingText(cx, b.y - 6, `CRACK! (${b.hp} left)`, '#fde047');
                 } else {
-                    spawnDebris(cx, cy, ['#ef4444', '#22c55e', '#f8fafc', '#64748b', '#fbbf24'], 22);
-                    addFloatingText(cx, cy - 10, 'BUILDING SMASHED!', '#4ade80');
+                    spawnDebris(cx, cy, ['#ef4444', '#22c55e', '#f8fafc', '#fbbf24'], 22);
+                    const coinGain = 3 + currentLevel;
+                    coins += coinGain;
+                    addFloatingText(cx, cy - 10, `SMASHED! +${coinGain} 🪙`, '#4ade80');
                     screenShake = 7;
 
-                    const dropChance = currentLevel === 1 ? 0.75 : 0.52;
-                    if (player.hp < player.maxHp && Math.random() < dropChance) {
+                    // 1/6 chance of getting a Fire Bomb from destroying a house (max hold 1)!
+                    if (!hasFireBomb && Math.random() < (1 / 6)) {
+                        hasFireBomb = true;
+                        addFloatingText(cx, cy - 28, '💣 FOUND FIRE BOMB! [E]', '#fb923c');
+                    }
+
+                    // Chance for heart drop
+                    if (player.hp < player.maxHp && Math.random() < 0.6) {
                         pickups.push({ x: cx, y: cy, bob: 0 });
                     }
 
@@ -1268,48 +1744,61 @@
 
             if (distFront <= hitRadius + m.radius || distBody <= player.radius + m.radius + 24) {
                 hitSomething = true;
-                m.hp -= damage;
-                m.hitFlash = 10;
-                screenShake = 7;
-
-                const sparkColors = m.type === 'MECH'
-                    ? ['#a855f7', '#e9d5ff', '#18181b']
-                    : m.type === 'SKELETON_GOLEM'
-                    ? ['#38bdf8', '#f1f5f9', '#94a3b8']
-                    : m.type === 'LIZARD'
-                    ? ['#4ade80', '#facc15', '#ffffff']
-                    : ['#ef4444', '#f8fafc', '#fca5a5'];
-
-                spawnDebris(m.x, m.y - 12, sparkColors, 14);
-                addFloatingText(m.x, m.y - m.radius - 26, `-${damage} HIT!`, '#fde047');
+                const label = wpn.id === 'CHRISTMAS_TREE' ? `🎄 -${damage} WHACK!` : `-${damage} HIT!`;
+                damageMonster(m, damage, '#fde047', label);
 
                 const pushAng = Math.atan2(m.y - player.y, m.x - player.x);
                 m.x += Math.cos(pushAng) * 16;
                 m.y += Math.sin(pushAng) * 16;
-
-                if (m.hp <= 0) {
-                    spawnDebris(m.x, m.y - 10, ['#ef4444', '#22c55e', '#fde047', '#a855f7', '#38bdf8'], 32);
-                    addFloatingText(m.x, m.y - 30, `${m.name.toUpperCase()} DEFEATED!`, '#4ade80');
-                    screenShake = 12;
-
-                    if (player.hp < player.maxHp) {
-                        pickups.push({ x: m.x, y: m.y, bob: 0 });
-                    }
-
-                    monsters.splice(i, 1);
-                    updateHUD();
-
-                    if (monsters.length === 0) {
-                        setTimeout(() => {
-                            openLevelSelectScreen(currentLevel + 1);
-                        }, 650);
-                    }
-                }
             }
         }
 
         if (hitSomething && screenShake < 4) {
             screenShake = 4;
+        }
+        updateHUD();
+    }
+
+    function damageMonster(m, amount, textColor = '#fde047', customText = null) {
+        const idx = monsters.indexOf(m);
+        if (idx === -1) return;
+
+        m.hp -= amount;
+        m.hitFlash = 10;
+
+        spawnDebris(m.x, m.y - 12, ['#4ade80', '#fde047', '#38bdf8', '#ef4444'], 12);
+        addFloatingText(m.x, m.y - m.radius - 26, customText || `-${amount}`, textColor);
+
+        if (m.hp <= 0) {
+            spawnDebris(m.x, m.y - 10, ['#ef4444', '#22c55e', '#fde047', '#38bdf8'], 30);
+            const coinReward = 5 + currentLevel * 2;
+            coins += coinReward;
+            addFloatingText(m.x, m.y - 32, `${m.name.toUpperCase()} DEFEATED! +${coinReward} 🪙`, '#4ade80');
+            screenShake = 11;
+
+            // 1/10 chance to get a Fire Bomb from an enemy kill (max hold 1)!
+            if (!hasFireBomb && Math.random() < (1 / 10)) {
+                hasFireBomb = true;
+                addFloatingText(m.x, m.y - 50, '💣 FIRE BOMB DROP! [E]', '#fb923c');
+            }
+
+            if (player.hp < player.maxHp) {
+                pickups.push({ x: m.x, y: m.y, bob: 0 });
+            }
+
+            monsters.splice(idx, 1);
+            updateHUD();
+
+            if (monsters.length === 0) {
+                setTimeout(() => {
+                    // Every 3 levels, open the Upgrade Shop!
+                    if (currentLevel % 3 === 0) {
+                        openUpgradeShop();
+                    } else {
+                        openLevelSelectScreen(currentLevel + 1);
+                    }
+                }, 650);
+            }
         }
     }
 
@@ -1318,19 +1807,19 @@
 
         player.hp = Math.max(0, Math.round((player.hp - amount) * 2) / 2);
         player.invulnTimer = 55;
-        screenShake = 9;
+        screenShake = 10;
 
         const ang = Math.atan2(player.y - sourceY, player.x - sourceX);
         player.knockbackX = Math.cos(ang) * 8;
         player.knockbackY = Math.sin(ang) * 8;
 
         spawnDebris(player.x, player.y - 10, ['#ef4444', '#ffffff'], 12);
-        const label = amount === 0.5 ? '-½ HEART!' : `-${amount} HEART!`;
+        const label = amount === 0.5 ? '-½ HEART!' : `-${amount} HEARTS!`;
         addFloatingText(player.x, player.y - 28, label, '#f87171');
         updateHUD();
 
         if (player.hp <= 0) {
-            gameOverText.textContent = `You were defeated on Level ${currentLevel} (${currentMap.name})! Smash small buildings for healing hearts and attack with [SPACE] before monsters touch you.`;
+            gameOverText.textContent = `You were knocked out on Level ${currentLevel} (${currentMap.name})! Smash houses for Fire Bombs (1/6 chance) and earn coins for the Shop every 3 levels!`;
             gameState = 'GAMEOVER';
             gameOverOverlay.classList.remove('hidden');
         }
@@ -1354,7 +1843,7 @@
     }
 
     function addFloatingText(x, y, text, color) {
-        floatingTexts.push({ x, y, text, color, life: 48 });
+        floatingTexts.push({ x, y, text, color, life: 52 });
     }
 
     function resolveCircleRectCollision(cx, cy, r, rect) {
@@ -1401,7 +1890,18 @@
         if (player.attackCooldown > 0) player.attackCooldown--;
         if (player.attackAnimTimer > 0) player.attackAnimTimer--;
 
-        // Arrow Keys Movement (+ WASD secondary support)
+        let needHudRefresh = false;
+        if (player.weaponRefreshTimer > 0) {
+            player.weaponRefreshTimer--;
+            if (player.weaponRefreshTimer % 6 === 0) needHudRefresh = true;
+        }
+        if (lightningCooldown > 0) {
+            lightningCooldown--;
+            if (lightningCooldown % 30 === 0 || lightningCooldown === 0) needHudRefresh = true;
+        }
+        if (needHudRefresh) updateHUD();
+
+        // Arrow Keys Movement (+ WASD supported)
         let dx = 0;
         let dy = 0;
         if (keys['ArrowUp'] || keys['KeyW']) dy -= 1;
@@ -1421,13 +1921,12 @@
             player.walkFrame = 0;
         }
 
-        const moveSpd = player.baseSpeed * player.form.speedMult;
+        const moveSpd = player.baseSpeed * (player.form.speedMult + extraSpeedBonus);
         player.x += dx * moveSpd + player.knockbackX;
         player.y += dy * moveSpd + player.knockbackY;
         player.knockbackX *= 0.78;
         player.knockbackY *= 0.78;
 
-        // Keep Player inside snowy street arena
         const horizonY = Math.max(125, canvas.height * 0.24);
         const minY = horizonY + 18;
         const maxY = canvas.height - 18;
@@ -1436,7 +1935,6 @@
         player.x = Math.max(margin, Math.min(canvas.width - margin, player.x));
         player.y = Math.max(minY, Math.min(maxY, player.y));
 
-        // Collide Player against intact Small Buildings
         for (const b of smallBuildings) {
             if (b.shakeTimer > 0) b.shakeTimer--;
             const resolved = resolveCircleRectCollision(player.x, player.y, player.radius, b);
@@ -1459,21 +1957,158 @@
             }
         }
 
-        // Update Monsters (Chase Stickman when nearby at Medium pace!)
-        for (const m of monsters) {
+        // Update Thrown Fire Bombs
+        for (let i = fireBombs.length - 1; i >= 0; i--) {
+            const fb = fireBombs[i];
+            fb.timer--;
+            const t = 1 - (fb.timer / fb.maxTimer);
+            fb.x = fb.startX + (fb.targetX - fb.startX) * t;
+            fb.y = fb.startY + (fb.targetY - fb.startY) * t - Math.sin(t * Math.PI) * 55;
+
+            if (fb.timer <= 0) {
+                detonateFireBomb(fb.targetX, fb.targetY);
+                fireBombs.splice(i, 1);
+            }
+        }
+
+        // Update Burning Ground Patches (5 seconds)
+        for (let i = fireZones.length - 1; i >= 0; i--) {
+            const fz = fireZones[i];
+            fz.life--;
+            if (frameCount % 6 === 0) {
+                spawnDebris(
+                    fz.x + (Math.random() - 0.5) * fz.radius * 1.4,
+                    fz.y + (Math.random() - 0.5) * fz.radius * 0.8,
+                    ['#ef4444', '#f97316', '#fde047'],
+                    2
+                );
+            }
+            for (const m of monsters) {
+                if (Math.hypot(m.x - fz.x, m.y - fz.y) < fz.radius && m.burnTimer <= 0) {
+                    m.burnTimer = 300;
+                    m.burnTickTimer = 60;
+                }
+            }
+            if (fz.life <= 0) fireZones.splice(i, 1);
+        }
+
+        // Update Lightning Bolts
+        for (let i = lightningBolts.length - 1; i >= 0; i--) {
+            lightningBolts[i].life--;
+            if (lightningBolts[i].life <= 0) lightningBolts.splice(i, 1);
+        }
+
+        // Update Alien Lasers
+        for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
+            const ep = enemyProjectiles[i];
+            ep.x += ep.vx;
+            ep.y += ep.vy;
+            ep.life--;
+
+            if (Math.hypot(player.x - ep.x, (player.y - 10) - ep.y) < player.radius + 7) {
+                damagePlayer(0.5, ep.x, ep.y);
+                enemyProjectiles.splice(i, 1);
+                continue;
+            }
+
+            if (ep.life <= 0 || ep.x < 0 || ep.x > canvas.width || ep.y < 0 || ep.y > canvas.height) {
+                enemyProjectiles.splice(i, 1);
+            }
+        }
+
+        // Update Monsters & Burn DoT (3–10% of enemy max health every second for 5s)
+        for (let i = monsters.length - 1; i >= 0; i--) {
+            const m = monsters[i];
             m.animPhase += 0.08;
             if (m.hitFlash > 0) m.hitFlash--;
 
+            // Fire Bomb Burn Damage Over Time (3% to 10% of enemy health per second)
+            if (m.burnTimer > 0) {
+                m.burnTimer--;
+                m.burnTickTimer--;
+                if (frameCount % 8 === 0) {
+                    spawnDebris(m.x, m.y - 18, ['#f97316', '#fde047'], 1);
+                }
+                if (m.burnTickTimer <= 0) {
+                    m.burnTickTimer = 60;
+                    const pct = 0.03 + Math.random() * 0.07; // 3% - 10%
+                    const burnDmg = Math.max(0.3, Math.round(m.maxHp * pct * 10) / 10);
+                    damageMonster(m, burnDmg, '#fb923c', `🔥 -${burnDmg}`);
+                    if (!monsters.includes(m)) continue;
+                }
+            }
+
             const distToPlayer = Math.hypot(player.x - m.x, player.y - m.y);
             const angToPlayer = Math.atan2(player.y - m.y, player.x - m.x);
-            m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
 
-            if (m.type === 'MECH') {
+            if (m.type === 'DRAGON') {
+                m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
+                // Googly eyes wobble dynamically!
+                m.googlyOffset.lx = Math.cos(frameCount * 0.25) * 2.2;
+                m.googlyOffset.ly = Math.sin(frameCount * 0.31) * 2.2;
+                m.googlyOffset.rx = Math.sin(frameCount * 0.28) * 2.2;
+                m.googlyOffset.ry = Math.cos(frameCount * 0.22) * 2.2;
+
+                if (distToPlayer < m.detectRange) {
+                    m.x += Math.cos(angToPlayer) * m.speed;
+                    m.y += Math.sin(angToPlayer) * m.speed;
+                } else {
+                    m.x = m.homeX + Math.sin(m.animPhase * 0.45) * 45;
+                }
+            } else if (m.type === 'ALIEN') {
+                // Patrol back and forth (Left / Right) at Slow speed!
+                m.x += m.patrolDir * m.speed;
+                m.facing = m.patrolDir;
+                if (m.x > m.homeX + m.patrolSpan || m.x > canvas.width - 40) {
+                    m.patrolDir = -1;
+                } else if (m.x < m.homeX - m.patrolSpan || m.x < 40) {
+                    m.patrolDir = 1;
+                }
+
+                if (m.variant === 'GREEN_LASER') {
+                    // Green Aliens shoot lasers!
+                    m.shootTimer--;
+                    if (m.shootTimer <= 0 && distToPlayer < 460) {
+                        m.shootTimer = 145;
+                        enemyProjectiles.push({
+                            x: m.x,
+                            y: m.y - 20,
+                            vx: Math.cos(angToPlayer) * 4.5,
+                            vy: Math.sin(angToPlayer) * 4.5,
+                            life: 110
+                        });
+                    }
+                } else if (m.variant === 'BLUE_BOMB') {
+                    // Blue Aliens self-destruct when Stickman touches or gets right next to them (2 hearts!)
+                    if (distToPlayer < 65 && m.fuseTimer === 0) {
+                        m.fuseTimer = 42; // Short warning pulse before self-destructing!
+                        addFloatingText(m.x, m.y - 44, '⚠️ SELF-DESTRUCT!', '#38bdf8');
+                    }
+                    if (m.fuseTimer > 0) {
+                        m.fuseTimer--;
+                        if (m.fuseTimer <= 0) {
+                            spawnDebris(m.x, m.y - 12, ['#38bdf8', '#22c55e', '#fde047', '#ffffff'], 32);
+                            screenShake = 13;
+                            if (Math.hypot(player.x - m.x, player.y - m.y) < 92) {
+                                damagePlayer(2.0, m.x, m.y); // Takes 2 hearts when explode!
+                            }
+                            monsters.splice(i, 1);
+                            updateHUD();
+                            if (monsters.length === 0) {
+                                setTimeout(() => {
+                                    if (currentLevel % 3 === 0) openUpgradeShop();
+                                    else openLevelSelectScreen(currentLevel + 1);
+                                }, 650);
+                            }
+                            continue;
+                        }
+                    }
+                }
+            } else if (m.type === 'MECH') {
+                m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
                 if (m.pulseTimer > 0) {
                     m.pulseTimer--;
-                    if (distToPlayer < 62) {
-                        damagePlayer(0.5, m.x, m.y);
-                    }
+                    if (distToPlayer < 62) damagePlayer(0.5, m.x, m.y);
                 } else if (m.telegraphTimer > 0) {
                     m.telegraphTimer--;
                     if (m.telegraphTimer === 0) {
@@ -1488,15 +2123,12 @@
                         m.telegraphTimer = 34;
                         m.attackTimer = 190;
                     }
-                } else {
-                    m.x = m.homeX + Math.sin(m.animPhase * 0.45) * 30;
                 }
             } else if (m.type === 'SKELETON_GOLEM') {
+                m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
                 if (m.slamTimer > 0) {
                     m.slamTimer--;
-                    if (distToPlayer < 64) {
-                        damagePlayer(0.5, m.x, m.y);
-                    }
+                    if (distToPlayer < 64) damagePlayer(0.5, m.x, m.y);
                 } else if (m.telegraphTimer > 0) {
                     m.telegraphTimer--;
                     if (m.telegraphTimer === 0) {
@@ -1511,61 +2143,9 @@
                         m.telegraphTimer = 36;
                         m.attackTimer = 195;
                     }
-                } else {
-                    m.y = m.homeY + Math.cos(m.animPhase * 0.45) * 28;
-                }
-            } else if (m.type === 'LIZARD') {
-                if (m.dashTimer > 0) {
-                    m.dashTimer--;
-                    m.x += m.dashVx;
-                    m.y += m.dashVy;
-                } else if (m.telegraphTimer > 0) {
-                    m.telegraphTimer--;
-                    if (m.telegraphTimer === 0) {
-                        m.dashTimer = 15;
-                        m.dashVx = Math.cos(angToPlayer) * 6.5;
-                        m.dashVy = Math.sin(angToPlayer) * 6.5;
-                    }
-                } else if (distToPlayer < m.detectRange) {
-                    m.x += Math.cos(angToPlayer) * m.speed;
-                    m.y += Math.sin(angToPlayer) * m.speed;
-                    m.attackTimer--;
-                    if (m.attackTimer <= 0 && distToPlayer < 240) {
-                        m.telegraphTimer = 38;
-                        m.attackTimer = 175;
-                    }
-                } else {
-                    m.x = m.homeX + Math.sin(m.animPhase * 0.4) * 35;
-                }
-            } else if (m.type === 'EYES_MONSTER') {
-                if (m.beamActiveTimer > 0) {
-                    m.beamActiveTimer--;
-                    const bx2 = m.x + Math.cos(m.beamAngle) * 260;
-                    const by2 = (m.y - 26) + Math.sin(m.beamAngle) * 260;
-                    if (pointToSegmentDist(player.x, player.y - 10, m.x, m.y - 26, bx2, by2) < 17) {
-                        damagePlayer(m.touchDamage, m.x, m.y);
-                    }
-                } else if (m.telegraphTimer > 0) {
-                    m.telegraphTimer--;
-                    if (m.telegraphTimer === 0) {
-                        m.beamActiveTimer = 16;
-                        screenShake = 5;
-                    }
-                } else if (distToPlayer < m.detectRange) {
-                    m.x += Math.cos(angToPlayer) * m.speed;
-                    m.y += Math.sin(angToPlayer) * m.speed;
-                    m.attackTimer--;
-                    if (m.attackTimer <= 0 && distToPlayer < 290) {
-                        m.telegraphTimer = 42;
-                        m.beamAngle = angToPlayer;
-                        m.attackTimer = 185;
-                    }
-                } else {
-                    m.y = m.homeY + Math.cos(m.animPhase * 0.45) * 32;
                 }
             }
 
-            // Keep monsters inside arena & push around unbroken small buildings
             m.x = Math.max(m.radius + 10, Math.min(canvas.width - m.radius - 10, m.x));
             m.y = Math.max(minY + 12, Math.min(maxY - 6, m.y));
 
@@ -1575,9 +2155,24 @@
                 m.y = resolved.y;
             }
 
-            // Contact Damage (0.5 Heart for Mech & Skeleton Golem Mutant!)
+            // Touch Damage Check
             if (Math.hypot(player.x - m.x, player.y - m.y) < player.radius + m.radius - 4) {
-                damagePlayer(m.touchDamage, m.x, m.y);
+                if (m.type === 'ALIEN' && m.variant === 'BLUE_BOMB') {
+                    // Instant self-destruct on direct touch for 2 hearts!
+                    spawnDebris(m.x, m.y - 12, ['#38bdf8', '#22c55e', '#fde047', '#ffffff'], 32);
+                    damagePlayer(2.0, m.x, m.y);
+                    monsters.splice(i, 1);
+                    updateHUD();
+                    if (monsters.length === 0) {
+                        setTimeout(() => {
+                            if (currentLevel % 3 === 0) openUpgradeShop();
+                            else openLevelSelectScreen(currentLevel + 1);
+                        }, 650);
+                    }
+                    continue;
+                } else {
+                    damagePlayer(m.touchDamage, m.x, m.y);
+                }
             }
         }
 
@@ -1654,7 +2249,7 @@
 
             b.windows.forEach(win => {
                 ctx.fillStyle = win.lit ? win.color : '#090d1a';
-                if (win.lit) ctx.globalAlpha = 0.78;
+                if (win.lit) ctx.globalAlpha = 0.82;
                 ctx.fillRect(b.x + win.rx, b.y + win.ry, 8, 10);
                 ctx.globalAlpha = 1;
             });
@@ -1662,8 +2257,6 @@
             drawDecoratedGarland(b.x + 3, b.y + 4, b.x + b.w - 3, b.y + 4, 6, bIdx);
             if (b.lightStyle === 1) {
                 drawDecoratedGarland(b.x + 4, b.y + 10, b.x + b.w - 4, b.y + b.h * 0.55, 8, bIdx + 1);
-            } else if (b.lightStyle === 2) {
-                drawDecoratedGarland(b.x + 4, b.y + b.h * 0.48, b.x + b.w - 4, b.y + b.h * 0.48, 5, bIdx + 2);
             }
         });
 
@@ -1674,17 +2267,10 @@
         ctx.fillRect(0, horizonY, w, h - horizonY);
 
         ctx.fillStyle = '#dbeafe';
-        ctx.fillRect(0, horizonY, w, 9);
-        ctx.fillStyle = '#93c5fd';
-        ctx.fillRect(0, horizonY + 8, w, 3);
+        ctx.fillRect(0, horizonY, w, 8);
 
         snowPatches.forEach(sp => {
-            ctx.fillStyle = 'rgba(226, 232, 240, 0.22)';
-            ctx.beginPath();
-            ctx.ellipse(sp.x, sp.y, sp.rx + 6, sp.ry + 3, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = 'rgba(241, 245, 249, 0.34)';
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.22)';
             ctx.beginPath();
             ctx.ellipse(sp.x, sp.y, sp.rx, sp.ry, 0, 0, Math.PI * 2);
             ctx.fill();
@@ -1692,12 +2278,12 @@
 
         streetLamps.forEach((lamp, idx) => {
             const pulse = 0.85 + 0.15 * Math.sin(frameCount * 0.08 + idx);
-            const pool = ctx.createRadialGradient(lamp.x, lamp.y + 12, 4, lamp.x, lamp.y + 12, 68);
-            pool.addColorStop(0, lamp.color === '#ef4444' ? `rgba(239, 68, 68, ${0.32 * pulse})` : `rgba(34, 197, 94, ${0.32 * pulse})`);
+            const pool = ctx.createRadialGradient(lamp.x, lamp.y + 12, 4, lamp.x, lamp.y + 12, 74);
+            pool.addColorStop(0, lamp.color === '#ef4444' ? `rgba(239, 68, 68, ${0.36 * pulse})` : `rgba(34, 197, 94, ${0.36 * pulse})`);
             pool.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = pool;
             ctx.beginPath();
-            ctx.arc(lamp.x, lamp.y + 12, 68, 0, Math.PI * 2);
+            ctx.arc(lamp.x, lamp.y + 12, 74, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = '#64748b';
@@ -1709,7 +2295,20 @@
 
             ctx.fillStyle = lamp.color;
             ctx.beginPath();
-            ctx.arc(lamp.x, lamp.y - 26, 5.5, 0, Math.PI * 2);
+            ctx.arc(lamp.x, lamp.y - 26, 6, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Draw Fire Bomb Ground Burn Zones
+        fireZones.forEach(fz => {
+            const alpha = Math.min(0.45, fz.life / 120);
+            const grad = ctx.createRadialGradient(fz.x, fz.y, 10, fz.x, fz.y, fz.radius);
+            grad.addColorStop(0, `rgba(253, 224, 71, ${alpha})`);
+            grad.addColorStop(0.5, `rgba(249, 115, 22, ${alpha * 0.9})`);
+            grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(fz.x, fz.y, fz.radius, 0, Math.PI * 2);
             ctx.fill();
         });
     }
@@ -1740,7 +2339,7 @@
                 ? `rgba(248, 113, 113, ${blink})`
                 : `rgba(74, 222, 128, ${blink})`;
             ctx.beginPath();
-            ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
+            ctx.arc(bx, by, 2.8, 0, Math.PI * 2);
             ctx.fill();
         }
     }
@@ -1753,8 +2352,6 @@
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
         ctx.fillRect(x - 3, y + b.h - 4, b.w + 6, 9);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(x - 4, y + b.h - 6, b.w + 8, 5);
 
         ctx.fillStyle = b.wallColor;
         ctx.fillRect(x, y + 10, b.w, b.h - 10);
@@ -1770,64 +2367,214 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = '#f8fafc';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(x - 4, y + 12);
-        ctx.lineTo(x + b.w / 2, y - 4);
-        ctx.lineTo(x + b.w + 4, y + 12);
-        ctx.stroke();
-
         ctx.fillStyle = '#fde047';
         ctx.fillRect(x + 9, y + 18, 10, 10);
         ctx.fillRect(x + b.w - 19, y + 18, 10, 10);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(x + b.w / 2 - 5, y + b.h - 15, 10, 15);
 
         drawDecoratedGarland(x - 2, y + 13, x + b.w + 2, y + 13, 3, b.id);
-
-        if (b.hp < b.maxHp) {
-            ctx.strokeStyle = '#090d16';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(x + b.w * 0.25, y + 14);
-            ctx.lineTo(x + b.w * 0.42, y + b.h * 0.55);
-            ctx.lineTo(x + b.w * 0.30, y + b.h - 4);
-            ctx.stroke();
-        }
-
-        const dist = Math.hypot(player.x - (b.x + b.w / 2), player.y - (b.y + b.h / 2));
-        if (dist < 76 && gameState === 'PLAYING') {
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-            ctx.beginPath();
-            ctx.roundRect(x + b.w / 2 - 42, y - 24, 84, 17, 6);
-            ctx.fill();
-            ctx.fillStyle = '#4ade80';
-            ctx.font = 'bold 10px Outfit, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('[SPACE] SMASH', x + b.w / 2, y - 12);
-        }
     }
 
-    // ==================== MONSTER RENDERERS ====================
+    // ==================== CUSTOM ENEMY RENDERERS ====================
+
+    // 1. DRAGON: Green and yellow scales, medium tail, and googly eyes!
+    function drawDragonEnemy(m) {
+        ctx.save();
+        ctx.translate(m.x, m.y);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.beginPath();
+        ctx.ellipse(0, 14, 28, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const f = m.facing;
+        const stomp = Math.sin(m.animPhase * 1.3) * 4;
+        const hit = m.hitFlash > 0;
+        const greenScale = hit ? '#ffffff' : '#16a34a';
+        const darkGreen = hit ? '#ffffff' : '#15803d';
+        const yellowScale = hit ? '#ffffff' : '#facc15';
+
+        // Medium-length green & yellow tail
+        ctx.strokeStyle = greenScale;
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-f * 14, 4);
+        ctx.quadraticCurveTo(-f * 34, -4 + Math.sin(m.animPhase) * 7, -f * 44, -12);
+        ctx.stroke();
+
+        // Yellow tail tip & stripes
+        ctx.fillStyle = yellowScale;
+        ctx.beginPath();
+        ctx.arc(-f * 44, -12, 5, 0, Math.PI * 2);
+        ctx.arc(-f * 28, -2, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dragon wings
+        ctx.fillStyle = darkGreen;
+        ctx.beginPath();
+        ctx.moveTo(-f * 4, -22);
+        ctx.lineTo(-f * 24, -44 + Math.sin(m.animPhase * 1.8) * 6);
+        ctx.lineTo(-f * 10, -10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Legs
+        ctx.fillStyle = darkGreen;
+        ctx.fillRect(-13, 2 + stomp, 9, 14);
+        ctx.fillRect(4, 2 - stomp, 9, 14);
+
+        // Main Green Body
+        ctx.fillStyle = greenScale;
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 20, 22, f * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Yellow Belly Scales
+        ctx.fillStyle = yellowScale;
+        ctx.beginPath();
+        ctx.ellipse(f * 6, -9, 10, 15, f * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Yellow & Green Dorsal Scales
+        for (let s = 0; s < 3; s++) {
+            ctx.fillStyle = s % 2 === 0 ? yellowScale : darkGreen;
+            ctx.beginPath();
+            ctx.arc(-f * 15, -24 + s * 9, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Dragon Head
+        const hx = f * 12;
+        const hy = -30;
+        ctx.fillStyle = greenScale;
+        ctx.beginPath();
+        ctx.ellipse(hx, hy, 15, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Googly Eyes! (Big white eyeballs with loose bouncing pupils)
+        const eye1X = hx + f * 3;
+        const eye1Y = hy - 5;
+        const eye2X = hx + f * 10;
+        const eye2Y = hy - 3;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(eye1X, eye1Y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(eye2X, eye2Y, 5.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Googly pupils
+        ctx.fillStyle = '#090d16';
+        ctx.beginPath();
+        ctx.arc(eye1X + m.googlyOffset.lx, eye1Y + m.googlyOffset.ly, 2.3, 0, Math.PI * 2);
+        ctx.arc(eye2X + m.googlyOffset.rx, eye2Y + m.googlyOffset.ry, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+        drawMonsterHPBar(m.x, m.y - 54, `DRAGON (½ ❤️)${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#facc15');
+    }
+
+    // 2. ALIEN: Green-to-blue skin (Green shoots lasers, Blue self-destructs for 2 hearts)
+    function drawAlienEnemy(m) {
+        ctx.save();
+        ctx.translate(m.x, m.y);
+
+        // Warning blast radius if Blue Alien is about to self-destruct!
+        if (m.variant === 'BLUE_BOMB' && m.fuseTimer > 0) {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 92, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+        ctx.beginPath();
+        ctx.ellipse(0, 14, 20, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const hit = m.hitFlash > 0 || (m.fuseTimer > 0 && Math.floor(m.fuseTimer / 4) % 2 === 0);
+        const walk = Math.sin(m.animPhase * 1.4) * 4;
+
+        // Green-to-Blue gradient skin!
+        const skinGrad = ctx.createLinearGradient(0, -44, 0, 12);
+        if (hit) {
+            skinGrad.addColorStop(0, '#ffffff');
+            skinGrad.addColorStop(1, '#ffffff');
+        } else if (m.variant === 'GREEN_LASER') {
+            skinGrad.addColorStop(0, '#22c55e');
+            skinGrad.addColorStop(1, '#0284c7');
+        } else {
+            skinGrad.addColorStop(0, '#10b981');
+            skinGrad.addColorStop(1, '#2563eb');
+        }
+
+        // Legs
+        ctx.strokeStyle = hit ? '#ffffff' : '#0284c7';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-7, -2);
+        ctx.lineTo(-9 + walk, 14);
+        ctx.moveTo(7, -2);
+        ctx.lineTo(9 - walk, 14);
+        ctx.stroke();
+
+        // Torso
+        ctx.fillStyle = skinGrad;
+        ctx.beginPath();
+        ctx.roundRect(-13, -24, 26, 24, 10);
+        ctx.fill();
+
+        // Alien Bulbous Head
+        ctx.beginPath();
+        ctx.ellipse(0, -35, 16, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Antenna
+        ctx.strokeStyle = hit ? '#ffffff' : '#4ade80';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -47);
+        ctx.lineTo(0, -56);
+        ctx.stroke();
+        ctx.fillStyle = m.variant === 'GREEN_LASER' ? '#4ade80' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(0, -58, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Big Black Alien Eyes
+        ctx.fillStyle = '#090d16';
+        ctx.beginPath();
+        ctx.ellipse(-6, -35, 4, 6, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(6, -35, 4, 6, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Laser Blaster or Bomb Core indicator
+        if (m.variant === 'GREEN_LASER') {
+            ctx.fillStyle = '#4ade80';
+            ctx.fillRect(m.facing * 10, -16, 12, 5);
+        } else {
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(0, -12, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.restore();
+        const tag = m.variant === 'GREEN_LASER' ? 'ALIEN (LASER)' : 'ALIEN (BOMB -2 ❤️)';
+        drawMonsterHPBar(m.x, m.y - 68, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#22c55e');
+    }
 
     function drawPurpleBlackMech(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
-
-        if (!isPlayer && m.telegraphTimer > 0) {
-            ctx.strokeStyle = 'rgba(168, 85, 247, 0.65)';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(0, 0, 58, 0, Math.PI * 2);
-            ctx.stroke();
-        }
-        if (!isPlayer && m.pulseTimer > 0) {
-            ctx.fillStyle = 'rgba(168, 85, 247, 0.32)';
-            ctx.beginPath();
-            ctx.arc(0, 0, 62, 0, Math.PI * 2);
-            ctx.fill();
-        }
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.beginPath();
@@ -1843,9 +2590,6 @@
         ctx.fillStyle = armorBlack;
         ctx.fillRect(-13, 0 + stride, 9, 15);
         ctx.fillRect(4, 0 - stride, 9, 15);
-        ctx.fillStyle = trimPurple;
-        ctx.fillRect(-12, 5 + stride, 7, 4);
-        ctx.fillRect(5, 5 - stride, 7, 4);
 
         ctx.fillStyle = armorBlack;
         ctx.strokeStyle = trimPurple;
@@ -1854,10 +2598,6 @@
         ctx.roundRect(-18, -32, 36, 33, 6);
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = trimPurple;
-        ctx.fillRect(-23, -31, 7, 13);
-        ctx.fillRect(16, -31, 7, 13);
 
         ctx.fillStyle = glowPurple;
         ctx.beginPath();
@@ -1871,39 +2611,15 @@
         ctx.fillStyle = glowPurple;
         ctx.fillRect(-8 + m.facing * 2, -42, 14, 4.5);
 
-        ctx.strokeStyle = trimPurple;
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(-19, -22);
-        ctx.lineTo(-22, -4 - stride);
-        ctx.moveTo(19, -22);
-        ctx.lineTo(22, -4 + stride);
-        ctx.stroke();
-
         ctx.restore();
-
         if (!isPlayer) {
-            drawMonsterHPBar(m.x, m.y - 62, 'PURPLE-BLACK MECH (½ ❤️)', m.hp, m.maxHp, '#a855f7');
+            drawMonsterHPBar(m.x, m.y - 62, `MECH (½ ❤️)${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#a855f7');
         }
     }
 
     function drawSkeletonGolemMutant(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
-
-        if (!isPlayer && m.telegraphTimer > 0) {
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(0, 0, 60, 0, Math.PI * 2);
-            ctx.stroke();
-        }
-        if (!isPlayer && m.slamTimer > 0) {
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
-            ctx.beginPath();
-            ctx.arc(0, 0, 64, 0, Math.PI * 2);
-            ctx.fill();
-        }
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
         ctx.beginPath();
@@ -1927,42 +2643,9 @@
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = boneMain;
-        ctx.lineWidth = 3;
-        for (let r = 0; r < 3; r++) {
-            const ry = -27 + r * 7;
-            ctx.beginPath();
-            ctx.moveTo(-13, ry);
-            ctx.lineTo(13, ry);
-            ctx.stroke();
-        }
-
-        ctx.strokeStyle = boneMain;
-        ctx.lineWidth = 7;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-21, -26);
-        ctx.lineTo(-27, -2 - stomp);
-        ctx.moveTo(21, -26);
-        ctx.lineTo(27, -2 + stomp);
-        ctx.stroke();
-
         ctx.fillStyle = boneMain;
         ctx.beginPath();
         ctx.arc(0, -45, 13, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillRect(-8, -38, 16, 7);
-
-        ctx.fillStyle = stonePlate;
-        ctx.beginPath();
-        ctx.moveTo(-11, -50); ctx.lineTo(-19, -58); ctx.lineTo(-7, -55);
-        ctx.moveTo(11, -50); ctx.lineTo(19, -58); ctx.lineTo(7, -55);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
-        ctx.beginPath();
-        ctx.arc(-5 + m.facing * 1.5, -46, 5.5, 0, Math.PI * 2);
-        ctx.arc(5 + m.facing * 1.5, -46, 5.5, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = '#38bdf8';
@@ -1972,188 +2655,47 @@
         ctx.fill();
 
         ctx.restore();
-
         if (!isPlayer) {
-            drawMonsterHPBar(m.x, m.y - 72, 'SKELETON GOLEM MUTANT (½ ❤️)', m.hp, m.maxHp, '#38bdf8');
+            drawMonsterHPBar(m.x, m.y - 72, `SKELETON GOLEM (½ ❤️)${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#38bdf8');
         }
     }
 
     function drawGiantLizard(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
-
-        if (!isPlayer && m.telegraphTimer > 0) {
-            const ang = Math.atan2(player.y - m.y, player.x - m.x);
-            ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
-            ctx.lineWidth = 10;
-            ctx.setLineDash([8, 6]);
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(Math.cos(ang) * 140, Math.sin(ang) * 140);
-            ctx.stroke();
-            ctx.setLineDash([]);
-        }
-
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
-        ctx.beginPath();
-        ctx.ellipse(0, 14, 32, 11, 0, 0, Math.PI * 2);
-        ctx.fill();
-
         const f = m.facing;
-        const phase = isPlayer ? player.walkFrame : m.animPhase;
-        const stomp = Math.sin(phase * 1.4) * 4;
-        const hit = !isPlayer && m.hitFlash > 0;
-        const bodyColor = hit ? '#ffffff' : '#16a34a';
-        const bellyColor = hit ? '#ffffff' : '#86efac';
-        const spikeColor = hit ? '#ffffff' : '#ef4444';
-
-        ctx.strokeStyle = bodyColor;
-        ctx.lineWidth = 11;
-        ctx.lineCap = 'round';
+        ctx.fillStyle = '#16a34a';
         ctx.beginPath();
-        ctx.moveTo(-f * 15, 4);
-        ctx.quadraticCurveTo(-f * 42, -6 + Math.sin(phase) * 10, -f * 54, -18 + Math.cos(phase) * 12);
-        ctx.stroke();
-
-        ctx.fillStyle = '#15803d';
-        ctx.fillRect(-15, 2 + stomp, 10, 15);
-        ctx.fillRect(5, 2 - stomp, 10, 15);
-
-        ctx.fillStyle = bodyColor;
-        ctx.beginPath();
-        ctx.ellipse(0, -10 + Math.abs(stomp) * 0.4, 22, 26, f * 0.15, 0, Math.PI * 2);
+        ctx.ellipse(0, -10, 22, 26, f * 0.15, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = bellyColor;
         ctx.beginPath();
-        ctx.ellipse(f * 6, -8, 11, 18, f * 0.15, 0, Math.PI * 2);
+        ctx.ellipse(f * 13, -34, 17, 11, 0, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = spikeColor;
-        for (let s = 0; s < 4; s++) {
-            const sy = -30 + s * 10;
-            const sx = -f * (15 + (s % 2) * 3);
-            ctx.beginPath();
-            ctx.moveTo(sx, sy - 5);
-            ctx.lineTo(sx - f * 11, sy);
-            ctx.lineTo(sx, sy + 5);
-            ctx.closePath();
-            ctx.fill();
-        }
-
-        const headX = f * 13;
-        const headY = -34 + Math.abs(stomp) * 0.4;
-        ctx.fillStyle = bodyColor;
-        ctx.beginPath();
-        ctx.ellipse(headX, headY, 17, 11, 0, 0, Math.PI * 2);
-        ctx.fill();
-
         ctx.fillStyle = '#facc15';
         ctx.beginPath();
-        ctx.arc(headX + f * 7, headY - 3, 3.6, 0, Math.PI * 2);
+        ctx.arc(f * 20, -37, 3.6, 0, Math.PI * 2);
         ctx.fill();
-
         ctx.restore();
-
-        if (!isPlayer) {
-            drawMonsterHPBar(m.x, m.y - 60, 'GIANT LIZARD MONSTER', m.hp, m.maxHp, '#22c55e');
-        }
     }
 
     function drawPaleManyEyesMonster(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
-
-        if (!isPlayer && m.telegraphTimer > 0) {
-            ctx.strokeStyle = 'rgba(239, 68, 68, 0.7)';
-            ctx.lineWidth = 6;
-            ctx.setLineDash([8, 6]);
-            ctx.beginPath();
-            ctx.moveTo(0, -26);
-            ctx.lineTo(Math.cos(m.beamAngle) * 260, -26 + Math.sin(m.beamAngle) * 260);
-            ctx.stroke();
-            ctx.setLineDash([]);
-        }
-
-        if (!isPlayer && m.beamActiveTimer > 0) {
-            ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
-            ctx.lineWidth = 20;
-            ctx.beginPath();
-            ctx.moveTo(0, -26);
-            ctx.lineTo(Math.cos(m.beamAngle) * 260, -26 + Math.sin(m.beamAngle) * 260);
-            ctx.stroke();
-
-            ctx.strokeStyle = '#fecaca';
-            ctx.lineWidth = 5;
-            ctx.beginPath();
-            ctx.moveTo(0, -26);
-            ctx.lineTo(Math.cos(m.beamAngle) * 260, -26 + Math.sin(m.beamAngle) * 260);
-            ctx.stroke();
-        }
-
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.fillStyle = '#e2e8f0';
         ctx.beginPath();
-        ctx.ellipse(0, 14, 22, 8, 0, 0, Math.PI * 2);
+        ctx.roundRect(-14, -70, 28, 60, 14);
         ctx.fill();
-
-        const phase = isPlayer ? player.walkFrame : m.animPhase;
-        const sway = Math.sin(phase) * 3;
-        const hit = !isPlayer && m.hitFlash > 0;
-        const paleMain = hit ? '#ffffff' : '#e2e8f0';
-        const paleShade = hit ? '#ffffff' : '#cbd5e1';
-
-        ctx.strokeStyle = paleShade;
-        ctx.lineWidth = 6;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-8, -14);
-        ctx.lineTo(-10 + sway, 14);
-        ctx.moveTo(8, -14);
-        ctx.lineTo(10 - sway, 14);
-        ctx.stroke();
-
-        ctx.fillStyle = paleMain;
-        ctx.beginPath();
-        ctx.roundRect(-14 + sway * 0.4, -70, 28, 60, 14);
-        ctx.fill();
-
-        ctx.strokeStyle = paleMain;
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(-13, -46);
-        ctx.quadraticCurveTo(-26, -26, -20 - sway, 4);
-        ctx.moveTo(13, -46);
-        ctx.quadraticCurveTo(26, -26, 20 + sway, 4);
-        ctx.stroke();
-
-        const eyesList = m.eyes || [
-            { ox: -5, oy: -56, r: 3, blinkOffset: 0 },
-            { ox: 5, oy: -55, r: 3, blinkOffset: 1 },
-            { ox: 0, oy: -48, r: 2.8, blinkOffset: 2 },
-            { ox: -6, oy: -40, r: 2.6, blinkOffset: 3 },
-            { ox: 5, oy: -38, r: 2.6, blinkOffset: 4 },
-            { ox: -3, oy: -28, r: 2.5, blinkOffset: 5 },
-            { ox: 4, oy: -24, r: 2.5, blinkOffset: 6 }
-        ];
-
-        eyesList.forEach(eye => {
-            const ex = eye.ox + sway * 0.4;
-            const ey = eye.oy;
-            ctx.fillStyle = '#ef4444';
+        ctx.fillStyle = '#ef4444';
+        [[-5, -56], [5, -55], [0, -48], [-6, -40], [5, -38]].forEach(([ex, ey]) => {
             ctx.beginPath();
-            ctx.arc(ex, ey, eye.r, 0, Math.PI * 2);
+            ctx.arc(ex, ey, 3, 0, Math.PI * 2);
             ctx.fill();
         });
-
         ctx.restore();
-
-        if (!isPlayer) {
-            drawMonsterHPBar(m.x, m.y - 88, 'PALE TALL MONSTER (RED EYES)', m.hp, m.maxHp, '#ef4444');
-        }
     }
 
     function drawMonsterHPBar(x, y, label, hp, maxHp, barColor) {
-        const w = 132;
+        const w = 136;
         const h = 8;
         ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
         ctx.beginPath();
@@ -2172,7 +2714,7 @@
         ctx.fillRect(x - w / 2, y, w * Math.max(0, hp / maxHp), h);
     }
 
-    // ==================== PLAYER AVATAR RENDERER ====================
+    // ==================== PLAYER AVATAR & WEAPON RENDERER ====================
 
     function drawPlayerCharacter() {
         const x = player.x;
@@ -2184,22 +2726,21 @@
 
         // Attack Shockwave Arc
         if (player.attackAnimTimer > 0) {
-            const prog = 1 - player.attackAnimTimer / 12;
+            const prog = 1 - player.attackAnimTimer / 14;
             ctx.save();
             ctx.translate(x, y - 8);
             ctx.rotate(player.aimAngle);
 
-            ctx.strokeStyle = '#4ade80';
+            ctx.strokeStyle = equippedWeaponId === 'CHRISTMAS_TREE' ? '#22c55e' : '#4ade80';
             ctx.globalAlpha = 0.85 - prog * 0.65;
             ctx.lineWidth = 7 - prog * 4;
             ctx.beginPath();
-            ctx.arc(14, 0, 28 + prog * 16, -1.15, 1.15);
+            ctx.arc(16, 0, 32 + prog * 18, -1.15, 1.15);
             ctx.stroke();
             ctx.restore();
             ctx.globalAlpha = 1;
         }
 
-        // Draw Chosen Playable Monster or Stickman Hero
         if (player.form.id === 'MECH') {
             drawPurpleBlackMech({ x, y, facing: player.facing }, true);
         } else if (player.form.id === 'SKELETON_GOLEM') {
@@ -2210,6 +2751,19 @@
             drawPaleManyEyesMonster({ x, y, facing: player.facing }, true);
         } else {
             drawStickmanBody();
+        }
+
+        // Render Equipped Shop Weapon (e.g., Christmas Tree Club!)
+        if (equippedWeaponId !== 'FISTS') {
+            const wpn = getEquippedWeaponObj();
+            ctx.save();
+            ctx.translate(x + player.facing * 12, y - 14);
+            const swingRot = player.attackAnimTimer > 0 ? player.facing * 1.1 : player.facing * 0.25;
+            ctx.rotate(swingRot);
+            ctx.font = '24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(wpn.icon, 0, -4);
+            ctx.restore();
         }
     }
 
@@ -2284,11 +2838,6 @@
         // Heart Pickups
         pickups.forEach(p => {
             const py = p.y + Math.sin(p.bob) * 3;
-            ctx.fillStyle = 'rgba(239, 68, 68, 0.3)';
-            ctx.beginPath();
-            ctx.arc(p.x, py, 14, 0, Math.PI * 2);
-            ctx.fill();
-
             ctx.font = '18px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('❤️', p.x, py + 6);
@@ -2306,13 +2855,50 @@
             if (item.type === 'BUILDING') {
                 drawSmallBuilding(item.obj);
             } else if (item.type === 'MONSTER') {
-                if (item.obj.type === 'MECH') drawPurpleBlackMech(item.obj, false);
-                else if (item.obj.type === 'SKELETON_GOLEM') drawSkeletonGolemMutant(item.obj, false);
-                else if (item.obj.type === 'LIZARD') drawGiantLizard(item.obj, false);
-                else drawPaleManyEyesMonster(item.obj, false);
+                if (item.obj.type === 'DRAGON') drawDragonEnemy(item.obj);
+                else if (item.obj.type === 'ALIEN') drawAlienEnemy(item.obj);
+                else if (item.obj.type === 'MECH') drawPurpleBlackMech(item.obj, false);
+                else drawSkeletonGolemMutant(item.obj, false);
             } else {
                 drawPlayerCharacter();
             }
+        });
+
+        // Draw Thrown Fire Bombs
+        fireBombs.forEach(fb => {
+            ctx.font = '22px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('💣', fb.x, fb.y);
+        });
+
+        // Draw Alien Lasers
+        enemyProjectiles.forEach(ep => {
+            ctx.strokeStyle = '#4ade80';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(ep.x - ep.vx * 2.5, ep.y - ep.vy * 2.5);
+            ctx.lineTo(ep.x, ep.y);
+            ctx.stroke();
+        });
+
+        // Draw Lightning Beams
+        lightningBolts.forEach(lb => {
+            ctx.save();
+            ctx.globalAlpha = lb.life / 18;
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.moveTo(lb.x1, lb.y1);
+            ctx.lineTo(lb.x2, lb.y2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(lb.x1, lb.y1);
+            ctx.lineTo(lb.x2, lb.y2);
+            ctx.stroke();
+            ctx.restore();
         });
 
         // Particles
@@ -2336,7 +2922,7 @@
         ctx.globalAlpha = 1;
 
         // Falling Snowflakes
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
         snowflakes.forEach(s => {
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -2351,7 +2937,7 @@
             ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
             ctx.strokeStyle = currentMap.accent;
             ctx.lineWidth = 2;
-            const bw = 390;
+            const bw = 420;
             const bh = 44;
             ctx.beginPath();
             ctx.roundRect(canvas.width / 2 - bw / 2, 18, bw, bh, 12);
