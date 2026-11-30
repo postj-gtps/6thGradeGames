@@ -57,17 +57,17 @@
                     BABOYANGA'S HAUNTED HOUSE
                 </h1>
                 <p class="text-[11px] text-rose-300/80 font-semibold uppercase tracking-wider">
-                    Arsenis • Team 3 — Upstairs • Downstairs • Basement
+                    Arsenis • Team 3 — Goal: To Get Key and Save Your Friend
                 </p>
             </div>
         </div>
 
         <!-- Live Gameplay Stats & Alasslo Cooldown -->
         <div class="flex items-center gap-2 sm:gap-2.5">
-            <!-- Current Floor Indicator -->
+            <!-- Current Room / Floor Indicator -->
             <div class="hidden md:flex items-center gap-1.5 bg-stone-900 border border-rose-800/60 rounded-xl px-2.5 py-1.5">
                 <span class="text-xs">🪜</span>
-                <span id="hud-floor" class="text-xs font-extrabold text-rose-200 uppercase">Downstairs</span>
+                <span id="hud-floor" class="text-xs font-extrabold text-rose-200 uppercase">Upstairs</span>
             </div>
 
             <!-- Hearts -->
@@ -85,7 +85,7 @@
             <!-- Friend Status -->
             <div id="hud-friend-card" class="flex items-center gap-1.5 bg-stone-900 border border-sky-400/40 rounded-xl px-2.5 py-1.5">
                 <span class="text-sm">🧑</span>
-                <span id="hud-friend" class="text-xs font-bold text-sky-300">Locked</span>
+                <span id="hud-friend" class="text-xs font-bold text-sky-300">Locked in Basement</span>
             </div>
 
             <!-- Alasslo Power Cooldown Bar (15s) -->
@@ -117,13 +117,13 @@
 
         <!-- Dynamic Objective Banner (DOM) -->
         <div id="status-banner" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 bg-stone-950/90 backdrop-blur-md border border-amber-400/50 text-amber-200 px-4 py-1 rounded-full text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 transition-all z-10">
-            <span id="banner-icon">🔍</span>
-            <span id="banner-text">Explore Upstairs, Downstairs, and the Basement to find 3 keys!</span>
+            <span id="banner-icon">🔑</span>
+            <span id="banner-text">Goal: Find keys and go down into the different rooms to save your friend!</span>
         </div>
 
         <!-- Controls Legend Pill -->
         <div class="pointer-events-none absolute bottom-2 left-3 bg-stone-950/85 backdrop-blur-md border border-stone-700/80 rounded-xl px-3 py-1 text-[11px] font-semibold text-stone-300 flex items-center gap-3 z-10">
-            <span><strong class="text-amber-300">[W A S D]</strong> Move & Use Stairs</span>
+            <span><strong class="text-amber-300">[W A S D]</strong> Move & Go Down Stairs</span>
             <span class="text-stone-600">|</span>
             <span><strong class="text-emerald-300">[SPACE]</strong> Alasslo (Tie Baboyanga • 15s Cooldown)</span>
         </div>
@@ -139,44 +139,47 @@
                 <div class="inline-flex items-center gap-2 bg-rose-950/80 border border-rose-600/50 text-rose-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
                     🏚️ Arsenis • Team 3
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 mb-2">
-                    Baboyanga's Haunted House
+                <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 mb-1">
+                    To Get Key and Save Your Friend
                 </h2>
+                <p class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
+                    Baboyanga's Haunted House
+                </p>
                 <p class="text-sm text-stone-300 mb-4 leading-relaxed">
-                    The haunted house is dark and huge — search <strong class="text-rose-300">Upstairs, Downstairs, and the Basement</strong> to find the keys, save your friend, and escape in the parked car outside!
+                    Start in the dark attic and <strong class="text-amber-300">go down into the different rooms</strong> (<strong class="text-rose-300">Upstairs → Downstairs → Basement</strong>) to find all 3 keys, unlock your friend, and escape in the parked car outside!
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs bg-black/70 border border-rose-950 rounded-xl p-3.5 mb-5">
                     <div class="flex items-start gap-2">
+                        <span class="text-base">🏆</span>
+                        <div>
+                            <strong class="text-emerald-300 block">How You Win</strong>
+                            <span class="text-stone-400">Find the 3 keys by going down into the different rooms, save your friend, and reach the car!</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-base">💀</span>
+                        <div>
+                            <strong class="text-red-400 block">How You Lose</strong>
+                            <span class="text-stone-400">If Baboyanga touches you, she grabs you, slams you against the wall, and jumpscares you!</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2">
                         <span class="text-base">🪜</span>
                         <div>
-                            <strong class="text-rose-300 block">1. Bigger 3-Floor Mansion</strong>
-                            <span class="text-stone-400">Use staircases to explore Upstairs, Downstairs & Basement.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="text-base">🔑</span>
-                        <div>
-                            <strong class="text-amber-300 block">2. Find 3 Keys & Save Friend</strong>
-                            <span class="text-stone-400">Unlock your friend's Basement cell, then run to the parked car!</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="text-base">👵</span>
-                        <div>
-                            <strong class="text-red-400 block">3. Watch Out for Baboyanga</strong>
-                            <span class="text-stone-400">She chases when nearby — touching her triggers a wall slam & jumpscare!</span>
+                            <strong class="text-rose-300 block">Go Down Into Different Rooms</strong>
+                            <span class="text-stone-400">Collect 1 key in each room level as you descend into the Basement cell.</span>
                         </div>
                     </div>
                     <div class="flex items-start gap-2">
                         <span class="text-base">🪢</span>
                         <div>
-                            <strong class="text-emerald-300 block">4. Alasslo Power [SPACE]</strong>
+                            <strong class="text-amber-300 block">Alasslo Power [SPACE]</strong>
                             <span class="text-stone-400">Throw your lasso to tie up Baboyanga (15-second cooldown).</span>
                         </div>
                     </div>
                 </div>
                 <button onclick="startGame()" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-700 via-amber-600 to-emerald-600 hover:from-rose-600 hover:to-emerald-500 text-white font-display font-extrabold text-lg uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer">
-                    Enter Haunted House
+                    Start Mission
                 </button>
             </div>
         </div>
@@ -189,7 +192,7 @@
                     YOU SAVED YOUR FRIEND!
                 </h2>
                 <p id="end-desc" class="text-sm text-stone-300 mb-5 leading-relaxed">
-                    You found the keys, rescued your friend from the haunted house, and escaped in the parked car outside!
+                    You found the keys by going down into the different rooms, saved your friend, and escaped in the parked car outside!
                 </p>
                 <button onclick="resetSimulation()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer">
                     Play Again
@@ -281,7 +284,7 @@
             thudOsc.start(now);
             thudOsc.stop(now + 0.4);
 
-            // 2. Piercing Witch Scream (Dual detuned shrieking oscillators + vibrato)
+            // 2. Piercing Witch Scream
             const scream1 = audioCtx.createOscillator();
             const scream2 = audioCtx.createOscillator();
             const vibrato = audioCtx.createOscillator();
@@ -348,13 +351,13 @@
         let screenShake = 0;
         let jumpscareTimer = 0;
 
-        // STICKMAN PLAYER
+        // STICKMAN PLAYER (Starts Upstairs so player descends down through the different rooms)
         const player = {
-            x: 520,
-            y: 300,
+            x: 560,
+            y: 132,
             radius: 12,
             speed: 4.2,
-            facing: 1,
+            facing: -1,
             walkFrame: 0,
             hearts: 3,
             maxHearts: 3,
@@ -392,8 +395,8 @@
 
         // ENEMY: BABOYANGA (Pale, Old, Long Nose, Slow & Easy to Dodge, Chases when nearby)
         const baboyanga = {
-            x: 230,
-            y: 132,
+            x: 520,
+            y: 300,
             radius: 16,
             patrolSpeed: 1.85,
             chaseSpeed: 2.45, // Slow (Easy to dodge)
@@ -404,12 +407,8 @@
             tiedTimer: 0 // Tied up by Alasslo
         };
 
-        // 3-FLOOR PATROL ROUTE FOR BABOYANGA (Upstairs <-> Downstairs <-> Basement)
+        // 3-FLOOR PATROL ROUTE FOR BABOYANGA (Downstairs <-> Basement <-> Upstairs)
         const baboyangaWaypoints = [
-            { x: 220, y: 132 }, // Upstairs Burgundy Parlor
-            { x: 640, y: 132 }, // Upstairs Broken-Wood Attic
-            { x: 855, y: 132 }, // Top of Upstairs-Downstairs Stairs
-            { x: 855, y: 300 }, // Bottom of Upstairs-Downstairs Stairs (Downstairs)
             { x: 520, y: 300 }, // Downstairs Main Foyer
             { x: 245, y: 300 }, // Downstairs West Hall
             { x: 130, y: 310 }, // Top of Downstairs-Basement Stairs
@@ -418,15 +417,14 @@
             { x: 130, y: 472 }, // Return up Basement Stairs
             { x: 130, y: 310 },
             { x: 520, y: 300 },
-            { x: 855, y: 300 },
-            { x: 855, y: 132 }
+            { x: 855, y: 300 }, // Bottom of Upstairs-Downstairs Stairs
+            { x: 855, y: 132 }, // Upstairs Attic
+            { x: 640, y: 132 },
+            { x: 855, y: 132 },
+            { x: 855, y: 300 }
         ];
 
         // 3-STORY HAUNTED HOUSE GEOMETRY
-        // x: 60..945, y: 48..564
-        // Floor 1 (Upstairs):   y: 48..220
-        // Floor 2 (Downstairs): y: 220..392
-        // Floor 3 (Basement):   y: 392..564
         const HOUSE = {
             x: 60,
             y: 48,
@@ -473,29 +471,26 @@
             unlocked: false
         };
 
-        // STAIRCASE ZONES (Visual & Helper Metadata)
+        // STAIRCASE ZONES
         const staircases = [
-            { x: 788, y: 145, w: 140, h: 125, labelTop: 'UPSTAIRS', labelBot: 'DOWNSTAIRS' },
-            { x: 76, y: 320, w: 116, h: 125, labelTop: 'DOWNSTAIRS', labelBot: 'BASEMENT' }
+            { x: 788, y: 145, w: 140, h: 125, labelTop: 'UPSTAIRS', labelBot: '⬇ GO DOWN TO DOWNSTAIRS' },
+            { x: 76, y: 320, w: 116, h: 125, labelTop: 'DOWNSTAIRS', labelBot: '⬇ GO DOWN TO BASEMENT' }
         ];
 
         // SPIDER WEBS ON THE WALLS & CORNERS OF EVERY ROOM
         const wallSpiderWebs = [
-            // Upstairs Wall Webs
             { x: 74, y: 62, r: 44, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 475, y: 62, r: 38, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 487, y: 62, r: 38, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 931, y: 62, r: 46, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 74, y: 208, r: 34, startAngle: -Math.PI / 2, endAngle: 0 },
 
-            // Downstairs Wall Webs
             { x: 74, y: 220, r: 40, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 365, y: 220, r: 36, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 377, y: 220, r: 38, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 931, y: 220, r: 34, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 377, y: 380, r: 36, startAngle: -Math.PI / 2, endAngle: 0 },
 
-            // Basement Wall Webs
             { x: 195, y: 392, r: 42, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 690, y: 392, r: 42, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 74, y: 550, r: 44, startAngle: -Math.PI / 2, endAngle: 0 },
@@ -504,7 +499,7 @@
             { x: 931, y: 550, r: 40, startAngle: Math.PI, endAngle: Math.PI * 1.5 }
         ];
 
-        // STICKY FLOOR COBWEB PATCHES (Slows movement slightly)
+        // STICKY FLOOR COBWEB PATCHES
         const floorCobwebs = [
             { x: 345, y: 140, r: 28 },
             { x: 645, y: 315, r: 30 },
@@ -556,9 +551,10 @@
         }
 
         function initLevelEntities() {
-            player.x = 520;
-            player.y = 300;
-            player.facing = 1;
+            // Start Upstairs so the player actively goes down into the different rooms
+            player.x = 560;
+            player.y = 132;
+            player.facing = -1;
             player.walkFrame = 0;
             player.hearts = 3;
             player.keysCollected = 0;
@@ -575,9 +571,9 @@
             friend.walkFrame = 0;
             friend.history = [];
 
-            baboyanga.x = 220;
-            baboyanga.y = 132;
-            baboyanga.facing = 1;
+            baboyanga.x = 520;
+            baboyanga.y = 300;
+            baboyanga.facing = -1;
             baboyanga.walkPhase = 0;
             baboyanga.waypointIndex = 1;
             baboyanga.chasing = false;
@@ -590,7 +586,7 @@
             jumpscareTimer = 0;
             document.getElementById('jumpscare-overlay').classList.add('hidden');
 
-            // 1 Key on each of the 3 floors!
+            // 1 Key in each of the 3 room levels as you go down!
             collectibleKeys = [
                 { id: 1, floor: 'Upstairs', x: 130, y: 132, collected: false, bob: 0 },
                 { id: 2, floor: 'Downstairs', x: 255, y: 262, collected: false, bob: 1.7 },
@@ -598,7 +594,7 @@
             ];
 
             updateHUD();
-            setBanner('🔍', 'Search Upstairs, Downstairs, and the Basement for 3 hidden keys!');
+            setBanner('🔑', 'Goal: Find the keys and go down into the different rooms to save your friend!');
         }
 
         function startGame() {
@@ -633,7 +629,7 @@
             const friendText = document.getElementById('hud-friend');
             const friendCard = document.getElementById('hud-friend-card');
             if (player.friendRescued) {
-                friendText.textContent = 'Following!';
+                friendText.textContent = 'Saved! Go to Car';
                 friendText.className = 'text-xs font-bold text-emerald-300';
                 friendCard.className = 'flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-400/60 rounded-xl px-2.5 py-1.5';
             } else if (lockedDoor.unlocked) {
@@ -641,7 +637,7 @@
                 friendText.className = 'text-xs font-bold text-amber-300';
                 friendCard.className = 'flex items-center gap-1.5 bg-stone-900 border border-amber-400/50 rounded-xl px-2.5 py-1.5';
             } else {
-                friendText.textContent = 'Locked';
+                friendText.textContent = 'Locked in Basement';
                 friendText.className = 'text-xs font-bold text-sky-300';
                 friendCard.className = 'flex items-center gap-1.5 bg-stone-900 border border-sky-400/40 rounded-xl px-2.5 py-1.5';
             }
@@ -671,7 +667,6 @@
             player.alassloCooldown = player.alassloMaxCooldown;
             playLassoSound();
 
-            // Aim toward Baboyanga if she is nearby, otherwise throw in Stickman's facing direction
             const distToWitch = Math.hypot(baboyanga.x - player.x, baboyanga.y - player.y);
             let dirX = player.facing;
             let dirY = 0;
@@ -712,17 +707,17 @@
             if (won) {
                 gameState = 'WIN';
                 card.className = 'max-w-md w-full bg-stone-950 border-2 border-emerald-400 rounded-2xl p-6 text-center shadow-2xl';
-                emoji.textContent = '🚗💨🎉';
-                title.textContent = 'YOU SAVED YOUR FRIEND!';
+                emoji.textContent = '🔑🧑🚗💨';
+                title.textContent = 'YOU GOT THE KEYS & SAVED YOUR FRIEND!';
                 title.className = 'text-2xl sm:text-3xl font-bold text-emerald-300 mb-2';
-                desc.textContent = 'You found all 3 keys across Upstairs, Downstairs, and the Basement, rescued your friend, and sped away in the parked car outside!';
+                desc.textContent = 'You went down into the different rooms, found all 3 keys, saved your friend from the Basement cell, and escaped in the parked car outside!';
             } else {
                 gameState = 'LOSE';
                 card.className = 'max-w-md w-full bg-stone-950 border-2 border-rose-600 rounded-2xl p-6 text-center shadow-2xl';
                 emoji.textContent = '👵😱💥';
-                title.textContent = 'BABOYANGA CAUGHT YOU!';
+                title.textContent = 'BABOYANGA TOUCHED YOU!';
                 title.className = 'text-2xl sm:text-3xl font-bold text-rose-400 mb-2';
-                desc.textContent = 'Baboyanga grabbed you, slammed you against the wall, and scared you! Press [SPACE] to tie her up with the Alasslo!';
+                desc.textContent = 'Baboyanga touched you, slammed you against the wall, and scared you! Use [SPACE] to tie her up with the Alasslo before she catches you!';
             }
             modal.classList.remove('hidden');
         }
@@ -750,7 +745,6 @@
             entity.y = Math.max(24, Math.min(WORLD_H - 24, entity.y));
         }
 
-        // FIND NEAREST WALL FOR BABOYANGA'S WALL-SLAM ATTACK
         function findNearestWallImpact(px, py) {
             let bestX = px;
             let bestY = py;
@@ -794,7 +788,6 @@
                 screenShake = Math.max(0, screenShake - 0.85);
             }
 
-            // Update jumpscare screen takeover
             if (jumpscareTimer > 0) {
                 jumpscareTimer -= 0.016;
                 drawJumpscareFace();
@@ -841,7 +834,7 @@
                 player.invulnTimer = Math.max(0, player.invulnTimer - 0.016);
             }
 
-            // Wall slam animation when Baboyanga catches Stickman
+            // Wall slam animation when Baboyanga touches Stickman
             if (player.slamTimer > 0) {
                 player.slamTimer -= 0.016;
                 const progress = 1 - Math.max(0, player.slamTimer / 0.45);
@@ -896,19 +889,18 @@
                 alassloProjectile.spin += 0.45;
                 alassloProjectile.life -= 0.016;
 
-                // Check hit against Baboyanga
                 if (Math.hypot(alassloProjectile.x - baboyanga.x, alassloProjectile.y - baboyanga.y) < 34) {
                     alassloProjectile.active = false;
-                    baboyanga.tiedTimer = 6.0; // Ties up Baboyanga for 6 seconds!
+                    baboyanga.tiedTimer = 6.0;
                     baboyanga.chasing = false;
                     addPopup('🪢 BABOYANGA TIED UP! (6s)', baboyanga.x, baboyanga.y - 34, '#34d399');
-                    setBanner('🪢', 'Alasslo hit! Baboyanga is tied up for 6 seconds — run!');
+                    setBanner('🪢', 'Alasslo hit! Baboyanga is tied up for 6 seconds — keep going down to find keys!');
                 } else if (alassloProjectile.life <= 0) {
                     alassloProjectile.active = false;
                 }
             }
 
-            // 3. COLLECT 3 KEYS (Upstairs, Downstairs, Basement)
+            // 3. COLLECT 3 KEYS ACROSS THE DIFFERENT ROOMS (Upstairs -> Downstairs -> Basement)
             for (const k of collectibleKeys) {
                 k.bob += 0.07;
                 if (!k.collected && Math.hypot(player.x - k.x, player.y - k.y) < 26) {
@@ -919,9 +911,14 @@
                     if (player.keysCollected >= 3) {
                         lockedDoor.unlocked = true;
                         addPopup('🔓 BASEMENT CELL UNLOCKED!', lockedDoor.x, lockedDoor.y - 15, '#38bdf8');
-                        setBanner('🔓', 'All 3 keys found! Go to the Basement cell to save your friend!');
+                        setBanner('🔓', 'All 3 keys found! Walk into the Basement cell to save your friend!');
+                    } else if (k.floor === 'Upstairs') {
+                        setBanner('⬇️', 'Upstairs key found! Now go down the stairs to Downstairs for the next key!');
+                    } else if (k.floor === 'Downstairs') {
+                        setBanner('⬇️', 'Downstairs key found! Now go down into the Basement for the final key & your friend!');
                     } else {
-                        setBanner('🔑', `Found the ${k.floor} key! ${3 - player.keysCollected} key${3 - player.keysCollected > 1 ? 's' : ''} remaining.`);
+                        const missing = collectibleKeys.find(item => !item.collected);
+                        setBanner('🔑', `Found ${k.floor} key! Go check ${missing ? missing.floor : 'the rooms'} for the last key!`);
                     }
                 }
             }
@@ -930,8 +927,8 @@
             if (!player.friendRescued && lockedDoor.unlocked) {
                 if (Math.hypot(player.x - friend.x, player.y - friend.y) < 34) {
                     player.friendRescued = true;
-                    addPopup('🤝 FRIEND SAVED! RUN TO THE PARKED CAR!', friend.x, friend.y - 24, '#34d399');
-                    setBanner('🚗', 'Friend rescued! Go up to Downstairs, exit out the front door, and reach the parked car!');
+                    addPopup('🤝 FRIEND SAVED! ESCAPE TO THE CAR!', friend.x, friend.y - 24, '#34d399');
+                    setBanner('🚗', 'Friend saved! Go back up to Downstairs, exit out the front door, and reach the car!');
                 }
             }
 
@@ -952,18 +949,18 @@
                 }
             }
 
-            // 5. CHECK WIN CONDITION: PARKED CAR OUTSIDE
+            // 5. CHECK WIN CONDITION: SAVED FRIEND + PARKED CAR OUTSIDE
             const carCenterX = getawayCar.x + getawayCar.w / 2;
             const carCenterY = getawayCar.y + getawayCar.h / 2;
             if (Math.hypot(player.x - carCenterX, player.y - carCenterY) < 68) {
                 if (player.friendRescued) {
                     gameState = 'ESCAPING';
                     addPopup('🚗💨 ESCAPING WITH YOUR FRIEND!', carCenterX, getawayCar.y - 20, '#34d399');
-                    setBanner('🎉', 'You saved your friend and escaped in the parked car!');
+                    setBanner('🎉', 'You got the keys, saved your friend, and escaped!');
                     updateHUD();
                     return;
                 } else if (Math.floor(globalTime * 60) % 90 === 0) {
-                    addPopup('⚠️ RESCUE YOUR FRIEND IN THE BASEMENT FIRST!', carCenterX, getawayCar.y - 22, '#fbbf24');
+                    addPopup('⚠️ GO DOWN TO THE BASEMENT & SAVE YOUR FRIEND FIRST!', carCenterX, getawayCar.y - 22, '#fbbf24');
                 }
             }
 
@@ -1020,8 +1017,8 @@
                 screenShake = 20;
 
                 triggerJumpscare();
-                addPopup('😱 BABOYANGA SLAM! -1 ❤️', impact.x, impact.y - 20, '#fb7185');
-                setBanner('😱', 'Baboyanga slammed you against the wall! Press [SPACE] for Alasslo!');
+                addPopup('😱 BABOYANGA TOUCHED YOU! -1 ❤️', impact.x, impact.y - 20, '#fb7185');
+                setBanner('😱', 'Baboyanga touched you and slammed you against the wall! Press [SPACE] for Alasslo!');
             }
 
             updateHUD();
@@ -1042,7 +1039,6 @@
 
             jsCtx.clearRect(0, 0, w, h);
 
-            // Eerie crimson radial vignette
             const bgGrad = jsCtx.createRadialGradient(cx, cy, 40 * scale, cx, cy, 380 * scale);
             bgGrad.addColorStop(0, 'rgba(159, 18, 57, 0.55)');
             bgGrad.addColorStop(1, 'rgba(0, 0, 0, 0.92)');
@@ -1225,7 +1221,6 @@
 
         function drawBurgundyOrBrokenWoodWall(w) {
             if (w.type === 'burgundy') {
-                // Rich Dark Burgundy Wall with Victorian Trim
                 ctx.fillStyle = '#4c0519';
                 ctx.fillRect(w.x, w.y, w.w, w.h);
 
@@ -1233,7 +1228,6 @@
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(w.x, w.y, w.w, w.h);
 
-                // Subtle burgundy accent stripe
                 ctx.fillStyle = 'rgba(190, 18, 60, 0.28)';
                 if (w.w > w.h) {
                     ctx.fillRect(w.x + 2, w.y + 4, w.w - 4, 3);
@@ -1241,7 +1235,6 @@
                     ctx.fillRect(w.x + 4, w.y + 2, 3, w.h - 4);
                 }
             } else {
-                // Broken Wood Wall with Splintered Gaps & Cracks
                 ctx.fillStyle = '#361f12';
                 ctx.fillRect(w.x, w.y, w.w, w.h);
 
@@ -1249,7 +1242,6 @@
                 ctx.lineWidth = 1.4;
                 ctx.strokeRect(w.x, w.y, w.w, w.h);
 
-                // Wood grain & broken splinter cracks
                 ctx.strokeStyle = '#140a05';
                 ctx.lineWidth = 1.6;
                 if (w.w > w.h) {
@@ -1309,7 +1301,6 @@
             const cy = getawayCar.y;
 
             ctx.save();
-            // Headlight Beams
             const beamGrad = ctx.createLinearGradient(cx + getawayCar.w, cy + 28, cx + getawayCar.w + 120, cy + 28);
             beamGrad.addColorStop(0, 'rgba(253, 224, 71, 0.38)');
             beamGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
@@ -1322,13 +1313,11 @@
             ctx.closePath();
             ctx.fill();
 
-            // Shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
             ctx.beginPath();
             ctx.ellipse(cx + getawayCar.w / 2, cy + getawayCar.h + 2, 58, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Cabin
             ctx.fillStyle = '#0369a1';
             ctx.strokeStyle = '#bae6fd';
             ctx.lineWidth = 2;
@@ -1337,14 +1326,12 @@
             ctx.fill();
             ctx.stroke();
 
-            // Windows
             ctx.fillStyle = '#e0f2fe';
             ctx.beginPath();
             ctx.roundRect(cx + 25, cy + 3, 24, 16, 4);
             ctx.roundRect(cx + 54, cy + 3, 25, 16, 4);
             ctx.fill();
 
-            // Body
             ctx.fillStyle = '#0284c7';
             ctx.strokeStyle = '#f8fafc';
             ctx.lineWidth = 2;
@@ -1353,11 +1340,9 @@
             ctx.fill();
             ctx.stroke();
 
-            // Racing Stripe
             ctx.fillStyle = '#fde047';
             ctx.fillRect(cx + 4, cy + 30, getawayCar.w - 8, 5);
 
-            // Wheels
             [cx + 25, cx + 90].forEach((wx) => {
                 ctx.fillStyle = '#09090b';
                 ctx.beginPath();
@@ -1370,7 +1355,7 @@
             });
 
             if (gameState === 'PLAYING') {
-                const badgeText = player.friendRescued ? '🚗 HOP IN TO ESCAPE!' : '🚗 PARKED CAR';
+                const badgeText = player.friendRescued ? '🚗 HOP IN TO ESCAPE!' : '🚗 ESCAPE CAR';
                 ctx.font = 'bold 12px Fredoka, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillStyle = player.friendRescued ? '#34d399' : '#bae6fd';
@@ -1419,19 +1404,16 @@
             ctx.stroke();
 
             // 4. Dark Burgundy & Broken Wood Room Floors (3 Levels)
-            // Upstairs Floor (Deep Dark Burgundy)
             ctx.fillStyle = '#240912';
             ctx.fillRect(HOUSE.x, 48, HOUSE.w, 166);
 
-            // Downstairs / Main Floor (Dark Broken Wood & Burgundy)
             ctx.fillStyle = '#1c120d';
             ctx.fillRect(HOUSE.x, 214, HOUSE.w, 172);
 
-            // Basement Floor (Pitch-Dark Cellar & Burgundy Dungeon)
             ctx.fillStyle = '#16090e';
             ctx.fillRect(HOUSE.x, 386, HOUSE.w, 174);
 
-            // Broken Wood Floorboard Planks & Cracks across all 3 levels
+            // Broken Wood Floorboard Planks
             ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
             ctx.lineWidth = 1.4;
             for (let fy = HOUSE.y + 22; fy < HOUSE.y + HOUSE.h; fy += 22) {
@@ -1453,7 +1435,6 @@
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(st.x, st.y, st.w, st.h);
 
-                // Wooden Stair Steps
                 ctx.strokeStyle = '#92400e';
                 ctx.lineWidth = 2;
                 for (let sy = st.y + 12; sy < st.y + st.h; sy += 13) {
@@ -1463,27 +1444,26 @@
                     ctx.stroke();
                 }
 
-                // Stair Direction Labels
-                ctx.font = 'bold 10px Fredoka, sans-serif';
+                ctx.font = 'bold 9.5px Fredoka, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#fcd34d';
                 ctx.fillText(`⬆ ${st.labelTop}`, st.x + st.w / 2, st.y - 5);
-                ctx.fillText(`⬇ ${st.labelBot}`, st.x + st.w / 2, st.y + st.h + 12);
+                ctx.fillText(st.labelBot, st.x + st.w / 2, st.y + st.h + 12);
             }
 
-            // 6. Floor & Room Labels
+            // 6. Room & Floor Labels
             ctx.font = 'bold 11px Fredoka, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillStyle = 'rgba(253, 164, 175, 0.45)';
-            ctx.fillText('UPSTAIRS • BURGUNDY PARLOR', 84, 78);
-            ctx.fillText('UPSTAIRS • BROKEN WOOD ATTIC', 498, 78);
-            ctx.fillText('DOWNSTAIRS • WEST HALL', 84, 236);
-            ctx.fillText('DOWNSTAIRS • MAIN FOYER', 388, 236);
-            ctx.fillText('BASEMENT • DARK CELLAR', 208, 408);
+            ctx.fillStyle = 'rgba(253, 164, 175, 0.5)';
+            ctx.fillText('ROOM 1 (UPSTAIRS) • BURGUNDY PARLOR', 84, 78);
+            ctx.fillText('ROOM 2 (UPSTAIRS) • BROKEN WOOD ATTIC', 498, 78);
+            ctx.fillText('ROOM 3 (DOWNSTAIRS) • WEST HALL', 84, 236);
+            ctx.fillText('ROOM 4 (DOWNSTAIRS) • MAIN FOYER', 388, 236);
+            ctx.fillText('ROOM 5 (BASEMENT) • DARK CELLAR', 208, 408);
 
             ctx.textAlign = 'center';
-            ctx.fillStyle = lockedDoor.unlocked ? 'rgba(56, 189, 248, 0.7)' : 'rgba(251, 113, 133, 0.75)';
-            ctx.fillText(lockedDoor.unlocked ? 'BASEMENT CELL (OPEN)' : 'BASEMENT CELL (3 KEYS)', 814, 408);
+            ctx.fillStyle = lockedDoor.unlocked ? 'rgba(56, 189, 248, 0.8)' : 'rgba(251, 113, 133, 0.85)';
+            ctx.fillText(lockedDoor.unlocked ? 'FRIEND CELL (UNLOCKED)' : 'FRIEND CELL (NEEDS 3 KEYS)', 814, 408);
 
             // 7. Spider Webs on the Walls & Corners
             for (const web of wallSpiderWebs) {
@@ -1630,17 +1610,14 @@
             const headY = neckY - headRadius;
             const shoulderY = neckY + 4;
 
-            // Head
             ctx.beginPath();
             ctx.arc(0, headY, headRadius, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Eye
             ctx.beginPath();
             ctx.arc(facing * 2.2, headY - 0.5, 1.1, 0, Math.PI * 2);
             ctx.fill();
 
-            // Friend's Cap
             if (isFriend) {
                 ctx.fillStyle = '#38bdf8';
                 ctx.beginPath();
@@ -1649,13 +1626,11 @@
                 ctx.fillRect(0, headY - 3, facing * 8, 2.2);
             }
 
-            // Torso
             ctx.beginPath();
             ctx.moveTo(0, neckY);
             ctx.lineTo(0, 0);
             ctx.stroke();
 
-            // Legs
             const legSwing = Math.sin(walkFrame) * 5.5;
             ctx.beginPath();
             ctx.moveTo(0, 0);
@@ -1667,7 +1642,6 @@
             ctx.lineTo(legSwing, legLength);
             ctx.stroke();
 
-            // Arms
             const armSwing = Math.sin(walkFrame + Math.PI) * 4;
             ctx.beginPath();
             ctx.moveTo(0, shoulderY);
@@ -1683,7 +1657,7 @@
                 ctx.font = 'bold 10px Fredoka, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#7dd3fc';
-                ctx.fillText('HELP ME!', 0, headY - 11 + Math.sin(globalTime * 5) * 2);
+                ctx.fillText('SAVE ME!', 0, headY - 11 + Math.sin(globalTime * 5) * 2);
             }
 
             ctx.restore();
@@ -1693,7 +1667,6 @@
             if (!alassloProjectile.active) return;
 
             ctx.save();
-            // Rope line from Stickman to Lasso Loop
             ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 2.2;
             ctx.setLineDash([4, 3]);
@@ -1703,7 +1676,6 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Spinning Lasso Loop
             ctx.translate(alassloProjectile.x, alassloProjectile.y);
             ctx.rotate(alassloProjectile.spin);
             ctx.strokeStyle = '#fde047';
@@ -1723,7 +1695,6 @@
             ctx.save();
             ctx.translate(bx, by);
 
-            // Eerie Aura
             const aura = ctx.createRadialGradient(0, 0, 3, 0, 0, 26);
             aura.addColorStop(0, baboyanga.tiedTimer > 0 ? 'rgba(52, 211, 153, 0.45)' : (baboyanga.chasing ? 'rgba(225, 29, 72, 0.5)' : 'rgba(136, 19, 55, 0.35)'));
             aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -1754,7 +1725,7 @@
             ctx.fill();
             ctx.stroke();
 
-            // Long Crooked Old Nose!
+            // Long Crooked Old Nose
             ctx.fillStyle = '#cbd5e1';
             ctx.beginPath();
             ctx.moveTo(dir * 5, -23);
@@ -1789,7 +1760,7 @@
             ctx.closePath();
             ctx.fill();
 
-            // Alasslo Rope Coils if Tied Up!
+            // Alasslo Rope Coils if Tied Up
             if (baboyanga.tiedTimer > 0) {
                 ctx.strokeStyle = '#facc15';
                 ctx.lineWidth = 3;
@@ -1814,7 +1785,6 @@
         }
 
         function drawDarkHouseAtmosphere() {
-            // Subtle dark spooky vignette inside the haunted house so it feels very dark & scary while keeping rooms readable
             ctx.save();
             const grad = ctx.createRadialGradient(player.x, player.y, 95, player.x, player.y, 440);
             grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
@@ -1843,13 +1813,9 @@
                 ctx.translate(sx, sy);
             }
 
-            // 1. Draw 3-Floor Haunted House, Skulls & Parked Car
             drawHouseAndYard();
-
-            // 2. Draw Hidden Keys
             drawKeys();
 
-            // 3. Draw Friend
             if (gameState !== 'ESCAPING' && gameState !== 'WIN') {
                 drawStickmanCharacter(friend.x, friend.y, friend.facing, friend.walkFrame, {
                     color: '#38bdf8',
@@ -1857,7 +1823,6 @@
                 });
             }
 
-            // 4. Draw Stickman Player
             if (gameState !== 'ESCAPING' && gameState !== 'WIN') {
                 drawStickmanCharacter(player.x, player.y, player.facing, player.walkFrame, {
                     color: '#ffffff',
@@ -1865,16 +1830,10 @@
                 });
             }
 
-            // 5. Draw Active Alasslo Throw
             drawAlasslo();
-
-            // 6. Draw Baboyanga
             drawBaboyanga();
-
-            // 7. Dark Haunted House Shadow Vignette
             drawDarkHouseAtmosphere();
 
-            // 8. Draw Floating Popups
             for (const pop of floatingPopups) {
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, pop.life);
