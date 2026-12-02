@@ -135,7 +135,7 @@
                 <div class="bg-gradient-to-r from-sky-50 via-pink-50 to-purple-50 border border-purple-200 rounded-2xl p-3 mb-3 text-left">
                     <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-0.5">📖 Story &amp; Mission</p>
                     <p class="text-xs md:text-sm text-slate-700 leading-snug">
-                        You were going to visit your fairy friend's house when you realized your friends have been captured by <strong class="text-rose-700">Mr. Mush</strong>! Journey across <strong class="text-purple-800">5 colorful worlds</strong> (Candy Forest, Ice Cream Tundra, Water Ice Swamp, Macaroon Playground &amp; Rainbow Wonderland), collect <strong class="text-amber-700">Fairy Dust</strong> to heal your 3 hearts, and rescue your friends!
+                        You were going to visit your fairy friend's house when you realized your friends have been captured by <strong class="text-rose-700">Mr. Mush</strong>! Journey across <strong class="text-purple-800">5 colorful worlds</strong> (Candy Forest, Ice Cream Tundra, Water Ice Swamp, Macaroon Playground &amp; Rainbow Wonderland), collect <strong class="text-amber-700">Fairy Dust</strong> to heal your 3 hearts, and rescue your friends! Every level has a <strong class="text-emerald-700">Checkpoint</strong> at the start so you never lose your world progress!
                     </p>
                 </div>
 
@@ -162,11 +162,11 @@
                     </div>
                     <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
                         <div class="font-bold text-rose-700 mb-0.5">🖤 Corrupted Fairy</div>
-                        <div class="text-slate-600">Black &amp; red fairy shoots dark dust—don't get corrupted!</div>
+                        <div class="text-slate-600">Lurks in <strong>Level 3</strong> &amp; shoots dark dust—don't get corrupted!</div>
                     </div>
-                    <div class="bg-red-50 border border-red-200 rounded-xl p-2">
-                        <div class="font-bold text-red-700 mb-0.5">🍄 Mr. Mush (Lv.4)</div>
-                        <div class="text-slate-600">Pink &amp; red spotted boss with acorn staff &amp; cape at end of Lv.4!</div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+                        <div class="font-bold text-emerald-700 mb-0.5">🚩 Level Checkpoints</div>
+                        <div class="text-slate-600">Lose all 3 hearts? Respawn right at the start of the level you failed on!</div>
                     </div>
                     <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">
                         <div class="font-bold text-amber-700 mb-0.5">✨ Fairy Dust &amp; Shop</div>
@@ -222,7 +222,7 @@
                             <div id="shop-upgrades-list" class="space-y-2"></div>
                         </div>
                         <div class="mt-2 bg-white/80 border border-emerald-200 rounded-xl p-2 text-[11px] text-slate-600">
-                            <strong class="text-emerald-700">Tip:</strong> Upgrades stay with your fairy across all 5 worlds!
+                            <strong class="text-emerald-700">Tip:</strong> Upgrades stay with your fairy across all 5 worlds and checkpoints!
                         </div>
                     </div>
                 </div>
@@ -238,17 +238,22 @@
             </div>
         </div>
 
-        <!-- Game Over Modal (Starts from the beginning when all 3 heart lives are lost!) -->
+        <!-- Game Over / Level Checkpoint Modal -->
         <div id="gameover-modal" class="hidden absolute inset-0 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4 z-20">
             <div id="gameover-card" class="bg-white/95 border-4 border-rose-300 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center">
                 <div id="gameover-icon" class="text-5xl mb-2">💔</div>
                 <h2 id="gameover-title" class="text-2xl md:text-3xl font-bold text-rose-700 mb-2">Out of Heart Lives!</h2>
                 <p id="gameover-reason" class="text-sm text-slate-600 mb-5">
-                    You lost all 3 heart lives! Start from the beginning to rescue your captured fairy friends.
+                    You lost all 3 heart lives! Respawn at the Level Checkpoint to continue rescuing your fairy friends.
                 </p>
-                <button onclick="startNewRun()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-display font-bold text-base shadow-lg transition cursor-pointer">
-                    Start from the Beginning (Level 1)
-                </button>
+                <div class="space-y-2.5">
+                    <button id="btn-retry-checkpoint" onclick="retryCurrentLevel()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-display font-bold text-base shadow-lg transition cursor-pointer">
+                        🚩 Retry Level 1 from Checkpoint
+                    </button>
+                    <button onclick="startNewRun()" class="w-full py-2 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-display font-semibold text-xs transition cursor-pointer">
+                        Restart Entire Adventure (Level 1)
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -281,7 +286,7 @@
             <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">W</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">S</span> Fly (when Caterpillar boost is active!)
         </div>
         <div class="hidden sm:block text-pink-700">
-            🐛 Touch Mrs. "Piller" (Caterpillar) to fly for 6 seconds!
+            🚩 Level Checkpoints active • 🐛 Touch Mrs. "Piller" to fly for 6 seconds!
         </div>
     </footer>
 
@@ -312,7 +317,6 @@
             keys[e.code] = true;
 
             if (e.code === 'Space' && gameState === 'playing' && !wasDown) {
-                // Spacebar jumps when walking on ground (or flaps slightly) AND shoots fairy bubbles!
                 if (player.flyTimer <= 0 && player.onGround) {
                     player.vy = -12.6;
                     player.onGround = false;
@@ -470,7 +474,7 @@
         ];
 
         // ==========================================
-        // 5-LEVEL CONFIGURATION (Candy Forest -> Rainbow Wonderland)
+        // 5-LEVEL CONFIGURATION (Corrupted Fairy ONLY in Level 3!)
         // ==========================================
         const LEVEL_CONFIGS = [
             {
@@ -491,7 +495,7 @@
                 miniMushCount: 5,
                 vineyCount: 1,
                 flyingMushkinCount: 0,
-                corruptedFairyCount: 1,
+                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
                 caterpillarCount: 4,
                 hasMrMush: false,
                 hasDragon: false,
@@ -515,7 +519,7 @@
                 miniMushCount: 5,
                 vineyCount: 2,
                 flyingMushkinCount: 4,
-                corruptedFairyCount: 2,
+                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
                 caterpillarCount: 4,
                 hasMrMush: false,
                 hasDragon: false,
@@ -539,7 +543,7 @@
                 miniMushCount: 6,
                 vineyCount: 2,
                 flyingMushkinCount: 2,
-                corruptedFairyCount: 2,
+                corruptedFairyCount: 2, // ONLY level with the Corrupted Fairy!
                 caterpillarCount: 5,
                 hasMrMush: false,
                 hasDragon: false,
@@ -563,9 +567,9 @@
                 miniMushCount: 7,
                 vineyCount: 3,
                 flyingMushkinCount: 0,
-                corruptedFairyCount: 3,
+                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
                 caterpillarCount: 5,
-                hasMrMush: true, // Mr. Mush boss at the end of Level 4!
+                hasMrMush: true,
                 mrMushHp: 5,
                 hasDragon: false,
                 isFinalBossLevel: false
@@ -588,10 +592,10 @@
                 miniMushCount: 8,
                 vineyCount: 3,
                 flyingMushkinCount: 0,
-                corruptedFairyCount: 3,
+                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
                 caterpillarCount: 6,
                 hasMrMush: false,
-                hasDragon: true, // Mister Dragon Pop with light purple tail guarding the captured fairy friends!
+                hasDragon: true,
                 dragonHasPurpleTail: true,
                 dragonHp: 6,
                 isFinalBossLevel: true
@@ -610,7 +614,7 @@
         let bannerTimeout = null;
         let shopOpenedBetweenLevels = false;
         let shopOutfitTab = 'girl';
-        let corruptionTimer = 0; // Plays transformation animation when killed by Corrupted Fairy!
+        let corruptionTimer = 0;
 
         const player = {
             x: 170,
@@ -622,7 +626,7 @@
             onGround: true,
             walkPhase: 0,
             wingPhase: 0,
-            flyTimer: 0,       // Counts down from 360 frames (6.0 seconds) when touching a caterpillar!
+            flyTimer: 0,
             maxFlyFrames: 360,
             isCorruptedForm: false,
             lives: 3,
@@ -665,16 +669,16 @@
         let fairyDustItems = [];
         let goldDiamonds = [];
         let bubbles = [];
-        let darkDustProjectiles = []; // Shot by Corrupted Fairy!
+        let darkDustProjectiles = [];
         let particles = [];
 
         // Enemies & Bosses
         let vineyEnemies = [];
         let flyingMushkins = [];
-        let corruptedFairies = []; // Black & red corrupted fairies!
-        let caterpillars = [];     // Grant 6 seconds of flight!
-        let mrMushBoss = null;     // Pink & red spotted boss with acorn staff & cape in Level 4!
-        let dragonPop = null;      // Final boss in Level 5
+        let corruptedFairies = [];
+        let caterpillars = [];
+        let mrMushBoss = null;
+        let dragonPop = null;
         let levelGoal = { x: 3350, y: 0, isCage: false, opened: false, openAnim: 0 };
 
         // ==========================================
@@ -725,11 +729,12 @@
             document.getElementById('level-subtitle').textContent = `${cfg.name} — ${
                 cfg.hasMrMush ? 'Defeat Mr. Mush at the end!' :
                 cfg.isFinalBossLevel ? 'Defeat Mister Dragon Pop & Free Your Friends!' :
+                cfg.corruptedFairyCount > 0 ? 'Watch out for the Corrupted Fairy!' :
                 'Walk, jump & touch Caterpillars to fly!'
             }`;
             document.getElementById('goal-icon').textContent = cfg.icon;
 
-            // Render 3 Hearts (supports half-hearts too)
+            // Render 3 Hearts
             const heartsEl = document.getElementById('hearts-display');
             let heartsHTML = '';
             for (let i = 1; i <= player.maxLives; i++) {
@@ -949,14 +954,14 @@
                 buildLevel(currentLevel, false);
                 gameState = 'playing';
                 const cfg = LEVEL_CONFIGS[currentLevel - 1];
-                showBanner(`${cfg.icon} Level ${currentLevel}: ${cfg.name}!`, 'border-purple-300');
+                showBanner(`🚩 Checkpoint Reached! Level ${currentLevel}: ${cfg.name}!`, 'border-purple-300');
             } else {
                 gameState = 'playing';
             }
         }
 
         // ==========================================
-        // LEVEL BUILDER (Levels 1 to 5)
+        // LEVEL BUILDER & CHECKPOINT RESPAWN (Levels 1 to 5)
         // ==========================================
         function startNewRun() {
             flushKeys();
@@ -976,6 +981,23 @@
             buildLevel(1, true);
             gameState = 'playing';
             showBanner('🍭 Level 1: Candy Forest! Walk, jump with SPACE & touch Caterpillars to fly!', 'border-pink-300');
+        }
+
+        // Checkpoint Respawn: Restart from the beginning of the exact level you died on!
+        function retryCurrentLevel() {
+            flushKeys();
+            player.dustMeter = 0;
+            player.isCorruptedForm = false;
+
+            document.getElementById('start-modal').classList.add('hidden');
+            document.getElementById('shop-modal').classList.add('hidden');
+            document.getElementById('gameover-modal').classList.add('hidden');
+            document.getElementById('victory-modal').classList.add('hidden');
+
+            buildLevel(currentLevel, true);
+            gameState = 'playing';
+            const cfg = LEVEL_CONFIGS[currentLevel - 1];
+            showBanner(`🚩 Respawned at Level ${currentLevel} (${cfg.name}) Checkpoint!`, 'border-emerald-400');
         }
 
         function buildLevel(lvlNum, restoreFullHearts = true) {
@@ -1107,12 +1129,11 @@
                 });
             }
 
-            // 8. Collectible Fairy Dust (Placed at jumpable heights + high flight arcs for caterpillars!)
+            // 8. Collectible Fairy Dust
             fairyDustItems = [];
             const dustCount = 24 + lvlNum * 3;
             for (let i = 0; i < dustCount; i++) {
                 const dx = 310 + ((worldWidth - 780) / dustCount) * i;
-                // Alternating low jump arcs & high caterpillar-flight arcs!
                 const isHighArc = (i % 4 === 2);
                 const waveY = isHighArc
                     ? groundY - 195 - Math.abs(Math.sin(i * 0.7)) * 55
@@ -1158,7 +1179,7 @@
                 });
             }
 
-            // 11. Corrupted Fairies (Black & Red fairy corrupted by Mr. Mush; chases nearby & shoots black fairy dust!)
+            // 11. Corrupted Fairies (ONLY spawns in Level 3!)
             corruptedFairies = [];
             for (let i = 0; i < cfg.corruptedFairyCount; i++) {
                 const cfx = playStart + 340 + (playSpan / Math.max(1, cfg.corruptedFairyCount)) * i;
@@ -1170,14 +1191,14 @@
                     vy: 0,
                     facing: -1,
                     radius: 20,
-                    hp: 2 + Math.floor(lvlNum / 3),
+                    hp: 3,
                     hurtTimer: 0,
                     shootCooldown: 75 + i * 25,
                     phase: i * 1.7
                 });
             }
 
-            // 12. Caterpillars / Mrs. "Piller" (Touching them gives 6 SECONDS OF FLIGHT!)
+            // 12. Caterpillars / Mrs. "Piller" (6 SECONDS OF FLIGHT!)
             caterpillars = [];
             for (let i = 0; i < cfg.caterpillarCount; i++) {
                 const cx = playStart + 110 + (playSpan / Math.max(1, cfg.caterpillarCount)) * i;
@@ -1194,7 +1215,7 @@
                 });
             }
 
-            // 13. Mr. Mush Boss (End of Level 4 — Pink & red with white dots, acorn staff & cape, floats/bounces up & down fast!)
+            // 13. Mr. Mush Boss (End of Level 4)
             if (cfg.hasMrMush) {
                 const arenaCenter = worldWidth - 430;
                 mrMushBoss = {
@@ -1249,7 +1270,7 @@
         }
 
         // ==========================================
-        // ACTIONS, BUBBLES, CORRUPTION & DAMAGE
+        // ACTIONS, BUBBLES, CORRUPTION & CHECKPOINT GAME OVER
         // ==========================================
         function shootBubble() {
             if (player.bubbleCooldown > 0) return;
@@ -1323,12 +1344,19 @@
             }
         }
 
+        function updateCheckpointButtonLabel() {
+            const cfg = LEVEL_CONFIGS[currentLevel - 1];
+            const retryBtn = document.getElementById('btn-retry-checkpoint');
+            retryBtn.textContent = `🚩 Retry Level ${currentLevel} (${cfg.name}) from Checkpoint`;
+        }
+
         function triggerGameOver(reasonText, byCorruptedFairy = false) {
             flushKeys();
+            updateCheckpointButtonLabel();
+
             if (byCorruptedFairy) {
-                // Show the player becoming a Corrupted Fairy before the game ends!
                 gameState = 'corrupting';
-                corruptionTimer = 105; // ~1.75 seconds dramatic transformation
+                corruptionTimer = 105;
                 player.isCorruptedForm = true;
                 spawnSparkles(player.x, player.y, '#ef4444', 28);
                 spawnSparkles(player.x, player.y, '#09090b', 28);
@@ -1342,6 +1370,7 @@
             document.getElementById('gameover-title').textContent = 'Out of Heart Lives!';
             document.getElementById('gameover-title').className = 'text-2xl md:text-3xl font-bold text-rose-700 mb-2';
             document.getElementById('gameover-reason').textContent = reasonText;
+            document.getElementById('gameover-reason').className = 'text-sm text-slate-600 mb-5';
             document.getElementById('gameover-modal').classList.remove('hidden');
         }
 
@@ -1358,14 +1387,15 @@
             updateHUD();
 
             if (player.lives <= 0) {
+                const cfg = LEVEL_CONFIGS[currentLevel - 1];
                 if (isCorruptedSource) {
                     triggerGameOver(
-                        'The Corrupted Fairy drained your last heart and turned you into a Corrupted Fairy! Start from the beginning.',
+                        `The Corrupted Fairy drained your last heart! Respawn at the start of Level ${currentLevel} (${cfg.name}) to try again.`,
                         true
                     );
                 } else {
                     triggerGameOver(
-                        `You lost all 3 heart lives to ${sourceName}! Start from the beginning to save your friends.`,
+                        `You lost all 3 heart lives to ${sourceName}! Respawn at the start of Level ${currentLevel} (${cfg.name}) to try again.`,
                         false
                     );
                 }
@@ -1393,7 +1423,7 @@
                 levelGoal.openAnim = Math.min(1, levelGoal.openAnim + 0.03);
             }
 
-            // Corrupted Fairy Transformation Sequence before Game Over
+            // Corrupted Fairy Transformation Sequence before Checkpoint Modal
             if (gameState === 'corrupting') {
                 corruptionTimer--;
                 player.y += Math.sin(globalTime * 8) * 0.8;
@@ -1402,12 +1432,14 @@
                     spawnSparkles(player.x + (Math.random() - 0.5) * 26, player.y + (Math.random() - 0.5) * 26, '#18181b', 6);
                 }
                 if (corruptionTimer <= 0) {
+                    const cfg = LEVEL_CONFIGS[currentLevel - 1];
+                    updateCheckpointButtonLabel();
                     gameState = 'gameover';
                     document.getElementById('gameover-card').className = 'bg-zinc-950/95 border-4 border-red-600 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center text-white';
                     document.getElementById('gameover-icon').textContent = '🖤🧚‍♀️❤️';
                     document.getElementById('gameover-title').textContent = 'You Became a Corrupted Fairy!';
                     document.getElementById('gameover-title').className = 'text-2xl md:text-3xl font-bold text-red-500 mb-2';
-                    document.getElementById('gameover-reason').textContent = 'Mr. Mush’s dark magic corrupted your fairy! Start from the beginning to try again.';
+                    document.getElementById('gameover-reason').textContent = `Mr. Mush’s dark magic corrupted your fairy! Respawn at the Level ${currentLevel} (${cfg.name}) checkpoint to try again.`;
                     document.getElementById('gameover-reason').className = 'text-sm text-zinc-300 mb-5';
                     document.getElementById('gameover-modal').classList.remove('hidden');
                 }
@@ -1425,7 +1457,6 @@
             player.vx = player.vx * 0.78 + ax * (spd * 0.28);
 
             if (player.flyTimer > 0) {
-                // Active 6-Second Caterpillar Flight!
                 player.flyTimer--;
                 let ay = 0;
                 if (keys['KeyW']) ay -= 1;
@@ -1441,8 +1472,7 @@
                     showBanner('🦋 6-second flight ended! Touch another Caterpillar to fly again!', 'border-purple-300');
                 }
             } else {
-                // Standard Walk & Spacebar Jump physics (fairies can no longer freely fly)
-                player.vy += 0.56; // Gravity
+                player.vy += 0.56;
                 player.wingPhase += player.onGround ? 0.14 : 0.42;
                 if (Math.abs(player.vx) > 0.4 && player.onGround) {
                     player.walkPhase += 0.28;
@@ -1454,7 +1484,6 @@
             player.x += player.vx;
             player.y += player.vy;
 
-            // World boundaries & ground collision
             player.x = Math.max(35, Math.min(worldWidth - 40, player.x));
             if (player.y >= groundY - 22) {
                 player.y = groundY - 22;
@@ -1468,7 +1497,6 @@
                 if (player.vy < 0) player.vy = 0;
             }
 
-            const outfit = getEquippedOutfitObj();
             if (player.flyTimer > 0 && Math.random() < 0.45) {
                 particles.push({
                     x: player.x - player.facing * 10 + (Math.random() - 0.5) * 10,
@@ -1498,12 +1526,12 @@
 
                 let popped = false;
 
-                // Bubble vs Caterpillar -> Turns into purple butterfly AND grants 6 seconds of flight!
+                // Bubble vs Caterpillar
                 for (const cat of caterpillars) {
                     if (!cat.isButterfly && Math.hypot(b.x - cat.x, b.y - cat.y) < b.radius + cat.radius) {
                         cat.isButterfly = true;
                         popped = true;
-                        player.flyTimer = player.maxFlyFrames; // 6 seconds!
+                        player.flyTimer = player.maxFlyFrames;
                         spawnSparkles(cat.x, cat.y, '#c084fc', 18);
                         dropFairyDust(cat.x, cat.y - 12, 2);
                         showBanner('🦋 Zapped Mrs. "Piller" into a butterfly! 6-Second Flight activated!', 'border-purple-400');
@@ -1511,7 +1539,7 @@
                     }
                 }
 
-                // Bubble vs Corrupted Fairy
+                // Bubble vs Corrupted Fairy (Level 3)
                 if (!popped) {
                     for (let j = corruptedFairies.length - 1; j >= 0; j--) {
                         const cf = corruptedFairies[j];
@@ -1610,7 +1638,7 @@
                 }
             }
 
-            // 3. Collect Fairy Dust (Restores +1 Heart every 5 dust & adds to Shop Wallet)
+            // 3. Collect Fairy Dust
             for (const dust of fairyDustItems) {
                 if (dust.collected) continue;
                 const dy = dust.y + Math.sin(globalTime * 2 + dust.bobPhase) * 6;
@@ -1701,7 +1729,7 @@
                 }
             }
 
-            // 8. Enemy: Corrupted Fairy (Black & Red fairy; chases nearby & shoots black fairy dust!)
+            // 8. Enemy: Corrupted Fairy (Level 3 only)
             for (let i = corruptedFairies.length - 1; i >= 0; i--) {
                 const cf = corruptedFairies[i];
                 if (cf.hurtTimer > 0) cf.hurtTimer--;
@@ -1712,11 +1740,10 @@
 
                 if (dist < 420) {
                     cf.facing = dx >= 0 ? 1 : -1;
-                    const chaseSpeed = 2.4; // Medium pace
+                    const chaseSpeed = 2.4;
                     cf.vx += ((dx / dist) * chaseSpeed - cf.vx) * 0.06;
                     cf.vy += ((dy / dist) * chaseSpeed - cf.vy) * 0.06;
 
-                    // Shoot black fairy dust at player periodically
                     cf.shootCooldown--;
                     if (cf.shootCooldown <= 0 && dist > 60) {
                         cf.shootCooldown = 115;
@@ -1811,7 +1838,7 @@
                 }
             }
 
-            // 11. Caterpillars (Mrs. "Piller") -> Grants 6 SECONDS OF FLIGHT when touched!
+            // 11. Caterpillars (Mrs. "Piller") -> Grants 6 SECONDS OF FLIGHT
             for (let i = caterpillars.length - 1; i >= 0; i--) {
                 const cat = caterpillars[i];
                 if (cat.boostCooldown > 0) cat.boostCooldown--;
@@ -1823,7 +1850,6 @@
                     continue;
                 }
 
-                // Gentle crawl along the ground
                 cat.x += Math.sin(globalTime * 1.5 + cat.phase) * 0.85;
                 cat.facing = Math.sin(globalTime * 1.5 + cat.phase) >= 0 ? 1 : -1;
                 cat.y = groundY - 15;
@@ -1831,7 +1857,7 @@
                 if (Math.hypot(player.x - cat.x, player.y - cat.y) < player.radius + cat.radius + 4) {
                     if (cat.boostCooldown <= 0) {
                         cat.boostCooldown = 90;
-                        player.flyTimer = player.maxFlyFrames; // 6 seconds (360 frames at 60fps)!
+                        player.flyTimer = player.maxFlyFrames;
                         player.vy = -5.5;
                         player.onGround = false;
                         spawnSparkles(cat.x, cat.y - 10, '#e879f9', 20);
@@ -1840,11 +1866,10 @@
                 }
             }
 
-            // 12. Mr. Mush Boss (End of Level 4 — Pink & red with white dots, acorn staff & cape, bounces up/down fast!)
+            // 12. Mr. Mush Boss (End of Level 4)
             if (mrMushBoss && !mrMushBoss.defeated) {
                 if (mrMushBoss.hurtTimer > 0) mrMushBoss.hurtTimer--;
 
-                // Fast up-and-down float/bounce
                 mrMushBoss.y += mrMushBoss.vy;
                 if (mrMushBoss.y <= mrMushBoss.minY) {
                     mrMushBoss.y = mrMushBoss.minY;
@@ -1858,7 +1883,6 @@
                 const distMush = Math.hypot(player.x - mrMushBoss.x, player.y - mrMushBoss.y);
                 if (distMush < player.radius + mrMushBoss.radius) {
                     if (player.y < mrMushBoss.y - 20 && player.vy > 0) {
-                        // Jumping onto Mr. Mush's cap damages him!
                         player.vy = -10.5;
                         if (mrMushBoss.hurtTimer <= 0) {
                             mrMushBoss.hp = Math.max(0, mrMushBoss.hp - getPlayerDamage());
@@ -1874,7 +1898,6 @@
                             }
                         }
                     } else {
-                        // Touching Mr. Mush takes 1 heart (leaving 2 hearts from 3)
                         damagePlayer(1, 'Mr. Mush', -8.5, -7.5, false);
                     }
                 }
@@ -1963,7 +1986,6 @@
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Rainbow Wonderland giant pastel rainbow arc in Level 5!
             if (cfg.theme === 'rainbow') {
                 const rainbowColors = ['#fda4af', '#fdba74', '#fde047', '#86efac', '#7dd3fc', '#d8b4fe'];
                 const cx = canvas.width * 0.5;
@@ -1979,7 +2001,6 @@
                 ctx.globalAlpha = 1;
             }
 
-            // Pastel sky streaks
             ctx.save();
             for (const st of skyStreaks) {
                 const sx = st.x - cameraX * 0.25;
@@ -1996,6 +2017,43 @@
             ctx.restore();
         }
 
+        function drawCheckpointFlag() {
+            const fx = 120 - cameraX;
+            if (fx < -80 || fx > canvas.width + 80) return;
+
+            ctx.save();
+            ctx.translate(fx, groundY);
+
+            // Flagpole
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -64);
+            ctx.stroke();
+
+            // Waving Pastel Checkpoint Banner
+            const wave = Math.sin(globalTime * 4) * 3;
+            ctx.fillStyle = '#34d399';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(2, -62);
+            ctx.quadraticCurveTo(22, -66 + wave, 42, -54 + wave);
+            ctx.quadraticCurveTo(22, -44 + wave, 2, -42);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Pole finial star
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(0, -66, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
         function drawTree(tree) {
             const cfg = LEVEL_CONFIGS[currentLevel - 1];
             const parallax = tree.layer === 'back' ? 0.55 : 0.85;
@@ -2009,7 +2067,6 @@
             const cy = groundY - trunkH;
 
             if (cfg.theme === 'candy') {
-                // Candy Forest: Striped candy stick trunk + giant swirl lollipop top!
                 ctx.fillStyle = '#ffffff';
                 ctx.strokeStyle = '#f472b6';
                 ctx.lineWidth = 2;
@@ -2028,7 +2085,6 @@
                 ctx.arc(tx, cy, r * 0.45, 0, Math.PI * 1.5);
                 ctx.stroke();
             } else if (cfg.theme === 'icecream') {
-                // Ice Cream Tundra: Waffle cone + stacked pastel ice cream scoops + cherry!
                 ctx.fillStyle = '#fde68a';
                 ctx.strokeStyle = '#d97706';
                 ctx.lineWidth = 2;
@@ -2053,7 +2109,6 @@
                 ctx.arc(tx, cy - r * 0.92, 7 * scale, 0, Math.PI * 2);
                 ctx.fill();
             } else if (cfg.theme === 'macaroon') {
-                // Macaroon Playground: Stacked pastel macaroon towers!
                 const layers = 3;
                 for (let l = 0; l < layers; l++) {
                     const my = groundY - 26 * scale - l * 38 * scale;
@@ -2071,7 +2126,6 @@
                     ctx.fillRect(tx - mw * 0.92, my - 1 * scale, mw * 1.84, 6 * scale);
                 }
             } else {
-                // Water Ice Swamp & Rainbow Wonderland: Pastel trees
                 ctx.fillStyle = cfg.theme === 'swamp' ? '#cffafe' : '#fef3c7';
                 ctx.strokeStyle = cfg.theme === 'swamp' ? '#2dd4bf' : '#d8b4fe';
                 ctx.lineWidth = 2;
@@ -2362,7 +2416,6 @@
                     ctx.globalAlpha = 0.55;
                 }
 
-                // Dark crimson aura
                 ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
                 ctx.beginPath();
                 ctx.arc(0, 0, 26, 0, Math.PI * 2);
@@ -2372,7 +2425,6 @@
                 ctx.save();
                 ctx.scale(cf.facing, 1);
 
-                // Jagged Black & Red Wings
                 ctx.fillStyle = 'rgba(24, 24, 27, 0.85)';
                 ctx.strokeStyle = '#ef4444';
                 ctx.lineWidth = 1.8;
@@ -2387,7 +2439,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Black & Red Dress
                 ctx.fillStyle = '#18181b';
                 ctx.strokeStyle = '#dc2626';
                 ctx.lineWidth = 1.8;
@@ -2399,7 +2450,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Head & Red-Black Hair
                 ctx.fillStyle = '#e4e4e7';
                 ctx.beginPath();
                 ctx.arc(0, -13, 7.5, 0, Math.PI * 2);
@@ -2410,7 +2460,6 @@
                 ctx.arc(0, -16, 7.5, Math.PI, 0);
                 ctx.fill();
 
-                // Glowing Red Eyes
                 ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
                 ctx.arc(cf.facing * 3, -13, 2, 0, Math.PI * 2);
@@ -2419,7 +2468,6 @@
                 ctx.restore();
             }
 
-            // Black Fairy Dust Projectiles
             for (const dd of darkDustProjectiles) {
                 const px = dd.x - cameraX;
                 ctx.save();
@@ -2446,7 +2494,6 @@
                 ctx.globalAlpha = 0.55;
             }
 
-            // Boss Health Bar above Mr. Mush
             ctx.fillStyle = 'rgba(255,255,255,0.92)';
             ctx.strokeStyle = '#e11d48';
             ctx.lineWidth = 2;
@@ -2459,7 +2506,6 @@
             ctx.textAlign = 'center';
             ctx.fillText(`MR. MUSH: ${'❤️'.repeat(Math.ceil(mrMushBoss.hp))}`, 0, -67);
 
-            // Flowing Royal Cape behind Mr. Mush
             const capeWave = Math.sin(globalTime * 6) * 6;
             ctx.fillStyle = '#be123c';
             ctx.strokeStyle = '#881337';
@@ -2473,7 +2519,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Mushroom Stalk Body
             ctx.fillStyle = '#ffe4e6';
             ctx.strokeStyle = '#fb7185';
             ctx.lineWidth = 2.5;
@@ -2482,11 +2527,10 @@
             ctx.fill();
             ctx.stroke();
 
-            // Pink & Red Mushroom Cap with White Dots!
             const capGrad = ctx.createLinearGradient(-44, -44, 44, 0);
-            capGrad.addColorStop(0, '#f43f5e'); // Red
-            capGrad.addColorStop(0.5, '#fb7185'); // Pink-red
-            capGrad.addColorStop(1, '#f472b6'); // Pink
+            capGrad.addColorStop(0, '#f43f5e');
+            capGrad.addColorStop(0.5, '#fb7185');
+            capGrad.addColorStop(1, '#f472b6');
             ctx.fillStyle = capGrad;
             ctx.strokeStyle = '#9f1239';
             ctx.lineWidth = 2.5;
@@ -2496,7 +2540,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // White Dots on Cap
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(-20, -16, 6, 0, Math.PI * 2);
@@ -2506,7 +2549,6 @@
             ctx.arc(10, -9, 4.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Mischievous Eyes & Eyebrows
             ctx.fillStyle = '#1e293b';
             ctx.beginPath();
             ctx.arc(-8, 12, 3.5, 0, Math.PI * 2);
@@ -2522,7 +2564,6 @@
             ctx.lineTo(4, 9);
             ctx.stroke();
 
-            // Little Acorn Staff held by Mr. Mush!
             const staffX = mrMushBoss.facing * 28;
             ctx.strokeStyle = '#78350f';
             ctx.lineWidth = 4;
@@ -2531,7 +2572,6 @@
             ctx.lineTo(staffX, 34);
             ctx.stroke();
 
-            // Acorn nut & cap on top of staff
             ctx.fillStyle = '#d97706';
             ctx.beginPath();
             ctx.ellipse(staffX, -18, 7, 9, 0, 0, Math.PI * 2);
@@ -2687,7 +2727,6 @@
                     continue;
                 }
 
-                // Helpful Flight-Granting Caterpillar (Pink with Yellow Stripes + "FLY 6s" badge!)
                 ctx.fillStyle = 'rgba(255,255,255,0.9)';
                 ctx.strokeStyle = '#d946ef';
                 ctx.lineWidth = 1.5;
@@ -2946,7 +2985,6 @@
             ctx.save();
             ctx.translate(x, y);
 
-            // Glowing flight halo when 6-second Caterpillar boost is active!
             if (player.flyTimer > 0 && !corrupted) {
                 ctx.strokeStyle = 'rgba(232, 121, 249, 0.75)';
                 ctx.lineWidth = 2.5;
@@ -2957,7 +2995,6 @@
 
             const flap = Math.sin(wingPhase) * 0.45;
 
-            // Wings (Glow brightly when flying; turn black & red if corrupted!)
             ctx.save();
             ctx.scale(facing, 1);
             ctx.fillStyle = corrupted ? 'rgba(24, 24, 27, 0.9)' : outfit.wingColor;
@@ -2975,7 +3012,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Walking Legs (Animated stride when walking on the ground!)
             const stride = Math.sin(player.walkPhase) * 5;
             ctx.strokeStyle = corrupted ? '#ef4444' : '#334155';
             ctx.lineWidth = 2.4;
@@ -2987,7 +3023,6 @@
             ctx.lineTo(3 - stride, 21);
             ctx.stroke();
 
-            // Outfit
             ctx.fillStyle = corrupted ? '#18181b' : outfit.dressColor;
             if (isGirl) {
                 ctx.beginPath();
@@ -3002,7 +3037,6 @@
                 ctx.fill();
             }
 
-            // Head
             ctx.fillStyle = corrupted ? '#d4d4d8' : '#ffedd5';
             ctx.strokeStyle = corrupted ? '#dc2626' : '#334155';
             ctx.lineWidth = 2;
@@ -3011,7 +3045,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Hair & Crown
             ctx.fillStyle = corrupted ? '#991b1b' : outfit.hairColor;
             if (isGirl) {
                 ctx.beginPath();
@@ -3034,13 +3067,11 @@
                 ctx.fill();
             }
 
-            // Eye (Turns glowing red when corrupted!)
             ctx.fillStyle = corrupted ? '#ef4444' : '#1e293b';
             ctx.beginPath();
             ctx.arc(facing * 3, -13, corrupted ? 2.1 : 1.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Bubble Wand
             ctx.strokeStyle = corrupted ? '#ef4444' : '#fbbf24';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -3090,6 +3121,7 @@
 
             drawVines();
             drawGroundAndFlowers();
+            drawCheckpointFlag();
             drawMiniMushrooms();
             drawFairyDustAndDiamonds();
             drawLevelGoal();
