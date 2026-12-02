@@ -87,6 +87,12 @@
             min-width: 215px;
         }
 
+        #parrot-pill {
+            border-color: #facc15;
+            color: #fef08a;
+            min-width: 215px;
+        }
+
         .btn-reset {
             background: #2b180a;
             color: #fde68a;
@@ -170,6 +176,7 @@
                 <div class="hud-pill" id="stage-display">STAGE: THE BRIG CAGE</div>
                 <div class="hud-pill">LIVES: <span id="hearts-display"></span></div>
                 <div class="hud-pill" id="freeze-pill">FREEZE GUN [SHIFT]: READY</div>
+                <div class="hud-pill" id="parrot-pill">PARROT [E]: ON SHOULDER</div>
             </div>
         </div>
         <button class="btn-reset" onclick="fullRestart()">Start Over</button>
@@ -178,7 +185,7 @@
     <!-- Objective & Warning Bar -->
     <div id="objective-bar">
         <span id="objective-text">GOAL: Grab the rusty key inside your cage and escape the cell!</span>
-        <span id="alert-text">Jump [SPACE] over holes & webs! Walk around wooden boxes!</span>
+        <span id="alert-text">Jump [SPACE] over holes & webs! Press [E] to send your shoulder parrot to attack!</span>
     </div>
 
     <!-- Canvas Container -->
@@ -187,7 +194,7 @@
     </div>
 
     <div class="instructions">
-        [WASD] Move Around Boxes | [SPACE] Jump Over Holes & Cobwebs | [SHIFT] Freeze Gun (7s Active / 4s Regen) | [R] Restart
+        [WASD] Move Around Boxes | [SPACE] Jump Over Holes & Cobwebs | [E] Parrot Attack (25% Ship Range) | [SHIFT] Freeze Gun | [R] Restart
     </div>
 
     <script>
@@ -202,6 +209,7 @@
         const stageDisplay = document.getElementById('stage-display');
         const heartsDisplay = document.getElementById('hearts-display');
         const freezePill = document.getElementById('freeze-pill');
+        const parrotPill = document.getElementById('parrot-pill');
         const objectiveText = document.getElementById('objective-text');
         const alertText = document.getElementById('alert-text');
 
@@ -301,15 +309,15 @@
             creaks: [],
             dust: [],
             debris: [],
-            obstacles: [],    // Wooden boxes & cargo placed in different spots each level!
+            obstacles: [],       // Wooden boxes & cargo placed in different spots each level!
             cannonPeepHoles: [], // 5 cannon peep holes per level popping out of the wall
-            holes: [],        // Rotting wood holes (jump over with Spacebar!)
-            cobwebs: [],      // Sticky cobwebs (jump over with Spacebar, or mash keys if stuck!)
-            skeletons: [],    // Ghost Pirates (withered grey skeletons, chase nearby, -1 heart)
-            parrots: [],      // Tropical Parrots (red/blue/yellow, chase nearby, -1 heart)
-            spiders: [],      // Spiders (black, red eyes, gray hairs, bounce on webs, -1 heart + restart)
-            freezeBolts: [],  // Projectiles fired by Freeze Gun
+            holes: [],           // Rotting wood holes (jump over with Spacebar!)
+            cobwebs: [],         // Sticky cobwebs (jump over with Spacebar, or mash keys if stuck!)
+            skeletons: [],       // Ghost Pirates (withered grey skeletons, chase nearby, -1 heart)
+            spiders: [],         // Spiders (black, red eyes, gray hairs, bounce on webs, -1 heart + restart)
+            freezeBolts: [],     // Projectiles fired by Freeze Gun
             freezeParticles: [],
+            featherParticles: [],
             seaRocks: [],
             ghostBoats: []
         };
@@ -331,6 +339,24 @@
             struggleProgress: 0,
             struggleNeeded: 5,
             fallScale: 1
+        };
+
+        // FRIENDLY SHOULDER PARROT HELPER STATE
+        // Sits on the pirate's shoulder and can fly up to 25% of the ship to attack enemies!
+        const helperParrot = {
+            state: 'SHOULDER', // 'SHOULDER', 'ATTACKING', 'RETURNING'
+            x: 150,
+            y: 285,
+            z: 24,
+            facing: 1,
+            wingPhase: 0,
+            target: null,
+            targetType: null,
+            targetX: 0,
+            targetY: 0,
+            attackTimer: 0,
+            cooldown: 0,
+            hitsDone: 0
         };
 
         // FREEZE GUN POWER STATE (Shift: Active for 7s, freezes enemies for 3s, 4s regenerate time)
@@ -400,6 +426,87 @@
             }
         }
 
+        // Launch the Shoulder Parrot to fly up to 25% of the ship and attack enemies!
+        function commandShoulderParrotAttack() {
+            if (game.state !== 'PLAYING' || game.stage === 9) return;
+            if (helperParrot.state !== 'SHOULDER' || helperParrot.cooldown > 0) return;
+
+            const maxRange = game.roomW * 0.25; // Parrot can fly 25% of the ship!
+            const inLockedCage = (game.stage === 0 && !game.cageUnlocked && player.x < 292);
+
+            let bestTarget = null;
+            let bestType = null;
+            let bestDist = Infinity;
+
+            if (!inLockedCage) {
+                for (const sk of game.skeletons) {
+                    if (sk.knockedOutTimer > 0) continue;
+                    const d = Math.hypot(sk.x - player.x, sk.y - player.y);
+                    if (d <= maxRange && d < bestDist) {
+                        bestDist = d;
+                        bestTarget = sk;
+                        bestType = 'skeleton';
+                    }
+                }
+
+                for (const sp of game.spiders) {
+                    const web = game.cobwebs[sp.webIndex];
+                    if (!web || web.torn || sp.knockedOutTimer > 0) continue;
+                    const d = Math.hypot(sp.x - player.x, sp.y - player.y);
+                    if (d <= maxRange && d < bestDist) {
+                        bestDist = d;
+                        bestTarget = sp;
+                        bestType = 'spider';
+                    }
+                }
+            }
+
+            helperParrot.state = 'ATTACKING';
+            helperParrot.x = player.x - player.facing * 5;
+            helperParrot.y = player.y;
+            helperParrot.z = player.z + 24;
+            helperParrot.attackTimer = 0;
+            helperParrot.hitsDone = 0;
+
+            if (bestTarget) {
+                helperParrot.target = bestTarget;
+                helperParrot.targetType = bestType;
+                helperParrot.targetX = bestTarget.x;
+                helperParrot.targetY = bestTarget.y;
+                alertText.textContent = "Your shoulder parrot swoops out to attack the enemy!";
+            } else {
+                // Swoop patrol out 25% of the ship in the direction Stickman is facing
+                const dirX = player.lastDirX || player.facing;
+                const dirY = player.lastDirY || 0;
+                const len = Math.hypot(dirX, dirY) || 1;
+                helperParrot.target = null;
+                helperParrot.targetType = null;
+                helperParrot.targetX = Math.max(game.deckLeft + 20, Math.min(game.deckRight - 20, player.x + (dirX / len) * maxRange));
+                helperParrot.targetY = Math.max(game.deckTop + 20, Math.min(game.deckBottom - 20, player.y + (dirY / len) * (maxRange * 0.55)));
+                alertText.textContent = "Parrot scouting 25% of the ship for enemies!";
+            }
+
+            spawnFeatherBurst(helperParrot.x, helperParrot.y - helperParrot.z, 6);
+            updateHUD();
+        }
+
+        function spawnFeatherBurst(x, y, count = 8) {
+            const colors = ['#ef4444', '#2563eb', '#facc15'];
+            for (let i = 0; i < count; i++) {
+                const ang = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+                const spd = 1.5 + Math.random() * 3.2;
+                game.featherParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 0.8,
+                    life: 24 + Math.random() * 12,
+                    color: colors[i % colors.length],
+                    rot: Math.random() * Math.PI
+                });
+            }
+        }
+
         function activateOrFireFreezeGun() {
             if (game.state !== 'PLAYING' || game.stage === 9) return;
 
@@ -451,7 +558,7 @@
 
         // CONTROLS HANDLERS
         window.addEventListener('keydown', (e) => {
-            if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
+            if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
                 e.preventDefault();
             }
 
@@ -462,6 +569,10 @@
 
             if (e.code === 'Space' && !keys[e.code]) {
                 triggerJump();
+            }
+
+            if ((e.code === 'KeyE' || e.code === 'KeyF') && !keys[e.code]) {
+                commandShoulderParrotAttack();
             }
 
             if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !keys[e.code]) {
@@ -527,11 +638,29 @@
                 freezePill.style.color = "#94a3b8";
             }
 
+            if (helperParrot.state === 'ATTACKING') {
+                parrotPill.textContent = "PARROT: ATTACKING!";
+                parrotPill.style.borderColor = "#ef4444";
+                parrotPill.style.color = "#fca5a5";
+            } else if (helperParrot.state === 'RETURNING') {
+                parrotPill.textContent = "PARROT: RETURNING";
+                parrotPill.style.borderColor = "#fbbf24";
+                parrotPill.style.color = "#fde68a";
+            } else if (helperParrot.cooldown > 0) {
+                parrotPill.textContent = `PARROT REST: ${helperParrot.cooldown.toFixed(1)}s`;
+                parrotPill.style.borderColor = "#64748b";
+                parrotPill.style.color = "#94a3b8";
+            } else {
+                parrotPill.textContent = "PARROT [E]: ON SHOULDER";
+                parrotPill.style.borderColor = "#facc15";
+                parrotPill.style.color = "#fef08a";
+            }
+
             if (game.stage === 0) {
                 if (!game.hasCageKey) {
                     objectiveText.textContent = "GOAL: Grab the rusty key inside your cage to unlock the cell!";
                 } else {
-                    objectiveText.textContent = "GOAL: Exit the cage, walk around wooden boxes & jump [SPACE] to Level 1!";
+                    objectiveText.textContent = "GOAL: Exit the cage & press [E] for your parrot helper to attack enemies!";
                 }
             } else if (game.stage >= 1 && game.stage <= 7) {
                 const pal = SHIP_PALETTES[game.stage % SHIP_PALETTES.length];
@@ -644,6 +773,18 @@
             }
         }
 
+        function resetHelperParrotToShoulder() {
+            helperParrot.state = 'SHOULDER';
+            helperParrot.target = null;
+            helperParrot.targetType = null;
+            helperParrot.x = player.x;
+            helperParrot.y = player.y;
+            helperParrot.z = 24;
+            helperParrot.facing = player.facing;
+            helperParrot.attackTimer = 0;
+            helperParrot.hitsDone = 0;
+        }
+
         function buildStage(stageNum) {
             game.stage = stageNum;
             game.state = 'PLAYING';
@@ -682,10 +823,10 @@
             game.holes = [];
             game.cobwebs = [];
             game.skeletons = [];
-            game.parrots = [];
             game.spiders = [];
             game.freezeBolts = [];
             game.freezeParticles = [];
+            game.featherParticles = [];
             game.seaRocks = [];
             game.ghostBoats = [];
 
@@ -718,18 +859,15 @@
                 // Wooden boxes in different places each time!
                 placeRandomWoodenBoxes(4, 360, game.deckRight - 130);
 
-                // 1 Ghost Pirate (Withered grey skeleton, chases nearby, -1 heart) + 1 Tropical Parrot + 1 Web Spider
+                // Ghost Pirate & Web Spider (Parrot is now on YOUR shoulder as a helper!)
                 game.skeletons = [
-                    { x: 675, y: midY - 30, homeX: 675, homeY: midY - 30, vy: 1.4, baseSpeed: 1.95, aggroR: 185, touchR: 24, frozenTimer: 0, facing: -1 }
-                ];
-                game.parrots = [
-                    { x: 810, y: midY + 40, homeX: 810, homeY: midY + 40, baseSpeed: 2.15, aggroR: 210, touchR: 21, frozenTimer: 0, wingPhase: 0, facing: -1 }
+                    { x: 675, y: midY - 30, homeX: 675, homeY: midY - 30, vy: 1.4, baseSpeed: 1.95, aggroR: 185, touchR: 24, frozenTimer: 0, knockedOutTimer: 0, facing: -1 }
                 ];
                 game.spiders = [
-                    { webIndex: 1, x: 775, y: midY - 55, z: 0, bouncePhase: 0, bounceSpeed: 0.075, touchR: 20, frozenTimer: 0 }
+                    { webIndex: 1, x: 775, y: midY - 55, z: 0, bouncePhase: 0, bounceSpeed: 0.075, touchR: 20, frozenTimer: 0, knockedOutTimer: 0 }
                 ];
 
-                alertText.textContent = "Grab the rusty key in your cell! Walk around wooden boxes & jump [SPACE]!";
+                alertText.textContent = "Grab the key! Your shoulder parrot [E] can fly 25% of the ship to attack enemies!";
             } else if (stageNum >= 1 && stageNum <= 7) {
                 player.x = 135;
                 player.y = midY;
@@ -775,7 +913,8 @@
                                 bouncePhase: i * 1.3,
                                 bounceSpeed: 0.075 * speedScale,
                                 touchR: 20,
-                                frozenTimer: 0
+                                frozenTimer: 0,
+                                knockedOutTimer: 0
                             });
                         }
                     }
@@ -799,31 +938,13 @@
                         aggroR: 215 + stageNum * 12,
                         touchR: 24,
                         frozenTimer: 0,
-                        facing: -1
-                    });
-                }
-
-                // Spawn Tropical Parrots (red/blue/yellow, chase nearby, -1 heart)
-                const parrotCount = 1 + Math.floor(stageNum / 2);
-                for (let p = 0; p < parrotCount; p++) {
-                    const px = spanStart + ((p + 0.45) / parrotCount) * spanW;
-                    const py = midY + (p % 2 === 0 ? deckH * 0.28 : -deckH * 0.28);
-                    game.parrots.push({
-                        x: px,
-                        y: py,
-                        homeX: px,
-                        homeY: py,
-                        baseSpeed: 2.25 * speedScale,
-                        aggroR: 240 + stageNum * 14,
-                        touchR: 21,
-                        frozenTimer: 0,
-                        wingPhase: p * 2.1,
+                        knockedOutTimer: 0,
                         facing: -1
                     });
                 }
 
                 const pal = SHIP_PALETTES[stageNum % SHIP_PALETTES.length];
-                alertText.textContent = `Deck ${stageNum}/7 (${pal.name}) — Walk around boxes, jump [SPACE] & freeze [SHIFT]!`;
+                alertText.textContent = `Deck ${stageNum}/7 (${pal.name}) — Press [E] for parrot attack, [SPACE] jump, [SHIFT] freeze!`;
             } else if (stageNum === 8) {
                 // STAGE 8: Reach the Ship's Helm on the Quarterdeck
                 player.x = 135;
@@ -846,7 +967,8 @@
                             bouncePhase: idx,
                             bounceSpeed: 0.11,
                             touchR: 20,
-                            frozenTimer: 0
+                            frozenTimer: 0,
+                            knockedOutTimer: 0
                         });
                     }
                 });
@@ -854,35 +976,24 @@
                 // Different wooden box arrangement for the Quarterdeck
                 placeRandomWoodenBoxes(14, 240, game.deckRight - 120);
 
-                for (let i = 0; i < 3; i++) {
-                    const ex = 430 + i * 330;
+                for (let i = 0; i < 4; i++) {
+                    const ex = 410 + i * 280;
                     game.skeletons.push({
                         x: ex,
-                        y: midY - 60,
+                        y: midY + (i % 2 === 0 ? -60 : 65),
                         homeX: ex,
-                        homeY: midY - 60,
+                        homeY: midY + (i % 2 === 0 ? -60 : 65),
                         vy: 2.2,
                         baseSpeed: 2.85,
                         aggroR: 280,
                         touchR: 24,
                         frozenTimer: 0,
-                        facing: -1
-                    });
-                    game.parrots.push({
-                        x: ex + 120,
-                        y: midY + 75,
-                        homeX: ex + 120,
-                        homeY: midY + 75,
-                        baseSpeed: 3.05,
-                        aggroR: 300,
-                        touchR: 21,
-                        frozenTimer: 0,
-                        wingPhase: i,
+                        knockedOutTimer: 0,
                         facing: -1
                     });
                 }
 
-                alertText.textContent = "Quarterdeck! Weave around wooden boxes & freeze the guards to seize the Helm!";
+                alertText.textContent = "Quarterdeck! Send your parrot [E] & use Freeze Gun [SHIFT] to seize the Helm!";
             } else if (stageNum === 9) {
                 // STAGE 9: Sail the Ship to the Nearby Island!
                 ship.x = 145;
@@ -920,6 +1031,7 @@
                 alertText.textContent = "Steer the spooky ship past sea rocks & ghost sloops to Freedom Island!";
             }
 
+            resetHelperParrotToShoulder();
             updateCamera(true);
             updateHUD();
         }
@@ -948,6 +1060,7 @@
             freezeGun.state = 'READY';
             freezeGun.timer = 0;
             freezeGun.shotCooldown = 0;
+            helperParrot.cooldown = 0;
             buildStage(0);
         }
 
@@ -975,6 +1088,111 @@
             }
         }
 
+        function updateHelperParrot(dt) {
+            helperParrot.wingPhase += helperParrot.state === 'SHOULDER' ? 0.12 : 0.42;
+
+            if (helperParrot.cooldown > 0) {
+                helperParrot.cooldown = Math.max(0, helperParrot.cooldown - dt);
+                updateHUD();
+            }
+
+            const shoulderX = player.x - player.facing * 5;
+            const shoulderY = player.y;
+            const shoulderZ = player.z + 24;
+
+            if (helperParrot.state === 'SHOULDER') {
+                helperParrot.x = shoulderX;
+                helperParrot.y = shoulderY;
+                helperParrot.z = shoulderZ;
+                helperParrot.facing = player.facing;
+                return;
+            }
+
+            const maxRange = game.roomW * 0.25; // 25% of the ship limit
+
+            if (helperParrot.state === 'ATTACKING') {
+                helperParrot.attackTimer += dt;
+
+                // Track live target if still active
+                if (helperParrot.target) {
+                    const t = helperParrot.target;
+                    const distFromPlayer = Math.hypot(t.x - player.x, t.y - player.y);
+                    const webGone = (helperParrot.targetType === 'spider' && (!game.cobwebs[t.webIndex] || game.cobwebs[t.webIndex].torn));
+
+                    if (t.knockedOutTimer > 0 || webGone || distFromPlayer > maxRange + 25) {
+                        helperParrot.state = 'RETURNING';
+                        updateHUD();
+                        return;
+                    }
+                    helperParrot.targetX = t.x;
+                    helperParrot.targetY = t.y;
+                }
+
+                // Clamp destination to 25% of the ship from Stickman
+                const dxGoal = helperParrot.targetX - player.x;
+                const dyGoal = helperParrot.targetY - player.y;
+                const distGoal = Math.hypot(dxGoal, dyGoal);
+                if (distGoal > maxRange) {
+                    helperParrot.targetX = player.x + (dxGoal / distGoal) * maxRange;
+                    helperParrot.targetY = player.y + (dyGoal / distGoal) * maxRange;
+                }
+
+                const vx = helperParrot.targetX - helperParrot.x;
+                const vy = helperParrot.targetY - helperParrot.y;
+                const d = Math.hypot(vx, vy);
+
+                if (d > 10) {
+                    const flySpeed = 7.4;
+                    helperParrot.x += (vx / d) * flySpeed;
+                    helperParrot.y += (vy / d) * flySpeed;
+                    helperParrot.z = 22 + Math.sin(helperParrot.wingPhase) * 4;
+                    helperParrot.facing = vx >= 0 ? 1 : -1;
+                } else {
+                    // Reached destination / enemy!
+                    if (helperParrot.target) {
+                        helperParrot.target.knockedOutTimer = 5.5; // Knocks out enemy for 5.5 seconds!
+                        helperParrot.target.frozenTimer = 0;
+                        spawnFeatherBurst(helperParrot.x, helperParrot.y - helperParrot.z, 12);
+                        alertText.textContent = helperParrot.targetType === 'skeleton'
+                            ? "Your parrot pecked the Ghost Pirate and knocked it out!"
+                            : "Your parrot attacked the Spider and stunned it!";
+                    }
+                    helperParrot.state = 'RETURNING';
+                    helperParrot.cooldown = 2.0;
+                    updateHUD();
+                }
+
+                // Safety return if flying too long or beyond 25% of ship
+                if (helperParrot.attackTimer > 2.2 || Math.hypot(helperParrot.x - player.x, helperParrot.y - player.y) > maxRange + 15) {
+                    helperParrot.state = 'RETURNING';
+                    helperParrot.cooldown = 1.5;
+                    updateHUD();
+                }
+            } else if (helperParrot.state === 'RETURNING') {
+                const vx = shoulderX - helperParrot.x;
+                const vy = shoulderY - helperParrot.y;
+                const vz = shoulderZ - helperParrot.z;
+                const d = Math.hypot(vx, vy);
+
+                if (d < 12) {
+                    helperParrot.state = 'SHOULDER';
+                    helperParrot.target = null;
+                    helperParrot.targetType = null;
+                    helperParrot.x = shoulderX;
+                    helperParrot.y = shoulderY;
+                    helperParrot.z = shoulderZ;
+                    helperParrot.facing = player.facing;
+                    updateHUD();
+                } else {
+                    const returnSpeed = 8.2;
+                    helperParrot.x += (vx / d) * returnSpeed;
+                    helperParrot.y += (vy / d) * returnSpeed;
+                    helperParrot.z += vz * 0.16;
+                    helperParrot.facing = vx >= 0 ? 1 : -1;
+                }
+            }
+        }
+
         function updatePhysics() {
             const dt = 1 / 60;
             game.time += 0.04;
@@ -999,6 +1217,17 @@
                     alertText.textContent = "Freeze Gun READY! Press [SHIFT] to freeze enemies!";
                 }
                 updateHUD();
+            }
+
+            // Update Feather Particles
+            for (let i = game.featherParticles.length - 1; i >= 0; i--) {
+                const fp = game.featherParticles[i];
+                fp.x += fp.vx;
+                fp.y += fp.vy;
+                fp.vy += 0.08;
+                fp.rot += 0.12;
+                fp.life--;
+                if (fp.life <= 0) game.featherParticles.splice(i, 1);
             }
 
             // Update drifting dust & creaky wood text
@@ -1030,6 +1259,7 @@
                     game.hearts = game.maxHearts;
                     freezeGun.state = 'READY';
                     freezeGun.timer = 0;
+                    helperParrot.cooldown = 0;
                     buildStage(0);
                     alertText.textContent = "Back in the brig jail with 10 fresh lives! Escape again!";
                 }
@@ -1122,7 +1352,7 @@
                 const islandY = game.roomH / 2;
                 if (Math.hypot(ship.x - islandX, ship.y - islandY) < 95 || ship.x >= game.roomW - 175) {
                     game.state = 'VICTORY';
-                    objectiveText.textContent = "VICTORY! You escaped the cage, beat all 7 levels, and sailed to freedom!";
+                    objectiveText.textContent = "VICTORY! You and your shoulder parrot escaped and sailed to freedom!";
                     alertText.textContent = "Safe on the nearby island! Click 'Start Over' to play again.";
                 }
 
@@ -1135,7 +1365,7 @@
             // ==========================================
             if (player.invulnTimer > 0) player.invulnTimer--;
 
-            // Update Freeze Bolts & check hits against Ghost Pirates, Parrots & Spiders
+            // Update Freeze Bolts & check hits against Ghost Pirates & Spiders
             for (let i = game.freezeBolts.length - 1; i >= 0; i--) {
                 const b = game.freezeBolts[i];
                 b.x += b.vx;
@@ -1147,12 +1377,6 @@
                 for (const sk of game.skeletons) {
                     if (Math.hypot(b.x - sk.x, b.y - sk.y) < sk.touchR + 14) {
                         sk.frozenTimer = 3.0;
-                        hit = true;
-                    }
-                }
-                for (const pa of game.parrots) {
-                    if (Math.hypot(b.x - pa.x, b.y - pa.y) < pa.touchR + 14) {
-                        pa.frozenTimer = 3.0;
                         hit = true;
                     }
                 }
@@ -1190,6 +1414,10 @@
 
             // 1. Update Ghost Pirates (Withered old grey skeletons — chase nearby, medium speed, -1 heart!)
             for (const sk of game.skeletons) {
+                if (sk.knockedOutTimer > 0) {
+                    sk.knockedOutTimer = Math.max(0, sk.knockedOutTimer - dt);
+                    continue;
+                }
                 if (sk.frozenTimer > 0) {
                     sk.frozenTimer = Math.max(0, sk.frozenTimer - dt);
                     continue;
@@ -1211,43 +1439,23 @@
                 sk.x = Math.max(game.deckLeft + 25, Math.min(game.deckRight - 25, sk.x));
                 sk.y = Math.max(game.deckTop + 22, Math.min(game.deckBottom - 18, sk.y));
 
-                // Touch check: Ghost Pirate takes away 1 heart instead of 2.5!
+                // Touch check: Ghost Pirate takes away 1 heart
                 if (!inLockedCage && player.z < 22 && Math.hypot(player.x - sk.x, player.y - sk.y) < sk.touchR) {
                     damagePlayer(1.0, "GHOST PIRATE HIT YOU! (-1 HEART)", false);
                     return;
                 }
             }
 
-            // 2. Update Tropical Parrots (Red/blue/yellow — chase nearby, -1 heart)
-            for (const pa of game.parrots) {
-                if (pa.frozenTimer > 0) {
-                    pa.frozenTimer = Math.max(0, pa.frozenTimer - dt);
-                    continue;
-                }
-
-                pa.wingPhase += 0.28;
-                const distToPlayer = Math.hypot(player.x - pa.x, player.y - pa.y);
-                if (!inLockedCage && distToPlayer < pa.aggroR) {
-                    const ang = Math.atan2(player.y - pa.y, player.x - pa.x);
-                    pa.x += Math.cos(ang) * pa.baseSpeed;
-                    pa.y += Math.sin(ang) * pa.baseSpeed * 0.85;
-                    pa.facing = Math.cos(ang) >= 0 ? 1 : -1;
-                } else {
-                    pa.x = pa.homeX + Math.cos(game.time * 1.4 + pa.wingPhase * 0.1) * 34;
-                    pa.y = pa.homeY + Math.sin(game.time * 2.1 + pa.wingPhase * 0.1) * 24;
-                }
-
-                if (!inLockedCage && Math.hypot(player.x - pa.x, player.y - pa.y) < pa.touchR) {
-                    damagePlayer(1.0, "TROPICAL PARROT ATTACKED YOU! (-1 HEART)", false);
-                    return;
-                }
-            }
-
-            // 3. Update Spiders (Black with red eyes & little gray hairs — jump/bounce up and down on web, -1 heart + restart!)
+            // 2. Update Spiders (Black with red eyes & little gray hairs — jump/bounce up and down on web, -1 heart + restart!)
             for (const sp of game.spiders) {
                 const web = game.cobwebs[sp.webIndex];
                 if (!web || web.torn) continue;
 
+                if (sp.knockedOutTimer > 0) {
+                    sp.knockedOutTimer = Math.max(0, sp.knockedOutTimer - dt);
+                    sp.z = 0;
+                    continue;
+                }
                 if (sp.frozenTimer > 0) {
                     sp.frozenTimer = Math.max(0, sp.frozenTimer - dt);
                     continue;
@@ -1278,6 +1486,7 @@
 
             if (player.stuckWeb) {
                 player.walkFrame += 0.4;
+                updateHelperParrot(dt);
                 updateCamera();
                 return;
             }
@@ -1328,7 +1537,7 @@
                     if (player.x <= cageWallX - 8 && nextX > cageWallX - 8) {
                         if (game.hasCageKey && Math.abs(nextY - midY) <= 38) {
                             game.cageUnlocked = true;
-                            alertText.textContent = "Cage unlocked! Walk around wooden boxes & jump [SPACE] to the stairs!";
+                            alertText.textContent = "Cage unlocked! Press [E] to send your shoulder parrot to attack!";
                             updateHUD();
                         } else {
                             nextX = cageWallX - 8;
@@ -1360,6 +1569,9 @@
             } else {
                 player.walkFrame = 0;
             }
+
+            // Update Friendly Shoulder Parrot
+            updateHelperParrot(dt);
 
             // Check Sticky Cobwebs (ONLY traps Stickman if NOT jumping over them!)
             if (player.z < 10) {
@@ -1416,7 +1628,85 @@
         // THREE-QUARTER PERSPECTIVE DRAWING HELPERS
         // ==========================================
 
-        function drawPirateStickman(x, y, z, facing, walkFrame, scale = 1) {
+        function drawParrotSprite(x, y, facing, wingPhase, scale = 1, isFlying = false) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(facing * scale, scale);
+
+            // Yellow tail feather
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.moveTo(-6, 3);
+            ctx.lineTo(-18, 10);
+            ctx.lineTo(-14, 2);
+            ctx.closePath();
+            ctx.fill();
+
+            // Blue tail feather
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.moveTo(-6, 2);
+            ctx.lineTo(-16, 5);
+            ctx.lineTo(-12, -1);
+            ctx.closePath();
+            ctx.fill();
+
+            // Red body & head
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 8, 6, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(6, -5, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Yellow head crest
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.moveTo(4, -9);
+            ctx.lineTo(0, -14);
+            ctx.lineTo(7, -10);
+            ctx.closePath();
+            ctx.fill();
+
+            // Flapping blue & yellow wing
+            const flap = isFlying ? Math.sin(wingPhase * 1.4) * 7.5 : Math.sin(wingPhase) * 2.2;
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.moveTo(1, -1);
+            ctx.lineTo(-7, -7 - flap);
+            ctx.lineTo(-9, 2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(-3, -2 - flap * 0.4, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Curved yellow beak
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.moveTo(10, -6);
+            ctx.quadraticCurveTo(15, -5, 13, 0);
+            ctx.lineTo(9, -3);
+            ctx.closePath();
+            ctx.fill();
+
+            // Eye
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(7, -6, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(7.5, -6, 0.9, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawPirateStickman(x, y, z, facing, walkFrame, scale = 1, showShoulderParrot = true) {
             ctx.save();
             const shadowScale = Math.max(0.45, 1 - z / 90);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
@@ -1538,6 +1828,13 @@
             ctx.fillStyle = freezeGun.state === 'REGEN' ? '#94a3b8' : '#38bdf8';
             ctx.fillRect(facing === 1 ? 14 : -18, shoulderY + 0.8, 3, 3);
 
+            // 6. Friendly Helper Parrot perched right on the pirate's shoulder!
+            if (showShoulderParrot && helperParrot.state === 'SHOULDER') {
+                const perchX = -facing * 6;
+                const perchY = shoulderY - 5 + Math.sin(walkFrame * 0.5) * 0.8;
+                drawParrotSprite(perchX, perchY, facing, helperParrot.wingPhase, 0.72, false);
+            }
+
             if (player.stuckWeb) {
                 ctx.strokeStyle = 'rgba(241, 245, 249, 0.88)';
                 ctx.lineWidth = 1.3;
@@ -1549,6 +1846,24 @@
                 }
             }
 
+            ctx.restore();
+        }
+
+        // Draws the Friendly Helper Parrot when flying off the shoulder to attack enemies!
+        function drawFlyingHelperParrot() {
+            if (helperParrot.state === 'SHOULDER') return;
+
+            ctx.save();
+            ctx.translate(helperParrot.x, helperParrot.y);
+
+            // Ground shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+            ctx.beginPath();
+            ctx.ellipse(0, 10, 8, 3.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const bob = Math.sin(helperParrot.wingPhase) * 3.5;
+            drawParrotSprite(0, -helperParrot.z + bob, helperParrot.facing, helperParrot.wingPhase, 0.92, true);
             ctx.restore();
         }
 
@@ -1765,6 +2080,18 @@
             }
             ctx.restore();
 
+            // Subtle 25% Parrot Flight Range Ring when Parrot is ready
+            if (helperParrot.state === 'SHOULDER' && helperParrot.cooldown <= 0 && game.state === 'PLAYING') {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(250, 204, 21, 0.14)';
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                ctx.ellipse(player.x, player.y, game.roomW * 0.25, (game.roomW * 0.25) * 0.55, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
             // Flat deck debris
             for (const item of game.debris) {
                 ctx.save();
@@ -1873,7 +2200,7 @@
                 drawThreeQuarterHelm(exitX, midY);
             }
 
-            // Y-SORTED 3/4 ENTITIES (Wooden Boxes, Stickman, Ghost Pirates, Parrots, Spiders)
+            // Y-SORTED 3/4 ENTITIES (Wooden Boxes, Stickman + Shoulder Parrot, Ghost Pirates, Spiders)
             const renderList = [];
 
             for (const obs of game.obstacles) {
@@ -1881,9 +2208,6 @@
             }
             for (const sk of game.skeletons) {
                 renderList.push({ y: sk.y, draw: () => drawGhostPirateSkeleton(sk) });
-            }
-            for (const pa of game.parrots) {
-                renderList.push({ y: pa.y, draw: () => drawTropicalParrot(pa) });
             }
             for (const sp of game.spiders) {
                 const web = game.cobwebs[sp.webIndex];
@@ -1893,12 +2217,30 @@
             }
             renderList.push({
                 y: player.y,
-                draw: () => drawPirateStickman(player.x, player.y, player.z, player.facing, player.walkFrame, player.fallScale)
+                draw: () => drawPirateStickman(player.x, player.y, player.z, player.facing, player.walkFrame, player.fallScale, true)
             });
+
+            if (helperParrot.state !== 'SHOULDER') {
+                renderList.push({
+                    y: helperParrot.y,
+                    draw: () => drawFlyingHelperParrot()
+                });
+            }
 
             renderList.sort((a, b) => a.y - b.y);
             for (const item of renderList) {
                 item.draw();
+            }
+
+            // Parrot Attack Feather Particles
+            for (const fp of game.featherParticles) {
+                ctx.save();
+                ctx.translate(fp.x, fp.y);
+                ctx.rotate(fp.rot);
+                ctx.fillStyle = fp.color;
+                ctx.globalAlpha = Math.min(1, fp.life / 16);
+                ctx.fillRect(-3.5, -1.5, 7, 3);
+                ctx.restore();
             }
 
             // Freeze Gun Cryo-Bolts & Ice Particles
@@ -2198,6 +2540,10 @@
             ctx.ellipse(0, 12, 12, 5, 0, 0, Math.PI * 2);
             ctx.fill();
 
+            if (sk.knockedOutTimer > 0) {
+                ctx.globalAlpha = 0.55;
+            }
+
             ctx.strokeStyle = sk.frozenTimer > 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.28)';
             ctx.lineWidth = 1;
             ctx.setLineDash([4, 4]);
@@ -2206,7 +2552,7 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            const hover = Math.sin(game.time * 4 + sk.x) * 2;
+            const hover = (sk.knockedOutTimer > 0 || sk.frozenTimer > 0) ? 4 : Math.sin(game.time * 4 + sk.x) * 2;
             ctx.translate(0, hover);
 
             ctx.strokeStyle = '#9ca3af';
@@ -2251,7 +2597,7 @@
             ctx.stroke();
 
             // Bony legs & arms
-            const swing = sk.frozenTimer > 0 ? 0 : Math.sin(game.time * 6) * 5;
+            const swing = (sk.frozenTimer > 0 || sk.knockedOutTimer > 0) ? 0 : Math.sin(game.time * 6) * 5;
             ctx.beginPath();
             ctx.moveTo(0, 1);
             ctx.lineTo(-swing, 12);
@@ -2269,99 +2615,19 @@
             ctx.lineTo(sk.facing * 18, -21);
             ctx.stroke();
 
-            if (sk.frozenTimer > 0) {
+            if (sk.knockedOutTimer > 0) {
+                ctx.fillStyle = '#facc15';
+                ctx.font = 'bold 10px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText(`STUNNED ${sk.knockedOutTimer.toFixed(1)}s`, 0, -40);
+            } else if (sk.frozenTimer > 0) {
                 drawIceBlockOverlay(0, -14, 16, 24, sk.frozenTimer);
             }
 
             ctx.restore();
         }
 
-        // ENEMY 2: PARROT (Tropical parrot: red, blue, yellow — chases nearby, -1 heart)
-        function drawTropicalParrot(pa) {
-            ctx.save();
-            ctx.translate(pa.x, pa.y);
-
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-            ctx.beginPath();
-            ctx.ellipse(0, 10, 9, 4, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            const bobY = -20 + Math.sin(pa.wingPhase) * 5;
-            ctx.translate(0, bobY);
-            ctx.scale(pa.facing, 1);
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.moveTo(-6, 3);
-            ctx.lineTo(-18, 10);
-            ctx.lineTo(-14, 2);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#2563eb';
-            ctx.beginPath();
-            ctx.moveTo(-6, 2);
-            ctx.lineTo(-16, 5);
-            ctx.lineTo(-12, -1);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 8, 6, -0.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(6, -5, 5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.moveTo(4, -9);
-            ctx.lineTo(0, -14);
-            ctx.lineTo(7, -10);
-            ctx.closePath();
-            ctx.fill();
-
-            const flap = pa.frozenTimer > 0 ? 0 : Math.sin(pa.wingPhase * 1.4) * 7;
-            ctx.fillStyle = '#2563eb';
-            ctx.beginPath();
-            ctx.moveTo(1, -1);
-            ctx.lineTo(-7, -8 - flap);
-            ctx.lineTo(-9, 2);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(-3, -2 - flap * 0.4, 3, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.moveTo(10, -6);
-            ctx.quadraticCurveTo(15, -5, 13, 0);
-            ctx.lineTo(9, -3);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(7, -6, 1.8, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#000000';
-            ctx.beginPath();
-            ctx.arc(7.5, -6, 0.9, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (pa.frozenTimer > 0) {
-                ctx.scale(pa.facing, 1);
-                drawIceBlockOverlay(0, -3, 15, 15, pa.frozenTimer);
-            }
-
-            ctx.restore();
-        }
-
-        // ENEMY 3: SPIDER (Black with red eyes & little gray hairs — jumps/bounces on web, -1 heart + restart)
+        // ENEMY 2: SPIDER (Black with red eyes & little gray hairs — jumps/bounces on web, -1 heart + restart)
         function drawBouncingSpider(sp) {
             ctx.save();
             ctx.translate(sp.x, sp.y);
@@ -2371,6 +2637,10 @@
             ctx.beginPath();
             ctx.ellipse(0, 6, 10 * shScale, 5 * shScale, 0, 0, Math.PI * 2);
             ctx.fill();
+
+            if (sp.knockedOutTimer > 0) {
+                ctx.globalAlpha = 0.55;
+            }
 
             ctx.translate(0, -sp.z - 4);
 
@@ -2409,7 +2679,12 @@
             ctx.arc(3, 2, 1.7, 0, Math.PI * 2);
             ctx.fill();
 
-            if (sp.frozenTimer > 0) {
+            if (sp.knockedOutTimer > 0) {
+                ctx.fillStyle = '#facc15';
+                ctx.font = 'bold 10px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText(`STUNNED ${sp.knockedOutTimer.toFixed(1)}s`, 0, -14);
+            } else if (sp.frozenTimer > 0) {
                 drawIceBlockOverlay(0, 0, 15, 13, sp.frozenTimer);
             }
 
@@ -2574,7 +2849,8 @@
             ctx.closePath();
             ctx.fill();
 
-            drawPirateStickman(-18, 4, 0, 1, 0, 0.65);
+            // Pirate Stickman with shoulder parrot riding the ship!
+            drawPirateStickman(-18, 4, 0, 1, 0, 0.65, true);
             ctx.restore();
         }
 
@@ -2607,10 +2883,17 @@
                 ctx.fillRect(mx + obs.x * sx - 1.5, my + obs.y * sy - 1.5, 3, 3);
             }
 
+            // Ghost Pirates on mini-map
             ctx.fillStyle = '#f87171';
             for (const sk of game.skeletons) ctx.fillRect(mx + sk.x * sx - 1.5, my + sk.y * sy - 1.5, 3, 3);
-            ctx.fillStyle = '#facc15';
-            for (const pa of game.parrots) ctx.fillRect(mx + pa.x * sx - 1.5, my + pa.y * sy - 1.5, 3, 3);
+
+            // Friendly Helper Parrot on mini-map when flying
+            if (game.stage !== 9 && helperParrot.state !== 'SHOULDER') {
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(mx + helperParrot.x * sx, my + helperParrot.y * sy, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
 
             ctx.fillStyle = '#ffffff';
             const px = game.stage === 9 ? ship.x : player.x;
@@ -2694,7 +2977,7 @@
             } else if (game.state === 'VICTORY') {
                 drawOverlayBanner(
                     "FREEDOM! YOU ESCAPED!",
-                    "You escaped the cage, beat all 7 levels & sailed to the island!",
+                    "You and your shoulder parrot beat all 7 levels & sailed to the island!",
                     "#34d399"
                 );
             }
