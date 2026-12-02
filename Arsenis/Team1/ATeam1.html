@@ -475,7 +475,7 @@
                 spiderCount: 1,
                 spiderSpeed: 1.25,
                 clownCount: 0,
-                turnScareCount: 6,
+                plantCount: 4,
                 kidCount: 0,
                 powerId: 1,
                 powerName: '🔦 Lantern Flare',
@@ -493,7 +493,7 @@
                 spiderCount: 2,
                 spiderSpeed: 2.1,
                 clownCount: 0,
-                turnScareCount: 9,
+                plantCount: 5,
                 kidCount: 0,
                 powerId: 2,
                 powerName: '⚡ Adrenaline Dash',
@@ -511,7 +511,7 @@
                 spiderCount: 4,
                 spiderSpeed: 2.9,
                 clownCount: 0,
-                turnScareCount: 11,
+                plantCount: 6,
                 kidCount: 3,
                 powerId: 3,
                 powerName: '👻 Ghost Cloak',
@@ -529,7 +529,7 @@
                 spiderCount: 4,
                 spiderSpeed: 3.5,
                 clownCount: 6,
-                turnScareCount: 16,
+                plantCount: 7,
                 kidCount: 0,
                 powerId: 4,
                 powerName: '💥 Fear Shockwave',
@@ -544,7 +544,7 @@
             { id: 4, name: '💥 Blast', fullName: 'Fear Shockwave', cooldownMax: 420, durationMax: 90 }
         ];
 
-        // WEB AUDIO SYNTHESIZER FOR JUMPSCARES, CLOWN LAUGHS & PICKUPS
+        // WEB AUDIO SYNTHESIZER FOR PICKUPS & POWER CHIMES
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -564,43 +564,6 @@
             soundEnabled = !soundEnabled;
             soundBtn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
             if (soundEnabled) ensureAudio();
-        }
-
-        function playJumpscareSound(type) {
-            if (!soundEnabled) return;
-            ensureAudio();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const freqs = type === 'clown'
-                ? [320, 640, 960, 480]
-                : type === 'spider'
-                    ? [145, 580, 890]
-                    : [110, 440, 765];
-
-            freqs.forEach((f, idx) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type === 'clown' ? 'triangle' : (idx === 0 ? 'sawtooth' : 'square');
-                osc.frequency.setValueAtTime(f, now);
-                if (type === 'clown') {
-                    // Creepy warbling clown laugh pitch
-                    osc.frequency.setValueAtTime(f * 1.25, now + 0.12);
-                    osc.frequency.setValueAtTime(f * 0.85, now + 0.24);
-                    osc.frequency.setValueAtTime(f * 1.35, now + 0.36);
-                } else {
-                    osc.frequency.exponentialRampToValueAtTime(f * (idx === 0 ? 0.45 : 1.45), now + 0.42);
-                }
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(idx === 0 ? 0.16 : 0.09, now + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 0.52);
-            });
         }
 
         function playChime(freqStart, freqEnd, duration = 0.18) {
@@ -692,7 +655,6 @@
         let mazeKeys = [];
         let trappedKids = []; // Level 3 basement kids to rescue!
         let meatPickups = [];
-        let turnJumpscares = [];
         let tarantulas = [];
         let hidingClowns = []; // Level 4 clowns hiding behind trees!
         let particles = [];
@@ -731,26 +693,15 @@
             isHiding: false,
             inSafeZone: true,
             hasMoved: false,
-            knockbackX: 0,
-            knockbackY: 0,
             selectedPower: 1,
             powerActiveTimer: 0,
             powerCooldown: 0
         };
 
-        // RANDOM LIGHT FLICKER & JUMPSCARE STATE
+        // RANDOM LIGHT FLICKER STATE
         let flickerCooldown = 300;
         let flickerDuration = 0;
         let currentFlickerIntensity = 0;
-
-        const jumpscareState = {
-            active: false,
-            type: 'turn', // 'turn', 'spider', 'clown', 'hospital', 'basement'
-            timer: 0,
-            maxTimer: 34,
-            shakeX: 0,
-            shakeY: 0
-        };
 
         const camera = { x: 0, y: 0 };
         let gameState = 'PLAYING';
@@ -766,13 +717,6 @@
             bannerTimeout = setTimeout(() => {
                 alertBanner.classList.remove('visible');
             }, duration);
-        }
-
-        function triggerJumpscare(type) {
-            jumpscareState.active = true;
-            jumpscareState.type = type;
-            jumpscareState.timer = jumpscareState.maxTimer;
-            playJumpscareSound(type);
         }
 
         function selectPower(powerId) {
@@ -830,9 +774,7 @@
                     const d = Math.hypot(s.x - player.x, s.y - player.y);
                     if (d < 270) {
                         const ang = Math.atan2(s.y - player.y, s.x - player.x);
-                        s.x += Math.cos(ang) * 95;
-                        s.y += Math.sin(ang) * 95;
-                        resolveWallCollision(s, s.radius);
+                        pushEntitySafely(s, s.radius, ang, 95);
                         s.stunTimer = 240;
                         s.chasing = false;
                     }
@@ -841,9 +783,7 @@
                     const d = Math.hypot(c.x - player.x, c.y - player.y);
                     if (d < 270) {
                         const ang = Math.atan2(c.y - player.y, c.x - player.x);
-                        c.x += Math.cos(ang) * 110;
-                        c.y += Math.sin(ang) * 110;
-                        resolveWallCollision(c, c.radius);
+                        pushEntitySafely(c, c.radius, ang, 110);
                         c.stunTimer = 240;
                         c.chasing = false;
                     }
@@ -1159,7 +1099,6 @@
                         speed: cfg.spiderSpeed,
                         aggroRange: 290,
                         chasing: false,
-                        chaseScareCooldown: 0,
                         distractedTimer: 0,
                         stunTimer: 0,
                         legPhase: Math.random() * Math.PI * 2,
@@ -1256,52 +1195,32 @@
                 }
             }
 
-            // 8. Place Turn Jumpscare Triggers (Scarier & much more frequent in Level 4 Woods!)
-            turnJumpscares = [];
-            const turnCandidates = reachable
-                .filter(t => (t.isTurn || currentLevel === 4) && t.d >= 2 && !usedTiles.has(`${t.c},${t.r}`))
-                .sort(() => Math.random() - 0.5);
-
-            const minScareSpacing = currentLevel === 4 ? TILE * 2.1 : TILE * 3.1;
-            for (const tile of turnCandidates) {
-                if (turnJumpscares.length >= cfg.turnScareCount) break;
-                const jx = tile.c * TILE + TILE / 2;
-                const jy = tile.r * TILE + TILE / 2;
-                if (turnJumpscares.every(j => Math.hypot(j.x - jx, j.y - jy) > minScareSpacing)) {
-                    turnJumpscares.push({
-                        x: jx,
-                        y: jy,
-                        triggered: false
-                    });
-                }
-            }
-
-            // 9. Place Attacking Hazards (Tall Dead Plants / Sparks / Thorns)
+            // 8. Place Attacking Hazards (Slightly reduced count & wider spacing for better balance)
             deadPlants = [];
             const plantCandidates = reachable
-                .filter(t => t.d >= 3 && !usedTiles.has(`${t.c},${t.r}`))
+                .filter(t => t.d >= 4 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
 
             for (const tile of plantCandidates) {
-                if (deadPlants.length >= 8 + currentLevel) break;
-                const px = tile.c * TILE + TILE / 2 + (Math.random() - 0.5) * 24;
-                const py = tile.r * TILE + TILE / 2 + (Math.random() - 0.5) * 24;
-                if (deadPlants.every(p => Math.hypot(p.x - px, p.y - py) > TILE * 2.3)) {
+                if (deadPlants.length >= cfg.plantCount) break;
+                const px = tile.c * TILE + TILE / 2 + (Math.random() - 0.5) * 14;
+                const py = tile.r * TILE + TILE / 2 + (Math.random() - 0.5) * 14;
+                if (deadPlants.every(p => Math.hypot(p.x - px, p.y - py) > TILE * 3.1)) {
                     usedTiles.add(`${tile.c},${tile.r}`);
                     deadPlants.push({
                         x: px,
                         y: py,
                         state: 'IDLE',
                         timer: 0,
-                        detectRadius: 105,
-                        attackRadius: 74,
+                        detectRadius: 96,
+                        attackRadius: 68,
                         swayOffset: Math.random() * Math.PI * 2,
                         whipAngles: [0.3, 2.4, 4.5]
                     });
                 }
             }
 
-            // 10. Floor Details & Corner Cobwebs
+            // 9. Floor Details & Corner Cobwebs
             floorDetails = [];
             cornerWebs = [];
             floorWebs = [];
@@ -1344,7 +1263,7 @@
                 }
             }
 
-            // 11. Ambient Particles
+            // 10. Ambient Particles
             particles = [];
             for (let i = 0; i < 70; i++) {
                 particles.push({
@@ -1379,8 +1298,6 @@
             player.isHiding = false;
             player.inSafeZone = true;
             player.hasMoved = false;
-            player.knockbackX = 0;
-            player.knockbackY = 0;
 
             // Unlock & equip the new power for this level!
             player.selectedPower = currentLevel;
@@ -1397,7 +1314,6 @@
             flickerCooldown = 280;
             flickerDuration = 0;
             currentFlickerIntensity = 0;
-            jumpscareState.active = false;
             shockwaveAnim.active = false;
 
             gameState = 'PLAYING';
@@ -1457,6 +1373,21 @@
             return false;
         }
 
+        // Sub-stepped push helper so knockbacks & shockwaves never clip entities through walls
+        function pushEntitySafely(entity, radius, angle, totalDistance) {
+            const steps = Math.max(1, Math.ceil(totalDistance / 4));
+            const stepDist = totalDistance / steps;
+            const vx = Math.cos(angle) * stepDist;
+            const vy = Math.sin(angle) * stepDist;
+
+            for (let i = 0; i < steps; i++) {
+                entity.x += vx;
+                resolveWallCollision(entity, radius);
+                entity.y += vy;
+                resolveWallCollision(entity, radius);
+            }
+        }
+
         function resolveWallCollision(entity, radius) {
             const minC = Math.max(0, Math.floor((entity.x - radius) / TILE));
             const maxC = Math.min(COLS - 1, Math.floor((entity.x + radius) / TILE));
@@ -1487,6 +1418,10 @@
                     }
                 }
             }
+
+            // Hard world bounds clamp so nothing can ever exit the outer maze walls
+            entity.x = Math.max(TILE + radius, Math.min(WORLD_W - TILE - radius, entity.x));
+            entity.y = Math.max(TILE + radius, Math.min(WORLD_H - TILE - radius, entity.y));
         }
 
         function hasLineOfSight(x1, y1, x2, y2) {
@@ -1528,8 +1463,6 @@
             if (sendToStart) {
                 player.x = spawnPoint.x;
                 player.y = spawnPoint.y;
-                player.knockbackX = 0;
-                player.knockbackY = 0;
                 player.spawnGraceTimer = 180;
                 const attackerName = source === 'clown' ? '🤡 A Clown jumped out from behind a tree!' : '🕷️ A Giant Tarantula caught you!';
                 showBanner(`${attackerName} -1 Heart (${player.hearts} left) — Sent back to Safe Zone!`, '#ef4444', '#fecaca', 3200);
@@ -1541,17 +1474,6 @@
         function updatePhysics() {
             globalTime += 0.016;
             const cfg = LEVEL_CONFIGS[currentLevel];
-
-            if (jumpscareState.active) {
-                jumpscareState.timer--;
-                jumpscareState.shakeX = (Math.random() - 0.5) * 20;
-                jumpscareState.shakeY = (Math.random() - 0.5) * 20;
-                if (jumpscareState.timer <= 0) {
-                    jumpscareState.active = false;
-                    jumpscareState.shakeX = 0;
-                    jumpscareState.shakeY = 0;
-                }
-            }
 
             if (shockwaveAnim.active) {
                 shockwaveAnim.radius += 16;
@@ -1624,14 +1546,11 @@
                 dy *= 0.7071;
             }
 
-            player.x += dx * currentSpeed + player.knockbackX;
+            player.x += dx * currentSpeed;
             resolveWallCollision(player, player.radius);
 
-            player.y += dy * currentSpeed + player.knockbackY;
+            player.y += dy * currentSpeed;
             resolveWallCollision(player, player.radius);
-
-            player.knockbackX *= 0.8;
-            player.knockbackY *= 0.8;
 
             if (dx !== 0 || dy !== 0) {
                 player.walkFrame += 0.26 * speedMult;
@@ -1649,18 +1568,6 @@
 
             updateHUD();
             updateStatusChips();
-
-            // Check Turn Jumpscare Triggers (Themed per level!)
-            for (const scare of turnJumpscares) {
-                if (!scare.triggered && Math.hypot(player.x - scare.x, player.y - scare.y) < 48) {
-                    scare.triggered = true;
-                    const scareType = cfg.theme === 'WOODS' ? 'clown'
-                        : cfg.theme === 'HOSPITAL' ? 'hospital'
-                            : cfg.theme === 'BASEMENT' ? 'basement'
-                                : 'turn';
-                    triggerJumpscare(scareType);
-                }
-            }
 
             // Meat Pickups
             for (const m of meatPickups) {
@@ -1746,15 +1653,15 @@
                     }
                 } else if (plant.state === 'ATTACK') {
                     plant.timer--;
-                    if (distToPlayer < plant.attackRadius + player.radius - 4) {
+                    if (distToPlayer < plant.attackRadius + player.radius - 4 && player.invulnTimer <= 0 && player.spawnGraceTimer <= 0) {
                         const pushAngle = Math.atan2(player.y - plant.y, player.x - plant.x);
-                        player.knockbackX = Math.cos(pushAngle) * 11;
-                        player.knockbackY = Math.sin(pushAngle) * 11;
+                        // Sub-stepped wall-safe pushback so plants never push Stickman through walls
+                        pushEntitySafely(player, player.radius, pushAngle, 26);
                         damagePlayer('plant', false);
                     }
                     if (plant.timer <= 0) {
                         plant.state = 'COOLDOWN';
-                        plant.timer = 55;
+                        plant.timer = 65;
                     }
                 } else if (plant.state === 'COOLDOWN') {
                     plant.timer--;
@@ -1764,7 +1671,6 @@
 
             // Update Giant Tarantulas
             for (const spider of tarantulas) {
-                if (spider.chaseScareCooldown > 0) spider.chaseScareCooldown--;
                 if (spider.stunTimer > 0) {
                     spider.stunTimer--;
                     continue;
@@ -1795,10 +1701,6 @@
                 const canSee = !playerProtected && distToPlayer < spider.aggroRange && hasLineOfSight(spider.x, spider.y, player.x, player.y);
 
                 if (canSee) {
-                    if (!spider.chasing && spider.chaseScareCooldown <= 0) {
-                        triggerJumpscare('spider');
-                        spider.chaseScareCooldown = 720;
-                    }
                     spider.chasing = true;
                 } else if (playerProtected || distToPlayer > spider.aggroRange * 1.15 || !hasLineOfSight(spider.x, spider.y, player.x, player.y)) {
                     spider.chasing = false;
@@ -1883,12 +1785,11 @@
                 const playerProtected = player.isHiding || player.inSafeZone || player.spawnGraceTimer > 0;
 
                 if (clown.state === 'HIDING') {
-                    // Clown peeks out from behind tree; jumpscares & chases when Stickman walks close!
+                    // Clown peeks out from behind tree & chases when Stickman walks close
                     if (!playerProtected && distToPlayer < 175 && hasLineOfSight(clown.x, clown.y, player.x, player.y)) {
                         clown.state = 'CHASING';
                         clown.chasing = true;
-                        triggerJumpscare('clown');
-                        showBanner('🤡 A CLOWN JUMPED OUT FROM BEHIND A TREE! Use Fear Shockwave [SPACE]!', '#f43f5e', '#ffe4e6', 2800);
+                        showBanner('🤡 A Clown spotted you from behind a tree! Use Fear Shockwave [SPACE]!', '#f43f5e', '#ffe4e6', 2400);
                     }
                 } else if (clown.state === 'CHASING') {
                     if (playerProtected || distToPlayer > 340) {
@@ -2758,153 +2659,11 @@
             ctx.drawImage(lightCanvas, 0, 0);
         }
 
-        // DRAW THEMED JUMPSCARE OVERLAY (SCARECROW / TARANTULA / HOSPITAL / BASEMENT / CLOWN!)
-        function drawJumpscareOverlay() {
-            if (!jumpscareState.active) return;
-
-            const progress = 1 - (jumpscareState.timer / jumpscareState.maxTimer);
-            const scale = 0.78 + Math.sin(progress * Math.PI) * 0.58;
-            const alpha = Math.min(1, jumpscareState.timer / 8);
-
-            ctx.save();
-            ctx.fillStyle = Math.floor(jumpscareState.timer / 2) % 2 === 0
-                ? `rgba(127, 29, 29, ${0.58 * alpha})`
-                : `rgba(5, 3, 2, ${0.75 * alpha})`;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.translate(canvas.width / 2 + jumpscareState.shakeX * 1.6, canvas.height / 2 + jumpscareState.shakeY * 1.6);
-            ctx.scale(scale, scale);
-            ctx.globalAlpha = alpha;
-
-            if (jumpscareState.type === 'clown') {
-                // Terrifying Screaming Woods Clown Jumpscare
-                ctx.fillStyle = '#dc2626';
-                ctx.beginPath();
-                ctx.arc(-115, -35, 58, 0, Math.PI * 2);
-                ctx.arc(115, -35, 58, 0, Math.PI * 2);
-                ctx.arc(0, -110, 50, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#f8fafc';
-                ctx.strokeStyle = '#0f172a';
-                ctx.lineWidth = 6;
-                ctx.beginPath();
-                ctx.ellipse(0, 10, 96, 112, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                // Blue/red evil eye diamonds
-                ctx.fillStyle = '#1d4ed8';
-                ctx.beginPath();
-                ctx.moveTo(-36, -55);
-                ctx.lineTo(-14, -22);
-                ctx.lineTo(-36, 12);
-                ctx.lineTo(-58, -22);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.moveTo(36, -55);
-                ctx.lineTo(58, -22);
-                ctx.lineTo(36, 12);
-                ctx.lineTo(14, -22);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.arc(-36, -22, 8, 0, Math.PI * 2);
-                ctx.arc(36, -22, 8, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Giant red clown nose
-                ctx.fillStyle = '#ef4444';
-                ctx.beginPath();
-                ctx.arc(0, 12, 24, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Jagged razor-tooth clown mouth
-                ctx.fillStyle = '#7f1d1d';
-                ctx.strokeStyle = '#dc2626';
-                ctx.lineWidth = 8;
-                ctx.beginPath();
-                ctx.arc(0, 42, 64, 0.1, Math.PI - 0.1);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#f8fafc';
-                for (let tx = -44; tx <= 44; tx += 18) {
-                    ctx.beginPath();
-                    ctx.moveTo(tx - 6, 46);
-                    ctx.lineTo(tx, 74);
-                    ctx.lineTo(tx + 6, 46);
-                    ctx.fill();
-                }
-            } else if (jumpscareState.type === 'spider') {
-                ctx.strokeStyle = '#1c1411';
-                ctx.lineWidth = 18;
-                ctx.lineCap = 'round';
-                for (let side of [-1, 1]) {
-                    for (let i = 0; i < 4; i++) {
-                        const ang = side * (0.35 + i * 0.35);
-                        ctx.beginPath();
-                        ctx.moveTo(0, 0);
-                        ctx.lineTo(Math.cos(ang) * 180, Math.sin(ang) * 140 - 40);
-                        ctx.lineTo(Math.cos(ang) * 260, Math.sin(ang) * 220 + 60);
-                        ctx.stroke();
-                    }
-                }
-                ctx.fillStyle = '#1a110d';
-                ctx.strokeStyle = '#dc2626';
-                ctx.lineWidth = 6;
-                ctx.beginPath();
-                ctx.arc(0, 0, 105, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#ff1e1e';
-                for (const [ex, ey, er] of [[-32, -22, 18], [32, -22, 18], [-64, -36, 11], [64, -36, 11]]) {
-                    ctx.beginPath();
-                    ctx.arc(ex, ey, er, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            } else {
-                // Phantom Face (Scarecrow / Hospital / Basement)
-                ctx.fillStyle = jumpscareState.type === 'hospital' ? '#cbd5e1' : '#785a32';
-                ctx.strokeStyle = '#090705';
-                ctx.lineWidth = 6;
-                ctx.beginPath();
-                ctx.ellipse(0, 10, 95, 115, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#090705';
-                ctx.beginPath();
-                ctx.ellipse(-36, -15, 22, 28, -0.2, 0, Math.PI * 2);
-                ctx.ellipse(36, -15, 22, 28, 0.2, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#ef4444';
-                ctx.beginPath();
-                ctx.arc(-36, -15, 6, 0, Math.PI * 2);
-                ctx.arc(36, -15, 6, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#090705';
-                ctx.beginPath();
-                ctx.ellipse(0, 62, 42, 46, 0, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.restore();
-        }
-
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             ctx.save();
-            ctx.translate(-camera.x + jumpscareState.shakeX, -camera.y + jumpscareState.shakeY);
+            ctx.translate(-camera.x, -camera.y);
 
             drawMaze();
             drawExitGate();
@@ -2945,11 +2704,9 @@
 
             // Draw glowing exit direction arrows on top of darkness so you can clearly follow them!
             ctx.save();
-            ctx.translate(-camera.x + jumpscareState.shakeX, -camera.y + jumpscareState.shakeY);
+            ctx.translate(-camera.x, -camera.y);
             drawExitDirectionArrows();
             ctx.restore();
-
-            drawJumpscareOverlay();
         }
 
         function resizeCanvas() {

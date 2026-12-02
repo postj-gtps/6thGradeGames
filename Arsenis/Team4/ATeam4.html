@@ -203,7 +203,7 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            width: 252px;
+            width: 256px;
             background: rgba(15, 35, 54, 0.84);
             border: 1.5px solid rgba(253, 224, 71, 0.65);
             border-radius: 10px;
@@ -273,10 +273,10 @@
         #shop-menu-box {
             position: relative;
             width: 100%;
-            max-width: 720px;
-            height: 440px;
+            max-width: 740px;
+            height: 455px;
             background: #08243b;
-            opacity: 0.5; /* Exact 50% opacity as requested */
+            opacity: 0.5;
             border: 2.5px solid #fde047;
             border-radius: 16px;
             padding: 18px 22px 56px 22px;
@@ -371,6 +371,11 @@
             color: #064e3b;
         }
 
+        .btn-buy-upgrade.locked-level {
+            background: #64748b;
+            color: #f1f5f9;
+        }
+
         /* Bottom Right Controls Guide inside Shop Menu */
         .shop-bottom-right-controls {
             position: absolute;
@@ -388,7 +393,7 @@
             position: absolute;
             bottom: 14px;
             left: 14px;
-            max-width: 500px;
+            max-width: 520px;
             background: rgba(12, 34, 54, 0.92);
             border: 2px solid #ffb7b2;
             border-radius: 14px;
@@ -512,7 +517,7 @@
             <div class="stat-pill">
                 Cash: <span id="hud-money" class="highlight">$0</span> <span id="hud-goal-label">/ $500 (Lv.2)</span>
             </div>
-            <div class="stat-pill">
+            <div class="stat-pill" title="Buy +2 Bag Space per level passed at the Beach Shop!">
                 Bag: <span id="hud-bag" class="highlight">0/3 ($0)</span>
             </div>
             <div class="power-pill" title="Buy Bubble Blast in the Beach Shop, then press SPACE!">
@@ -565,9 +570,9 @@
 
         <!-- Non-Blocking Welcome Banner -->
         <div id="welcome-banner">
-            <h2>🪸 Vast Pastel Coral Reef &amp; 2P Co-Op!</h2>
+            <h2>🪸 Pastel Coral Reef &amp; Harsh Waves!</h2>
             <p>
-                Walk on the sand with <strong>[A/D]</strong>, walk up to the <strong>Beach Upgrade Shop</strong> to buy powers &amp; <strong>+1 Extra Life</strong>, or press <strong>[Q]</strong> to Jump / <strong>Double-Q</strong> to Dive! <strong>Player 2</strong> joins on the same device with <strong>[I J K L]</strong>! Collect <strong>Seashells</strong> &amp; <strong>$100 Clam Pearls</strong>, reach <strong>$1,000 (Lv.3 Evil Cupcake)</strong> &amp; <strong>$1,250 (Lv.4 Seahorse)</strong>!
+                Walk on the sandbar with <strong>[A/D]</strong>, stand at the <strong>Upgrade Shop</strong> and press <strong>[W]</strong> to open it, or press <strong>[Q]</strong> to Jump / <strong>Double-Q</strong> to Dive! <strong>Player 2</strong> joins with <strong>[I J K L]</strong>. Jump on Clams to <strong>stun</strong> them or hit them with <strong>Power-Ups</strong> to defeat them for <strong>$100 Pearls</strong> (<strong>$900</strong> with <strong>Captain Pearl</strong>)! Watch out for harsher waves each level and a <strong>-$10</strong> penalty if you die!
             </p>
             <button class="btn-primary" onclick="dismissWelcome()">Start Exploring!</button>
         </div>
@@ -588,14 +593,14 @@
         <div id="lose-modal" class="overlay-modal hidden">
             <div class="modal-card">
                 <h2 style="color:#fb7185;">💔 Out of Hearts!</h2>
-                <p id="lose-summary">You lost all your hearts! Buy +1 Extra Life at the Beach Upgrade Shop next time!</p>
-                <button class="btn-primary" onclick="resetSimulation()">Try Again</button>
+                <p id="lose-summary">You lost all your hearts and 10 coins were taken from you!</p>
+                <button class="btn-primary" onclick="retryAfterDeath()">Try Again (-$10)</button>
             </div>
         </div>
     </div>
 
     <div class="instructions">
-        P1: [W A S D] Move • [Q] Jump / [Double-Q] Dive • Walk to Beach Shop for Upgrades • [SPACE] Bubble Blast • [SHIFT] Shell Blower • [E] Fire &amp; Ice | P2: [I J K L] Move
+        P1: [A D] Walk • [W] Open Shop (at Shop) / Swim Up • [Q] Jump / [Double-Q] Dive • [SPACE] Bubble Blast • [SHIFT] Shell Blower • [E] Fire &amp; Ice | P2: [I J K L]
     </div>
 
     <script>
@@ -625,20 +630,21 @@
         const loseModal = document.getElementById('lose-modal');
 
         // EXPANDED VAST OCEAN DIMENSIONS & 3/4 PERSPECTIVE CONSTANTS
-        const WORLD_WIDTH = 2600; // Wider, more vast ocean!
+        const WORLD_WIDTH = 2600;
         const WORLD_HEIGHT = 2500;
         const SURFACE_Y = 175;
-        const BEACH_FLAT_END_X = 480;
-        const BEACH_SLOPE_END_X = 640;
+        const BEACH_FLAT_END_X = 520;
+        const BEACH_SLOPE_END_X = 675;
 
-        // PHYSICAL BUILDINGS ON THE SANDY BEACH
-        const SELL_STAND_X = 180;
-        const UPGRADE_SHOP_X = 365;
+        // PHYSICAL BUILDINGS ON THE SANDY BEACH & SPAWN ON OPEN SANDBAR TO THE RIGHT
+        const SELL_STAND_X = 145;
+        const UPGRADE_SHOP_X = 320;
+        const SANDBAR_SPAWN_X = 445; // Spawns to the right of the Upgrade Shop on the open sandbar!
 
-        // LEVEL THRESHOLDS ($500 -> Lv.2, $750 -> Lv.3, $1,000 -> Lv.3 Evil Cupcake, $1,250 -> Lv.4 Seahorse, $1,600 -> #1 Win)
+        // LEVEL THRESHOLDS ($500 -> Lv.2, $1,000 -> Lv.3 Evil Cupcake, $1,250 -> Lv.4 Seahorse, $1,600 -> #1 Win)
         const LEVEL_TWO_MONEY = 500;
-        const LEVEL_THREE_MONEY = 1000; // Spawns Evil Cupcake Narwhal at the bottom of the sea!
-        const LEVEL_FOUR_MONEY = 1250;  // Spawns Small Seahorse that takes $10 on hit!
+        const LEVEL_THREE_MONEY = 1000;
+        const LEVEL_FOUR_MONEY = 1250;
         const WIN_GOAL_MONEY = 1600;
 
         // LEADERBOARD RIVALS
@@ -649,7 +655,7 @@
             { name: 'Bubbles Jr.', money: 250, level: 1 }
         ];
 
-        // UPGRADE SHOP CATALOG (Powers + Extra Life + Reef Upgrades)
+        // UPGRADE SHOP CATALOG (Powers + Extra Life + Per-Level Bag + Captain Pearl!)
         const UPGRADE_CATALOG = [
             {
                 id: 'extra_life',
@@ -664,56 +670,64 @@
                 tier: 2,
                 title: 'Power Unlock: Bubble Blast Gun [SPACE]',
                 cost: 150,
-                desc: 'Unlocks the [SPACE] Bubble Blast Gun! Shoots 200 bubbles at a time that freeze enemies for 10 seconds!'
+                desc: 'Unlocks the [SPACE] Bubble Blast Gun! Freezes enemies for 10s AND defeats Clams to drop their Pearl!'
             },
             {
                 id: 'fire_ice',
                 tier: 3,
                 title: 'Power Unlock: Fire & Ice Extinguisher [E]',
                 cost: 200,
-                desc: 'Unlocks the [E] Fire & Ice Extinguisher! Blasts fire knockback and every 3rd shot is a Special Ice Freeze!'
+                desc: 'Unlocks [E] Fire & Ice! Blasts enemies AND defeats Clams on hit so you can claim their Pearl!'
             },
             {
                 id: 'shell_blower',
                 tier: 4,
                 title: 'Power Unlock: Shell Blower [SHIFT]',
                 cost: 250,
-                desc: 'Unlocks the [SHIFT] Shell Blower! Launches an inflating shell that blows up nearby enemies (30s cooldown)!'
+                desc: 'Unlocks [SHIFT] Shell Blower! Blows up nearby enemies AND defeats Clams for instant Pearls (30s cooldown)!'
             },
             {
                 id: 'bag_expand',
                 tier: 5,
-                title: 'Reef Upgrade: Giant Coral Treasure Bag',
-                cost: 180,
-                desc: 'Expands your treasure bag from 3 slots to 6 slots so you can carry more chests, seashells, and pearls!'
+                repeatable: true,
+                title: 'The Bag: +2 Bag Space (1x Per Level Passed)',
+                cost: 140,
+                desc: 'Buy +2 more bag slots every time you pass a level (Level 2+ unlocks +2 slots per level cleared)!'
+            },
+            {
+                id: 'captain_pearl',
+                tier: 6,
+                title: 'Captain Pearl: $900 Pearls (Hardcore Clam Guard)',
+                cost: 420,
+                desc: 'Boosts every Clam Pearl from $100 to $900! Warning: Clams guard their shells super hard—stun or blast them!'
             },
             {
                 id: 'swim_fins',
-                tier: 6,
+                tier: 7,
                 title: 'Reef Upgrade: Pastel Turbo Fins',
                 cost: 260,
                 desc: 'Increases walking and swimming speed by +35% for both Player 1 and Player 2!'
             },
             {
                 id: 'rainbow_magnet',
-                tier: 7,
+                tier: 8,
                 title: 'Reef Upgrade: Rainbow Treasure Magnet',
                 cost: 340,
                 desc: 'Projects a rainbow aura around Stickman that pulls nearby chests and seashells toward you!'
             },
             {
                 id: 'elemental_terminator',
-                tier: 8,
+                tier: 9,
                 title: 'Ultimate Power: Elemental Terminator [E]',
                 cost: 450,
                 desc: 'Upgrades Fire & Ice [E] into the Elemental Terminator! Pick Ice, Fire, Air, or Earth with keys [1]-[4]!'
             },
             {
                 id: 'golden_multiplier',
-                tier: 9,
+                tier: 10,
                 title: 'Royal Upgrade: 2x Pearl & Chest Value',
                 cost: 550,
-                desc: 'Doubles (2x) the cash earned whenever you sell chests and seashells at the Beach Sell Stand!'
+                desc: 'Doubles (2x) the cash earned from chests, seashells, and Clam Pearls!'
             }
         ];
 
@@ -727,7 +741,6 @@
         // GAME STATE
         let gameState = 'PLAYING';
         let shopOpen = false;
-        let shopWalkCooldown = 0;
         let selectedShopIndex = 0;
         let endlessMode = false;
         let worldTime = 0;
@@ -740,7 +753,7 @@
 
         // PLAYER 1 (MAIN STICKMAN)
         const player = {
-            x: 265,
+            x: SANDBAR_SPAWN_X,
             y: SURFACE_Y - 12,
             vx: 0,
             vy: 0,
@@ -759,6 +772,8 @@
             invulnTimer: 0,
             // Level, Bag & Cash
             level: 1,
+            highestLevelPassed: 1,
+            bagUpgradesBought: 0,
             bag: [],
             maxBag: 3,
             money: 0,
@@ -777,7 +792,7 @@
                 bubble_blast: false,
                 fire_ice: false,
                 shell_blower: false,
-                bag_expand: false,
+                captain_pearl: false,
                 swim_fins: false,
                 rainbow_magnet: false,
                 elemental_terminator: false,
@@ -787,7 +802,7 @@
 
         // PLAYER 2 (LOCAL CO-OP STICKMAN - CONTROLS: I J K L)
         const player2 = {
-            x: 310,
+            x: SANDBAR_SPAWN_X + 35,
             y: SURFACE_Y - 12,
             vx: 0,
             vy: 0,
@@ -815,16 +830,32 @@
         let floatingTexts = [];
         let coralDecor = [];
 
-        // Beach ground height curve for 3/4 shoreline (Fixed so walking left & right is smooth!)
+        // Beach ground height curve for 3/4 shoreline
         function getBeachGroundY(x) {
             if (x <= BEACH_FLAT_END_X) {
                 return SURFACE_Y - 12;
             }
             if (x <= BEACH_SLOPE_END_X) {
                 const t = (x - BEACH_FLAT_END_X) / (BEACH_SLOPE_END_X - BEACH_FLAT_END_X);
-                return (SURFACE_Y - 12) + t * 52; // Gentle ramp down into the water
+                return (SURFACE_Y - 12) + t * 52;
             }
             return WORLD_HEIGHT - 55;
+        }
+
+        // Dynamic Harsh Wave height at world X based on current Level!
+        function getWaveSurfaceY(x) {
+            if (x <= BEACH_FLAT_END_X) return SURFACE_Y;
+            const lv = player.level;
+            const amp = 4 + (lv - 1) * 7.5; // Level 1: gentle 4px -> Level 2: 11.5px -> Level 3: 19px -> Level 4: 26.5px!
+            const freq = 0.014 + (lv - 1) * 0.004;
+            const speed = 0.055 + (lv - 1) * 0.025;
+            const primaryWave = Math.sin(x * freq - worldTime * speed) * amp;
+            const chopWave = lv >= 2 ? Math.cos(x * (freq * 2.3) + worldTime * (speed * 1.4)) * (amp * 0.42) : 0;
+            return SURFACE_Y + primaryWave + chopWave;
+        }
+
+        function isPlayerAtUpgradeShop(p) {
+            return !p.inWater && Math.abs(p.x - UPGRADE_SHOP_X) < 52 && p.y <= SURFACE_Y + 12;
         }
 
         function resizeCanvas() {
@@ -846,7 +877,7 @@
             player2Enabled = !player2Enabled;
             btnCoop.textContent = `👥 2P Co-Op [I J K L]: ${player2Enabled ? 'ON' : 'OFF'}`;
             if (player2Enabled) {
-                player2.x = player.x + 36;
+                player2.x = Math.min(BEACH_FLAT_END_X + 20, player.x + 34);
                 player2.y = player.y;
                 player2.vx = 0;
                 player2.vy = 0;
@@ -870,27 +901,46 @@
                 shopOverlay.classList.remove('hidden');
             } else if (!nextState && shopOpen) {
                 shopOpen = false;
-                shopWalkCooldown = 75; // Prevents instant re-trigger while standing in front of shop
                 shopOverlay.classList.add('hidden');
             }
+        }
+
+        function getAvailableBagUpgrades() {
+            // Can buy +2 bag space once per level passed (Level 2 = 1 available, Level 3 = 2 available, etc.)
+            const levelsPassed = Math.max(0, player.highestLevelPassed - 1);
+            return Math.max(0, levelsPassed - player.bagUpgradesBought);
         }
 
         function renderShopMenu() {
             shopCashDisplay.textContent = `$${player.money.toLocaleString()}`;
             shopItemsContainer.innerHTML = UPGRADE_CATALOG.map((item, idx) => {
                 const isMaxLives = item.id === 'extra_life' && player.halfHearts >= player.maxHalfHearts;
+                const availBag = item.id === 'bag_expand' ? getAvailableBagUpgrades() : 0;
+                const isBagLocked = item.id === 'bag_expand' && availBag <= 0;
                 const isOwned = !item.repeatable && player.upgrades[item.id];
                 const isSelected = idx === selectedShopIndex;
 
                 let statusBadge = '$' + item.cost;
                 let btnLabel = 'Buy $' + item.cost;
+                let btnClass = '';
+
                 if (item.id === 'extra_life') {
                     const currentHearts = (player.halfHearts / 2).toFixed(1).replace('.0', '');
                     statusBadge = `${currentHearts}/5 ❤️ • $${item.cost}`;
                     btnLabel = isMaxLives ? 'MAX 5 ❤️' : `+1 ❤️ ($${item.cost})`;
+                    if (isMaxLives) btnClass = 'owned';
+                } else if (item.id === 'bag_expand') {
+                    statusBadge = `Slots: ${player.maxBag} • Available: ${availBag} • $${item.cost}`;
+                    if (availBag > 0) {
+                        btnLabel = `+2 Slots ($${item.cost})`;
+                    } else {
+                        btnLabel = `Pass Lv.${player.bagUpgradesBought + 2} to Unlock`;
+                        btnClass = 'locked-level';
+                    }
                 } else if (isOwned) {
                     statusBadge = 'UNLOCKED';
                     btnLabel = 'OWNED ✓';
+                    btnClass = 'owned';
                 }
 
                 return `
@@ -899,7 +949,7 @@
                             <div class="shop-item-title">${item.title} — ${statusBadge}</div>
                             <div class="shop-item-desc">${item.desc}</div>
                         </div>
-                        <button class="btn-buy-upgrade ${(isOwned || isMaxLives) ? 'owned' : ''}" onclick="event.stopPropagation(); buyUpgrade(${idx})">
+                        <button class="btn-buy-upgrade ${btnClass}" onclick="event.stopPropagation(); buyUpgrade(${idx})">
                             ${btnLabel}
                         </button>
                     </div>
@@ -957,6 +1007,43 @@
                 return;
             }
 
+            if (item.id === 'bag_expand') {
+                if (getAvailableBagUpgrades() <= 0) {
+                    floatingTexts.push({
+                        x: player.x,
+                        y: player.y - 36,
+                        text: `Pass Level ${player.bagUpgradesBought + 2} first for +2 Bag Space!`,
+                        color: '#ffdac1',
+                        life: 50
+                    });
+                    return;
+                }
+                if (player.money < item.cost) {
+                    floatingTexts.push({
+                        x: player.x,
+                        y: player.y - 36,
+                        text: `Need $${item.cost - player.money} more!`,
+                        color: '#fb7185',
+                        life: 45
+                    });
+                    return;
+                }
+                player.money -= item.cost;
+                player.bagUpgradesBought++;
+                player.maxBag += 2;
+                spawnBubbleBurst(player.x, player.y, '#b5ead7', 16);
+                floatingTexts.push({
+                    x: player.x,
+                    y: player.y - 40,
+                    text: `🎒 BAG EXPANDED TO ${player.maxBag} SLOTS!`,
+                    color: '#b5ead7',
+                    life: 55
+                });
+                updateHUD();
+                renderShopMenu();
+                return;
+            }
+
             if (player.upgrades[item.id]) {
                 floatingTexts.push({
                     x: player.x,
@@ -982,9 +1069,7 @@
             player.money -= item.cost;
             player.upgrades[item.id] = true;
 
-            if (item.id === 'bag_expand') {
-                player.maxBag = 6;
-            } else if (item.id === 'elemental_terminator') {
+            if (item.id === 'elemental_terminator') {
                 player.upgrades.fire_ice = true;
                 elementBar.classList.add('active');
                 hudElemStatus.textContent = 'Elemental (FIRE)';
@@ -1025,12 +1110,10 @@
             // UPGRADE SHOP MENU CONTROLS
             if (shopOpen) {
                 if (!e.repeat) {
-                    // Press E while in the menu to Exit!
                     if (e.code === 'KeyE' || e.code === 'Escape') {
                         toggleShop(false);
                         return;
                     }
-                    // Press S in the menu to shift down to the next level of upgrades!
                     if (e.code === 'KeyS') {
                         selectedShopIndex = (selectedShopIndex + 1) % UPGRADE_CATALOG.length;
                         renderShopMenu();
@@ -1050,6 +1133,14 @@
             }
 
             if (gameState !== 'PLAYING') return;
+
+            // KEY W: When standing at the Beach Upgrade Shop, opens the shop! (A, S, D do NOT open the shop!)
+            if (e.code === 'KeyW' && !e.repeat) {
+                if (isPlayerAtUpgradeShop(player) || (player2Enabled && isPlayerAtUpgradeShop(player2))) {
+                    toggleShop(true);
+                    return;
+                }
+            }
 
             // Elemental Terminator quick-select keys [1] - [4]
             if (player.upgrades.elemental_terminator && !e.repeat) {
@@ -1166,6 +1257,44 @@
             }
         }
 
+        function getClamPearlReward() {
+            const base = player.upgrades.captain_pearl ? 900 : 100;
+            return player.upgrades.golden_multiplier ? base * 2 : base;
+        }
+
+        function defeatClamForPearl(clam, sourceLabel) {
+            if (clam.defeatedTimer > 0) return;
+            clam.defeatedTimer = 600;
+            clam.stunTimer = 0;
+
+            if (clam.hasPearl) {
+                clam.hasPearl = false;
+                clam.pearlRespawnTimer = 420;
+                const reward = getClamPearlReward();
+                player.money += reward;
+                spawnBubbleBurst(clam.x, clam.y, '#ffffff', 22);
+                spawnBubbleBurst(clam.x, clam.y, '#fde047', 16);
+                floatingTexts.push({
+                    x: clam.x,
+                    y: clam.y - 26,
+                    text: `${sourceLabel} CLAM DEFEATED! +$${reward} PEARL! 🦪`,
+                    color: '#fde047',
+                    life: 65
+                });
+                checkLevelUpMilestones();
+                updateHUD();
+            } else {
+                spawnBubbleBurst(clam.x, clam.y, '#ffb7b2', 14);
+                floatingTexts.push({
+                    x: clam.x,
+                    y: clam.y - 24,
+                    text: `${sourceLabel} CLAM DEFEATED!`,
+                    color: '#ffdac1',
+                    life: 48
+                });
+            }
+        }
+
         function fireBubbleGun() {
             if (!player.upgrades.bubble_blast) {
                 floatingTexts.push({
@@ -1197,7 +1326,7 @@
             floatingTexts.push({
                 x: player.x,
                 y: player.y - 36,
-                text: '🫧 200 BUBBLE BLAST! (10s Freeze)',
+                text: '🫧 200 BUBBLE BLAST!',
                 color: '#b5ead7',
                 life: 45
             });
@@ -1330,9 +1459,9 @@
             floatingTexts = [];
             coralDecor = [];
 
-            // 1. SCHOOLS OF PASTEL REEF FISH (Spread across the wider 2600px ocean!)
+            // 1. SCHOOLS OF PASTEL REEF FISH
             const schoolConfigs = [
-                { centerX: 760, centerY: 280, count: 12, color: '#ffdac1', stripe: '#ff9aa2', dir: 1, speed: 1.4, size: 7 },
+                { centerX: 780, centerY: 280, count: 12, color: '#ffdac1', stripe: '#ff9aa2', dir: 1, speed: 1.4, size: 7 },
                 { centerX: 1380, centerY: 370, count: 14, color: '#b5ead7', stripe: '#fde047', dir: -1, speed: 1.6, size: 6.5 },
                 { centerX: 2050, centerY: 320, count: 13, color: '#ffb7b2', stripe: '#ffffff', dir: -1, speed: 1.5, size: 7 },
                 { centerX: 940, centerY: 580, count: 11, color: '#ffb7b2', stripe: '#ffffff', dir: 1, speed: 1.3, size: 7.5 },
@@ -1373,7 +1502,7 @@
             ];
 
             const jellySpots = [
-                { x: 760, y: 420, r: 24 },
+                { x: 790, y: 420, r: 24 },
                 { x: 1220, y: 500, r: 26 },
                 { x: 1850, y: 460, r: 26 },
                 { x: 2320, y: 620, r: 28 },
@@ -1409,10 +1538,10 @@
 
             // 3. TREASURES ACROSS THE VAST CORAL REEF
             const initialTreasures = [
-                { x: 780, y: 460, tier: 'small', name: 'Pastel Pearl Chest', value: 110, color: '#ffb7b2' },
+                { x: 810, y: 460, tier: 'small', name: 'Pastel Pearl Chest', value: 110, color: '#ffb7b2' },
                 { x: 1440, y: 540, tier: 'small', name: 'Coral Coin Box', value: 130, color: '#ffdac1' },
                 { x: 2120, y: 520, tier: 'small', name: 'Lagoon Trinket Chest', value: 140, color: '#c7ceea' },
-                { x: 740, y: 780, tier: 'small', name: 'Seafoam Goblet', value: 150, color: '#b5ead7' },
+                { x: 770, y: 780, tier: 'small', name: 'Seafoam Goblet', value: 150, color: '#b5ead7' },
                 { x: 1200, y: 1020, tier: 'medium', name: 'Emerald Reef Chest', value: 240, color: '#6ee7b7' },
                 { x: 1850, y: 1160, tier: 'medium', name: 'Rose Quartz Crown', value: 280, color: '#f472b6' },
                 { x: 2340, y: 1380, tier: 'medium', name: 'Lavender Relic', value: 310, color: '#c084fc' },
@@ -1442,7 +1571,7 @@
                 });
             }
 
-            // 5. GIANT OCEAN CLAMS WITH $100 PEARLS (Medium speed, player grabs $100 pearl before clam catches them!)
+            // 5. GIANT OCEAN CLAMS WITH $100 PEARLS ($900 WITH CAPTAIN PEARL!)
             const clamSpots = [
                 { x: 1040, y: 680 },
                 { x: 1680, y: 860 },
@@ -1458,16 +1587,18 @@
                     homeX: spot.x,
                     homeY: spot.y,
                     radius: 34,
-                    speed: 2.35, // Medium speed!
+                    speed: 2.35,
                     facing: idx % 2 === 0 ? 1 : -1,
                     hasPearl: true,
                     pearlRespawnTimer: 0,
                     snapCooldown: 0,
+                    stunTimer: 0,
+                    defeatedTimer: 0,
                     mouthPhase: idx * 1.2
                 });
             });
 
-            // 6. BASE ENEMIES (Slow & Easy to Dodge; Level 3 & Level 4 bosses spawn on level-up!)
+            // 6. BASE ENEMIES
             enemies.push(createEnemy('snapping_turtle', 960, 650));
             enemies.push(createEnemy('trionyx', 1480, 1280));
             enemies.push(createEnemy('octopus', 1920, 1520));
@@ -1567,7 +1698,6 @@
                 };
             }
             if (type === 'evil_cupcake') {
-                // Level 3 Unique Narwhal Boss ("Evil Cupcake") that stays at the very bottom of the sea!
                 return {
                     type: 'evil_cupcake',
                     kind: 'evil_cupcake',
@@ -1587,7 +1717,6 @@
                 };
             }
             if (type === 'seahorse') {
-                // Level 4 Small Seahorse that takes away $10 every time it hits you!
                 return {
                     type: 'seahorse',
                     kind: 'seahorse',
@@ -1623,9 +1752,55 @@
             };
         }
 
+        // Retry after dying: deducts 10 coins ("if you die ten coins get taken from you") and respawns on the open sandbar!
+        function retryAfterDeath() {
+            const penalty = Math.min(player.money, 10);
+            player.money = Math.max(0, player.money - 10);
+
+            player.x = SANDBAR_SPAWN_X;
+            player.y = getBeachGroundY(SANDBAR_SPAWN_X);
+            player.vx = 0;
+            player.vy = 0;
+            player.facing = 1;
+            player.inWater = false;
+            player.isGrounded = true;
+            player.isDiving = false;
+            player.diveTimer = 0;
+            player.halfHearts = 6;
+            player.invulnTimer = 60;
+            player.grabbedBy = null;
+            player.grabTimer = 0;
+            player.escapeProgress = 0;
+
+            player2.x = SANDBAR_SPAWN_X + 35;
+            player2.y = getBeachGroundY(SANDBAR_SPAWN_X + 35);
+            player2.vx = 0;
+            player2.vy = 0;
+            player2.inWater = false;
+            player2.isGrounded = true;
+
+            inkBlindTimer = 0;
+            screenShake = 0;
+            shopOpen = false;
+            shopOverlay.classList.add('hidden');
+            loseModal.classList.add('hidden');
+            gameState = 'PLAYING';
+
+            floatingTexts.push({
+                x: player.x,
+                y: player.y - 42,
+                text: `💔 DIED! -$${penalty} COINS TAKEN!`,
+                color: '#fb7185',
+                life: 65
+            });
+
+            updateHUD();
+            updateCamera();
+        }
+
         function resetSimulation() {
-            player.x = 265;
-            player.y = getBeachGroundY(265);
+            player.x = SANDBAR_SPAWN_X;
+            player.y = getBeachGroundY(SANDBAR_SPAWN_X);
             player.vx = 0;
             player.vy = 0;
             player.facing = 1;
@@ -1640,6 +1815,8 @@
             player.halfHearts = 6;
             player.invulnTimer = 0;
             player.level = 1;
+            player.highestLevelPassed = 1;
+            player.bagUpgradesBought = 0;
             player.bag = [];
             player.maxBag = 3;
             player.money = 0;
@@ -1658,9 +1835,9 @@
             elementBar.classList.remove('active');
             hudElemStatus.textContent = 'LOCKED';
 
-            // Reset Player 2
-            player2.x = 310;
-            player2.y = getBeachGroundY(310);
+            // Reset Player 2 to the open sandbar right of the Upgrade Shop
+            player2.x = SANDBAR_SPAWN_X + 35;
+            player2.y = getBeachGroundY(SANDBAR_SPAWN_X + 35);
             player2.vx = 0;
             player2.vy = 0;
             player2.facing = 1;
@@ -1677,7 +1854,6 @@
             levelBannerTimer = 0;
             endlessMode = false;
             shopOpen = false;
-            shopWalkCooldown = 0;
             selectedShopIndex = 0;
 
             shopOverlay.classList.add('hidden');
@@ -1713,19 +1889,21 @@
         }
 
         function checkLevelUpMilestones() {
-            // Level Two at $500
+            // Level Two at $500 -> Unlocks +2 Bag Space in Shop & Stronger Harsh Waves!
             if (player.money >= LEVEL_TWO_MONEY && player.level < 2) {
                 player.level = 2;
+                player.highestLevelPassed = Math.max(player.highestLevelPassed, 2);
                 levelBannerText = 'LEVEL TWO';
-                levelBannerSub = 'Leaderboard Level Updated! Next: $1,000 for Level 3!';
-                levelBannerTimer = 220;
+                levelBannerSub = '🌊 Harsh Waves Increased! +2 Bag Upgrade Unlocked at Shop!';
+                levelBannerTimer = 230;
                 spawnBubbleBurst(player.x, player.y, '#fde047', 24);
             }
-            // Level Three at $1,000 -> Spawns ONE Narwhal named "Evil Cupcake" at the very bottom of the sea!
+            // Level Three at $1,000 -> Spawns Evil Cupcake Narwhal, Harsh Waves Tier 3, +2 Bag Upgrade!
             if (player.money >= LEVEL_THREE_MONEY && player.level < 3) {
                 player.level = 3;
+                player.highestLevelPassed = Math.max(player.highestLevelPassed, 3);
                 levelBannerText = 'LEVEL THREE';
-                levelBannerSub = '🦄 EVIL CUPCAKE (Narwhal) appeared at the bottom of the sea!';
+                levelBannerSub = '🦄 EVIL CUPCAKE + Tier 3 Harsh Waves + Shop Bag Slot!';
                 levelBannerTimer = 250;
                 spawnBubbleBurst(player.x, player.y, '#ffb7b2', 28);
 
@@ -1733,11 +1911,12 @@
                     enemies.push(createEnemy('evil_cupcake', 1450, WORLD_HEIGHT - 95));
                 }
             }
-            // Level Four at $1,250 -> Spawns Small Seahorse that takes away $10 every time it hits you!
+            // Level Four at $1,250 -> Spawns Small Seahorse, Harsh Waves Tier 4, +2 Bag Upgrade!
             if (player.money >= LEVEL_FOUR_MONEY && player.level < 4) {
                 player.level = 4;
+                player.highestLevelPassed = Math.max(player.highestLevelPassed, 4);
                 levelBannerText = 'LEVEL FOUR';
-                levelBannerSub = '🐴 Watch out! A Small Seahorse now steals $10 on hit!';
+                levelBannerSub = '🐴 Cash-Snatcher Seahorse + Tier 4 Rough Waves + Shop Bag Slot!';
                 levelBannerTimer = 250;
                 spawnBubbleBurst(player.x, player.y, '#c7ceea', 28);
 
@@ -1772,8 +1951,9 @@
 
             if (player.halfHearts <= 0) {
                 gameState = 'LOSE';
+                const penalty = Math.min(player.money, 10);
                 document.getElementById('lose-summary').textContent =
-                    `You lost all your hearts! You reached Level ${player.level} with $${player.money.toLocaleString()}.`;
+                    `You lost all your hearts and $${penalty} coins were taken from you! Click Try Again to respawn on the sandbar.`;
                 loseModal.classList.remove('hidden');
             }
         }
@@ -1801,11 +1981,11 @@
 
         function updatePlayerMovement(p, keyLeft, keyRight, keyUp, keyDown, speedMult) {
             const wasInWater = p.inWater;
-            // Stickman enters swim mode once halfway in the water!
-            p.inWater = (p.y >= SURFACE_Y + 15) && (p.x > BEACH_FLAT_END_X + 35);
+            const localWaveY = getWaveSurfaceY(p.x);
+            p.inWater = (p.y >= localWaveY + 12) && (p.x > BEACH_FLAT_END_X + 35);
 
             if (!wasInWater && p.inWater) {
-                spawnBubbleBurst(p.x, SURFACE_Y + 4, '#ffffff', 10);
+                spawnBubbleBurst(p.x, localWaveY + 4, '#ffffff', 10);
                 p.isGrounded = false;
             }
 
@@ -1854,7 +2034,7 @@
                 const targetTilt = p.isDiving ? (p.facing * 0.85) : 0;
                 p.tiltAngle += (targetTilt - p.tiltAngle) * 0.2;
             } else {
-                // IN WATER: Full 4-directional Swimming!
+                // IN WATER: Full 4-directional Swimming + Harsh Waves as Levels Increase!
                 let ax = 0;
                 let ay = 0;
                 if (keys[keyUp]) ay -= 1;
@@ -1871,30 +2051,39 @@
                 p.vx += ax * swimAccel;
                 p.vy += ay * swimAccel;
 
+                // HARSH WAVES EFFECT: Stronger surface surge & current push as level increases!
+                const depthBelowWave = p.y - localWaveY;
+                if (depthBelowWave < 185) {
+                    const surfaceProximity = 1 - Math.max(0, depthBelowWave) / 185;
+                    const waveSurgeStrength = (0.04 + (player.level - 1) * 0.14) * surfaceProximity;
+                    const wavePushX = Math.sin(p.x * 0.015 - worldTime * (0.06 + player.level * 0.02)) * waveSurgeStrength * 2.2;
+                    const wavePushY = Math.cos(p.x * 0.015 - worldTime * (0.06 + player.level * 0.02)) * waveSurgeStrength * 1.4;
+                    p.vx += wavePushX;
+                    p.vy += wavePushY;
+                }
+
                 p.vx *= 0.89;
                 p.vy *= 0.89;
 
                 p.x += p.vx;
                 p.y += p.vy;
 
-                // FIXED BARRIER: Solid sand barrier at BEACH_SLOPE_END_X instead of shooting you up to the surface!
-                // If swimming near the surface (y <= SURFACE_Y + 34), you can swim onto the beach ramp to walk out!
+                // Solid sand barrier at BEACH_SLOPE_END_X
                 if (p.x < BEACH_SLOPE_END_X) {
-                    if (p.y <= SURFACE_Y + 34) {
+                    if (p.y <= localWaveY + 34) {
                         const floorAtX = getBeachGroundY(p.x);
                         if (p.y > floorAtX) {
                             p.y = floorAtX;
                             p.vy = 0;
                         }
                     } else {
-                        // Solid underwater sand barrier stops horizontal movement cleanly without launching upward!
                         p.x = BEACH_SLOPE_END_X;
                         p.vx = Math.max(0, p.vx);
                     }
                 }
 
                 p.x = Math.max(26, Math.min(WORLD_WIDTH - 26, p.x));
-                p.y = Math.max(SURFACE_Y - 12, Math.min(WORLD_HEIGHT - 56, p.y));
+                p.y = Math.max(localWaveY - 12, Math.min(WORLD_HEIGHT - 56, p.y));
 
                 const speedMag = Math.hypot(p.vx, p.vy);
                 p.swimFrame += speedMag > 0.35 ? (0.16 + speedMag * 0.035) : 0.05;
@@ -1914,7 +2103,6 @@
             if (player.invulnTimer > 0) player.invulnTimer--;
             if (player.bounceFlash > 0) player.bounceFlash--;
             if (levelBannerTimer > 0) levelBannerTimer--;
-            if (shopWalkCooldown > 0) shopWalkCooldown--;
 
             if (player2.invulnTimer > 0) player2.invulnTimer--;
             if (player2.bounceFlash > 0) player2.bounceFlash--;
@@ -1983,10 +2171,9 @@
                 updatePlayerMovement(player2, 'KeyJ', 'KeyL', 'KeyI', 'KeyK', speedMult);
             }
 
-            // 3. BEACH BUILDINGS INTERACTION (Sell Stand & Physical Upgrade Shop!)
+            // 3. BEACH SELL STAND INTERACTION (Walking past Upgrade Shop does NOT auto-open; press [W] at Shop!)
             const activeWalkers = player2Enabled ? [player, player2] : [player];
             activeWalkers.forEach(p => {
-                // Walk up to Beach Sell Stand -> Sell all items in shared bag!
                 if (!p.inWater && Math.abs(p.x - SELL_STAND_X) < 58 && p.y <= SURFACE_Y + 10 && player.bag.length > 0) {
                     let totalEarned = 0;
                     player.bag.forEach(item => totalEarned += item.value);
@@ -2008,14 +2195,9 @@
                     checkLevelUpMilestones();
                     updateHUD();
                 }
-
-                // Walk up to Physical Upgrade Shop next to Beach Sell Stand -> Opens Shop Menu!
-                if (!p.inWater && Math.abs(p.x - UPGRADE_SHOP_X) < 46 && p.y <= SURFACE_Y + 10 && shopWalkCooldown === 0 && !shopOpen) {
-                    toggleShop(true);
-                }
             });
 
-            // 4. UPDATE BUBBLE GUN PROJECTILES (200 Bubbles -> 10s Freeze!)
+            // 4. UPDATE BUBBLE GUN PROJECTILES (Freezes Enemies for 10s AND Defeats Clams for Pearl!)
             for (let i = bubbleGunProjectiles.length - 1; i >= 0; i--) {
                 const b = bubbleGunProjectiles[i];
                 b.x += b.vx;
@@ -2025,26 +2207,39 @@
                 b.vy -= 0.04;
                 b.life--;
 
-                for (let eIdx = 0; eIdx < enemies.length; eIdx++) {
-                    const en = enemies[eIdx];
-                    if (en.defeatedTimer > 0) continue;
-                    if (Math.hypot(b.x - en.x, b.y - en.y) < en.radius + b.r) {
-                        if (en.frozenTimer <= 0) {
-                            floatingTexts.push({
-                                x: en.x,
-                                y: en.y - en.radius - 14,
-                                text: '❄️ FROZEN FOR 10s!',
-                                color: '#7dd3fc',
-                                life: 55
-                            });
-                        }
-                        en.frozenTimer = 600;
-                        if (player.grabbedBy === en) {
-                            player.grabbedBy = null;
-                            player.escapeProgress = 0;
-                        }
+                // Check hit on Clams -> Defeats Clam for Pearl!
+                for (let cIdx = 0; cIdx < clams.length; cIdx++) {
+                    const cl = clams[cIdx];
+                    if (cl.defeatedTimer > 0) continue;
+                    if (Math.hypot(b.x - cl.x, b.y - cl.y) < cl.radius + b.r) {
+                        defeatClamForPearl(cl, '🫧 BUBBLE BLAST!');
                         b.life = 0;
                         break;
+                    }
+                }
+
+                if (b.life > 0) {
+                    for (let eIdx = 0; eIdx < enemies.length; eIdx++) {
+                        const en = enemies[eIdx];
+                        if (en.defeatedTimer > 0) continue;
+                        if (Math.hypot(b.x - en.x, b.y - en.y) < en.radius + b.r) {
+                            if (en.frozenTimer <= 0) {
+                                floatingTexts.push({
+                                    x: en.x,
+                                    y: en.y - en.radius - 14,
+                                    text: '❄️ FROZEN FOR 10s!',
+                                    color: '#7dd3fc',
+                                    life: 55
+                                });
+                            }
+                            en.frozenTimer = 600;
+                            if (player.grabbedBy === en) {
+                                player.grabbedBy = null;
+                                player.escapeProgress = 0;
+                            }
+                            b.life = 0;
+                            break;
+                        }
                     }
                 }
 
@@ -2053,7 +2248,7 @@
                 }
             }
 
-            // 5. UPDATE SHELL BLOWER PROJECTILES
+            // 5. UPDATE SHELL BLOWER PROJECTILES (Blows up Enemies AND Defeats Clams for Pearl!)
             for (let i = shellProjectiles.length - 1; i >= 0; i--) {
                 const sh = shellProjectiles[i];
                 sh.timer++;
@@ -2062,17 +2257,27 @@
                 sh.vx *= 0.96;
                 sh.scale = 0.7 + (sh.timer / sh.maxTimer) * 2.8;
 
-                let hitEnemy = false;
+                let hitTarget = false;
                 for (let eIdx = 0; eIdx < enemies.length; eIdx++) {
                     const en = enemies[eIdx];
                     if (en.defeatedTimer > 0) continue;
                     if (Math.hypot(sh.x - en.x, sh.y - en.y) < en.radius + 22 * sh.scale) {
-                        hitEnemy = true;
+                        hitTarget = true;
                         break;
                     }
                 }
+                if (!hitTarget) {
+                    for (let cIdx = 0; cIdx < clams.length; cIdx++) {
+                        const cl = clams[cIdx];
+                        if (cl.defeatedTimer > 0) continue;
+                        if (Math.hypot(sh.x - cl.x, sh.y - cl.y) < cl.radius + 22 * sh.scale) {
+                            hitTarget = true;
+                            break;
+                        }
+                    }
+                }
 
-                if (sh.timer >= sh.maxTimer || hitEnemy) {
+                if (sh.timer >= sh.maxTimer || hitTarget) {
                     screenShake = 16;
                     spawnBubbleBurst(sh.x, sh.y, '#ffb7b2', 26);
                     spawnBubbleBurst(sh.x, sh.y, '#fde047', 16);
@@ -2090,6 +2295,12 @@
                         }
                     });
 
+                    clams.forEach(cl => {
+                        if (cl.defeatedTimer <= 0 && Math.hypot(sh.x - cl.x, sh.y - cl.y) < 190) {
+                            defeatClamForPearl(cl, '💥 SHELL BLAST!');
+                        }
+                    });
+
                     floatingTexts.push({
                         x: sh.x,
                         y: sh.y - 24,
@@ -2102,7 +2313,7 @@
                 }
             }
 
-            // 6. UPDATE FIRE & ICE EXTINGUISHER / ELEMENTAL TERMINATOR PROJECTILES
+            // 6. UPDATE FIRE & ICE EXTINGUISHER / ELEMENTAL TERMINATOR PROJECTILES (Also Defeats Clams!)
             for (let i = elementalProjectiles.length - 1; i >= 0; i--) {
                 const ep = elementalProjectiles[i];
                 ep.x += ep.vx;
@@ -2110,62 +2321,75 @@
                 if (ep.element === 'earth') ep.vy += 0.14;
                 ep.life--;
 
-                for (let eIdx = 0; eIdx < enemies.length; eIdx++) {
-                    const en = enemies[eIdx];
-                    if (en.defeatedTimer > 0) continue;
-                    if (Math.hypot(ep.x - en.x, ep.y - en.y) < en.radius + ep.radius) {
-                        if (player.grabbedBy === en) {
-                            player.grabbedBy = null;
-                            player.escapeProgress = 0;
-                        }
-
-                        if (ep.element === 'ice') {
-                            en.frozenTimer = 360;
-                            floatingTexts.push({
-                                x: en.x,
-                                y: en.y - en.radius - 12,
-                                text: '❄️ ICE FROZEN!',
-                                color: '#7dd3fc',
-                                life: 45
-                            });
-                        } else if (ep.element === 'fire') {
-                            en.x += Math.sign(ep.vx) * 95;
-                            en.cooldown = 90;
-                            floatingTexts.push({
-                                x: en.x,
-                                y: en.y - en.radius - 12,
-                                text: '🔥 SCORCH KNOCKBACK!',
-                                color: '#fb923c',
-                                life: 45
-                            });
-                        } else if (ep.element === 'air') {
-                            en.x += Math.sign(ep.vx) * 165;
-                            en.y -= 55;
-                            en.cooldown = 100;
-                            floatingTexts.push({
-                                x: en.x,
-                                y: en.y - en.radius - 12,
-                                text: '💨 GALE GUST!',
-                                color: '#e0f2fe',
-                                life: 45
-                            });
-                        } else if (ep.element === 'earth') {
-                            en.cooldown = 140;
-                            en.frozenTimer = 180;
-                            player.money += 25;
-                            checkLevelUpMilestones();
-                            floatingTexts.push({
-                                x: en.x,
-                                y: en.y - en.radius - 12,
-                                text: '🪨 EARTH STUN! +$25',
-                                color: '#fde047',
-                                life: 48
-                            });
-                        }
-
-                        spawnBubbleBurst(ep.x, ep.y, '#fde047', 12);
+                // Check hit on Clams -> Defeats Clam for Pearl!
+                for (let cIdx = 0; cIdx < clams.length; cIdx++) {
+                    const cl = clams[cIdx];
+                    if (cl.defeatedTimer > 0) continue;
+                    if (Math.hypot(ep.x - cl.x, ep.y - cl.y) < cl.radius + ep.radius) {
+                        defeatClamForPearl(cl, `⚡ ${ep.element.toUpperCase()}!`);
                         ep.life = 0;
                         break;
+                    }
+                }
+
+                if (ep.life > 0) {
+                    for (let eIdx = 0; eIdx < enemies.length; eIdx++) {
+                        const en = enemies[eIdx];
+                        if (en.defeatedTimer > 0) continue;
+                        if (Math.hypot(ep.x - en.x, ep.y - en.y) < en.radius + ep.radius) {
+                            if (player.grabbedBy === en) {
+                                player.grabbedBy = null;
+                                player.escapeProgress = 0;
+                            }
+
+                            if (ep.element === 'ice') {
+                                en.frozenTimer = 360;
+                                floatingTexts.push({
+                                    x: en.x,
+                                    y: en.y - en.radius - 12,
+                                    text: '❄️ ICE FROZEN!',
+                                    color: '#7dd3fc',
+                                    life: 45
+                                });
+                            } else if (ep.element === 'fire') {
+                                en.x += Math.sign(ep.vx) * 95;
+                                en.cooldown = 90;
+                                floatingTexts.push({
+                                    x: en.x,
+                                    y: en.y - en.radius - 12,
+                                    text: '🔥 SCORCH KNOCKBACK!',
+                                    color: '#fb923c',
+                                    life: 45
+                                });
+                            } else if (ep.element === 'air') {
+                                en.x += Math.sign(ep.vx) * 165;
+                                en.y -= 55;
+                                en.cooldown = 100;
+                                floatingTexts.push({
+                                    x: en.x,
+                                    y: en.y - en.radius - 12,
+                                    text: '💨 GALE GUST!',
+                                    color: '#e0f2fe',
+                                    life: 45
+                                });
+                            } else if (ep.element === 'earth') {
+                                en.cooldown = 140;
+                                en.frozenTimer = 180;
+                                player.money += 25;
+                                checkLevelUpMilestones();
+                                floatingTexts.push({
+                                    x: en.x,
+                                    y: en.y - en.radius - 12,
+                                    text: '🪨 EARTH STUN! +$25',
+                                    color: '#fde047',
+                                    life: 48
+                                });
+                            }
+
+                            spawnBubbleBurst(ep.x, ep.y, '#fde047', 12);
+                            ep.life = 0;
+                            break;
+                        }
                     }
                 }
 
@@ -2195,7 +2419,7 @@
                 });
             });
 
-            // 8. UPDATE BOUNCY PASTEL JELLYFISH (For P1 and P2!)
+            // 8. UPDATE BOUNCY PASTEL JELLYFISH
             jellyfishList.forEach(jelly => {
                 jelly.phase += jelly.bobSpeed;
                 jelly.y = jelly.baseY + Math.sin(jelly.phase) * jelly.bobAmp;
@@ -2323,10 +2547,22 @@
                 });
             });
 
-            // 10. UPDATE GIANT CLAMS & $100 PEARLS (Medium speed; player grabs $100 pearl before clam catches them!)
+            // 10. UPDATE GIANT CLAMS ($100 PEARLS / $900 CAPTAIN PEARL, JUMP-STUN, & POWER-UP DEFEAT)
             clams.forEach(clam => {
+                if (clam.defeatedTimer > 0) {
+                    clam.defeatedTimer--;
+                    if (clam.defeatedTimer === 0) {
+                        clam.x = clam.homeX;
+                        clam.y = clam.homeY;
+                        clam.hasPearl = true;
+                        clam.stunTimer = 0;
+                    }
+                    return;
+                }
+
                 clam.mouthPhase += 0.06;
                 if (clam.snapCooldown > 0) clam.snapCooldown--;
+                if (clam.stunTimer > 0) clam.stunTimer--;
 
                 if (!clam.hasPearl) {
                     clam.pearlRespawnTimer--;
@@ -2335,52 +2571,90 @@
                     }
                 }
 
-                // Medium speed patrol & pursuit when guarding pearl
-                let targetP = null;
-                let bestDist = 290;
-                activeWalkers.forEach(p => {
-                    const d = Math.hypot(p.x - clam.x, p.y - clam.y);
-                    if (d < bestDist && p.inWater) {
-                        bestDist = d;
-                        targetP = p;
-                    }
-                });
+                // Captain Pearl makes the clam guard its shell super hard!
+                const activeClamSpeed = player.upgrades.captain_pearl ? clam.speed * 1.65 : clam.speed;
+                const activeDetectRange = player.upgrades.captain_pearl ? 410 : 290;
 
-                if (targetP && clam.hasPearl && clam.snapCooldown === 0) {
-                    const dx = targetP.x - clam.x;
-                    const dy = targetP.y - clam.y;
-                    const d = Math.hypot(dx, dy) || 1;
-                    clam.x += (dx / d) * clam.speed;
-                    clam.y += (dy / d) * clam.speed;
-                    clam.facing = dx >= 0 ? 1 : -1;
-                } else {
-                    clam.x += clam.facing * (clam.speed * 0.65);
-                    if (clam.x > clam.homeX + 130) clam.facing = -1;
-                    if (clam.x < clam.homeX - 130) clam.facing = 1;
-                    clam.y = clam.homeY + Math.sin(worldTime * 0.03 + clam.mouthPhase) * 14;
+                if (clam.stunTimer === 0) {
+                    let targetP = null;
+                    let bestDist = activeDetectRange;
+                    activeWalkers.forEach(p => {
+                        const d = Math.hypot(p.x - clam.x, p.y - clam.y);
+                        if (d < bestDist && p.inWater) {
+                            bestDist = d;
+                            targetP = p;
+                        }
+                    });
+
+                    if (targetP && clam.hasPearl && clam.snapCooldown === 0) {
+                        const dx = targetP.x - clam.x;
+                        const dy = targetP.y - clam.y;
+                        const d = Math.hypot(dx, dy) || 1;
+                        clam.x += (dx / d) * activeClamSpeed;
+                        clam.y += (dy / d) * activeClamSpeed;
+                        clam.facing = dx >= 0 ? 1 : -1;
+                    } else {
+                        clam.x += clam.facing * (activeClamSpeed * 0.65);
+                        if (clam.x > clam.homeX + 130) clam.facing = -1;
+                        if (clam.x < clam.homeX - 130) clam.facing = 1;
+                        clam.y = clam.homeY + Math.sin(worldTime * 0.03 + clam.mouthPhase) * 14;
+                    }
                 }
 
                 clam.x = Math.max(BEACH_SLOPE_END_X + 60, Math.min(WORLD_WIDTH - 80, clam.x));
                 clam.y = Math.max(SURFACE_Y + 65, Math.min(WORLD_HEIGHT - 75, clam.y));
 
-                // Pearl sits slightly above the clam's open shell so a nimble player can snatch the $100 pearl!
                 const pearlX = clam.x;
                 const pearlY = clam.y - 16;
 
                 activeWalkers.forEach(p => {
                     if (!p.inWater) return;
-                    // Grab the $100 Pearl!
+
+                    // JUMP ON TOP OF THE CLAM -> STUNS THE CLAM! (Does NOT kill it; power-ups kill it!)
+                    const comingFromAbove = p.vy > 0.8 && p.y < clam.y - 6 && Math.abs(p.x - clam.x) < clam.radius + 10;
+                    if (comingFromAbove) {
+                        clam.stunTimer = 240; // Stunned for 4 seconds!
+                        p.vy = -9.5;
+                        p.bounceFlash = 12;
+                        spawnBubbleBurst(clam.x, clam.y - 14, '#fde047', 12);
+                        floatingTexts.push({
+                            x: clam.x,
+                            y: clam.y - 34,
+                            text: '💫 CLAM STUNNED! Grab the Pearl!',
+                            color: '#fde047',
+                            life: 48
+                        });
+                        return;
+                    }
+
+                    // Grab the Pearl! (If Captain Pearl is active, clam must be stunned or snapped-on-cooldown so it's super hard!)
+                    const canGrabPearl = !player.upgrades.captain_pearl || clam.stunTimer > 0 || clam.snapCooldown > 0;
                     if (clam.hasPearl && Math.hypot(p.x - pearlX, p.y - pearlY) < 25) {
+                        if (!canGrabPearl) {
+                            // Super hard shell guard when Captain Pearl is active!
+                            clam.snapCooldown = 45;
+                            p.vx = (p.x >= clam.x ? 1 : -1) * 9.0;
+                            p.vy = -5.5;
+                            floatingTexts.push({
+                                x: clam.x,
+                                y: clam.y - 34,
+                                text: '🔒 SHELL GUARDED! Stun or Blast Clam first!',
+                                color: '#ffb7b2',
+                                life: 52
+                            });
+                            return;
+                        }
+
                         clam.hasPearl = false;
                         clam.pearlRespawnTimer = 420;
                         clam.snapCooldown = 90;
-                        const reward = player.upgrades.golden_multiplier ? 200 : 100;
+                        const reward = getClamPearlReward();
                         player.money += reward;
                         spawnBubbleBurst(pearlX, pearlY, '#ffffff', 16);
                         floatingTexts.push({
                             x: pearlX,
                             y: pearlY - 22,
-                            text: `🦪 CLAM PEARL! +$${reward}!`,
+                            text: `🦪 ${player.upgrades.captain_pearl ? 'CAPTAIN ' : ''}PEARL! +$${reward}!`,
                             color: '#fde047',
                             life: 58
                         });
@@ -2389,8 +2663,8 @@
                         return;
                     }
 
-                    // Clam snaps if you touch its lower shell body!
-                    if (clam.snapCooldown === 0 && Math.hypot(p.x - clam.x, p.y - (clam.y + 8)) < clam.radius) {
+                    // Clam snaps if you touch its lower shell body while it's not stunned!
+                    if (clam.stunTimer === 0 && clam.snapCooldown === 0 && Math.hypot(p.x - clam.x, p.y - (clam.y + 8)) < clam.radius) {
                         clam.snapCooldown = 95;
                         const pushX = p.x >= clam.x ? 1 : -1;
                         p.vx = pushX * 9.5;
@@ -2410,7 +2684,7 @@
                 });
             });
 
-            // 11. UPDATE ENEMIES (Including Lv.3 "Evil Cupcake" Narwhal & Lv.4 $10-Stealing Seahorse!)
+            // 11. UPDATE ENEMIES
             enemies.forEach(enemy => {
                 if (enemy.defeatedTimer > 0) {
                     enemy.defeatedTimer--;
@@ -2431,7 +2705,6 @@
 
                 if (player.grabbedBy === enemy) return;
 
-                // Pick closest in-water player (P1 or P2)
                 let targetP = player;
                 let dist = Math.hypot(player.x - enemy.x, player.y - enemy.y);
                 if (player2Enabled && player2.inWater) {
@@ -2445,7 +2718,6 @@
                 const targetSafeOnBeach = (!targetP.inWater && targetP.x <= BEACH_SLOPE_END_X);
 
                 if (enemy.type === 'evil_cupcake') {
-                    // Evil Cupcake stays at the very bottom of the sea and patrols/chases horizontally along the seabed!
                     const seaBottomY = WORLD_HEIGHT - 92;
                     if (dist < enemy.detectRange && !targetSafeOnBeach && enemy.cooldown === 0) {
                         const dx = targetP.x - enemy.x;
@@ -2478,14 +2750,12 @@
                 enemy.y = Math.max(SURFACE_Y + 52, Math.min(WORLD_HEIGHT - 70, enemy.y));
                 enemy.x = Math.max(BEACH_SLOPE_END_X + 45, Math.min(WORLD_WIDTH - 80, enemy.x));
 
-                // Collision checks with P1 and P2
                 activeWalkers.forEach(p => {
                     const safeOnBeach = (!p.inWater && p.x <= BEACH_SLOPE_END_X);
                     if (safeOnBeach || enemy.cooldown > 0) return;
 
                     const d = Math.hypot(p.x - enemy.x, p.y - enemy.y);
                     if (d < enemy.radius + 14) {
-                        // Level 4 Small Seahorse takes away $10 every time it hits you!
                         if (enemy.kind === 'seahorse') {
                             enemy.cooldown = 55;
                             const stolen = Math.min(player.money, 10);
@@ -2505,7 +2775,6 @@
                             return;
                         }
 
-                        // Level 3 Evil Cupcake Narwhal Horn Poke!
                         if (enemy.kind === 'evil_cupcake') {
                             enemy.cooldown = 85;
                             const pushX = p.x >= enemy.x ? 1 : -1;
@@ -2525,7 +2794,6 @@
                             return;
                         }
 
-                        // Base Predators (Snapping Turtle, Trionyx, Octopus, Megalodon)
                         if (p === player && !player.grabbedBy && player.invulnTimer === 0) {
                             if (enemy.kind === 'turtle') {
                                 player.grabbedBy = enemy;
@@ -2612,7 +2880,6 @@
         }
 
         function updateHUD() {
-            // Hearts (Supports up to 5 Hearts when Extra Life is purchased!)
             const totalSlots = Math.max(3, Math.ceil(player.halfHearts / 2));
             let heartStr = '';
             for (let i = 0; i < totalSlots; i++) {
@@ -2623,7 +2890,6 @@
             }
             hudHearts.textContent = heartStr;
 
-            // Level & Cash Milestone
             hudLevel.textContent = `${player.level}`;
             hudMoney.textContent = `$${player.money.toLocaleString()}`;
             if (player.level === 1) {
@@ -2640,12 +2906,10 @@
                 lbNextGoal.textContent = `#1: $${WIN_GOAL_MONEY.toLocaleString()}`;
             }
 
-            // Bag
             let bagVal = 0;
             player.bag.forEach(item => bagVal += item.value);
             hudBag.textContent = `${player.bag.length}/${player.maxBag} ($${bagVal})`;
 
-            // Bubble Blast Status
             if (!player.upgrades.bubble_blast) {
                 hudBubble.textContent = 'SHOP $150';
                 hudBubble.style.color = '#94a3b8';
@@ -2657,7 +2921,6 @@
                 hudBubble.style.color = '#b5ead7';
             }
 
-            // Shell Blower Status
             if (!player.upgrades.shell_blower) {
                 hudShell.textContent = 'SHOP $250';
                 hudShell.style.color = '#94a3b8';
@@ -2669,7 +2932,6 @@
                 hudShell.style.color = '#ffdac1';
             }
 
-            // Fire & Ice / Elemental Status
             if (!player.upgrades.fire_ice && !player.upgrades.elemental_terminator) {
                 hudElemStatus.textContent = 'SHOP $200';
                 hudElemStatus.style.color = '#94a3b8';
@@ -2681,7 +2943,6 @@
                 hudElemStatus.style.color = '#fde047';
             }
 
-            // Live Leaderboard with Player Level
             const entries = [
                 ...RIVALS.map(r => ({ name: r.name, money: r.money, level: r.level, isPlayer: false })),
                 { name: 'YOU (Team 4)', money: player.money, level: player.level, isPlayer: true }
@@ -2715,7 +2976,7 @@
             ctx.arc(780, 68, 24, 0, Math.PI * 2);
             ctx.fill();
 
-            // 2. PASTEL CORAL REEF OCEAN DEPTH GRADIENT
+            // 2. DYNAMIC HARSH WAVES & PASTEL CORAL REEF OCEAN
             const oceanGrad = ctx.createLinearGradient(0, SURFACE_Y, 0, WORLD_HEIGHT);
             oceanGrad.addColorStop(0.0, '#a8e6cf');
             oceanGrad.addColorStop(0.22, '#88d8b0');
@@ -2723,12 +2984,23 @@
             oceanGrad.addColorStop(0.68, '#7986cb');
             oceanGrad.addColorStop(1.0, '#283593');
             ctx.fillStyle = oceanGrad;
-            ctx.fillRect(0, SURFACE_Y, WORLD_WIDTH, WORLD_HEIGHT - SURFACE_Y);
+
+            // Fill ocean polygon matching the live Harsh Wave crests!
+            ctx.beginPath();
+            ctx.moveTo(BEACH_FLAT_END_X - 20, SURFACE_Y);
+            for (let wx = BEACH_FLAT_END_X - 20; wx <= WORLD_WIDTH; wx += 28) {
+                ctx.lineTo(wx, getWaveSurfaceY(wx));
+            }
+            ctx.lineTo(WORLD_WIDTH, WORLD_HEIGHT);
+            ctx.lineTo(0, WORLD_HEIGHT);
+            ctx.lineTo(0, SURFACE_Y);
+            ctx.closePath();
+            ctx.fill();
 
             // Soft Pastel Sunbeams across the wide sea
             ctx.save();
             for (let i = 0; i < 10; i++) {
-                const beamX = 640 + i * 195 + Math.sin(worldTime * 0.015 + i) * 20;
+                const beamX = 660 + i * 195 + Math.sin(worldTime * 0.015 + i) * 20;
                 const beamGrad = ctx.createLinearGradient(beamX, SURFACE_Y, beamX + 65, SURFACE_Y + 660);
                 beamGrad.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
                 beamGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
@@ -2768,23 +3040,28 @@
             ctx.fill();
             ctx.restore();
 
-            // 4. THREE-QUARTER WATER SURFACE PLANE
+            // 4. HARSH WAVE FOAM CRESTS (Intensify in thickness & whitecaps at higher levels!)
             ctx.save();
-            const surfTopY = SURFACE_Y - 10;
-            const surfBotY = SURFACE_Y + 18;
-            const surfGrad = ctx.createLinearGradient(0, surfTopY, 0, surfBotY);
-            surfGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
-            surfGrad.addColorStop(1, 'rgba(168, 230, 207, 0.25)');
-            ctx.fillStyle = surfGrad;
-            ctx.fillRect(BEACH_FLAT_END_X - 10, surfTopY, WORLD_WIDTH - BEACH_FLAT_END_X + 10, surfBotY - surfTopY);
+            ctx.strokeStyle = player.level >= 2 ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.72)';
+            ctx.lineWidth = 2.5 + player.level * 1.1;
+            ctx.beginPath();
+            for (let wx = BEACH_FLAT_END_X; wx <= WORLD_WIDTH; wx += 20) {
+                const wy = getWaveSurfaceY(wx);
+                if (wx === BEACH_FLAT_END_X) ctx.moveTo(wx, wy);
+                else ctx.lineTo(wx, wy);
+            }
+            ctx.stroke();
 
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-            ctx.lineWidth = 2;
-            for (let rx = BEACH_FLAT_END_X + 20; rx < WORLD_WIDTH; rx += 85) {
-                const shift = Math.sin(worldTime * 0.04 + rx * 0.02) * 8;
+            // Secondary crashing foam line on Level 2+
+            if (player.level >= 2) {
+                ctx.strokeStyle = 'rgba(224, 242, 254, 0.6)';
+                ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(rx + shift, surfTopY + 3);
-                ctx.lineTo(rx - 22 + shift, surfBotY - 3);
+                for (let wx = BEACH_FLAT_END_X + 10; wx <= WORLD_WIDTH; wx += 24) {
+                    const wy = getWaveSurfaceY(wx + 35) + 14;
+                    if (wx === BEACH_FLAT_END_X + 10) ctx.moveTo(wx, wy);
+                    else ctx.lineTo(wx, wy);
+                }
                 ctx.stroke();
             }
             ctx.restore();
@@ -2805,7 +3082,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // 3/4 Front Sand Cliff Edge (Visualizing the solid sand barrier down to the seabed!)
             ctx.fillStyle = '#e09f3e';
             ctx.beginPath();
             ctx.moveTo(0, SURFACE_Y + 6);
@@ -2819,105 +3095,113 @@
             // Palm Tree on Beach
             ctx.fillStyle = 'rgba(180, 110, 30, 0.28)';
             ctx.beginPath();
-            ctx.ellipse(58, SURFACE_Y - 12, 34, 9, 0, 0, Math.PI * 2);
+            ctx.ellipse(44, SURFACE_Y - 12, 30, 8, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = '#9c6644';
-            ctx.lineWidth = 9;
+            ctx.lineWidth = 8;
             ctx.beginPath();
-            ctx.moveTo(50, SURFACE_Y - 12);
-            ctx.quadraticCurveTo(38, SURFACE_Y - 76, 66, SURFACE_Y - 115);
+            ctx.moveTo(38, SURFACE_Y - 12);
+            ctx.quadraticCurveTo(28, SURFACE_Y - 76, 52, SURFACE_Y - 115);
             ctx.stroke();
 
             ctx.fillStyle = '#80ed99';
             for (let a = -2; a <= 2; a++) {
                 ctx.beginPath();
-                ctx.ellipse(66 + a * 16, SURFACE_Y - 115 + Math.abs(a) * 5, 22, 7, a * 0.35, 0, Math.PI * 2);
+                ctx.ellipse(52 + a * 15, SURFACE_Y - 115 + Math.abs(a) * 5, 20, 6.5, a * 0.35, 0, Math.PI * 2);
                 ctx.fill();
             }
 
             // BUILDING #1: BEACH SELL STAND (x = SELL_STAND_X)
             ctx.fillStyle = 'rgba(180, 110, 30, 0.25)';
             ctx.beginPath();
-            ctx.ellipse(SELL_STAND_X, SURFACE_Y - 10, 72, 11, 0, 0, Math.PI * 2);
+            ctx.ellipse(SELL_STAND_X, SURFACE_Y - 10, 68, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.fillStyle = '#b08968';
-            ctx.fillRect(SELL_STAND_X - 62, SURFACE_Y - 68, 124, 56);
+            ctx.fillRect(SELL_STAND_X - 58, SURFACE_Y - 68, 116, 56);
             ctx.fillStyle = '#7f5539';
             ctx.beginPath();
-            ctx.moveTo(SELL_STAND_X + 62, SURFACE_Y - 68);
-            ctx.lineTo(SELL_STAND_X + 76, SURFACE_Y - 78);
-            ctx.lineTo(SELL_STAND_X + 76, SURFACE_Y - 22);
-            ctx.lineTo(SELL_STAND_X + 62, SURFACE_Y - 12);
+            ctx.moveTo(SELL_STAND_X + 58, SURFACE_Y - 68);
+            ctx.lineTo(SELL_STAND_X + 72, SURFACE_Y - 78);
+            ctx.lineTo(SELL_STAND_X + 72, SURFACE_Y - 22);
+            ctx.lineTo(SELL_STAND_X + 58, SURFACE_Y - 12);
             ctx.closePath();
             ctx.fill();
 
             ctx.fillStyle = '#ffb7b2';
             ctx.beginPath();
-            ctx.moveTo(SELL_STAND_X - 68, SURFACE_Y - 84);
-            ctx.lineTo(SELL_STAND_X + 68, SURFACE_Y - 84);
-            ctx.lineTo(SELL_STAND_X + 82, SURFACE_Y - 96);
-            ctx.lineTo(SELL_STAND_X - 54, SURFACE_Y - 96);
+            ctx.moveTo(SELL_STAND_X - 64, SURFACE_Y - 84);
+            ctx.lineTo(SELL_STAND_X + 64, SURFACE_Y - 84);
+            ctx.lineTo(SELL_STAND_X + 78, SURFACE_Y - 96);
+            ctx.lineTo(SELL_STAND_X - 50, SURFACE_Y - 96);
             ctx.closePath();
             ctx.fill();
 
             ctx.fillStyle = '#ffdac1';
-            ctx.fillRect(SELL_STAND_X - 68, SURFACE_Y - 84, 136, 16);
+            ctx.fillRect(SELL_STAND_X - 64, SURFACE_Y - 84, 128, 16);
 
             ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 10px "Segoe UI", sans-serif';
+            ctx.font = 'bold 9.5px "Segoe UI", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('🏖️ BEACH SELL STAND', SELL_STAND_X, SURFACE_Y - 72);
             ctx.fillStyle = '#fde047';
-            ctx.font = 'bold 10.5px "Segoe UI", sans-serif';
+            ctx.font = 'bold 10px "Segoe UI", sans-serif';
             ctx.fillText('WALK HERE TO SELL!', SELL_STAND_X, SURFACE_Y - 40);
 
-            // BUILDING #2: PHYSICAL UPGRADE SHOP NEXT TO BEACH SELL STAND (x = UPGRADE_SHOP_X)
+            // BUILDING #2: PHYSICAL UPGRADE SHOP (x = UPGRADE_SHOP_X) -> Press [W] to open!
             ctx.fillStyle = 'rgba(180, 110, 30, 0.25)';
             ctx.beginPath();
-            ctx.ellipse(UPGRADE_SHOP_X, SURFACE_Y - 10, 74, 11, 0, 0, Math.PI * 2);
+            ctx.ellipse(UPGRADE_SHOP_X, SURFACE_Y - 10, 70, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Shop Walls (Pastel Mint & Lavender)
             ctx.fillStyle = '#4ea8de';
-            ctx.fillRect(UPGRADE_SHOP_X - 64, SURFACE_Y - 76, 128, 64);
-            // 3/4 Side Wall
+            ctx.fillRect(UPGRADE_SHOP_X - 60, SURFACE_Y - 76, 120, 64);
             ctx.fillStyle = '#3a7ca5';
             ctx.beginPath();
-            ctx.moveTo(UPGRADE_SHOP_X + 64, SURFACE_Y - 76);
-            ctx.lineTo(UPGRADE_SHOP_X + 78, SURFACE_Y - 86);
-            ctx.lineTo(UPGRADE_SHOP_X + 78, SURFACE_Y - 22);
-            ctx.lineTo(UPGRADE_SHOP_X + 64, SURFACE_Y - 12);
+            ctx.moveTo(UPGRADE_SHOP_X + 60, SURFACE_Y - 76);
+            ctx.lineTo(UPGRADE_SHOP_X + 74, SURFACE_Y - 86);
+            ctx.lineTo(UPGRADE_SHOP_X + 74, SURFACE_Y - 22);
+            ctx.lineTo(UPGRADE_SHOP_X + 60, SURFACE_Y - 12);
             ctx.closePath();
             ctx.fill();
 
-            // Shop Doorway
             ctx.fillStyle = '#0f172a';
             ctx.fillRect(UPGRADE_SHOP_X - 18, SURFACE_Y - 46, 36, 34);
             ctx.strokeStyle = '#fde047';
             ctx.lineWidth = 2;
             ctx.strokeRect(UPGRADE_SHOP_X - 18, SURFACE_Y - 46, 36, 34);
 
-            // 3/4 Pastel Mint & Gold Roof
             ctx.fillStyle = '#b5ead7';
             ctx.beginPath();
-            ctx.moveTo(UPGRADE_SHOP_X - 70, SURFACE_Y - 92);
-            ctx.lineTo(UPGRADE_SHOP_X + 70, SURFACE_Y - 92);
-            ctx.lineTo(UPGRADE_SHOP_X + 84, SURFACE_Y - 104);
-            ctx.lineTo(UPGRADE_SHOP_X - 56, SURFACE_Y - 104);
+            ctx.moveTo(UPGRADE_SHOP_X - 66, SURFACE_Y - 92);
+            ctx.lineTo(UPGRADE_SHOP_X + 66, SURFACE_Y - 92);
+            ctx.lineTo(UPGRADE_SHOP_X + 80, SURFACE_Y - 104);
+            ctx.lineTo(UPGRADE_SHOP_X - 52, SURFACE_Y - 104);
             ctx.closePath();
             ctx.fill();
 
             ctx.fillStyle = '#fde047';
-            ctx.fillRect(UPGRADE_SHOP_X - 70, SURFACE_Y - 92, 140, 16);
+            ctx.fillRect(UPGRADE_SHOP_X - 66, SURFACE_Y - 92, 132, 16);
 
             ctx.fillStyle = '#0f172a';
-            ctx.font = 'bold 10px "Segoe UI", sans-serif';
+            ctx.font = 'bold 9.5px "Segoe UI", sans-serif';
             ctx.fillText('🏪 UPGRADE SHOP', UPGRADE_SHOP_X, SURFACE_Y - 80);
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 10px "Segoe UI", sans-serif';
-            ctx.fillText('WALK IN TO BUY!', UPGRADE_SHOP_X, SURFACE_Y - 54);
+            ctx.fillText('PRESS [W] TO OPEN!', UPGRADE_SHOP_X, SURFACE_Y - 54);
+
+            // Highlight prompt when standing in front of the Upgrade Shop
+            if (isPlayerAtUpgradeShop(player) || (player2Enabled && isPlayerAtUpgradeShop(player2))) {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 2;
+                ctx.fillRect(UPGRADE_SHOP_X - 78, SURFACE_Y - 134, 156, 24);
+                ctx.strokeRect(UPGRADE_SHOP_X - 78, SURFACE_Y - 134, 156, 24);
+                ctx.fillStyle = '#fde047';
+                ctx.font = 'bold 11.5px "Segoe UI", sans-serif';
+                ctx.fillText('⬆ PRESS [W] FOR SHOP', UPGRADE_SHOP_X, SURFACE_Y - 118);
+            }
             ctx.restore();
 
             // 6. THREE-QUARTER PASTEL REEF FLOOR & CORALS
@@ -3075,7 +3359,6 @@
         }
 
         function drawTreasuresAndSeashells() {
-            // Draw Treasure Chests
             treasures.forEach(tr => {
                 if (tr.collected) return;
 
@@ -3135,7 +3418,6 @@
                 ctx.restore();
             });
 
-            // Draw Collectible Pastel Seashells
             seashells.forEach(sh => {
                 if (sh.collected) return;
                 ctx.save();
@@ -3152,7 +3434,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Shell ridges
                 ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
@@ -3173,14 +3454,17 @@
         }
 
         function drawClams() {
+            const pearlPrice = getClamPearlReward();
             clams.forEach(clam => {
+                if (clam.defeatedTimer > 0) return;
+
                 ctx.save();
                 ctx.translate(clam.x, clam.y);
 
-                // Lower Shell
-                ctx.fillStyle = '#f4978e';
-                ctx.strokeStyle = '#fff1a8';
-                ctx.lineWidth = 2.5;
+                // Lower Shell (Armored gold rim if Captain Pearl is active!)
+                ctx.fillStyle = player.upgrades.captain_pearl ? '#e11d48' : '#f4978e';
+                ctx.strokeStyle = player.upgrades.captain_pearl ? '#fde047' : '#fff1a8';
+                ctx.lineWidth = player.upgrades.captain_pearl ? 3.5 : 2.5;
                 ctx.beginPath();
                 ctx.ellipse(0, 10, 32, 16, 0, 0, Math.PI, false);
                 ctx.closePath();
@@ -3193,40 +3477,51 @@
                 ctx.ellipse(0, 6, 26, 10, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Glowing $100 Pearl!
+                // Glowing Pearl ($100 or $900 Captain Pearl!)
                 if (clam.hasPearl) {
-                    const glow = ctx.createRadialGradient(0, -14, 2, 0, -14, 24);
+                    const glow = ctx.createRadialGradient(0, -14, 2, 0, -14, 26);
                     glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
                     glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
                     ctx.fillStyle = glow;
                     ctx.beginPath();
-                    ctx.arc(0, -14, 24, 0, Math.PI * 2);
+                    ctx.arc(0, -14, 26, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.fillStyle = '#ffffff';
+                    ctx.fillStyle = player.upgrades.captain_pearl ? '#fef08a' : '#ffffff';
                     ctx.strokeStyle = '#fde047';
-                    ctx.lineWidth = 2;
+                    ctx.lineWidth = 2.5;
                     ctx.beginPath();
-                    ctx.arc(0, -14, 10, 0, Math.PI * 2);
+                    ctx.arc(0, -14, player.upgrades.captain_pearl ? 12 : 10, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
 
                     ctx.fillStyle = '#fde047';
                     ctx.font = 'bold 12px "Segoe UI", sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText('$100 PEARL', 0, -28);
+                    const labelPrefix = player.upgrades.captain_pearl ? '👑 $' : '$';
+                    ctx.fillText(`${labelPrefix}${pearlPrice} PEARL`, 0, -30);
                 }
 
                 // Upper Hinged Shell
-                const openLift = clam.hasPearl ? (-16 + Math.sin(clam.mouthPhase) * 4) : -4;
-                ctx.fillStyle = '#ffb7b2';
-                ctx.strokeStyle = '#fff1a8';
+                const openLift = clam.stunTimer > 0
+                    ? -22
+                    : (clam.hasPearl ? (-16 + Math.sin(clam.mouthPhase) * 4) : -4);
+                ctx.fillStyle = player.upgrades.captain_pearl ? '#fb7185' : '#ffb7b2';
+                ctx.strokeStyle = player.upgrades.captain_pearl ? '#fde047' : '#fff1a8';
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
                 ctx.ellipse(0, openLift, 32, 15, 0, Math.PI, 0, false);
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
+
+                // Stunned Stars Visual
+                if (clam.stunTimer > 0) {
+                    ctx.fillStyle = '#fde047';
+                    ctx.font = 'bold 12px "Segoe UI", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`💫 STUNNED (${Math.ceil(clam.stunTimer / 60)}s)`, 0, -45);
+                }
 
                 ctx.restore();
             });
@@ -3324,12 +3619,10 @@
                     ctx.fill();
 
                 } else if (enemy.type === 'evil_cupcake') {
-                    // LEVEL 3 NARWHAL BOSS: "EVIL CUPCAKE" at the very bottom of the sea!
                     ctx.save();
                     ctx.scale(enemy.facing, 1);
                     const tailWag = Math.sin(enemy.animPhase * 1.1) * 12;
 
-                    // Pastel Magenta Narwhal Body
                     ctx.fillStyle = '#f472b6';
                     ctx.strokeStyle = '#fbcfe8';
                     ctx.lineWidth = 3;
@@ -3338,13 +3631,11 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Pastel Frosting Belly
                     ctx.fillStyle = '#fce7f3';
                     ctx.beginPath();
                     ctx.ellipse(8, 12, 62, 16, 0, 0, Math.PI, false);
                     ctx.fill();
 
-                    // Giant Spiral Rainbow/Gold Narwhal Horn!
                     ctx.fillStyle = '#fde047';
                     ctx.strokeStyle = '#fb7185';
                     ctx.lineWidth = 2;
@@ -3356,7 +3647,6 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Cupcake Hat on Evil Cupcake's Head!
                     ctx.fillStyle = '#ffdac1';
                     ctx.fillRect(22, -46, 26, 16);
                     ctx.fillStyle = '#ffb7b2';
@@ -3368,7 +3658,6 @@
                     ctx.arc(35, -65, 5, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Tail Fluke
                     ctx.fillStyle = '#db2777';
                     ctx.beginPath();
                     ctx.moveTo(-74, 0);
@@ -3378,25 +3667,21 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    // Angry Eye
                     ctx.fillStyle = '#fde047';
                     ctx.beginPath();
                     ctx.arc(52, -8, 5, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.restore();
 
-                    // Nameplate
                     ctx.fillStyle = '#fde047';
                     ctx.font = 'bold 13px "Segoe UI", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.fillText('🧁 EVIL CUPCAKE (Lv.3 Narwhal)', 0, -76);
 
                 } else if (enemy.type === 'seahorse') {
-                    // LEVEL 4 SMALL SEAHORSE (Takes away $10 every time it hits you!)
                     ctx.save();
                     ctx.scale(enemy.facing, 1);
 
-                    // Curled Seahorse Tail & Body
                     ctx.fillStyle = '#fde047';
                     ctx.strokeStyle = '#fb923c';
                     ctx.lineWidth = 2;
@@ -3405,15 +3690,12 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Snout
                     ctx.fillRect(6, -12, 10, 4);
 
-                    // Curled tail
                     ctx.beginPath();
                     ctx.arc(-3, 14, 6, 0, Math.PI * 1.4);
                     ctx.stroke();
 
-                    // Eye
                     ctx.fillStyle = '#0f172a';
                     ctx.beginPath();
                     ctx.arc(4, -10, 2, 0, Math.PI * 2);
@@ -3474,7 +3756,6 @@
                     ctx.restore();
                 }
 
-                // 10-Second Freeze Bubble/Ice Block Visual
                 if (enemy.frozenTimer > 0) {
                     const boxSize = enemy.radius + 14;
                     ctx.fillStyle = 'rgba(186, 230, 253, 0.45)';
@@ -3594,7 +3875,6 @@
                 ctx.restore();
             }
 
-            // 3/4 Oval Ground Shadow on sandy beach
             if (!p.inWater && p.x <= BEACH_SLOPE_END_X) {
                 const groundY = getBeachGroundY(p.x);
                 const heightAboveGround = Math.max(0, groundY - p.y);
@@ -3639,7 +3919,6 @@
             ctx.arc(0, headY, headRadius, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Scuba Mask (Blue for P1, Pink-Coral for P2)
             ctx.fillStyle = isP2 ? '#f472b6' : '#38bdf8';
             ctx.fillRect(p.facing > 0 ? 1 : -6, headY - 2.5, 5, 4);
 
@@ -3694,7 +3973,6 @@
 
             ctx.restore();
 
-            // P1 / P2 Tag above head
             ctx.save();
             ctx.font = 'bold 10px "Segoe UI", sans-serif';
             ctx.textAlign = 'center';
@@ -3702,7 +3980,6 @@
             ctx.fillText(isP2 ? 'P2' : 'P1', p.x, p.y - 34);
             ctx.restore();
 
-            // MASH [A] Bar when grabbed by Snapping Turtle / Trionyx
             if (!isP2 && player.grabbedBy && player.grabbedBy.kind === 'turtle') {
                 ctx.save();
                 ctx.translate(player.x, player.y - 54);
@@ -3783,7 +4060,7 @@
                 ctx.fillStyle = 'rgba(15, 35, 54, 0.9)';
                 ctx.strokeStyle = '#fde047';
                 ctx.lineWidth = 3.5;
-                const boxW = 470;
+                const boxW = 490;
                 const boxH = 94;
                 const bx = (canvas.width - boxW) / 2;
                 const by = 78;
