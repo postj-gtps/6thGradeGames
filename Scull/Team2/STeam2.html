@@ -114,7 +114,7 @@
     </div>
 
     <div class="instructions">
-        [WASD / Arrows] Fly Plane &nbsp;|&nbsp; [SPACE] Booger Blaster (10 Shots / 1s Reload) &nbsp;|&nbsp; [M] Switch World &nbsp;|&nbsp; Beat 20 Dinos to summon the Colossal Dragon!
+        [WASD / Arrows] Fly Plane &nbsp;|&nbsp; [SPACE] Booger Blaster (10 Shots / 1s Reload) &nbsp;|&nbsp; [M] Switch World &nbsp;|&nbsp; Conquer all 10 Levels &amp; Defeat the Mega Boss!
     </div>
 
     <script>
@@ -156,20 +156,37 @@
             }
         ];
 
+        // 10-LEVEL PROGRESSION CONFIG (from Student Input Form)
+        const LEVELS = [
+            { level: 1,  targetEnemies: 1,  bossType: null,              label: 'Defeat 1 Enemy' },
+            { level: 2,  targetEnemies: 3,  bossType: null,              label: 'Defeat 3 Enemies' },
+            { level: 3,  targetEnemies: 5,  bossType: null,              label: 'Defeat 5 Enemies' },
+            { level: 4,  targetEnemies: 10, bossType: null,              label: 'Defeat 10 Enemies' },
+            { level: 5,  targetEnemies: 0,  bossType: 'colossal_dragon', label: 'Defeat the Colossal Dragon' },
+            { level: 6,  targetEnemies: 5,  bossType: 'colossal_dragon', label: 'Defeat 5 Enemies & Colossal Dragon' },
+            { level: 7,  targetEnemies: 10, bossType: 'colossal_dragon', label: 'Defeat 10 Enemies & Colossal Dragon' },
+            { level: 8,  targetEnemies: 15, bossType: 'colossal_dragon', label: 'Defeat 15 Enemies & Colossal Dragon' },
+            { level: 9,  targetEnemies: 20, bossType: 'colossal_dragon', label: 'Defeat 20 Enemies & Colossal Dragon' },
+            { level: 10, targetEnemies: 5,  bossType: 'mega_boss',       label: 'Defeat Mega Boss & 5 Enemies' }
+        ];
+
         let currentWorldIndex = 0;
         let worldBannerTimer = 0;
         let lightningFlash = 0;
 
-        // GAME FLOW STATES: 'intro' | 'tutorial' | 'playing' | 'boss' | 'victory' | 'gameover'
+        // GAME FLOW STATES: 'intro' | 'tutorial' | 'playing' | 'victory' | 'gameover'
         let gameState = 'intro';
         let introTimer = 10.0; // 10-second airport takeoff intro
         let firstLoad = true;
 
-        // GOAL & PROGRESS TRACKING
-        const TARGET_KILLS = 20;
-        let enemiesDefeated = 0;
-        let maxHearts = 3;
-        let hearts = 3;
+        // LEVEL, GOAL & PROGRESS TRACKING
+        let currentLevelIndex = 0;
+        let levelEnemiesDefeated = 0;
+        let levelBossDefeated = false;
+        let levelBannerTimer = 0;
+
+        let maxHearts = 5; // Updated from 3 to 5 lives per Bugs & Balance fix
+        let hearts = 5;
         let scoreTime = 0;
 
         // BOOGER BLASTER STATE
@@ -211,6 +228,10 @@
         // ELECTRIC PYTERADACTOL 1-MINUTE CYCLE STATE
         let electricTimer = 0; // Countdown in seconds when away (60s = 1 minute)
         let electricActiveTime = 0;
+
+        function getCurrentLevel() {
+            return LEVELS[currentLevelIndex];
+        }
 
         function resizeCanvas() {
             const wrapper = document.getElementById('canvas-wrapper');
@@ -284,12 +305,12 @@
             }
 
             // Fire Booger Blaster with Spacebar
-            if ((gameState === 'playing' || gameState === 'boss') && e.code === 'Space' && !e.repeat) {
+            if (gameState === 'playing' && e.code === 'Space' && !e.repeat) {
                 fireBoogerBlaster();
             }
 
             // Optional Manual Reload with R
-            if ((gameState === 'playing' || gameState === 'boss') && e.code === 'KeyR' && !e.repeat) {
+            if (gameState === 'playing' && e.code === 'KeyR' && !e.repeat) {
                 triggerReload();
             }
 
@@ -400,7 +421,7 @@
         }
 
         function spawnEnemy(forcedType = null) {
-            // Regular wave dinosaurs only (Dragon Minion spawns every 30s; Colossal Dragon spawns at 20 kills)
+            // Regular wave dinosaurs only (Dragon Minion spawns every 30s; Bosses spawn per level)
             const types = [
                 'bigger_dino',
                 'flying_dino_2',
@@ -505,6 +526,27 @@
                     scale: 1.9,
                     hitFlash: 0
                 });
+            } else if (type === 'mega_boss') {
+                // LEVEL 10 FINAL BOSS: Purple and black dragon with spiky back & horns, slow float, purple fireballs
+                const hasMega = enemies.some(e => e.type === 'mega_boss');
+                if (hasMega) return;
+                enemies.push({
+                    type: 'mega_boss',
+                    name: 'Mega Boss',
+                    hp: 25,
+                    maxHp: 25,
+                    x: canvas.width - 150,
+                    y: canvas.height * 0.48,
+                    baseY: canvas.height * 0.48,
+                    vx: -0.75,
+                    facing: -1,
+                    floatPhase: 0,
+                    wingFrame: 0,
+                    shootTimer: 85,
+                    radius: 62,
+                    scale: 2.1,
+                    hitFlash: 0
+                });
             } else {
                 // Classic biting dinosaur: 2 Booger Blaster shots to eliminate
                 const speed = 2.6 + Math.random() * 1.4;
@@ -529,28 +571,66 @@
             }
         }
 
-        function summonBossStage() {
-            gameState = 'boss';
-            // Clear remaining regular enemies for the dramatic final boss showdown
+        function setupLevel(levelIdx) {
+            currentLevelIndex = levelIdx;
+            const lvl = getCurrentLevel();
+
+            levelEnemiesDefeated = 0;
+            levelBossDefeated = (lvl.bossType === null);
+            levelBannerTimer = 150;
+
             enemies = [];
             fireballs = [];
-            spawnEnemy('colossal_dragon');
-            addPopup(canvas.width / 2, canvas.height * 0.28, '20 DINOS DEFEATED! COLOSSAL DRAGON APPROACHES!', '#ff5400');
+            dragonMinionTimer = DRAGON_MINION_INTERVAL;
+            spawnTimer = 60;
+
+            // Spawn the level's required boss if applicable
+            if (lvl.bossType) {
+                spawnEnemy(lvl.bossType);
+            }
+
+            // Spawn initial standard enemies if the level requires defeating enemies
+            if (lvl.targetEnemies > 0) {
+                spawnEnemy('classic_dino');
+                if (lvl.targetEnemies >= 3) {
+                    spawnEnemy('dragon_minion');
+                }
+                if (lvl.targetEnemies >= 5) {
+                    spawnEnemy('electric_pterodactyl');
+                }
+            }
         }
 
-        function shootFireball(dragon, isColossal) {
-            const mouthX = dragon.x + dragon.facing * (isColossal ? 58 : 26);
-            const mouthY = dragon.y + (isColossal ? 6 : 2);
+        function checkLevelCompletion() {
+            const lvl = getCurrentLevel();
+            if (levelEnemiesDefeated >= lvl.targetEnemies && levelBossDefeated) {
+                if (currentLevelIndex + 1 < LEVELS.length) {
+                    const nextLevelNum = currentLevelIndex + 2;
+                    addPopup(canvas.width / 2, canvas.height * 0.34, `LEVEL ${lvl.level} COMPLETE! ADVANCING TO LEVEL ${nextLevelNum}!`, '#a3e635');
+                    setupLevel(currentLevelIndex + 1);
+                } else {
+                    enemies = [];
+                    fireballs = [];
+                    gameState = 'victory';
+                }
+            }
+        }
+
+        function shootFireball(dragon, variant) {
+            // variant: 'minion' | 'colossal' | 'mega'
+            const isLarge = (variant === 'colossal' || variant === 'mega');
+            const mouthX = dragon.x + dragon.facing * (isLarge ? 58 : 26);
+            const mouthY = dragon.y + (isLarge ? 6 : 2);
             const angle = Math.atan2(player.y - mouthY, player.x - mouthX);
-            const speed = isColossal ? 3.6 : 3.1;
+            const speed = isLarge ? 3.5 : 3.1;
 
             fireballs.push({
                 x: mouthX,
                 y: mouthY,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                radius: isColossal ? 11 : 7,
-                isColossal: isColossal,
+                radius: variant === 'mega' ? 12 : (variant === 'colossal' ? 11 : 7),
+                isPurple: variant === 'mega',
                 life: 260
             });
         }
@@ -565,14 +645,9 @@
         function startGameplay() {
             gameState = 'playing';
             worldBannerTimer = 95;
-            enemies = [];
-            fireballs = [];
             boogerShots = [];
             boogerSplats = [];
-            dragonMinionTimer = DRAGON_MINION_INTERVAL;
-            spawnEnemy('classic_dino');
-            spawnEnemy('dragon_minion');
-            spawnEnemy('electric_pterodactyl');
+            setupLevel(0);
         }
 
         function resetSimulation(withIntro = false) {
@@ -585,9 +660,12 @@
             player.damageLevel = 0;
             player.slowStacks = 0;
 
-            maxHearts = 3;
+            maxHearts = 5;
             hearts = maxHearts;
-            enemiesDefeated = 0;
+            currentLevelIndex = 0;
+            levelEnemiesDefeated = 0;
+            levelBossDefeated = false;
+            levelBannerTimer = 0;
             scoreTime = 0;
 
             boogerAmmo = MAX_BOOGERS;
@@ -668,6 +746,7 @@
 
             if (lightningFlash > 0) lightningFlash--;
             if (worldBannerTimer > 0) worldBannerTimer--;
+            if (levelBannerTimer > 0) levelBannerTimer--;
 
             if (gameState === 'tutorial') {
                 player.propFrame += 0.6;
@@ -677,6 +756,7 @@
             if (gameState === 'gameover' || gameState === 'victory') return;
 
             scoreTime += 1 / 60;
+            const lvl = getCurrentLevel();
 
             // Booger Blaster Cooldown & 1-Second Reload
             if (shootCooldown > 0) shootCooldown -= 1 / 60;
@@ -690,8 +770,8 @@
                 }
             }
 
-            // Dragon Minion 30-second spawn cycle & Electric Pyteradactol 1-minute cycle (pre-boss phase)
-            if (gameState === 'playing') {
+            // Dragon Minion 30-second spawn cycle & Electric Pyteradactol 1-minute cycle (when level needs standard enemies)
+            if (lvl.targetEnemies > 0 && levelEnemiesDefeated < lvl.targetEnemies) {
                 dragonMinionTimer -= 1 / 60;
                 if (dragonMinionTimer <= 0) {
                     dragonMinionTimer = DRAGON_MINION_INTERVAL;
@@ -794,27 +874,28 @@
                         }
 
                         if (en.hp <= 0) {
-                            if (en.type === 'colossal_dragon') {
-                                addPopup(en.x, en.y - 35, 'COLOSSAL DRAGON DEFEATED!', '#a3e635');
+                            if (en.type === 'colossal_dragon' || en.type === 'mega_boss') {
+                                const bossLabel = en.type === 'mega_boss' ? 'MEGA BOSS DEFEATED!' : 'COLOSSAL DRAGON DEFEATED!';
+                                addPopup(en.x, en.y - 35, bossLabel, '#a3e635');
                                 enemies.splice(j, 1);
                                 fireballs = [];
-                                gameState = 'victory';
+                                levelBossDefeated = true;
+                                checkLevelCompletion();
                             } else {
                                 if (en.type === 'electric_pterodactyl') {
                                     electricTimer = 60;
                                 }
-                                enemiesDefeated++;
-                                addPopup(en.x, en.y - 20, `SPLAT! (${enemiesDefeated}/${TARGET_KILLS})`, '#a3e635');
+                                levelEnemiesDefeated++;
+                                const progText = lvl.targetEnemies > 0
+                                    ? `SPLAT! (${Math.min(levelEnemiesDefeated, lvl.targetEnemies)}/${lvl.targetEnemies})`
+                                    : 'SPLAT!';
+                                addPopup(en.x, en.y - 20, progText, '#a3e635');
                                 enemies.splice(j, 1);
-
-                                // Check if 20 Dinosaurs/Pterodactyls have been defeated
-                                if (gameState === 'playing' && enemiesDefeated >= TARGET_KILLS) {
-                                    summonBossStage();
-                                }
+                                checkLevelCompletion();
                             }
                         } else {
-                            if (en.type === 'colossal_dragon') {
-                                addPopup(en.x, en.y - 36, `BOSS HP: ${en.hp}/20`, '#bef264');
+                            if (en.type === 'colossal_dragon' || en.type === 'mega_boss') {
+                                addPopup(en.x, en.y - 36, `BOSS HP: ${en.hp}/${en.maxHp}`, '#bef264');
                             } else {
                                 addPopup(en.x, en.y - 20, `1/2 HIT!`, '#bef264');
                             }
@@ -839,14 +920,15 @@
                 }
             }
 
-            // Spawn regular enemies periodically until 20 are defeated
-            if (gameState === 'playing') {
+            // Spawn regular enemies periodically when the current level still requires enemy kills
+            if (lvl.targetEnemies > 0 && levelEnemiesDefeated < lvl.targetEnemies) {
                 spawnTimer--;
                 if (spawnTimer <= 0) {
-                    if (enemies.length < 5) {
+                    const regularCount = enemies.filter(e => e.type !== 'colossal_dragon' && e.type !== 'mega_boss').length;
+                    if (regularCount < 5) {
                         spawnEnemy();
                     }
-                    spawnTimer = Math.max(85, 145 - Math.floor(scoreTime * 1.1));
+                    spawnTimer = Math.max(75, 130 - currentLevelIndex * 5);
                 }
             }
 
@@ -856,13 +938,13 @@
                 en.wingFrame += 0.2;
                 if (en.hitFlash > 0) en.hitFlash--;
 
-                if (en.type === 'dragon_minion' || en.type === 'colossal_dragon') {
-                    const isColossal = en.type === 'colossal_dragon';
-                    en.floatPhase += isColossal ? 0.035 : 0.048;
-                    en.y = en.baseY + Math.sin(en.floatPhase) * (isColossal ? 54 : 38);
+                if (en.type === 'dragon_minion' || en.type === 'colossal_dragon' || en.type === 'mega_boss') {
+                    const isBoss = (en.type === 'colossal_dragon' || en.type === 'mega_boss');
+                    en.floatPhase += en.type === 'mega_boss' ? 0.032 : (en.type === 'colossal_dragon' ? 0.035 : 0.048);
+                    en.y = en.baseY + Math.sin(en.floatPhase) * (isBoss ? 56 : 38);
                     en.x += en.vx;
 
-                    const pad = isColossal ? 115 : 75;
+                    const pad = isBoss ? 120 : 75;
                     if (en.x < pad) {
                         en.x = pad;
                         en.vx = Math.abs(en.vx);
@@ -875,14 +957,17 @@
 
                     en.shootTimer--;
                     if (en.shootTimer <= 0) {
-                        shootFireball(en, isColossal);
-                        en.shootTimer = isColossal ? 115 : 105;
+                        const variant = en.type === 'mega_boss' ? 'mega' : (en.type === 'colossal_dragon' ? 'colossal' : 'minion');
+                        shootFireball(en, variant);
+                        en.shootTimer = en.type === 'mega_boss' ? 95 : (en.type === 'colossal_dragon' ? 115 : 105);
                     }
 
                     const dist = Math.hypot(player.x - en.x, player.y - en.y);
                     if (dist < en.radius + 22) {
-                        if (isColossal) {
+                        if (en.type === 'colossal_dragon') {
                             damagePlayer(1, '-1 HEART & SLOWED!', '#ff6b00', false, true);
+                        } else if (en.type === 'mega_boss') {
+                            damagePlayer(1, 'MEGA BOSS! -1 HEART', '#c084fc', true, false);
                         } else {
                             damagePlayer(1, '-1 HEART!', '#ff2a4b', true, false);
                         }
@@ -965,7 +1050,7 @@
                 }
             }
 
-            // Update Fireballs
+            // Update Fireballs (Orange & Mega Boss Purple Fireballs)
             for (let i = fireballs.length - 1; i >= 0; i--) {
                 const fb = fireballs[i];
                 fb.x += fb.vx;
@@ -974,7 +1059,11 @@
 
                 const dist = Math.hypot(fb.x - player.x, fb.y - player.y);
                 if (dist < fb.radius + 20) {
-                    damagePlayer(1, 'FIREBALL! -1 HEART', '#ff7b00', true, false);
+                    if (fb.isPurple) {
+                        damagePlayer(1, 'PURPLE FIREBALL! -1 HEART', '#c084fc', true, false);
+                    } else {
+                        damagePlayer(1, 'FIREBALL! -1 HEART', '#ff7b00', true, false);
+                    }
                     fireballs.splice(i, 1);
                     continue;
                 }
@@ -1014,10 +1103,10 @@
             ctx.translate(x, y);
             ctx.beginPath();
             ctx.moveTo(0, 6);
-            ctx.bezierCurveTo(0, 0, -14, 0, -14, 9);
-            ctx.bezierCurveTo(-14, 17, 0, 23, 0, 28);
-            ctx.bezierCurveTo(0, 23, 14, 17, 14, 9);
-            ctx.bezierCurveTo(14, 0, 0, 0, 0, 6);
+            ctx.bezierCurveTo(0, 0, -13, 0, -13, 9);
+            ctx.bezierCurveTo(-13, 17, 0, 23, 0, 28);
+            ctx.bezierCurveTo(0, 23, 13, 17, 13, 9);
+            ctx.bezierCurveTo(13, 0, 0, 0, 0, 6);
             ctx.closePath();
 
             ctx.fillStyle = filled ? '#ff2a4b' : 'rgba(0, 0, 0, 0.28)';
@@ -1168,16 +1257,27 @@
             ctx.restore();
         }
 
-        // Draws Dragon Minion & Colossal Dragon
-        function drawDragon(dragon, isColossal) {
+        // Draws Dragon Minion, Colossal Dragon & Mega Boss
+        function drawDragon(dragon, variant) {
+            // variant: 'minion' | 'colossal' | 'mega'
+            const isMega = (variant === 'mega');
+            const isColossal = (variant === 'colossal');
+
             ctx.save();
             ctx.translate(dragon.x, dragon.y);
             ctx.scale(dragon.facing * dragon.scale, dragon.scale);
 
             const wingY = Math.sin(dragon.wingFrame) * 18;
 
+            // Color palettes per dragon type
+            const backWingColor = isMega ? '#12081f' : '#4a0810';
+            const baseBodyColor = isMega ? '#581c87' : (isColossal ? '#5e0b15' : '#7f1019');
+            const bodyColor = dragon.hitFlash > 0 ? '#a3e635' : baseBodyColor;
+            const outlineColor = isMega ? '#090312' : '#1b0508';
+            const frontWingColor = isMega ? '#240b3b' : (isColossal ? '#800f1d' : '#a41623');
+
             // Back Wing
-            ctx.fillStyle = '#4a0810';
+            ctx.fillStyle = backWingColor;
             ctx.beginPath();
             ctx.moveTo(-4, -4);
             ctx.lineTo(-22, -wingY - 12);
@@ -1186,8 +1286,8 @@
             ctx.fill();
 
             // Tail
-            ctx.fillStyle = dragon.hitFlash > 0 ? '#a3e635' : (isColossal ? '#5e0b15' : '#7f1019');
-            ctx.strokeStyle = '#1b0508';
+            ctx.fillStyle = bodyColor;
+            ctx.strokeStyle = outlineColor;
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(-16, 4);
@@ -1203,8 +1303,25 @@
             ctx.fill();
             ctx.stroke();
 
+            // Black belly/stripes accent on Mega Boss (Purple and Black Dragon)
+            if (isMega) {
+                ctx.fillStyle = '#111827';
+                ctx.beginPath();
+                ctx.ellipse(2, 10, 14, 5.5, 0, 0, Math.PI);
+                ctx.fill();
+
+                ctx.strokeStyle = '#090312';
+                ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                ctx.moveTo(-9, -6);
+                ctx.lineTo(-7, 11);
+                ctx.moveTo(0, -8);
+                ctx.lineTo(2, 13);
+                ctx.stroke();
+            }
+
             // Vibrant Stripes on Dragon Minion
-            if (!isColossal) {
+            if (variant === 'minion') {
                 ctx.strokeStyle = '#ff7b00';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -1226,16 +1343,16 @@
                 ctx.stroke();
             }
 
-            // Dorsal Spikes on Colossal Dragon
-            if (isColossal) {
-                ctx.fillStyle = '#ff5400';
-                ctx.strokeStyle = '#1b0508';
+            // Spiky Back on Colossal Dragon & Mega Boss
+            if (isColossal || isMega) {
+                ctx.fillStyle = isMega ? '#111827' : '#ff5400';
+                ctx.strokeStyle = isMega ? '#c084fc' : '#1b0508';
                 ctx.lineWidth = 1.3;
-                const spikeXs = [-16, -9, -2, 5];
+                const spikeXs = isMega ? [-20, -14, -8, -2, 4] : [-16, -9, -2, 5];
                 for (let sx of spikeXs) {
                     ctx.beginPath();
                     ctx.moveTo(sx - 3, -7);
-                    ctx.lineTo(sx, -17);
+                    ctx.lineTo(sx, isMega ? -19 : -17);
                     ctx.lineTo(sx + 3, -7);
                     ctx.closePath();
                     ctx.fill();
@@ -1244,8 +1361,8 @@
             }
 
             // Dragon Head & Snout
-            ctx.fillStyle = dragon.hitFlash > 0 ? '#a3e635' : (isColossal ? '#5e0b15' : '#7f1019');
-            ctx.strokeStyle = '#1b0508';
+            ctx.fillStyle = bodyColor;
+            ctx.strokeStyle = outlineColor;
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(12, -5);
@@ -1256,15 +1373,17 @@
             ctx.fill();
             ctx.stroke();
 
-            // Two Horns on Colossal Dragon
-            if (isColossal) {
-                ctx.fillStyle = '#e6ccb2';
+            // Two Horns on Head (Colossal Dragon & Mega Boss)
+            if (isColossal || isMega) {
+                ctx.fillStyle = isMega ? '#090312' : '#e6ccb2';
+                ctx.strokeStyle = isMega ? '#d8b4fe' : '#1b0508';
+                ctx.lineWidth = 1.2;
                 ctx.beginPath();
                 ctx.moveTo(12, -5);
-                ctx.lineTo(3, -21);
+                ctx.lineTo(2, isMega ? -23 : -21);
                 ctx.lineTo(16, -6);
                 ctx.moveTo(17, -5);
-                ctx.lineTo(11, -20);
+                ctx.lineTo(10, isMega ? -22 : -20);
                 ctx.lineTo(21, -5);
                 ctx.closePath();
                 ctx.fill();
@@ -1272,13 +1391,14 @@
             }
 
             // Glowing Dragon Eye
-            ctx.fillStyle = '#ffd166';
+            ctx.fillStyle = isMega ? '#e879f9' : '#ffd166';
             ctx.beginPath();
-            ctx.arc(20, -2, 2.6, 0, Math.PI * 2);
+            ctx.arc(20, -2, 2.7, 0, Math.PI * 2);
             ctx.fill();
 
             // Front Wing
-            ctx.fillStyle = isColossal ? '#800f1d' : '#a41623';
+            ctx.fillStyle = frontWingColor;
+            ctx.strokeStyle = outlineColor;
             ctx.beginPath();
             ctx.moveTo(-4, 0);
             ctx.quadraticCurveTo(4, -wingY - 14, -18, -wingY - 8);
@@ -1581,16 +1701,22 @@
             ctx.save();
             ctx.translate(fb.x, fb.y);
 
-            const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, fb.radius * 1.4);
-            grad.addColorStop(0, '#fff3b0');
-            grad.addColorStop(0.5, '#ff6b00');
-            grad.addColorStop(1, 'rgba(208, 0, 0, 0)');
+            const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, fb.radius * 1.45);
+            if (fb.isPurple) {
+                grad.addColorStop(0, '#f3e8ff');
+                grad.addColorStop(0.5, '#a855f7');
+                grad.addColorStop(1, 'rgba(88, 28, 135, 0)');
+            } else {
+                grad.addColorStop(0, '#fff3b0');
+                grad.addColorStop(0.5, '#ff6b00');
+                grad.addColorStop(1, 'rgba(208, 0, 0, 0)');
+            }
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(0, 0, fb.radius * 1.4, 0, Math.PI * 2);
+            ctx.arc(0, 0, fb.radius * 1.45, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = '#ffba08';
+            ctx.fillStyle = fb.isPurple ? '#d8b4fe' : '#ffba08';
             ctx.beginPath();
             ctx.arc(0, 0, fb.radius * 0.65, 0, Math.PI * 2);
             ctx.fill();
@@ -1702,7 +1828,7 @@
                     wingFrame: elapsed * 9,
                     floatPhase: elapsed * 3,
                     hitFlash: 0
-                }, false);
+                }, 'minion');
             }
 
             drawStickmanPlane(planeX, planeY, 1, player.propFrame, tilt);
@@ -1751,8 +1877,8 @@
             ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            const boxW = Math.min(720, canvas.width - 48);
-            const boxH = 350;
+            const boxW = Math.min(740, canvas.width - 48);
+            const boxH = 365;
             const boxX = (canvas.width - boxW) / 2;
             const boxY = (canvas.height - boxH) / 2;
 
@@ -1770,31 +1896,32 @@
             ctx.fillText('FLIGHT & COMBAT TUTORIAL', canvas.width / 2, boxY + 42);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 15px "Courier New", monospace';
+            ctx.font = 'bold 14.5px "Courier New", monospace';
             const lines = [
                 '1. FLY & DODGE: Use [W A S D] or [ARROW KEYS] to steer your plane.',
                 '2. BOOGER BLASTER: Press [SPACEBAR] to shoot boogers!',
-                '   • 10 shots per clip — takes 1 second to reload when empty.',
-                '   • 1 shot eliminates Dragon Minions; 2 shots for Dinosaurs.',
-                '3. MISSION GOAL: Defeat 20 Pterodactyls / Dinosaurs to reach',
-                '   the COLOSSAL DRAGON BOSS (takes 20 shots to defeat!).',
-                '4. SURVIVE: Keep your 3 Hearts in the top-left corner!'
+                '   • 10 shots per clip — 1.0s reload when empty.',
+                '   • 1 shot defeats Dragon Minions (spawn every 30s); 2 shots for Dinos.',
+                '3. 10-LEVEL CAMPAIGN: Complete all 10 levels! Levels 1–4 scale up',
+                '   from 1 to 10 enemies; Levels 5–9 pit you against the Colossal',
+                '   Dragon; Level 10 unleashes the MEGA BOSS & 5 enemies!',
+                '4. SURVIVE: You now have 5 Hearts in the top-left corner!'
             ];
 
             lines.forEach((line, idx) => {
-                ctx.fillStyle = idx === 4 || idx === 5 ? '#fde047' : '#f8fafc';
-                ctx.fillText(line, canvas.width / 2, boxY + 86 + idx * 28);
+                ctx.fillStyle = (idx >= 4 && idx <= 6) ? '#fde047' : '#f8fafc';
+                ctx.fillText(line, canvas.width / 2, boxY + 82 + idx * 26);
             });
 
             // Start prompt button
             ctx.fillStyle = '#84cc16';
             ctx.beginPath();
-            ctx.roundRect(canvas.width / 2 - 175, boxY + boxH - 54, 350, 38, 8);
+            ctx.roundRect(canvas.width / 2 - 175, boxY + boxH - 52, 350, 38, 8);
             ctx.fill();
 
             ctx.fillStyle = '#0f172a';
             ctx.font = 'bold 16px "Courier New", monospace';
-            ctx.fillText('PRESS [SPACE] OR CLICK TO LAUNCH!', canvas.width / 2, boxY + boxH - 30);
+            ctx.fillText('PRESS [SPACE] OR CLICK TO LAUNCH!', canvas.width / 2, boxY + boxH - 28);
         }
 
         function draw() {
@@ -1846,9 +1973,11 @@
             // 3. Enemies & Mini HP Bars
             for (let en of enemies) {
                 if (en.type === 'dragon_minion') {
-                    drawDragon(en, false);
+                    drawDragon(en, 'minion');
                 } else if (en.type === 'colossal_dragon') {
-                    drawDragon(en, true);
+                    drawDragon(en, 'colossal');
+                } else if (en.type === 'mega_boss') {
+                    drawDragon(en, 'mega');
                 } else if (en.type === 'bigger_dino' || en.type === 'flying_dino_2') {
                     drawSpikedDino(en);
                 } else if (en.type === 'electric_pterodactyl') {
@@ -1858,7 +1987,7 @@
                 }
 
                 // Show mini health bar above damaged multi-hit regular enemies
-                if (en.type !== 'colossal_dragon' && en.maxHp > 1 && en.hp < en.maxHp) {
+                if (en.type !== 'colossal_dragon' && en.type !== 'mega_boss' && en.maxHp > 1 && en.hp < en.maxHp) {
                     ctx.fillStyle = 'rgba(0,0,0,0.6)';
                     ctx.fillRect(en.x - 18, en.y - en.radius - 12, 36, 5);
                     ctx.fillStyle = '#a3e635';
@@ -1904,9 +2033,9 @@
                 ctx.fillText(popup.text, popup.x, popup.y);
             }
 
-            // 9. Top-Left Hearts & Booger Blaster HUD
+            // 9. Top-Left Hearts (5 Lives) & Booger Blaster HUD
             for (let i = 0; i < maxHearts; i++) {
-                drawHeart(30 + i * 36, 16, i < hearts);
+                drawHeart(28 + i * 33, 16, i < hearts);
             }
 
             // Booger Blaster Ammo / Reload Box (Top-Left below hearts)
@@ -1928,34 +2057,45 @@
                 ctx.fillText(`BOOGER BLASTER: ${boogerAmmo}/${MAX_BOOGERS} SHOTS`, 24, 73);
             }
 
-            // 10. Top-Center Goal / Boss Health Bar
-            const boss = enemies.find(e => e.type === 'colossal_dragon');
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
-            ctx.strokeStyle = boss ? '#ff5400' : '#ffffff';
+            // 10. Top-Center Level Objective & Boss Health Bar
+            const lvl = getCurrentLevel();
+            const boss = enemies.find(e => e.type === 'colossal_dragon' || e.type === 'mega_boss');
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+            ctx.strokeStyle = boss ? (boss.type === 'mega_boss' ? '#c084fc' : '#ff5400') : '#ffffff';
             ctx.lineWidth = 1.8;
             ctx.beginPath();
-            ctx.roundRect(canvas.width / 2 - 175, 12, 350, 46, 6);
+            ctx.roundRect(canvas.width / 2 - 190, 12, 380, boss ? 62 : 48, 6);
             ctx.fill();
             ctx.stroke();
 
             ctx.textAlign = 'center';
-            if (boss) {
-                ctx.fillStyle = '#ff9e00';
-                ctx.font = 'bold 13px "Courier New", monospace';
-                ctx.fillText(`BOSS: COLOSSAL DRAGON (${boss.hp}/20 HP)`, canvas.width / 2, 29);
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 13px "Courier New", monospace';
+            ctx.fillText(`LEVEL ${lvl.level} / 10: ${lvl.label.toUpperCase()}`, canvas.width / 2, 29);
 
-                // Boss Health Bar
-                ctx.fillStyle = '#334155';
-                ctx.fillRect(canvas.width / 2 - 150, 36, 300, 12);
-                ctx.fillStyle = '#ef4444';
-                ctx.fillRect(canvas.width / 2 - 150, 36, 300 * (boss.hp / boss.maxHp), 12);
+            // Progress line
+            let statusLine = '';
+            if (lvl.targetEnemies > 0 && lvl.bossType) {
+                const bossState = levelBossDefeated ? 'DEFEATED' : 'ACTIVE';
+                statusLine = `ENEMIES: ${Math.min(levelEnemiesDefeated, lvl.targetEnemies)}/${lvl.targetEnemies}  |  BOSS: ${bossState}`;
+            } else if (lvl.targetEnemies > 0) {
+                statusLine = `ENEMIES DEFEATED: ${Math.min(levelEnemiesDefeated, lvl.targetEnemies)} / ${lvl.targetEnemies}`;
             } else {
-                ctx.fillStyle = '#fde047';
-                ctx.font = 'bold 13px "Courier New", monospace';
-                ctx.fillText(`GOAL: BEAT 20 DINOS FOR BOSS`, canvas.width / 2, 30);
+                statusLine = `BOSS: ${boss ? boss.name.toUpperCase() : 'DEFEATED'}`;
+            }
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 12.5px "Courier New", monospace';
+            ctx.fillText(statusLine, canvas.width / 2, 47);
+
+            if (boss) {
+                // Boss Health Bar inside top-center HUD
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(canvas.width / 2 - 165, 54, 330, 12);
+                ctx.fillStyle = boss.type === 'mega_boss' ? '#a855f7' : '#ef4444';
+                ctx.fillRect(canvas.width / 2 - 165, 54, 330 * (boss.hp / boss.maxHp), 12);
                 ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 14px "Courier New", monospace';
-                ctx.fillText(`DINOS ELIMINATED: ${enemiesDefeated} / ${TARGET_KILLS}`, canvas.width / 2, 48);
+                ctx.font = 'bold 10px "Courier New", monospace';
+                ctx.fillText(`${boss.name.toUpperCase()} HP: ${boss.hp}/${boss.maxHp}`, canvas.width / 2, 63);
             }
 
             // 11. Top-Right HUD: World Switcher, Dragon Minion 30s Timer & Electric Pyteradactol 1-Minute Timer
@@ -1982,14 +2122,27 @@
                 : `⚡ Electric Pyteradactol: ${Math.ceil(electricTimer)}s`;
             ctx.fillText(electricStatus, canvas.width - 24, 69);
 
-            // 12. World Switch Banner
-            if (worldBannerTimer > 0 && gameState !== 'tutorial') {
+            // 12. Level Announcement Banner
+            if (levelBannerTimer > 0 && gameState === 'playing') {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                ctx.strokeStyle = '#a3e635';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(canvas.width / 2 - 235, 84, 470, 44, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#a3e635';
+                ctx.font = 'bold 16px "Courier New", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`LEVEL ${lvl.level}: ${lvl.label.toUpperCase()}`, canvas.width / 2, 111);
+            } else if (worldBannerTimer > 0 && gameState !== 'tutorial') {
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
-                ctx.fillRect(canvas.width / 2 - 220, 74, 440, 34);
+                ctx.fillRect(canvas.width / 2 - 220, 84, 440, 34);
                 ctx.fillStyle = '#ffe600';
                 ctx.font = 'bold 16px "Courier New", monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText(world.name.toUpperCase(), canvas.width / 2, 96);
+                ctx.fillText(world.name.toUpperCase(), canvas.width / 2, 106);
             }
 
             // 13. Tutorial Screen Overlay
@@ -1998,25 +2151,25 @@
                 return;
             }
 
-            // 14. Victory Screen (Defeated the Colossal Dragon Boss)
+            // 14. Victory Screen (Beat all 10 Levels & Defeated the Mega Boss!)
             if (gameState === 'victory') {
-                ctx.fillStyle = 'rgba(10, 25, 18, 0.78)';
+                ctx.fillStyle = 'rgba(10, 25, 18, 0.80)';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
                 ctx.fillStyle = '#a3e635';
                 ctx.font = 'bold 38px "Courier New", monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText('VICTORY! BOSS DEFEATED!', canvas.width / 2, canvas.height / 2 - 30);
+                ctx.fillText('VICTORY! ALL 10 LEVELS CLEARED!', canvas.width / 2, canvas.height / 2 - 30);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '18px "Courier New", monospace';
-                ctx.fillText('You blasted 20 dinosaurs and defeated the Colossal Dragon!', canvas.width / 2, canvas.height / 2 + 10);
+                ctx.fillText('You conquered every wave, the Colossal Dragon, and the Mega Boss!', canvas.width / 2, canvas.height / 2 + 10);
                 ctx.fillStyle = '#fde047';
                 ctx.font = 'bold 16px "Courier New", monospace';
                 ctx.fillText('Click [RESET] or press [SPACE] to play again', canvas.width / 2, canvas.height / 2 + 48);
             }
 
-            // 15. Game Over Screen (Lost all 3 hearts)
+            // 15. Game Over Screen (Lost all 5 hearts)
             if (gameState === 'gameover') {
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -2028,7 +2181,7 @@
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '16px "Courier New", monospace';
-                ctx.fillText('Your plane lost all 3 hearts!', canvas.width / 2, canvas.height / 2 + 15);
+                ctx.fillText(`Your plane lost all 5 hearts on Level ${lvl.level}!`, canvas.width / 2, canvas.height / 2 + 15);
                 ctx.fillText('Click [RESET] or press [SPACE] to play again', canvas.width / 2, canvas.height / 2 + 45);
             }
         }
