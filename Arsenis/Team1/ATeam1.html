@@ -36,15 +36,15 @@
             background: linear-gradient(90deg, #1b150e 0%, #292014 50%, #1b150e 100%);
             border: 2px solid #6b532e;
             border-radius: 12px;
-            padding: 7px 14px;
+            padding: 6px 12px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
-            gap: 8px;
+            gap: 6px;
         }
 
         .title-group {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-shrink: 0;
         }
 
@@ -53,15 +53,38 @@
             color: #fef3c7;
             font-size: 11px;
             font-weight: 800;
-            padding: 3px 8px;
+            padding: 3px 7px;
             border-radius: 6px;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
         }
 
+        .mode-badge {
+            background: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #475569;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .mode-badge.hard {
+            background: #450a0a;
+            color: #fca5a5;
+            border-color: #ef4444;
+        }
+
+        .mode-badge.speedrun {
+            background: #422006;
+            color: #fde047;
+            border-color: #eab308;
+        }
+
         h1 {
-            font-size: 16px;
-            letter-spacing: 0.7px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
             font-weight: 900;
             color: #fde047;
@@ -72,19 +95,19 @@
         .hud-stats {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .stat-pill {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             background: #120e09;
             border: 1.5px solid #523f24;
-            padding: 4px 9px;
+            padding: 3px 8px;
             border-radius: 999px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 800;
             white-space: nowrap;
         }
@@ -94,8 +117,8 @@
         }
 
         .hearts-display {
-            letter-spacing: 1px;
-            font-size: 13.5px;
+            letter-spacing: 0.5px;
+            font-size: 13px;
         }
 
         .keys-display {
@@ -120,6 +143,16 @@
             border-color: #7e22ce;
         }
 
+        .timer-display {
+            color: #e2e8f0;
+            border-color: #475569;
+        }
+
+        .timer-display.overtime {
+            color: #f87171;
+            border-color: #ef4444;
+        }
+
         .gate-status {
             color: #f87171;
         }
@@ -131,7 +164,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -140,8 +173,8 @@
             color: #fde68a;
             border: 1.5px solid #785c32;
             border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 12px;
+            padding: 5px 9px;
+            font-size: 11.5px;
             font-weight: 800;
             cursor: pointer;
             transition: background 0.15s ease;
@@ -156,22 +189,18 @@
             color: #ffffff;
             border: 2px solid #fca5a5;
             border-radius: 8px;
-            padding: 5px 12px;
-            font-size: 12px;
+            padding: 5px 10px;
+            font-size: 11.5px;
             font-weight: 800;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             transition: transform 0.1s ease, background 0.15s ease;
         }
 
         .btn-reset:hover {
             background: #b91c1c;
             transform: scale(1.04);
-        }
-
-        .btn-reset:active {
-            transform: scale(0.97);
         }
 
         /* Main Canvas Container */
@@ -205,7 +234,7 @@
             color: #fef08a;
             padding: 7px 18px;
             border-radius: 999px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             pointer-events: none;
             opacity: 0;
@@ -219,7 +248,7 @@
             opacity: 1;
         }
 
-        /* Status Pill (Mud Slow / Hidden / Power Active) */
+        /* Status Pill Badges */
         #status-badges {
             position: absolute;
             bottom: 14px;
@@ -271,17 +300,155 @@
             color: #f3e8ff;
         }
 
+        #shieldChip {
+            background: rgba(8, 51, 68, 0.94);
+            border: 1.5px solid #22d3ee;
+            color: #cffafe;
+        }
+
+        #bottleChip {
+            background: rgba(66, 32, 6, 0.94);
+            border: 1.5px solid #facc15;
+            color: #fef08a;
+        }
+
         #exitArrowChip {
             background: rgba(6, 78, 59, 0.94);
             border: 1.5px solid #4ade80;
             color: #bbf7d0;
         }
 
+        /* Home Screen Overlay */
+        #home-screen {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(28, 20, 13, 0.95) 0%, rgba(8, 6, 4, 0.98) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 20;
+        }
+
+        #home-screen.hidden {
+            display: none;
+        }
+
+        .home-subtitle {
+            color: #fbbf24;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .home-title {
+            font-size: 38px;
+            font-weight: 900;
+            color: #fde047;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+            margin-bottom: 8px;
+        }
+
+        .home-desc {
+            color: #d6cbb8;
+            font-size: 14.5px;
+            max-width: 680px;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        .mode-cards {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 960px;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .mode-card {
+            flex: 1;
+            min-width: 245px;
+            max-width: 295px;
+            background: #17120c;
+            border: 2px solid #6b532e;
+            border-radius: 14px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-4px);
+            border-color: #facc15;
+            box-shadow: 0 8px 24px rgba(250, 204, 21, 0.22);
+        }
+
+        .mode-card.hard:hover {
+            border-color: #ef4444;
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.25);
+        }
+
+        .mode-card.speedrun:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+        }
+
+        .mode-card-icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .mode-card-title {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .mode-card-text {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .mode-btn {
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .records-bar {
+            background: rgba(18, 14, 9, 0.9);
+            border: 1.5px solid #523f24;
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 12.5px;
+            color: #fde68a;
+            font-weight: 800;
+        }
+
         /* Win / Game Over Overlay */
         #overlay {
             position: absolute;
             inset: 0;
-            background: rgba(10, 8, 5, 0.88);
+            background: rgba(10, 8, 5, 0.90);
             display: none;
             flex-direction: column;
             align-items: center;
@@ -296,7 +463,7 @@
         }
 
         #overlay h2 {
-            font-size: 38px;
+            font-size: 36px;
             font-weight: 900;
             margin-bottom: 10px;
             text-transform: uppercase;
@@ -304,11 +471,22 @@
         }
 
         #overlay p {
-            font-size: 17px;
+            font-size: 16px;
             color: #e2e8f0;
-            max-width: 580px;
-            margin-bottom: 22px;
+            max-width: 620px;
+            margin-bottom: 14px;
             line-height: 1.45;
+        }
+
+        #overlayStats {
+            background: #17120c;
+            border: 1.5px solid #6b532e;
+            border-radius: 10px;
+            padding: 10px 18px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+            color: #fde047;
+            font-weight: 800;
         }
 
         .btn-play-again {
@@ -316,8 +494,8 @@
             color: #052e16;
             border: 3px solid #86efac;
             border-radius: 12px;
-            padding: 12px 28px;
-            font-size: 17px;
+            padding: 11px 26px;
+            font-size: 16px;
             font-weight: 900;
             cursor: pointer;
             text-transform: uppercase;
@@ -337,7 +515,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #d6cbb8;
             padding: 2px 6px;
         }
@@ -347,7 +525,7 @@
             background: #2b2115;
             border: 1px solid #856639;
             border-radius: 4px;
-            padding: 1px 6px;
+            padding: 1px 5px;
             font-weight: 800;
             color: #fde047;
         }
@@ -359,43 +537,41 @@
     <div id="header">
         <div class="title-group">
             <span class="team-badge">Arsenis • Team 1</span>
+            <span id="modeBadge" class="mode-badge">NORMAL</span>
             <h1 id="levelTitleHeader">Lvl 1: Scary Corn Maze</h1>
         </div>
 
         <div class="hud-stats">
             <div class="stat-pill" title="Survive all 4 horror levels to win!">
-                <span>Level:</span>
-                <span id="levelDisplay" class="level-display">1 / 4</span>
+                <span>Lvl:</span>
+                <span id="levelDisplay" class="level-display">1/4</span>
             </div>
-            <div class="stat-pill" title="Health Hearts (Lose all 4 and the game restarts)">
-                <span>Hearts:</span>
+            <div class="stat-pill" title="Health Hearts (Collect ❤️ on the map to heal!)">
                 <span id="heartsDisplay" class="hearts-display">❤️❤️❤️❤️</span>
             </div>
             <div class="stat-pill" title="Collect 5 keys to unlock the exit gate">
-                <span>Keys:</span>
-                <span id="keysDisplay" class="keys-display">🔑 0 / 5</span>
+                <span id="keysDisplay" class="keys-display">🔑 0/5</span>
             </div>
             <div id="kidsPill" class="stat-pill kids-display" title="Rescue all 3 trapped kids in the Basement!">
-                <span>Kids:</span>
-                <span id="kidsDisplay">🧒 0 / 3</span>
+                <span id="kidsDisplay">🧒 0/3</span>
             </div>
-            <div class="stat-pill" title="Press E to drop Meat or auto-feed a chasing Tarantula to distract it for 1 minute!">
-                <span>Meat:</span>
+            <div class="stat-pill" title="Press E to drop Meat or auto-feed a chasing Tarantula for 1 minute!">
                 <span id="meatDisplay" class="meat-display">🥩 0</span>
             </div>
             <div class="stat-pill power-display" title="Press SPACE to use your active Power, or keys 1-4 to switch unlocked powers!">
-                <span>Power [SPACE]:</span>
-                <span id="powerDisplay">🔦 Flare (READY)</span>
+                <span id="powerDisplay">🔦 Flare</span>
+            </div>
+            <div class="stat-pill timer-display" title="Level Timer — Beat your team's best time! Taking over 10:00 makes the next level harder.">
+                <span id="timerDisplay">⏱️ 00:00</span>
             </div>
             <div class="stat-pill">
-                <span>Exit:</span>
                 <span id="gateDisplay" class="gate-status">LOCKED</span>
             </div>
         </div>
 
         <div class="header-actions">
-            <button id="soundBtn" class="btn-sound" onclick="toggleSound()">🔊 Sound: ON</button>
-            <button class="btn-reset" onclick="resetFullGame()">New Game</button>
+            <button id="soundBtn" class="btn-sound" onclick="toggleSound()">🔊 ON</button>
+            <button class="btn-reset" onclick="openHomeScreen()">Home / Modes</button>
         </div>
     </div>
 
@@ -407,15 +583,68 @@
         <div id="status-badges">
             <div id="safeChip" class="status-chip">🛡️ Entrance Safe Zone</div>
             <div id="hideChip" class="status-chip">🫥 Hidden in Shadows</div>
+            <div id="shieldChip" class="status-chip">🛡️ Plant/Spider Shield: 1:30</div>
+            <div id="bottleChip" class="status-chip">⚡ Lightning Speed Boost: 3:00</div>
             <div id="mudChip" class="status-chip">🟤 Slowed: 10.0s</div>
-            <div id="powerChip" class="status-chip">⚡ Power Active!</div>
+            <div id="powerChip" class="status-chip">✨ Power Active!</div>
             <div id="exitArrowChip" class="status-chip">➡️ Follow Arrows to Exit!</div>
         </div>
 
+        <!-- Home Screen with Game Modes -->
+        <div id="home-screen">
+            <div class="home-subtitle">Arsenis • Team 1 Presents</div>
+            <h2 class="home-title">4-Level Horror Escape</h2>
+            <p class="home-desc">
+                Survive the <b>Scary Corn Maze</b>, <b>Horror Hospital</b>, <b>Haunted Basement</b>, and <b>Cursed Clown Woods</b>.
+                Collect <b>❤️ Extra Hearts</b>, <b>🛡️ 1m 30s Shields</b>, and <b>⚡ 3-Min Yellow Lightning Speed Bottles</b> scattered across the map!
+            </p>
+
+            <div class="mode-cards">
+                <div class="mode-card" onclick="startGameWithMode('NORMAL')">
+                    <div>
+                        <div class="mode-card-icon">🔦</div>
+                        <div class="mode-card-title" style="color: #4ade80;">Normal Mode</div>
+                        <div class="mode-card-text">
+                            Classic 4-level horror escape. Beat each level under <b>10:00</b> so the next level doesn't get harder, and try to beat your team's best level times!
+                        </div>
+                    </div>
+                    <button class="mode-btn" style="background: #22c55e; color: #052e16;">Play Normal</button>
+                </div>
+
+                <div class="mode-card hard" onclick="startGameWithMode('HARD')">
+                    <div>
+                        <div class="mode-card-icon">💀</div>
+                        <div class="mode-card-title" style="color: #f87171;">Hard Mode</div>
+                        <div class="mode-card-text">
+                            <b>Everything that can kill you DOUBLES!</b> Twice as many Giant Tarantulas, attacking Dead Plants, and hiding Woods Clowns.
+                        </div>
+                    </div>
+                    <button class="mode-btn" style="background: #ef4444; color: #ffffff;">Play Hard (2x Danger)</button>
+                </div>
+
+                <div class="mode-card speedrun" onclick="startGameWithMode('SPEEDRUN')">
+                    <div>
+                        <div class="mode-card-icon">⏱️</div>
+                        <div class="mode-card-title" style="color: #38bdf8;">Speedrun Mode</div>
+                        <div class="mode-card-text">
+                            Live full-run & per-level stopwatch! Race through all 4 horror levels as fast as possible to set a new <b>Team Best Record</b>.
+                        </div>
+                    </div>
+                    <button class="mode-btn" style="background: #38bdf8; color: #082f49;">Play Speedrun</button>
+                </div>
+            </div>
+
+            <div id="homeRecordsBar" class="records-bar">
+                🏆 Team Best Speedrun: --:-- &nbsp;|&nbsp; Best Lvl 1: --:--
+            </div>
+        </div>
+
+        <!-- Win / Game Over Overlay -->
         <div id="overlay">
             <h2 id="overlayTitle">You Escaped!</h2>
             <p id="overlayDesc">You survived all 4 horror levels!</p>
-            <button class="btn-play-again" onclick="resetFullGame()">Play Again</button>
+            <div id="overlayStats">⏱️ Final Time: 00:00</div>
+            <button class="btn-play-again" onclick="openHomeScreen()">Back to Mode Select</button>
         </div>
     </div>
 
@@ -423,12 +652,12 @@
     <div class="instructions">
         <div>
             Move: <span class="key-cap">W</span> <span class="key-cap">A</span> <span class="key-cap">S</span> <span class="key-cap">D</span> &nbsp;|&nbsp;
-            Use Power: <span class="key-cap">SPACE</span> (Switch: <span class="key-cap">1</span>-<span class="key-cap">4</span>) &nbsp;|&nbsp;
+            Power: <span class="key-cap">SPACE</span> (<span class="key-cap">1</span>-<span class="key-cap">4</span>) &nbsp;|&nbsp;
             Drop Meat: <span class="key-cap">E</span> &nbsp;|&nbsp;
             Hug walls to <b>Hide</b>
         </div>
         <div>
-            🔑 <b>5 Keys</b> unlocks Exit & <b>Guide Arrows</b> &nbsp;|&nbsp; 🥩 Feed <b>Tarantulas</b> (1 min) &nbsp;|&nbsp; 🤡 Beware <b>Clowns</b> in Level 4!
+            Pickups: ❤️ <b>+1 Heart</b> &nbsp;|&nbsp; 🛡️ <b>Shield (1m 30s)</b> &nbsp;|&nbsp; ⚡ <b>Yellow Lightning Bottle (3m Speed)</b> &nbsp;|&nbsp; ⏱️ <b>&gt;10m = Harder Next Lvl</b>
         </div>
     </div>
 
@@ -442,6 +671,7 @@
 
         // HUD DOM elements
         const levelTitleHeader = document.getElementById('levelTitleHeader');
+        const modeBadge = document.getElementById('modeBadge');
         const levelDisplay = document.getElementById('levelDisplay');
         const heartsDisplay = document.getElementById('heartsDisplay');
         const keysDisplay = document.getElementById('keysDisplay');
@@ -449,15 +679,21 @@
         const kidsDisplay = document.getElementById('kidsDisplay');
         const meatDisplay = document.getElementById('meatDisplay');
         const powerDisplay = document.getElementById('powerDisplay');
+        const timerDisplay = document.getElementById('timerDisplay');
         const gateDisplay = document.getElementById('gateDisplay');
         const alertBanner = document.getElementById('alert-banner');
+        const homeScreen = document.getElementById('home-screen');
+        const homeRecordsBar = document.getElementById('homeRecordsBar');
         const overlay = document.getElementById('overlay');
         const overlayTitle = document.getElementById('overlayTitle');
         const overlayDesc = document.getElementById('overlayDesc');
+        const overlayStats = document.getElementById('overlayStats');
         const soundBtn = document.getElementById('soundBtn');
         const mudChip = document.getElementById('mudChip');
         const hideChip = document.getElementById('hideChip');
         const safeChip = document.getElementById('safeChip');
+        const shieldChip = document.getElementById('shieldChip');
+        const bottleChip = document.getElementById('bottleChip');
         const powerChip = document.getElementById('powerChip');
         const exitArrowChip = document.getElementById('exitArrowChip');
 
@@ -465,7 +701,6 @@
         const LEVEL_CONFIGS = {
             1: {
                 name: 'Lvl 1: Scary Corn Maze',
-                shortName: 'Scary Corn Maze',
                 theme: 'CORN',
                 floorBase: '#261b12',
                 wallBase: '#17110b',
@@ -478,12 +713,10 @@
                 plantCount: 4,
                 kidCount: 0,
                 powerId: 1,
-                powerName: '🔦 Lantern Flare',
-                powerDesc: 'Blinding flash reveals the maze & stuns nearby monsters!'
+                powerName: '🔦 Lantern Flare'
             },
             2: {
                 name: 'Lvl 2: Horror Hospital',
-                shortName: 'Horror Hospital',
                 theme: 'HOSPITAL',
                 floorBase: '#1a2326',
                 wallBase: '#0f171a',
@@ -496,12 +729,10 @@
                 plantCount: 5,
                 kidCount: 0,
                 powerId: 2,
-                powerName: '⚡ Adrenaline Dash',
-                powerDesc: 'Super speed sprint that ignores sludge/webs!'
+                powerName: '⚡ Adrenaline Dash'
             },
             3: {
                 name: 'Lvl 3: Haunted Basement',
-                shortName: 'Haunted House Basement',
                 theme: 'BASEMENT',
                 floorBase: '#211510',
                 wallBase: '#120a07',
@@ -514,12 +745,10 @@
                 plantCount: 6,
                 kidCount: 3,
                 powerId: 3,
-                powerName: '👻 Ghost Cloak',
-                powerDesc: 'Turn invisible for 4.5s to sneak past monsters & save the kids!'
+                powerName: '👻 Ghost Cloak'
             },
             4: {
                 name: 'Lvl 4: Cursed Clown Woods',
-                shortName: 'Scary Woods',
                 theme: 'WOODS',
                 floorBase: '#111a12',
                 wallBase: '#070d08',
@@ -532,8 +761,7 @@
                 plantCount: 7,
                 kidCount: 0,
                 powerId: 4,
-                powerName: '💥 Fear Shockwave',
-                powerDesc: 'Sonic blast knocks back & stuns hiding Clowns and Tarantulas!'
+                powerName: '💥 Fear Shockwave'
             }
         };
 
@@ -544,7 +772,64 @@
             { id: 4, name: '💥 Blast', fullName: 'Fear Shockwave', cooldownMax: 420, durationMax: 90 }
         ];
 
-        // WEB AUDIO SYNTHESIZER FOR PICKUPS & POWER CHIMES
+        // BEST TIMES STORAGE (So players can beat their team's times!)
+        const BEST_TIMES_KEY = 'arsenis_team1_best_times_v1';
+        let bestRecords = {
+            speedrunFull: null,
+            levels: { 1: null, 2: null, 3: null, 4: null }
+        };
+
+        function loadBestRecords() {
+            try {
+                const raw = localStorage.getItem(BEST_TIMES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        bestRecords = {
+                            speedrunFull: parsed.speedrunFull ?? null,
+                            levels: { 1: null, 2: null, 3: null, 4: null, ...(parsed.levels || {}) }
+                        };
+                    }
+                }
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+            updateHomeRecordsDisplay();
+        }
+
+        function saveBestRecords() {
+            try {
+                localStorage.setItem(BEST_TIMES_KEY, JSON.stringify(bestRecords));
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+            updateHomeRecordsDisplay();
+        }
+
+        function formatTime(totalSeconds) {
+            if (totalSeconds === null || totalSeconds === undefined || !isFinite(totalSeconds)) return '--:--';
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = Math.floor(totalSeconds % 60);
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function formatTimeWithTenths(totalSeconds) {
+            if (totalSeconds === null || totalSeconds === undefined || !isFinite(totalSeconds)) return '--:--.-';
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = (totalSeconds % 60).toFixed(1).padStart(4, '0');
+            return `${String(mins).padStart(2, '0')}:${secs}`;
+        }
+
+        function updateHomeRecordsDisplay() {
+            const fullStr = formatTimeWithTenths(bestRecords.speedrunFull);
+            const l1Str = formatTime(bestRecords.levels[1]);
+            const l2Str = formatTime(bestRecords.levels[2]);
+            const l3Str = formatTime(bestRecords.levels[3]);
+            const l4Str = formatTime(bestRecords.levels[4]);
+            homeRecordsBar.textContent = `🏆 Team Best Run: ${fullStr}  |  Best Lvls: L1 ${l1Str} • L2 ${l2Str} • L3 ${l3Str} • L4 ${l4Str}`;
+        }
+
+        // WEB AUDIO SYNTHESIZER
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -562,7 +847,7 @@
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            soundBtn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+            soundBtn.textContent = soundEnabled ? '🔊 ON' : '🔇 OFF';
             if (soundEnabled) ensureAudio();
         }
 
@@ -640,11 +925,19 @@
         const TOTAL_KEYS = 5;
         const MAX_HEARTS = 4;
         const MAX_LEVELS = 4;
-        const DISTRACT_FRAMES = 3600; // 1 minute
-        const MUD_SLOW_FRAMES = 600;  // 10 seconds
+        const DISTRACT_FRAMES = 3600;       // 1 minute
+        const MUD_SLOW_FRAMES = 600;        // 10 seconds
+        const SHIELD_FRAMES = 5400;         // 1 minute 30 seconds (90s @ 60fps)
+        const SPEED_BOTTLE_FRAMES = 10800;  // 3 minutes (180s @ 60fps)
+        const OVERTIME_THRESHOLD_SEC = 600; // 10 minutes
         const SAFE_ZONE_RADIUS = TILE * 2.15;
 
+        let gameMode = 'NORMAL'; // 'NORMAL' | 'HARD' | 'SPEEDRUN'
         let currentLevel = 1;
+        let nextLevelPenalty = 0; // Increments if a level takes > 10 minutes!
+        let levelElapsedSeconds = 0;
+        let totalRunSeconds = 0;
+
         let maze = [];
         let wallProps = [];
         let floorDetails = [];
@@ -653,10 +946,11 @@
         let floorWebs = [];
         let deadPlants = [];
         let mazeKeys = [];
-        let trappedKids = []; // Level 3 basement kids to rescue!
+        let trappedKids = [];
         let meatPickups = [];
+        let mapPowerups = []; // Extra Hearts, 1m30s Plant/Spider Shields, and 3m Yellow Lightning Speed Bottles
         let tarantulas = [];
-        let hidingClowns = []; // Level 4 clowns hiding behind trees!
+        let hidingClowns = [];
         let particles = [];
         let shockwaveAnim = { active: false, radius: 0, maxRadius: 240, alpha: 0 };
 
@@ -689,6 +983,8 @@
             invulnTimer: 0,
             spawnGraceTimer: 0,
             mudTimer: 0,
+            shieldTimer: 0,      // 1 min 30 sec shield vs Plants & Tarantulas
+            speedBottleTimer: 0, // 3 min speed boost from Yellow Lightning Bottle
             inWeb: false,
             isHiding: false,
             inSafeZone: true,
@@ -704,7 +1000,7 @@
         let currentFlickerIntensity = 0;
 
         const camera = { x: 0, y: 0 };
-        let gameState = 'PLAYING';
+        let gameState = 'HOME';
         let bannerTimeout = null;
         let globalTime = 0;
 
@@ -717,6 +1013,28 @@
             bannerTimeout = setTimeout(() => {
                 alertBanner.classList.remove('visible');
             }, duration);
+        }
+
+        function openHomeScreen() {
+            gameState = 'HOME';
+            overlay.classList.remove('active');
+            homeScreen.classList.remove('hidden');
+            updateHomeRecordsDisplay();
+        }
+
+        function startGameWithMode(selectedMode) {
+            ensureAudio();
+            gameMode = selectedMode;
+            nextLevelPenalty = 0;
+            totalRunSeconds = 0;
+            levelElapsedSeconds = 0;
+
+            modeBadge.textContent = gameMode;
+            modeBadge.className = 'mode-badge' +
+                (gameMode === 'HARD' ? ' hard' : gameMode === 'SPEEDRUN' ? ' speedrun' : '');
+
+            homeScreen.classList.add('hidden');
+            startLevel(1, false);
         }
 
         function selectPower(powerId) {
@@ -744,7 +1062,6 @@
             playChime(390, 920, 0.28);
 
             if (player.selectedPower === 1) {
-                // Power 1: Lantern Flare — stuns nearby enemies & illuminates map
                 for (const s of tarantulas) {
                     if (Math.hypot(s.x - player.x, s.y - player.y) < 280) {
                         s.stunTimer = 210;
@@ -759,16 +1076,13 @@
                 }
                 showBanner('🔦 LANTERN FLARE! Blinding light stuns nearby monsters!', '#fde047', '#fef9c3', 2400);
             } else if (player.selectedPower === 2) {
-                // Power 2: Adrenaline Dash — cleanses mud/web slow + super speed
                 player.mudTimer = 0;
                 showBanner('⚡ ADRENALINE DASH! Super speed burst activated!', '#38bdf8', '#e0f2fe', 2400);
             } else if (player.selectedPower === 3) {
-                // Power 3: Ghost Cloak — invisibility
                 for (const s of tarantulas) s.chasing = false;
                 for (const c of hidingClowns) c.chasing = false;
                 showBanner('👻 GHOST CLOAK! You are invisible to monsters!', '#c084fc', '#f3e8ff', 2400);
             } else if (player.selectedPower === 4) {
-                // Power 4: Fear Shockwave — blasts back & stuns clowns and tarantulas
                 shockwaveAnim = { active: true, radius: 18, maxRadius: 270, alpha: 1 };
                 for (const s of tarantulas) {
                     const d = Math.hypot(s.x - player.x, s.y - player.y);
@@ -809,41 +1123,57 @@
         function updateHUD() {
             const cfg = LEVEL_CONFIGS[currentLevel];
             levelTitleHeader.textContent = cfg.name;
-            levelDisplay.textContent = `${currentLevel} / ${MAX_LEVELS}`;
+            levelDisplay.textContent = `${currentLevel}/${MAX_LEVELS}`;
 
             const fullHearts = '❤️'.repeat(Math.max(0, player.hearts));
             const emptyHearts = '🖤'.repeat(Math.max(0, MAX_HEARTS - player.hearts));
             heartsDisplay.textContent = fullHearts + emptyHearts;
 
-            keysDisplay.textContent = `🔑 ${player.keysCollected} / ${TOTAL_KEYS}`;
+            keysDisplay.textContent = `🔑 ${player.keysCollected}/${TOTAL_KEYS}`;
             meatDisplay.textContent = `🥩 ${player.meatCount}`;
 
             if (cfg.kidCount > 0) {
                 kidsPill.classList.add('visible');
-                kidsDisplay.textContent = `🧒 ${player.kidsRescued} / ${cfg.kidCount}`;
+                kidsDisplay.textContent = `🧒 ${player.kidsRescued}/${cfg.kidCount}`;
             } else {
                 kidsPill.classList.remove('visible');
             }
 
             const pObj = POWERS[player.selectedPower - 1];
             if (player.powerActiveTimer > 0) {
-                powerDisplay.textContent = `${pObj.name} (${(player.powerActiveTimer / 60).toFixed(1)}s)`;
+                powerDisplay.textContent = `${pObj.name} ${(player.powerActiveTimer / 60).toFixed(1)}s`;
             } else if (player.powerCooldown > 0) {
                 powerDisplay.textContent = `${pObj.name} (${Math.ceil(player.powerCooldown / 60)}s)`;
             } else {
-                powerDisplay.textContent = `${pObj.name} (READY!)`;
+                powerDisplay.textContent = `${pObj.name} READY`;
+            }
+
+            // Timer display (shows Run time in Speedrun mode, Level time otherwise, turns red past 10:00)
+            const bestLvl = bestRecords.levels[currentLevel];
+            if (gameMode === 'SPEEDRUN') {
+                const bestRunStr = bestRecords.speedrunFull ? ` | Best ${formatTime(bestRecords.speedrunFull)}` : '';
+                timerDisplay.textContent = `⏱️ Run ${formatTimeWithTenths(totalRunSeconds)}${bestRunStr}`;
+            } else {
+                const bestLvlStr = bestLvl ? ` (Best ${formatTime(bestLvl)})` : '';
+                timerDisplay.textContent = `⏱️ ${formatTime(levelElapsedSeconds)}${bestLvlStr}`;
+            }
+
+            if (levelElapsedSeconds >= OVERTIME_THRESHOLD_SEC) {
+                timerDisplay.classList.add('overtime');
+            } else {
+                timerDisplay.classList.remove('overtime');
             }
 
             if (exitGate.unlocked) {
-                gateDisplay.textContent = currentLevel < MAX_LEVELS ? 'OPEN! FOLLOW ARROWS' : 'OPEN! ESCAPE!';
+                gateDisplay.textContent = 'EXIT OPEN!';
                 gateDisplay.classList.add('unlocked');
             } else {
                 const needKeys = TOTAL_KEYS - player.keysCollected;
                 const needKids = cfg.kidCount - player.kidsRescued;
                 if (needKeys > 0) {
-                    gateDisplay.textContent = `LOCKED (${needKeys} KEYS)`;
+                    gateDisplay.textContent = `LOCKED (${needKeys})`;
                 } else if (needKids > 0) {
-                    gateDisplay.textContent = `SAVE ${needKids} KID(S)`;
+                    gateDisplay.textContent = `KIDS (${needKids})`;
                 }
                 gateDisplay.classList.remove('unlocked');
             }
@@ -855,6 +1185,20 @@
 
             if (player.isHiding) hideChip.classList.add('active');
             else hideChip.classList.remove('active');
+
+            if (player.shieldTimer > 0) {
+                shieldChip.textContent = `🛡️ Plant/Spider Shield: ${formatTime(Math.ceil(player.shieldTimer / 60))}`;
+                shieldChip.classList.add('active');
+            } else {
+                shieldChip.classList.remove('active');
+            }
+
+            if (player.speedBottleTimer > 0) {
+                bottleChip.textContent = `⚡ Lightning Boost: ${formatTime(Math.ceil(player.speedBottleTimer / 60))}`;
+                bottleChip.classList.add('active');
+            } else {
+                bottleChip.classList.remove('active');
+            }
 
             if (player.mudTimer > 0) {
                 mudChip.textContent = `🟤 Slowed: ${(player.mudTimer / 60).toFixed(1)}s`;
@@ -948,10 +1292,14 @@
 
         function populateWorld() {
             const cfg = LEVEL_CONFIGS[currentLevel];
+            const hardMultiplier = gameMode === 'HARD' ? 2 : 1;
+            const overtimeExtraEnemies = nextLevelPenalty;
+            const overtimeSpeedBoost = 1 + nextLevelPenalty * 0.18;
+
             generateMaze();
             const { reachable } = computeDistances(1, 1);
 
-            // Build themed wall decorations per tile (Cornstalks / Hospital Walls / Basement Walls / Forest Trees)
+            // Build themed wall decorations per tile
             wallProps = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
             const cornColors = ['#6b5325', '#85682e', '#4d3e1d', '#9c7a36', '#5c4d24'];
             const treeColors = ['#14532d', '#166534', '#064e3b', '#1e3a2f', '#0f291e'];
@@ -971,19 +1319,14 @@
                                     hasCob: Math.random() < 0.22
                                 });
                             }
-                            wallProps[r][c] = { stalks, hasFencePost: Math.random() < 0.18, postX: 30 + Math.random() * 56, postY: 30 + Math.random() * 56 };
+                            wallProps[r][c] = { stalks };
                         } else if (cfg.theme === 'HOSPITAL') {
                             wallProps[r][c] = {
-                                hasBloodSmear: Math.random() < 0.28,
-                                hasCross: Math.random() < 0.22,
-                                crackX: 20 + Math.random() * 70,
-                                crackY: 20 + Math.random() * 70
+                                hasCross: Math.random() < 0.22
                             };
                         } else if (cfg.theme === 'BASEMENT') {
                             wallProps[r][c] = {
-                                plankOffset: Math.random() * 20,
-                                hasPipe: Math.random() < 0.25,
-                                hasCrack: Math.random() < 0.4
+                                hasPipe: Math.random() < 0.25
                             };
                         } else if (cfg.theme === 'WOODS') {
                             const trees = [];
@@ -1078,17 +1421,51 @@
                 }
             }
 
-            // 4. Place Giant Tarantulas (and hospital/basement horrors)
+            // 4. Place Map Power-Ups: Extra Hearts, 1m30s Shields, and 3m Yellow Lightning Speed Bottles!
+            mapPowerups = [];
+            const powerupCandidates = reachable
+                .filter(t => t.d >= 3 && !usedTiles.has(`${t.c},${t.r}`))
+                .sort(() => Math.random() - 0.5);
+
+            const spawnPlan = [
+                'HEART', 'HEART',
+                'SHIELD', 'SHIELD',
+                'SPEED_BOTTLE', 'SPEED_BOTTLE'
+            ];
+
+            for (const pType of spawnPlan) {
+                for (const tile of powerupCandidates) {
+                    const keyId = `${tile.c},${tile.r}`;
+                    if (usedTiles.has(keyId)) continue;
+                    const px = tile.c * TILE + TILE / 2;
+                    const py = tile.r * TILE + TILE / 2;
+                    if (mapPowerups.every(p => Math.hypot(p.x - px, p.y - py) > TILE * 2.4)) {
+                        usedTiles.add(keyId);
+                        mapPowerups.push({
+                            type: pType,
+                            x: px,
+                            y: py,
+                            collected: false,
+                            bobOffset: Math.random() * Math.PI * 2
+                        });
+                        break;
+                    }
+                }
+            }
+
+            // 5. Place Giant Tarantulas (Doubled in Hard Mode + Overtime penalty)
             tarantulas = [];
+            const targetSpiderCount = cfg.spiderCount * hardMultiplier + overtimeExtraEnemies;
             const farSpiderTiles = reachable
-                .filter(t => t.d >= 7 && Math.hypot((t.c + 0.5) * TILE - spawnPoint.x, (t.r + 0.5) * TILE - spawnPoint.y) > TILE * 5.5)
+                .filter(t => t.d >= 6 && Math.hypot((t.c + 0.5) * TILE - spawnPoint.x, (t.r + 0.5) * TILE - spawnPoint.y) > TILE * 5.0)
                 .sort(() => Math.random() - 0.5);
 
             for (const tile of farSpiderTiles) {
-                if (tarantulas.length >= cfg.spiderCount) break;
+                if (tarantulas.length >= targetSpiderCount) break;
                 const hx = tile.c * TILE + TILE / 2;
                 const hy = tile.r * TILE + TILE / 2;
-                const farFromOthers = tarantulas.every(s => Math.hypot(s.homeX - hx, s.homeY - hy) >= TILE * 3.2);
+                const minSpacing = gameMode === 'HARD' ? TILE * 2.1 : TILE * 3.0;
+                const farFromOthers = tarantulas.every(s => Math.hypot(s.homeX - hx, s.homeY - hy) >= minSpacing);
                 if (farFromOthers) {
                     tarantulas.push({
                         x: hx,
@@ -1096,7 +1473,7 @@
                         homeX: hx,
                         homeY: hy,
                         radius: 21,
-                        speed: cfg.spiderSpeed,
+                        speed: cfg.spiderSpeed * overtimeSpeedBoost,
                         aggroRange: 290,
                         chasing: false,
                         distractedTimer: 0,
@@ -1109,16 +1486,16 @@
                 }
             }
 
-            // 5. Level 4 Special: Creepy Clowns Hiding Behind Trees in the Woods!
+            // 6. Level 4 Special: Creepy Clowns Hiding Behind Trees (Doubled in Hard Mode!)
             hidingClowns = [];
             if (cfg.clownCount > 0) {
+                const targetClownCount = cfg.clownCount * hardMultiplier + overtimeExtraEnemies;
                 const clownCandidates = reachable
                     .filter(t => t.d >= 5 && !usedTiles.has(`${t.c},${t.r}`))
                     .sort(() => Math.random() - 0.5);
 
                 for (const tile of clownCandidates) {
-                    if (hidingClowns.length >= cfg.clownCount) break;
-                    // Find an adjacent tree wall tile to hide behind!
+                    if (hidingClowns.length >= targetClownCount) break;
                     let treeAnchorX = tile.c * TILE + TILE / 2;
                     let treeAnchorY = tile.r * TILE + TILE / 2;
                     for (const [dc, dr] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
@@ -1131,7 +1508,8 @@
                         }
                     }
 
-                    const farFromOtherClowns = hidingClowns.every(cl => Math.hypot(cl.homeX - treeAnchorX, cl.homeY - treeAnchorY) > TILE * 3.2);
+                    const minClownSpacing = gameMode === 'HARD' ? TILE * 2.0 : TILE * 3.0;
+                    const farFromOtherClowns = hidingClowns.every(cl => Math.hypot(cl.homeX - treeAnchorX, cl.homeY - treeAnchorY) > minClownSpacing);
                     if (farFromOtherClowns) {
                         usedTiles.add(`${tile.c},${tile.r}`);
                         hidingClowns.push({
@@ -1140,8 +1518,8 @@
                             homeX: treeAnchorX,
                             homeY: treeAnchorY,
                             radius: 19,
-                            speed: 3.35,
-                            state: 'HIDING', // 'HIDING' behind tree until Stickman gets close, then 'CHASING'!
+                            speed: 3.35 * overtimeSpeedBoost,
+                            state: 'HIDING',
                             chasing: false,
                             stunTimer: 0,
                             angle: Math.random() * Math.PI * 2,
@@ -1151,7 +1529,7 @@
                 }
             }
 
-            // 6. Place Chunks of Meat
+            // 7. Place Chunks of Meat
             meatPickups = [];
             const desiredMeatCount = 4 + currentLevel;
             const meatCandidates = reachable
@@ -1162,7 +1540,7 @@
                 if (meatPickups.length >= desiredMeatCount) break;
                 const mx = tile.c * TILE + TILE / 2;
                 const my = tile.r * TILE + TILE / 2;
-                if (meatPickups.every(m => Math.hypot(m.x - mx, m.y - my) > TILE * 2.5)) {
+                if (meatPickups.every(m => Math.hypot(m.x - mx, m.y - my) > TILE * 2.3)) {
                     usedTiles.add(`${tile.c},${tile.r}`);
                     meatPickups.push({
                         x: mx,
@@ -1174,9 +1552,9 @@
                 }
             }
 
-            // 7. Place Slowing Puddles (Mud / Hospital Sludge / Basement Oil / Swamp Mire)
+            // 8. Place Slowing Puddles
             mudPuddles = [];
-            const desiredMudCount = 7 + currentLevel * 2;
+            const desiredMudCount = 7 + currentLevel * 2 + overtimeExtraEnemies * 2;
             const mudCandidates = reachable
                 .filter(t => t.d >= 2 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
@@ -1185,7 +1563,7 @@
                 if (mudPuddles.length >= desiredMudCount) break;
                 const px = tile.c * TILE + TILE / 2 + (Math.random() - 0.5) * 18;
                 const py = tile.r * TILE + TILE / 2 + (Math.random() - 0.5) * 18;
-                if (mudPuddles.every(m => Math.hypot(m.x - px, m.y - py) > TILE * 2.1)) {
+                if (mudPuddles.every(m => Math.hypot(m.x - px, m.y - py) > TILE * 2.0)) {
                     mudPuddles.push({
                         x: px,
                         y: py,
@@ -1195,17 +1573,19 @@
                 }
             }
 
-            // 8. Place Attacking Hazards (Slightly reduced count & wider spacing for better balance)
+            // 9. Place Attacking Dead Plants (Doubled in Hard Mode + Overtime penalty!)
             deadPlants = [];
+            const targetPlantCount = cfg.plantCount * hardMultiplier + overtimeExtraEnemies;
             const plantCandidates = reachable
-                .filter(t => t.d >= 4 && !usedTiles.has(`${t.c},${t.r}`))
+                .filter(t => t.d >= 3 && !usedTiles.has(`${t.c},${t.r}`))
                 .sort(() => Math.random() - 0.5);
 
             for (const tile of plantCandidates) {
-                if (deadPlants.length >= cfg.plantCount) break;
+                if (deadPlants.length >= targetPlantCount) break;
                 const px = tile.c * TILE + TILE / 2 + (Math.random() - 0.5) * 14;
                 const py = tile.r * TILE + TILE / 2 + (Math.random() - 0.5) * 14;
-                if (deadPlants.every(p => Math.hypot(p.x - px, p.y - py) > TILE * 3.1)) {
+                const minPlantSpacing = gameMode === 'HARD' ? TILE * 1.9 : TILE * 2.8;
+                if (deadPlants.every(p => Math.hypot(p.x - px, p.y - py) > minPlantSpacing)) {
                     usedTiles.add(`${tile.c},${tile.r}`);
                     deadPlants.push({
                         x: px,
@@ -1220,7 +1600,7 @@
                 }
             }
 
-            // 9. Floor Details & Corner Cobwebs
+            // 10. Floor Details & Corner Cobwebs
             floorDetails = [];
             cornerWebs = [];
             floorWebs = [];
@@ -1263,7 +1643,7 @@
                 }
             }
 
-            // 10. Ambient Particles
+            // 11. Ambient Particles
             particles = [];
             for (let i = 0; i < 70; i++) {
                 particles.push({
@@ -1279,6 +1659,7 @@
 
         function startLevel(levelNum, preserveInventory = false) {
             currentLevel = levelNum;
+            levelElapsedSeconds = 0;
             const cfg = LEVEL_CONFIGS[currentLevel];
             populateWorld();
 
@@ -1299,7 +1680,6 @@
             player.inSafeZone = true;
             player.hasMoved = false;
 
-            // Unlock & equip the new power for this level!
             player.selectedPower = currentLevel;
             player.powerActiveTimer = 0;
             player.powerCooldown = 0;
@@ -1307,6 +1687,8 @@
             if (!preserveInventory) {
                 player.hearts = MAX_HEARTS;
                 player.meatCount = 0;
+                player.shieldTimer = 0;
+                player.speedBottleTimer = 0;
             } else {
                 player.hearts = Math.min(MAX_HEARTS, player.hearts + 1);
             }
@@ -1322,12 +1704,9 @@
             updateStatusChips();
 
             const newPower = POWERS[currentLevel - 1];
-            const extraGoal = cfg.kidCount > 0 ? ` Rescue ${cfg.kidCount} trapped kids in the basement!` : '';
-            showBanner(`${cfg.name} — NEW POWER UNLOCKED: ${newPower.fullName} [SPACE]!${extraGoal}`, '#c084fc', '#f3e8ff', 4400);
-        }
-
-        function resetFullGame() {
-            startLevel(1, false);
+            const overtimeNote = nextLevelPenalty > 0 ? ' ⚠️ OVERTIME PENALTY ACTIVE (Harder Level!)' : '';
+            const hardNote = gameMode === 'HARD' ? ' 💀 HARD MODE (2x Enemies & Plants!)' : '';
+            showBanner(`${cfg.name} — Power: ${newPower.fullName} [SPACE]!${hardNote}${overtimeNote}`, '#c084fc', '#f3e8ff', 4400);
         }
 
         function dropMeatBait() {
@@ -1373,7 +1752,6 @@
             return false;
         }
 
-        // Sub-stepped push helper so knockbacks & shockwaves never clip entities through walls
         function pushEntitySafely(entity, radius, angle, totalDistance) {
             const steps = Math.max(1, Math.ceil(totalDistance / 4));
             const stepDist = totalDistance / steps;
@@ -1419,7 +1797,6 @@
                 }
             }
 
-            // Hard world bounds clamp so nothing can ever exit the outer maze walls
             entity.x = Math.max(TILE + radius, Math.min(WORLD_W - TILE - radius, entity.x));
             entity.y = Math.max(TILE + radius, Math.min(WORLD_H - TILE - radius, entity.y));
         }
@@ -1443,6 +1820,14 @@
         function damagePlayer(source, sendToStart) {
             if (player.invulnTimer > 0 || player.spawnGraceTimer > 0 || gameState !== 'PLAYING') return;
 
+            // 1m30s Shield protects Stickman from Dead Plants & Giant Tarantulas!
+            if (player.shieldTimer > 0 && (source === 'plant' || source === 'spider')) {
+                player.invulnTimer = 45;
+                playChime(660, 880, 0.14);
+                showBanner(`🛡️ Shield blocked the ${source === 'plant' ? 'Dead Plant' : 'Giant Tarantula'}!`, '#22d3ee', '#cffafe', 1800);
+                return;
+            }
+
             player.hearts = Math.max(0, player.hearts - 1);
             player.invulnTimer = 100;
             updateHUD();
@@ -1455,7 +1840,8 @@
                         ? 'Caught by a Monster!'
                         : 'Defeated in the Nightmare!';
                 overlayTitle.style.color = '#f87171';
-                overlayDesc.textContent = `You lost all 4 health hearts on ${LEVEL_CONFIGS[currentLevel].name}! Click below to restart from Level 1.`;
+                overlayDesc.textContent = `You lost all 4 health hearts on ${LEVEL_CONFIGS[currentLevel].name} (${gameMode} Mode)!`;
+                overlayStats.textContent = `⏱️ Level Time: ${formatTime(levelElapsedSeconds)}  |  Total Run Time: ${formatTimeWithTenths(totalRunSeconds)}`;
                 overlay.classList.add('active');
                 return;
             }
@@ -1472,7 +1858,8 @@
         }
 
         function updatePhysics() {
-            globalTime += 0.016;
+            const dt = 1 / 60;
+            globalTime += dt;
             const cfg = LEVEL_CONFIGS[currentLevel];
 
             if (shockwaveAnim.active) {
@@ -1485,13 +1872,25 @@
 
             if (gameState !== 'PLAYING') return;
 
+            // Update Level & Total Run Timers
+            const prevSec = Math.floor(levelElapsedSeconds);
+            levelElapsedSeconds += dt;
+            totalRunSeconds += dt;
+            const curSec = Math.floor(levelElapsedSeconds);
+
+            if (prevSec < OVERTIME_THRESHOLD_SEC && curSec >= OVERTIME_THRESHOLD_SEC) {
+                showBanner('⚠️ 10 MINUTES PASSED! Next level will be harder!', '#ef4444', '#fecaca', 4200);
+            }
+
             if (player.invulnTimer > 0) player.invulnTimer--;
             if (player.spawnGraceTimer > 0) player.spawnGraceTimer--;
             if (player.mudTimer > 0) player.mudTimer--;
+            if (player.shieldTimer > 0) player.shieldTimer--;
+            if (player.speedBottleTimer > 0) player.speedBottleTimer--;
             if (player.powerActiveTimer > 0) player.powerActiveTimer--;
             if (player.powerCooldown > 0) player.powerCooldown--;
 
-            // Random Light Flicker Logic (more frequent on deeper levels unless Flare power is active!)
+            // Random Light Flicker Logic
             const flareActive = player.selectedPower === 1 && player.powerActiveTimer > 0;
             if (player.hasMoved && !flareActive) {
                 if (flickerDuration > 0) {
@@ -1514,7 +1913,7 @@
             // Check Mud / Sludge Puddles (10s slow)
             const dashActive = player.selectedPower === 2 && player.powerActiveTimer > 0;
             const onMud = mudPuddles.some(m => Math.hypot(player.x - m.x, player.y - m.y) < m.radius + 4);
-            if (onMud && !dashActive) {
+            if (onMud && !dashActive && player.speedBottleTimer <= 0) {
                 const wasAlreadyMuddy = player.mudTimer > 60;
                 player.mudTimer = MUD_SLOW_FRAMES;
                 if (!wasAlreadyMuddy) {
@@ -1526,7 +1925,9 @@
 
             let speedMult = 1.0;
             if (dashActive) {
-                speedMult = 1.78;
+                speedMult = 1.82;
+            } else if (player.speedBottleTimer > 0) {
+                speedMult = 1.55; // 3-minute Yellow Lightning Bottle boost!
             } else {
                 if (player.mudTimer > 0) speedMult *= 0.54;
                 if (player.inWeb) speedMult *= 0.72;
@@ -1568,6 +1969,35 @@
 
             updateHUD();
             updateStatusChips();
+
+            // Collect Map Power-Ups (Extra Hearts, 1m30s Shield, 3m Yellow Lightning Speed Bottle)
+            for (const p of mapPowerups) {
+                if (p.collected) continue;
+                if (Math.hypot(player.x - p.x, player.y - p.y) < player.radius + 19) {
+                    if (p.type === 'HEART') {
+                        if (player.hearts >= MAX_HEARTS) {
+                            // Leave extra heart on the ground if already at full 4/4 hearts!
+                            continue;
+                        }
+                        p.collected = true;
+                        player.hearts = Math.min(MAX_HEARTS, player.hearts + 1);
+                        playChime(523, 784, 0.2);
+                        showBanner(`❤️ Extra Heart collected! (${player.hearts} / ${MAX_HEARTS} Hearts)`, '#f87171', '#fee2e2', 2400);
+                    } else if (p.type === 'SHIELD') {
+                        p.collected = true;
+                        player.shieldTimer = SHIELD_FRAMES;
+                        playChime(440, 880, 0.24);
+                        showBanner('🛡️ SHIELD PICKED UP! Protected from Plants & Tarantulas for 1 min 30 sec!', '#22d3ee', '#cffafe', 3200);
+                    } else if (p.type === 'SPEED_BOTTLE') {
+                        p.collected = true;
+                        player.speedBottleTimer = SPEED_BOTTLE_FRAMES;
+                        player.mudTimer = 0;
+                        playChime(494, 988, 0.24);
+                        showBanner('⚡ POWER BOOST BOTTLE! Fast speed for 3 minutes to outrun spiders!', '#facc15', '#fef08a', 3200);
+                    }
+                    updateHUD();
+                }
+            }
 
             // Meat Pickups
             for (const m of meatPickups) {
@@ -1612,14 +2042,42 @@
                 exitGate.openAnim = Math.min(1, exitGate.openAnim + 0.03);
                 if (Math.hypot(player.x - exitGate.x, player.y - exitGate.y) < player.radius + 26) {
                     playChime(523, 1046, 0.35);
+
+                    // Record Best Level Time!
+                    const prevBestLvl = bestRecords.levels[currentLevel];
+                    let isNewLvlRecord = false;
+                    if (prevBestLvl === null || levelElapsedSeconds < prevBestLvl) {
+                        bestRecords.levels[currentLevel] = levelElapsedSeconds;
+                        isNewLvlRecord = true;
+                    }
+                    saveBestRecords();
+
+                    // Check 10-minute overtime rule
+                    if (levelElapsedSeconds > OVERTIME_THRESHOLD_SEC) {
+                        nextLevelPenalty++;
+                    }
+
                     if (currentLevel < MAX_LEVELS) {
+                        const recordText = isNewLvlRecord ? ` 🏆 NEW BEST LEVEL TIME: ${formatTimeWithTenths(levelElapsedSeconds)}!` : ` ⏱️ Cleared in ${formatTimeWithTenths(levelElapsedSeconds)}!`;
                         startLevel(currentLevel + 1, true);
+                        showBanner(`${LEVEL_CONFIGS[currentLevel].name}!${recordText}`, '#4ade80', '#dcfce7', 4200);
                         return;
                     } else {
+                        // Completed all 4 levels! Check full-run best record
+                        let isNewFullRecord = false;
+                        if (bestRecords.speedrunFull === null || totalRunSeconds < bestRecords.speedrunFull) {
+                            bestRecords.speedrunFull = totalRunSeconds;
+                            isNewFullRecord = true;
+                            saveBestRecords();
+                        }
+
                         gameState = 'WIN';
-                        overlayTitle.textContent = 'You Escaped All 4 Horror Levels!';
+                        overlayTitle.textContent = isNewFullRecord
+                            ? '🏆 NEW TEAM RECORD! Escaped All 4 Levels!'
+                            : 'You Escaped All 4 Horror Levels!';
                         overlayTitle.style.color = '#4ade80';
-                        overlayDesc.textContent = `You escaped the Corn Maze, Horror Hospital, Haunted Basement, and Cursed Clown Woods with ${player.hearts} heart${player.hearts === 1 ? '' : 's'} left!`;
+                        overlayDesc.textContent = `You conquered ${gameMode} Mode with ${player.hearts} heart${player.hearts === 1 ? '' : 's'} left!`;
+                        overlayStats.textContent = `⏱️ Total Time: ${formatTimeWithTenths(totalRunSeconds)}  |  🏆 Team Best Run: ${formatTimeWithTenths(bestRecords.speedrunFull)}`;
                         overlay.classList.add('active');
                         return;
                     }
@@ -1635,7 +2093,7 @@
                 }
             }
 
-            // Attacking Floor Hazards (Dead Plants / Hospital Sparks / Forest Thorns)
+            // Attacking Floor Hazards (Dead Plants)
             for (const plant of deadPlants) {
                 const distToPlayer = Math.hypot(player.x - plant.x, player.y - plant.y);
                 if (plant.state === 'IDLE') {
@@ -1655,7 +2113,6 @@
                     plant.timer--;
                     if (distToPlayer < plant.attackRadius + player.radius - 4 && player.invulnTimer <= 0 && player.spawnGraceTimer <= 0) {
                         const pushAngle = Math.atan2(player.y - plant.y, player.x - plant.x);
-                        // Sub-stepped wall-safe pushback so plants never push Stickman through walls
                         pushEntitySafely(player, player.radius, pushAngle, 26);
                         damagePlayer('plant', false);
                     }
@@ -1766,14 +2223,22 @@
 
                 if (!player.inSafeZone && player.spawnGraceTimer <= 0 &&
                     Math.hypot(player.x - spider.x, player.y - spider.y) < player.radius + spider.radius - 4) {
-                    spider.x = spider.homeX;
-                    spider.y = spider.homeY;
-                    spider.chasing = false;
-                    damagePlayer('spider', true);
+                    if (player.shieldTimer > 0) {
+                        // Shield knocks spider back harmlessly!
+                        const pushAng = Math.atan2(spider.y - player.y, spider.x - player.x);
+                        pushEntitySafely(spider, spider.radius, pushAng, 65);
+                        spider.stunTimer = 90;
+                        damagePlayer('spider', false);
+                    } else {
+                        spider.x = spider.homeX;
+                        spider.y = spider.homeY;
+                        spider.chasing = false;
+                        damagePlayer('spider', true);
+                    }
                 }
             }
 
-            // Level 4: Update Clowns Hiding Behind Trees in the Woods!
+            // Level 4: Update Clowns Hiding Behind Trees in the Woods
             for (const clown of hidingClowns) {
                 clown.bobPhase += 0.15;
                 if (clown.stunTimer > 0) {
@@ -1785,7 +2250,6 @@
                 const playerProtected = player.isHiding || player.inSafeZone || player.spawnGraceTimer > 0;
 
                 if (clown.state === 'HIDING') {
-                    // Clown peeks out from behind tree & chases when Stickman walks close
                     if (!playerProtected && distToPlayer < 175 && hasLineOfSight(clown.x, clown.y, player.x, player.y)) {
                         clown.state = 'CHASING';
                         clown.chasing = true;
@@ -1793,7 +2257,6 @@
                     }
                 } else if (clown.state === 'CHASING') {
                     if (playerProtected || distToPlayer > 340) {
-                        // Retreat back behind its hiding tree
                         clown.chasing = false;
                         const distHome = Math.hypot(clown.homeX - clown.x, clown.homeY - clown.y);
                         if (distHome < 12) {
@@ -1816,7 +2279,6 @@
                         resolveWallCollision(clown, clown.radius);
                         clown.angle = ang;
 
-                        // Anti-spawn-camp barrier
                         const distFromSpawn = Math.hypot(clown.x - spawnPoint.x, clown.y - spawnPoint.y);
                         if (distFromSpawn < SAFE_ZONE_RADIUS + clown.radius) {
                             const pushAng = Math.atan2(clown.y - spawnPoint.y, clown.x - spawnPoint.x);
@@ -1852,13 +2314,12 @@
             camera.y += (targetCamY - camera.y) * 0.14;
         }
 
-        // DRAW THEMED LEVEL ARENA (CORN MAZE / HOSPITAL / BASEMENT / WOODS)
+        // DRAW THEMED LEVEL ARENA
         function drawMaze() {
             const cfg = LEVEL_CONFIGS[currentLevel];
             ctx.fillStyle = cfg.floorBase;
             ctx.fillRect(camera.x, camera.y, canvas.width, canvas.height);
 
-            // Hospital tile grid or Basement wood planks
             if (cfg.theme === 'HOSPITAL') {
                 ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
                 ctx.lineWidth = 1;
@@ -1888,7 +2349,6 @@
                 }
             }
 
-            // Floor details (corn husks, hospital debris, wood splinters, fallen leaves)
             for (const d of floorDetails) {
                 if (d.x < camera.x - 20 || d.x > camera.x + canvas.width + 20 ||
                     d.y < camera.y - 20 || d.y > camera.y + canvas.height + 20) continue;
@@ -1972,7 +2432,7 @@
             ctx.stroke();
             ctx.restore();
 
-            // Walls (Themed per Level!)
+            // Walls
             const startCol = Math.max(0, Math.floor(camera.x / TILE));
             const endCol = Math.min(COLS - 1, Math.ceil((camera.x + canvas.width) / TILE));
             const startRow = Math.max(0, Math.floor(camera.y / TILE));
@@ -2045,7 +2505,6 @@
                                 ctx.stroke();
                             }
                         } else if (cfg.theme === 'WOODS') {
-                            // Dense creepy pine tree canopies & trunks
                             for (const tr of prop.trees) {
                                 const tx = wx + tr.ox;
                                 const ty = wy + tr.oy;
@@ -2087,7 +2546,6 @@
             }
         }
 
-        // DRAW EXIT GATE + GLOWING DIRECTION ARROWS POINTING TO EXIT!
         function drawExitGate() {
             const gx = exitGate.x;
             const gy = exitGate.y;
@@ -2128,7 +2586,6 @@
             ctx.restore();
         }
 
-        // DRAW DIRECTION ARROWS TELLING YOU WHERE TO GO TO REACH THE EXIT!
         function drawExitDirectionArrows() {
             if (!exitGate.unlocked) return;
 
@@ -2139,7 +2596,6 @@
             const pulse = Math.sin(globalTime * 8) * 6;
 
             ctx.save();
-            // Draw 3 animated chevron arrows leading from Stickman toward the Exit Gate
             for (let i = 0; i < 3; i++) {
                 const distFromPlayer = 46 + i * 24 + pulse;
                 const ax = player.x + Math.cos(angleToExit) * distFromPlayer;
@@ -2166,7 +2622,6 @@
                 ctx.restore();
             }
 
-            // Label near the lead arrow
             const labelDist = 112 + pulse;
             const lx = player.x + Math.cos(angleToExit) * labelDist;
             const ly = player.y - 6 + Math.sin(angleToExit) * labelDist;
@@ -2212,7 +2667,100 @@
             }
         }
 
-        // DRAW TRAPPED KIDS IN LEVEL 3 BASEMENT
+        // DRAW MAP POWER-UPS (Extra Heart, 1m30s Shield, Tiny Yellow Bottle with Lightning Symbol)
+        function drawMapPowerups() {
+            for (const p of mapPowerups) {
+                if (p.collected) continue;
+                const bob = Math.sin(globalTime * 4.2 + p.bobOffset) * 4;
+                const px = p.x;
+                const py = p.y + bob;
+
+                ctx.save();
+
+                if (p.type === 'HEART') {
+                    // Glowing Red Extra Heart
+                    const grad = ctx.createRadialGradient(px, py, 2, px, py, 26);
+                    grad.addColorStop(0, 'rgba(239, 68, 68, 0.55)');
+                    grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 26, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ef4444';
+                    ctx.strokeStyle = '#fecaca';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py + 8);
+                    ctx.bezierCurveTo(px - 14, py - 2, px - 7, py - 13, px, py - 5);
+                    ctx.bezierCurveTo(px + 7, py - 13, px + 14, py - 2, px, py + 8);
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (p.type === 'SHIELD') {
+                    // Cyan Protective Shield (1m 30s vs Plants & Tarantulas)
+                    const grad = ctx.createRadialGradient(px, py, 2, px, py, 28);
+                    grad.addColorStop(0, 'rgba(34, 211, 238, 0.55)');
+                    grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 28, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0891b2';
+                    ctx.strokeStyle = '#a5f3fc';
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py - 11);
+                    ctx.lineTo(px + 10, py - 6);
+                    ctx.lineTo(px + 8, py + 5);
+                    ctx.lineTo(px, py + 12);
+                    ctx.lineTo(px - 8, py + 5);
+                    ctx.lineTo(px - 10, py - 6);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (p.type === 'SPEED_BOTTLE') {
+                    // Tiny Yellow Bottle with Lightning Symbol (3 min speed boost!)
+                    const grad = ctx.createRadialGradient(px, py, 2, px, py, 28);
+                    grad.addColorStop(0, 'rgba(250, 204, 21, 0.65)');
+                    grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 28, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Tiny bottle cork & neck
+                    ctx.fillStyle = '#92400e';
+                    ctx.fillRect(px - 2.5, py - 13, 5, 3);
+                    ctx.fillStyle = '#fef08a';
+                    ctx.fillRect(px - 3, py - 10, 6, 3.5);
+
+                    // Tiny yellow potion bottle body
+                    ctx.fillStyle = '#facc15';
+                    ctx.strokeStyle = '#fef9c3';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.roundRect(px - 7, py - 6.5, 14, 17, 4);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Lightning symbol on the bottle
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.beginPath();
+                    ctx.moveTo(px + 1.5, py - 4);
+                    ctx.lineTo(px - 3, py + 2);
+                    ctx.lineTo(px + 0.5, py + 2);
+                    ctx.lineTo(px - 1.5, py + 8);
+                    ctx.lineTo(px + 3.5, py + 1.5);
+                    ctx.lineTo(px, py + 1.5);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
         function drawTrappedKids() {
             for (const kid of trappedKids) {
                 if (kid.rescued) continue;
@@ -2221,7 +2769,6 @@
                 const ky = kid.y + bob;
 
                 ctx.save();
-                // Warm blue rescue aura
                 const grad = ctx.createRadialGradient(kx, ky, 4, kx, ky, 34);
                 grad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
                 grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
@@ -2230,7 +2777,6 @@
                 ctx.arc(kx, ky, 34, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Small kid stick-character
                 ctx.fillStyle = '#fde68a';
                 ctx.beginPath();
                 ctx.arc(kx, ky - 11, 5.5, 0, Math.PI * 2);
@@ -2239,7 +2785,6 @@
                 ctx.fillStyle = kid.shirtColor;
                 ctx.fillRect(kx - 5, ky - 5, 10, 12);
 
-                // Waving arms for help
                 ctx.strokeStyle = '#fde68a';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -2249,7 +2794,6 @@
                 ctx.lineTo(kx + 11, ky - 11 - bob);
                 ctx.stroke();
 
-                // Basement cage bars around kid
                 ctx.strokeStyle = '#94a3b8';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(kx - 16, ky - 20, 32, 32);
@@ -2417,7 +2961,6 @@
             }
         }
 
-        // DRAW CLOWNS HIDING BEHIND TREES IN LEVEL 4 WOODS
         function drawClowns() {
             for (const clown of hidingClowns) {
                 ctx.save();
@@ -2437,13 +2980,11 @@
                     ctx.fillText('🤡 HAHA!', 0, -28);
                 }
 
-                // Striped clown collar
                 ctx.fillStyle = '#facc15';
                 ctx.beginPath();
                 ctx.arc(0, 4, 15, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Fluffy red clown hair tufts
                 ctx.fillStyle = '#dc2626';
                 ctx.beginPath();
                 ctx.arc(-13, -4, 7, 0, Math.PI * 2);
@@ -2451,7 +2992,6 @@
                 ctx.arc(0, -13, 6, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Pale white painted clown face
                 ctx.fillStyle = '#f8fafc';
                 ctx.strokeStyle = '#1e293b';
                 ctx.lineWidth = 2;
@@ -2460,20 +3000,17 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Glowing creepy eyes
                 ctx.fillStyle = '#090d16';
                 ctx.beginPath();
                 ctx.arc(-4, -5, 2.4, 0, Math.PI * 2);
                 ctx.arc(4, -5, 2.4, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Bright red clown nose
                 ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
                 ctx.arc(0, -1, 3.2, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Wide creepy grin
                 ctx.strokeStyle = '#dc2626';
                 ctx.lineWidth = 2.2;
                 ctx.beginPath();
@@ -2498,8 +3035,20 @@
                 ctx.globalAlpha = 0.58;
             }
 
-            if (dashActive) {
-                ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+            // Protective Shield Bubble (1m 30s vs Plants & Tarantulas)
+            if (player.shieldTimer > 0) {
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.85)';
+                ctx.fillStyle = 'rgba(34, 211, 238, 0.12)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(x, y - 6, 24, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Yellow Lightning Speed Bottle Aura (3m speed boost)
+            if (player.speedBottleTimer > 0 || dashActive) {
+                ctx.strokeStyle = player.speedBottleTimer > 0 ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.75)';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.arc(x, y - 6, 20, 0, Math.PI * 2);
@@ -2632,6 +3181,19 @@
                     lightCtx.fill();
                 }
 
+                for (const p of mapPowerups) {
+                    if (p.collected) continue;
+                    const px = p.x - camera.x;
+                    const py = p.y - camera.y;
+                    const pGrad = lightCtx.createRadialGradient(px, py, 5, px, py, 52);
+                    pGrad.addColorStop(0, 'rgba(0, 0, 0, 0.85)');
+                    pGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    lightCtx.fillStyle = pGrad;
+                    lightCtx.beginPath();
+                    lightCtx.arc(px, py, 52, 0, Math.PI * 2);
+                    lightCtx.fill();
+                }
+
                 for (const kid of trappedKids) {
                     if (kid.rescued) continue;
                     const kx = kid.x - camera.x;
@@ -2668,6 +3230,7 @@
             drawMaze();
             drawExitGate();
             drawKeys();
+            drawMapPowerups();
             drawTrappedKids();
             drawMeatPickups();
             drawDeadPlants();
@@ -2675,7 +3238,6 @@
             drawClowns();
             drawStickman(player.x, player.y, player.facing, player.walkFrame);
 
-            // Shockwave ring visual
             if (shockwaveAnim.active) {
                 ctx.save();
                 ctx.strokeStyle = `rgba(244, 63, 94, ${shockwaveAnim.alpha})`;
@@ -2686,7 +3248,6 @@
                 ctx.restore();
             }
 
-            // Ambient particles
             for (const p of particles) {
                 if (p.x < camera.x || p.x > camera.x + canvas.width ||
                     p.y < camera.y || p.y > camera.y + canvas.height) continue;
@@ -2702,7 +3263,6 @@
 
             drawDarknessOverlay();
 
-            // Draw glowing exit direction arrows on top of darkness so you can clearly follow them!
             ctx.save();
             ctx.translate(-camera.x, -camera.y);
             drawExitDirectionArrows();
@@ -2725,7 +3285,9 @@
 
         window.onload = function () {
             resizeCanvas();
-            resetFullGame();
+            loadBestRecords();
+            populateWorld();
+            openHomeScreen();
             animate();
         };
     </script>
