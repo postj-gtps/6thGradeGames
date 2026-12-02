@@ -128,9 +128,15 @@
             color: #f6e58d;
         }
 
-        .btn-shop:hover {
+        .btn-shop:hover:not(:disabled) {
             background: #f6e58d;
             color: #120d0a;
+        }
+
+        .btn-shop:disabled {
+            border-color: #555555;
+            color: #777777;
+            cursor: not-allowed;
         }
 
         .btn-reset:hover {
@@ -167,7 +173,7 @@
             background: rgba(18, 13, 10, 0.96);
             border: 2px solid #f6e58d;
             padding: 22px 28px;
-            width: 440px;
+            width: 450px;
             max-width: 92%;
             z-index: 20;
             text-align: center;
@@ -262,7 +268,7 @@
         <div class="title-group">
             <h1>Dirt Bike Race</h1>
             <div class="hud-stats">
-                <div class="stat-pill stat-level" id="hud-level">LVL 1 | 1st/4</div>
+                <div class="stat-pill stat-level" id="hud-level">LVL 1-1 | 1st/4</div>
                 <div class="stat-pill stat-world" id="hud-world">WORLD 1: DESERT</div>
                 <div class="stat-pill stat-health" id="hud-health">HP: 15/18</div>
                 <div class="stat-pill stat-coins" id="hud-coins">COINS: 0</div>
@@ -271,7 +277,7 @@
         </div>
         <div class="btn-group">
             <button class="btn-rider" id="btn-rider-color" onclick="cycleRiderColor()">Kid: BLUE [C]</button>
-            <button class="btn-shop" onclick="toggleShop()">Speed Shop [B]</button>
+            <button class="btn-shop" id="btn-shop-open" onclick="toggleShop()" disabled title="Available at the end of each world!">End-of-World Shop [B]</button>
             <button class="btn-reset" onclick="resetGame()">Reset</button>
         </div>
     </div>
@@ -280,17 +286,17 @@
     <div id="canvas-wrapper">
         <canvas id="simCanvas"></canvas>
 
-        <!-- Speed Shop Overlay -->
+        <!-- Speed Shop Overlay (Available at the end of each 5-level world!) -->
         <div id="shop-modal">
-            <h2>DIRT BIKE SPEED SHOP</h2>
-            <p>Upgrade your engine to blast up steep mountains and conquer 360° loops!<br>Price starts at <strong>5 Coins</strong> and increases by <strong>1x (5 Coins)</strong> each time.</p>
+            <h2>END-OF-WORLD SPEED SHOP</h2>
+            <p>World Complete! Tune up your dirt bike before entering the next world.<br>Balanced speed upgrades keep your bike fast and in control!</p>
             <div class="shop-card">
                 <div class="shop-card-title" id="shop-lvl-label">ENGINE SPEED LEVEL 1</div>
-                <div class="shop-card-desc" id="shop-stats-label">Increases Max Speed &amp; Hill Climbing Power</div>
-                <button class="btn-buy" id="btn-buy-speed" onclick="buySpeedUpgrade()">BUY EXTRA SPEED — 5 COINS</button>
+                <div class="shop-card-desc" id="shop-stats-label">Balanced Max Speed &amp; Hill Climbing Boost</div>
+                <button class="btn-buy" id="btn-buy-speed" onclick="buySpeedUpgrade()">BUY SPEED UPGRADE — 5 COINS</button>
             </div>
             <div style="font-size: 12px; color: #f6e58d; margin-bottom: 12px;" id="shop-wallet-label">Your Coins: 0</div>
-            <button class="btn-close-shop" onclick="toggleShop()">Resume Race [B / ESC]</button>
+            <button class="btn-close-shop" onclick="toggleShop()">Continue to Next World [B / ESC]</button>
         </div>
     </div>
 
@@ -299,8 +305,8 @@
         <span>[A / ←]</span> Brake / Reverse &nbsp;|&nbsp;
         <span>[W / SPACE / ↑]</span> Jump &nbsp;|&nbsp;
         <span>[C]</span> Sour Patch Color &nbsp;|&nbsp;
-        <span>[B]</span> Speed Shop &nbsp;|&nbsp;
-        Hit Ramps &amp; 360° Loops!
+        <span>[B]</span> End-of-World Shop &nbsp;|&nbsp;
+        5 Levels per World!
     </div>
 
     <script>
@@ -311,17 +317,32 @@
         const keys = {};
 
         // GAME PROGRESSION & ECONOMY STATE
+        const LEVELS_PER_WORLD = 5;
         let gameState = 'START'; // 'START', 'PLAYING', 'LEVEL_CLEAR', 'GAME_OVER'
         let shopOpen = false;
-        let level = 1;
+        let level = 1; // Overall stage number (1..5 = World 1, 6..10 = World 2, etc.)
         let coins = 0;
 
-        // Speed Shop pricing: starts at 5, increases by 1x the base price (+5) each purchase
+        // Balanced Speed Shop pricing & controlled speed caps
         const BASE_SPEED_PRICE = 5;
+        const MAX_SPEED_UPGRADES = 7; // Caps at Speed Level 8 so it never becomes uncontrollable
         let speedUpgradeCount = 0;
+        let rivalSpeedUpgradeCount = 0;
 
         function getSpeedUpgradeCost() {
             return BASE_SPEED_PRICE * (speedUpgradeCount + 1);
+        }
+
+        function getWorldIndex() {
+            return Math.floor((level - 1) / LEVELS_PER_WORLD);
+        }
+
+        function getSubLevel() {
+            return ((level - 1) % LEVELS_PER_WORLD) + 1;
+        }
+
+        function isEndOfWorld() {
+            return getSubLevel() === LEVELS_PER_WORLD;
         }
 
         // SOUR PATCH KIDS COLORS (Blue, Red, Orange, Yellow)
@@ -342,7 +363,7 @@
             btn.style.color = chosen.body;
         }
 
-        // THEMED WORLDS (World 1: Desert, World 2: Candy Land, World 3: Ocean, World 4: Space, World 5: Jungle)
+        // 6 CREATIVE THEMED WORLDS (Each with 5 Levels!)
         const WORLDS = [
             {
                 id: 1,
@@ -377,26 +398,26 @@
                 groundBot: '#4b1b42',
                 crust: '#ffffff',
                 obstacleType: 'candy',
-                obstacleLabel: 'CANDY',
+                obstacleLabel: 'LOLLIPOP',
                 accent: '#ff9ff3'
             },
             {
                 id: 3,
-                name: 'OCEAN',
-                fullName: 'WORLD 3: OCEAN REEF',
-                skyTop: '#0652DD',
-                skyMid: '#1289A7',
-                skyLow: '#12CBC4',
-                skyBot: '#38ada9',
-                farMtn: '#0a3d62',
-                midMtn: '#1e6091',
+                name: 'DEEP OCEAN',
+                fullName: 'WORLD 3: DEEP OCEAN',
+                skyTop: '#021b38',
+                skyMid: '#0652DD',
+                skyLow: '#0984e3',
+                skyBot: '#00cec9',
+                farMtn: '#042a49',
+                midMtn: '#0a4d7a',
                 groundTop: '#f6e58d',
-                groundMid: '#e1b12c',
-                groundBot: '#8c6d1f',
-                crust: '#7bed9f',
+                groundMid: '#d4a338',
+                groundBot: '#7f5e19',
+                crust: '#55efc4',
                 obstacleType: 'coral',
-                obstacleLabel: 'CORAL REEF',
-                accent: '#12CBC4'
+                obstacleLabel: 'CORAL & JELLY',
+                accent: '#00cec9'
             },
             {
                 id: 4,
@@ -433,11 +454,29 @@
                 obstacleType: 'roots',
                 obstacleLabel: 'JUNGLE ROOTS',
                 accent: '#7bed9f'
+            },
+            {
+                id: 6,
+                name: 'VOLCANO',
+                fullName: 'WORLD 6: VOLCANO LAVA',
+                skyTop: '#1a0505',
+                skyMid: '#6b1414',
+                skyLow: '#c23616',
+                skyBot: '#e84118',
+                farMtn: '#2f0c0c',
+                midMtn: '#4d1414',
+                groundTop: '#353b48',
+                groundMid: '#2f3640',
+                groundBot: '#191c20',
+                crust: '#ff6b35',
+                obstacleType: 'lava',
+                obstacleLabel: 'LAVA SPIRE',
+                accent: '#ff793f'
             }
         ];
 
         function getCurrentWorld() {
-            return WORLDS[(level - 1) % WORLDS.length];
+            return WORLDS[getWorldIndex() % WORLDS.length];
         }
 
         // PLAYER DIRT BIKE RACER
@@ -457,14 +496,19 @@
             coyoteTimer: 0,
             inLoop: null,
             loopAngle: 0,
-            loopCooldown: 0
+            loopCooldown: 0,
+            fallenTimer: 0,
+            fallenMaxTimer: 65,
+            riderOffsetX: 0,
+            riderOffsetY: 0,
+            riderSpin: 0
         };
 
         // LEVEL GEOMETRY & ENTITIES
         let cameraX = 0;
         let hills = [];
         let hillCrestX = 1550;
-        let finishLineX = 3350; // ~5 seconds of racing after clearing the main hill!
+        let finishLineX = 3350;
 
         let ramps = [];
         let loops = [];
@@ -479,6 +523,8 @@
         let farMountains = [];
         let midMountains = [];
         let bgStars = [];
+        let oceanFish = [];
+        let oceanKelp = [];
 
         let bannerTitle = '';
         let bannerSub = '';
@@ -499,6 +545,9 @@
             farMountains = [];
             midMountains = [];
             bgStars = [];
+            oceanFish = [];
+            oceanKelp = [];
+
             for (let i = 0; i < 16; i++) {
                 farMountains.push({
                     x: i * 260,
@@ -519,6 +568,27 @@
                     phase: i * 0.4
                 });
             }
+
+            // Tropical fish & swaying kelp for the Deep Ocean World
+            const fishColors = ['#ff9f43', '#ff6b81', '#feca57', '#54a0ff', '#1dd1a1', '#ff9ff3'];
+            for (let i = 0; i < 22; i++) {
+                oceanFish.push({
+                    x: (i * 195) % 1500,
+                    y: 75 + (i * 47) % 280,
+                    size: 7 + (i % 4) * 3,
+                    speed: (i % 2 === 0 ? 1 : -1) * (0.6 + (i % 3) * 0.35),
+                    color: fishColors[i % fishColors.length],
+                    phase: i * 0.7
+                });
+            }
+            for (let i = 0; i < 36; i++) {
+                oceanKelp.push({
+                    worldX: 120 + i * 115 + (i % 3) * 20,
+                    height: 55 + (i % 4) * 22,
+                    segments: 5 + (i % 3),
+                    phase: i * 0.6
+                });
+            }
         }
 
         // TERRAIN HEIGHT & SLOPE AT WORLD X
@@ -528,7 +598,6 @@
                 + Math.sin(worldX * 0.0028) * 16
                 + Math.cos(worldX * 0.0065) * 8;
 
-            // Signature Mountain Hills
             for (const h of hills) {
                 const dx = (worldX - h.x) / h.width;
                 if (Math.abs(dx) < 3.2) {
@@ -579,10 +648,24 @@
             }
         }
 
-        // BUILD LEVEL (Themed World + Ramps & Loops + Hill + ~5s Post-Hill Sprint to Finish!)
+        // Helper to check if an X coordinate is clear of ramps, loops, and finish line
+        function isSpotClear(x, minGap = 115) {
+            for (const rmp of ramps) {
+                if (Math.abs(x - rmp.x) < rmp.width * 0.65 + minGap) return false;
+            }
+            for (const lp of loops) {
+                if (Math.abs(x - lp.x) < lp.radius + minGap) return false;
+            }
+            if (Math.abs(x - finishLineX) < 160) return false;
+            if (x < 340) return false;
+            return true;
+        }
+
+        // BUILD LEVEL (6 Creative Worlds x 5 Levels Each + Randomized Obstacles + Coins on Ramps!)
         function setupLevel(lvl, preservePlayerStats = true) {
             level = lvl;
             const world = getCurrentWorld();
+            const subLvl = getSubLevel();
 
             if (!preservePlayerStats) {
                 player.hp = 15;
@@ -603,11 +686,15 @@
             player.inLoop = null;
             player.loopAngle = 0;
             player.loopCooldown = 0;
+            player.fallenTimer = 0;
+            player.riderOffsetX = 0;
+            player.riderOffsetY = 0;
+            player.riderSpin = 0;
             cameraX = 0;
 
-            // Main Mountain Hill around x = 1550; ~5 seconds of riding after the hill reaches the Finish Line!
+            // Main Mountain Hill scales slightly across the 5 sub-levels of the world
             const mainHillX = 1550;
-            const mainHillHeight = Math.min(220, 140 + (lvl - 1) * 14);
+            const mainHillHeight = Math.min(215, 138 + (subLvl - 1) * 14 + getWorldIndex() * 6);
             const mainHillWidth = 290;
             hillCrestX = mainHillX + 50;
 
@@ -615,13 +702,12 @@
                 { x: mainHillX, height: mainHillHeight, width: mainHillWidth }
             ];
 
-            // ~5 seconds after clearing the main hill (at ~7.5 px/frame * 60 fps = ~450 px/s -> ~2000 px sprint)
             finishLineX = mainHillX + 2050;
 
             // RAMPS & 360° LOOPS!
             ramps = [
-                { x: 660, width: 95, height: 46, launchVy: -11.8, boostVx: 2.6 },
-                { x: 2220, width: 105, height: 52, launchVy: -12.6, boostVx: 3.0 }
+                { x: 660, width: 110, height: 48, launchVy: -11.6, boostVx: 2.4 },
+                { x: 2220, width: 118, height: 54, launchVy: -12.4, boostVx: 2.8 }
             ];
 
             loops = [
@@ -636,15 +722,43 @@
                 { x: 2630, collected: false }
             ];
 
-            // Populate Coins (+2 coins each)
+            // Populate Coins (+2 coins each) — INCLUDING COINS DIRECTLY ON THE RAMPS!
             coinPickups = [];
+
+            // 1) Coins lined right along the ramp incline AND in the launch arc above each ramp!
+            for (const rmp of ramps) {
+                const rStart = rmp.x - rmp.width * 0.45;
+                const rEnd = rmp.x + rmp.width * 0.48;
+                const rampCoinCount = 4;
+                for (let i = 0; i < rampCoinCount; i++) {
+                    const t = i / (rampCoinCount - 1);
+                    const cx = rStart + t * (rEnd - rStart);
+                    const rampSurfaceOffset = t * rmp.height;
+                    coinPickups.push({
+                        x: cx,
+                        yOffset: rampSurfaceOffset + 18, // Right on top of the ramp slope!
+                        collected: false
+                    });
+                }
+
+                // Air arc right after the ramp lip
+                for (let i = 0; i < 3; i++) {
+                    const cx = rmp.x + rmp.width * 0.65 + i * 48;
+                    const arc = 62 - i * 10;
+                    coinPickups.push({
+                        x: cx,
+                        yOffset: 26 + arc,
+                        collected: false
+                    });
+                }
+            }
+
+            // 2) Additional track & loop coin clusters
             const coinClusters = [
-                { startX: 430, count: 4, step: 50, arcHeight: 0 },
-                { startX: 730, count: 4, step: 45, arcHeight: 55 }, // Ramp jump arc!
+                { startX: 420, count: 4, step: 48, arcHeight: 0 },
                 { startX: 1010, count: 3, step: 40, arcHeight: 110 }, // Inside Loop 1!
                 { startX: mainHillX - 75, count: 5, step: 45, arcHeight: 35 }, // Over hill crest!
-                { startX: 1960, count: 4, step: 50, arcHeight: 0 },
-                { startX: 2295, count: 4, step: 45, arcHeight: 60 }, // Ramp 2 jump arc!
+                { startX: 1940, count: 4, step: 48, arcHeight: 0 },
                 { startX: 2740, count: 3, step: 40, arcHeight: 118 }, // Inside Loop 2!
                 { startX: 3120, count: 4, step: 50, arcHeight: 0 }
             ];
@@ -662,32 +776,46 @@
                 }
             }
 
-            // Populate World-Themed Obstacles (Cactus in Desert, Candy in Candy Land, Coral Reef in Ocean, Space Spike in Space, Roots in Jungle)
+            // RANDOMIZED OBSTACLES EACH LEVEL!
             obstacles = [];
-            const obsSpots = [560, 860, 1240, 1920, 2480, 3040];
-            if (lvl >= 2) obsSpots.push(1360, 2120);
-            if (lvl >= 3) obsSpots.push(480, 3260);
+            const targetObsCount = 6 + Math.min(5, subLvl + Math.floor(getWorldIndex() * 0.6));
+            let attempts = 0;
+            while (obstacles.length < targetObsCount && attempts < 180) {
+                attempts++;
+                const candidateX = 430 + Math.floor(Math.random() * (finishLineX - 620));
+                if (!isSpotClear(candidateX, 125)) continue;
 
-            for (const ox of obsSpots) {
+                // Keep minimum spacing between obstacles so players can recover & jump cleanly
+                let tooClose = false;
+                for (const existing of obstacles) {
+                    if (Math.abs(existing.x - candidateX) < 165) {
+                        tooClose = true;
+                        break;
+                    }
+                }
+                if (tooClose) continue;
+
                 obstacles.push({
-                    x: ox,
-                    scale: 0.92 + (ox % 3) * 0.12
+                    x: candidateX,
+                    scale: 0.9 + Math.random() * 0.25,
+                    variant: Math.floor(Math.random() * 2) // 2 visual variants per world!
                 });
             }
+            obstacles.sort((a, b) => a.x - b.x);
 
             // Populate Health Capsules (3x MORE HEALTH -> +9 HP!)
             healthCapsules = [
-                { x: 1290, collected: false },
-                { x: 2540, collected: false }
+                { x: 1290 + Math.floor(Math.random() * 60 - 30), collected: false },
+                { x: 2540 + Math.floor(Math.random() * 60 - 30), collected: false }
             ];
 
-            // Populate Blue Monsters (Bright blue stickman, good at jumps, fast patrol Left/Right, touch -> start of level)
+            // Populate Blue Monsters (Bright blue stickman, good at jumps, fast patrol Left/Right)
             blueMonsters = [];
             const monsterPatrols = [
-                { minX: 1980, maxX: 2180 }
+                { minX: 1960, maxX: 2140 }
             ];
-            if (lvl >= 2) {
-                monsterPatrols.push({ minX: 2940, maxX: 3180 });
+            if (subLvl >= 3 || getWorldIndex() >= 1) {
+                monsterPatrols.push({ minX: 2940, maxX: 3160 });
             }
 
             monsterPatrols.forEach((p, idx) => {
@@ -699,14 +827,14 @@
                     minX: p.minX,
                     maxX: p.maxX,
                     dir: idx % 2 === 0 ? 1 : -1,
-                    speed: 3.3 + Math.min(1.8, (lvl - 1) * 0.3),
+                    speed: 3.2 + Math.min(1.6, (subLvl - 1) * 0.25 + getWorldIndex() * 0.2),
                     grounded: true,
                     jumpCooldown: 40 + idx * 25,
                     runCycle: 0
                 });
             });
 
-            // Populate Other Sour Patch Kid Dirt Bike Racers (Red, Orange, Yellow, Blue)
+            // Populate AI Rival Sour Patch Kid Dirt Bike Racers (they also upgrade speed each world & fall off bikes!)
             const rivalKidIndexes = [1, 2, 3]; // Red, Orange, Yellow
             rivalRacers = rivalKidIndexes.map((kidIdx, idx) => ({
                 x: 130 + idx * 32,
@@ -716,20 +844,33 @@
                 angle: 0,
                 wheelRot: 0,
                 grounded: true,
-                baseSpeed: 4.5 + idx * 0.36 + (lvl - 1) * 0.28,
+                baseSpeed: 4.35 + idx * 0.32 + rivalSpeedUpgradeCount * 0.34 + (subLvl - 1) * 0.14,
                 kidColor: SOUR_PATCH_COLORS[kidIdx],
                 bikeColor: SOUR_PATCH_COLORS[kidIdx].body,
-                number: idx + 2
+                number: idx + 2,
+                fallenTimer: 0,
+                fallenMaxTimer: 60,
+                hitCooldown: 0,
+                riderOffsetX: 0,
+                riderOffsetY: 0,
+                riderSpin: 0
             }));
 
             updateHUD();
-            showBanner(`${world.fullName}`, `Hit Ramps & Loops! Dodge ${world.obstacleLabel}s & race to the Sour Patch Trophies!`, 155);
+            showBanner(
+                `${world.fullName} — LEVEL ${world.id}-${subLvl} OF 5`,
+                subLvl === 5
+                    ? `FINAL LEVEL OF WORLD ${world.id}! Finish to unlock the End-of-World Speed Shop!`
+                    : `Hit Ramps for coins! Dodge ${world.obstacleLabel}s or fall off your bike!`,
+                160
+            );
         }
 
         function startGame() {
             gameState = 'PLAYING';
             coins = 0;
             speedUpgradeCount = 0;
+            rivalSpeedUpgradeCount = 0;
             setupLevel(1, false);
         }
 
@@ -738,15 +879,27 @@
             document.getElementById('shop-modal').style.display = 'none';
             coins = 0;
             speedUpgradeCount = 0;
+            rivalSpeedUpgradeCount = 0;
             particles = [];
             floatingTexts = [];
             gameState = 'PLAYING';
             setupLevel(1, false);
         }
 
-        // SHOP FUNCTIONS
+        // END-OF-WORLD SHOP FUNCTIONS
+        function canOpenShopNow() {
+            return gameState === 'LEVEL_CLEAR' && isEndOfWorld();
+        }
+
         function toggleShop() {
-            if (gameState !== 'PLAYING' && gameState !== 'LEVEL_CLEAR') return;
+            if (!canOpenShopNow() && !shopOpen) {
+                showBanner(
+                    'SHOP LOCKED UNTIL END OF WORLD',
+                    `Complete Level ${getCurrentWorld().id}-5 to open the End-of-World Speed Shop!`,
+                    120
+                );
+                return;
+            }
             shopOpen = !shopOpen;
             const modal = document.getElementById('shop-modal');
             if (shopOpen) {
@@ -759,16 +912,25 @@
 
         function refreshShopUI() {
             const cost = getSpeedUpgradeCost();
-            document.getElementById('shop-lvl-label').textContent = `ENGINE SPEED LEVEL ${speedUpgradeCount + 1}`;
+            const isMaxed = speedUpgradeCount >= MAX_SPEED_UPGRADES;
+            document.getElementById('shop-lvl-label').textContent =
+                isMaxed ? `ENGINE SPEED LEVEL ${speedUpgradeCount + 1} (MAXED)` : `ENGINE SPEED LEVEL ${speedUpgradeCount + 1}`;
             document.getElementById('shop-stats-label').textContent =
-                `Top Speed: ${(6.5 + speedUpgradeCount * 0.85).toFixed(1)} | Hill Power: +${speedUpgradeCount * 22}%`;
+                `Top Speed: ${(6.4 + speedUpgradeCount * 0.35).toFixed(2)} | Hill Climbing Power: +${speedUpgradeCount * 10}%`;
             const btn = document.getElementById('btn-buy-speed');
-            btn.textContent = `BUY EXTRA SPEED — ${cost} COINS`;
-            btn.disabled = coins < cost;
-            document.getElementById('shop-wallet-label').textContent = `Your Coins: ${coins} (Next price +5 coins)`;
+            if (isMaxed) {
+                btn.textContent = 'MAX SPEED REACHED';
+                btn.disabled = true;
+            } else {
+                btn.textContent = `BUY SPEED UPGRADE — ${cost} COINS`;
+                btn.disabled = coins < cost;
+            }
+            document.getElementById('shop-wallet-label').textContent =
+                `Your Coins: ${coins} (Rival racers also tune up between worlds!)`;
         }
 
         function buySpeedUpgrade() {
+            if (speedUpgradeCount >= MAX_SPEED_UPGRADES) return;
             const cost = getSpeedUpgradeCost();
             if (coins >= cost) {
                 coins -= cost;
@@ -807,6 +969,10 @@
             }
 
             if (gameState === 'LEVEL_CLEAR' && !shopOpen && (e.code === 'Space' || e.code === 'Enter')) {
+                if (isEndOfWorld()) {
+                    // Rival racers upgrade their speed at the end of each world too!
+                    rivalSpeedUpgradeCount = Math.min(MAX_SPEED_UPGRADES, rivalSpeedUpgradeCount + 1);
+                }
                 gameState = 'PLAYING';
                 setupLevel(level + 1, true);
                 return;
@@ -828,16 +994,17 @@
             for (const k in keys) keys[k] = false;
         });
 
-        // HUD UPDATE (Finish timer removed!)
+        // HUD UPDATE
         function updateHUD() {
             const world = getCurrentWorld();
+            const subLvl = getSubLevel();
             let rank = 1;
             for (const r of rivalRacers) {
                 if (r.x > player.x) rank++;
             }
             const suffix = rank === 1 ? 'st' : (rank === 2 ? 'nd' : (rank === 3 ? 'rd' : 'th'));
 
-            document.getElementById('hud-level').textContent = `LVL ${level} | ${rank}${suffix}/4`;
+            document.getElementById('hud-level').textContent = `LVL ${world.id}-${subLvl}/5 | ${rank}${suffix}/4`;
             const worldEl = document.getElementById('hud-world');
             worldEl.textContent = `WORLD ${world.id}: ${world.name}`;
             worldEl.style.borderColor = world.accent;
@@ -846,13 +1013,47 @@
             document.getElementById('hud-health').textContent = `HP: ${player.hp}/${player.maxHp}`;
             document.getElementById('hud-coins').textContent = `COINS: ${coins}`;
             document.getElementById('hud-speed').textContent = `SPEED LVL: ${speedUpgradeCount + 1}`;
+
+            const shopBtn = document.getElementById('btn-shop-open');
+            shopBtn.disabled = !canOpenShopNow();
+        }
+
+        // Helper: Apply smooth ramp physics to any bike (Player OR Rival!) so nobody stops on ramps
+        function applyRampPhysics(bike, isPlayer) {
+            for (const rmp of ramps) {
+                const rStart = rmp.x - rmp.width * 0.5;
+                const rEnd = rmp.x + rmp.width * 0.5;
+                if (bike.x >= rStart && bike.x <= rEnd) {
+                    const progress = (bike.x - rStart) / rmp.width;
+                    const rampSurfaceY = getGroundY(bike.x) - progress * rmp.height;
+                    if (bike.y + 16 >= rampSurfaceY - 6 && bike.vy >= -3) {
+                        bike.y = rampSurfaceY - 16;
+                        bike.angle = -Math.atan2(rmp.height, rmp.width);
+                        bike.grounded = true;
+                        // Keep forward momentum smooth going up the ramp!
+                        bike.vx = Math.max(bike.vx, isPlayer ? 5.2 : 4.8);
+
+                        // Launch cleanly off the top lip of the ramp!
+                        if (progress >= 0.84) {
+                            bike.vy = rmp.launchVy;
+                            bike.vx = Math.max(bike.vx + rmp.boostVx, isPlayer ? 8.2 : 7.2);
+                            bike.grounded = false;
+                            if (isPlayer) {
+                                spawnParticles(bike.x, bike.y + 12, '#ffbe76', 14, 3.5);
+                                spawnFloatingText(bike.x, bike.y - 26, 'RAMP LAUNCH!', '#ffbe76');
+                            }
+                        }
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
 
         // MAIN PHYSICS UPDATE
         function updatePhysics() {
             frameCount++;
 
-            // Particles & floating texts always animate
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
                 p.x += p.vx;
@@ -881,19 +1082,54 @@
             const brake = keys['KeyA'] || keys['ArrowLeft'];
             const jump = keys['KeyW'] || keys['Space'] || keys['ArrowUp'];
 
-            // 360° LOOP RIDE PHYSICS
-            if (player.inLoop) {
+            // FALLEN OFF BIKE RECOVERY FOR PLAYER!
+            if (player.fallenTimer > 0) {
+                player.fallenTimer--;
+                player.vx *= 0.88;
+                player.x += player.vx;
+                player.vy += 0.52;
+                player.y += player.vy;
+
+                const gY = getGroundY(player.x);
+                if (player.y + 16 >= gY) {
+                    player.y = gY - 16;
+                    player.vy = 0;
+                    player.grounded = true;
+                }
+
+                // Animate rider tumbling off bike during first half, then running back & hopping on during second half!
+                const elapsed = player.fallenMaxTimer - player.fallenTimer;
+                if (elapsed < 32) {
+                    player.riderOffsetX = -elapsed * 1.1;
+                    player.riderOffsetY = -Math.sin((elapsed / 32) * Math.PI) * 28;
+                    player.riderSpin = -elapsed * 0.18;
+                    player.angle = -0.55; // Bike tipped back slightly
+                } else {
+                    const recoverT = (elapsed - 32) / (player.fallenMaxTimer - 32);
+                    player.riderOffsetX = -35 * (1 - recoverT);
+                    player.riderOffsetY = -Math.sin(recoverT * Math.PI) * 18;
+                    player.riderSpin = 0;
+                    player.angle = -0.55 * (1 - recoverT);
+                }
+
+                if (player.fallenTimer === 0) {
+                    player.riderOffsetX = 0;
+                    player.riderOffsetY = 0;
+                    player.riderSpin = 0;
+                    player.angle = getGroundSlope(player.x);
+                    spawnFloatingText(player.x, player.y - 32, 'BACK ON BIKE!', '#7bed9f');
+                }
+            } else if (player.inLoop) {
+                // 360° LOOP RIDE PHYSICS
                 const lp = player.inLoop;
                 const groundAtLoop = getGroundY(lp.x);
                 const centerY = groundAtLoop - lp.radius;
                 const rTrack = lp.radius - 14;
 
-                // Angular velocity around loop
                 const angularSpeed = Math.max(0.068, Math.min(0.125, Math.abs(player.vx) / rTrack));
                 player.loopAngle += angularSpeed;
                 player.wheelRot += 0.45;
 
-                // Position along circular loop (starts at bottom = PI/2, goes counter-clockwise through 0, -PI/2 top, -PI, -3PI/2 bottom)
                 const theta = Math.PI / 2 - player.loopAngle;
                 player.x = lp.x + Math.cos(theta) * rTrack;
                 player.y = centerY + Math.sin(theta) * rTrack;
@@ -904,13 +1140,12 @@
                     spawnParticles(player.x, player.y, '#00d2d3', 2, 2.0);
                 }
 
-                // Completed full 360° loop!
                 if (player.loopAngle >= Math.PI * 2) {
                     player.inLoop = null;
                     player.loopCooldown = 45;
                     player.angle = 0;
                     player.y = getGroundY(player.x) - 16;
-                    player.vx = Math.max(player.vx + 2.4, 8.8);
+                    player.vx = Math.max(player.vx + 2.2, 8.4);
                     if (!lp.completed) {
                         lp.completed = true;
                         coins += 4;
@@ -919,143 +1154,130 @@
                         updateHUD();
                     }
                 }
-
-                const targetCamX = Math.max(0, player.x - canvas.width * 0.28);
-                cameraX += (targetCamX - cameraX) * 0.16;
-                return;
-            }
-
-            // STANDARD DIRT BIKE CONTROLS & HILL PHYSICS
-            const slope = getGroundSlope(player.x);
-            const uphillFactor = Math.max(0, -Math.sin(slope));
-
-            const maxBaseSpeed = 6.5 + speedUpgradeCount * 0.85;
-            const boostBonus = player.boostTimer > 0 ? 4.4 : 0;
-            const currentMaxSpeed = maxBaseSpeed + boostBonus;
-
-            if (gas && uphillFactor > 0.08) {
-                player.hillMomentum = Math.min(2.6, player.hillMomentum + 0.032);
             } else {
-                player.hillMomentum = Math.max(0, player.hillMomentum - 0.04);
-            }
+                // STANDARD DIRT BIKE CONTROLS & BALANCED SPEED UPGRADES
+                const slope = getGroundSlope(player.x);
+                const uphillFactor = Math.max(0, -Math.sin(slope));
 
-            const accel = 0.29 + speedUpgradeCount * 0.04 + (player.boostTimer > 0 ? 0.35 : 0);
+                // Balanced speed scaling (+0.35 per upgrade instead of +0.85 so it stays controllable!)
+                const maxBaseSpeed = 6.4 + speedUpgradeCount * 0.35;
+                const boostBonus = player.boostTimer > 0 ? 3.4 : 0;
+                const currentMaxSpeed = maxBaseSpeed + boostBonus;
 
-            if (gas) {
-                player.vx += accel;
-            } else if (brake) {
-                player.vx -= 0.26;
-            } else {
-                player.vx *= 0.965;
-            }
+                if (gas && uphillFactor > 0.08) {
+                    player.hillMomentum = Math.min(2.1, player.hillMomentum + 0.028);
+                } else {
+                    player.hillMomentum = Math.max(0, player.hillMomentum - 0.04);
+                }
 
-            if (player.grounded && uphillFactor > 0.05) {
-                const hillPowerMitigation = Math.min(0.75, speedUpgradeCount * 0.14 + (player.boostTimer > 0 ? 0.65 : 0));
-                const hillDrag = uphillFactor * 0.23 * (1 - hillPowerMitigation);
-                player.vx -= hillDrag;
-            }
+                const accel = 0.28 + speedUpgradeCount * 0.02 + (player.boostTimer > 0 ? 0.28 : 0);
 
-            const effectiveCap = currentMaxSpeed + player.hillMomentum;
-            player.vx = Math.max(-3.2, Math.min(effectiveCap, player.vx));
+                if (gas) {
+                    player.vx += accel;
+                } else if (brake) {
+                    player.vx -= 0.26;
+                } else {
+                    player.vx *= 0.965;
+                }
 
-            // Exhaust smoke puffs
-            if ((gas || player.boostTimer > 0) && frameCount % 3 === 0) {
-                const exhaustColor = player.boostTimer > 0 ? '#00d2d3' : 'rgba(220, 210, 200, 0.45)';
-                spawnParticles(
-                    player.x - Math.cos(player.angle) * 20,
-                    player.y - Math.sin(player.angle) * 20,
-                    exhaustColor,
-                    player.boostTimer > 0 ? 2 : 1,
-                    1.2
-                );
-            }
+                if (player.grounded && uphillFactor > 0.05) {
+                    const hillPowerMitigation = Math.min(0.68, speedUpgradeCount * 0.09 + (player.boostTimer > 0 ? 0.55 : 0));
+                    const hillDrag = uphillFactor * 0.22 * (1 - hillPowerMitigation);
+                    player.vx -= hillDrag;
+                }
 
-            // Coyote time for responsive jumps
-            if (player.grounded) {
-                player.coyoteTimer = 7;
-            } else if (player.coyoteTimer > 0) {
-                player.coyoteTimer--;
-            }
+                const effectiveCap = currentMaxSpeed + player.hillMomentum;
+                player.vx = Math.max(-3.0, Math.min(effectiveCap, player.vx));
 
-            if (jump && player.coyoteTimer > 0) {
-                player.vy = -10.8;
-                player.grounded = false;
-                player.coyoteTimer = 0;
-                spawnParticles(player.x, player.y + 14, '#c48f5a', 7, 2.2);
-            }
+                // Exhaust / Ocean bubble trail
+                if ((gas || player.boostTimer > 0) && frameCount % 3 === 0) {
+                    const world = getCurrentWorld();
+                    const exhaustColor = world.obstacleType === 'coral'
+                        ? 'rgba(180, 245, 255, 0.7)'
+                        : (player.boostTimer > 0 ? '#00d2d3' : 'rgba(220, 210, 200, 0.45)');
+                    spawnParticles(
+                        player.x - Math.cos(player.angle) * 20,
+                        player.y - Math.sin(player.angle) * 20,
+                        exhaustColor,
+                        player.boostTimer > 0 ? 2 : 1,
+                        1.2
+                    );
+                }
 
-            // Apply gravity & movement
-            player.vy += 0.52;
-            player.x += player.vx;
-            player.y += player.vy;
+                // Coyote time for responsive jumps
+                if (player.grounded) {
+                    player.coyoteTimer = 7;
+                } else if (player.coyoteTimer > 0) {
+                    player.coyoteTimer--;
+                }
 
-            // Keep left boundary
-            if (player.x < 70) {
-                player.x = 70;
-                player.vx = Math.max(0, player.vx);
-            }
+                if (jump && player.coyoteTimer > 0) {
+                    player.vy = -10.8;
+                    player.grounded = false;
+                    player.coyoteTimer = 0;
+                    spawnParticles(player.x, player.y + 14, '#c48f5a', 7, 2.2);
+                }
 
-            // CHECK RAMPS (Launch up & forward!)
-            for (const rmp of ramps) {
-                const rStart = rmp.x - rmp.width * 0.5;
-                const rEnd = rmp.x + rmp.width * 0.5;
-                if (player.x >= rStart && player.x <= rEnd) {
-                    const progress = (player.x - rStart) / rmp.width;
-                    const rampSurfaceY = getGroundY(player.x) - progress * rmp.height;
-                    if (player.y + 16 >= rampSurfaceY - 4 && player.vy >= -2) {
-                        player.y = rampSurfaceY - 16;
-                        player.angle = -Math.atan2(rmp.height, rmp.width);
-                        player.grounded = true;
+                // Apply gravity & movement
+                player.vy += 0.52;
+                player.x += player.vx;
+                player.y += player.vy;
 
-                        // Launch at the top lip of the ramp!
-                        if (progress >= 0.85 && player.vx > 2.2) {
-                            player.vy = rmp.launchVy;
-                            player.vx = Math.max(player.vx + rmp.boostVx, 8.2);
-                            player.grounded = false;
-                            spawnParticles(player.x, player.y + 12, '#ffbe76', 14, 3.5);
-                            spawnFloatingText(player.x, player.y - 26, 'RAMP BOOST!', '#ffbe76');
+                if (player.x < 70) {
+                    player.x = 70;
+                    player.vx = Math.max(0, player.vx);
+                }
+
+                // Smooth ramp handling (never stops player!)
+                const onRamp = applyRampPhysics(player, true);
+
+                // CHECK 360° LOOPS ENTRY
+                if (!onRamp && player.loopCooldown <= 0 && player.grounded && player.vx >= 4.0) {
+                    for (const lp of loops) {
+                        if (Math.abs(player.x - lp.x) < 22) {
+                            player.inLoop = lp;
+                            player.loopAngle = 0;
+                            spawnFloatingText(lp.x, getGroundY(lp.x) - lp.radius * 2 - 14, '360° LOOP!', '#00d2d3');
+                            break;
                         }
                     }
                 }
-            }
 
-            // CHECK 360° LOOPS ENTRY
-            if (player.loopCooldown <= 0 && player.grounded && player.vx >= 4.2) {
-                for (const lp of loops) {
-                    if (Math.abs(player.x - lp.x) < 22) {
-                        player.inLoop = lp;
-                        player.loopAngle = 0;
-                        spawnFloatingText(lp.x, getGroundY(lp.x) - lp.radius * 2 - 14, '360° LOOP!', '#00d2d3');
-                        break;
+                // Ground collision (skip if currently riding up a ramp)
+                if (!onRamp) {
+                    const groundY = getGroundY(player.x);
+                    const wheelOffset = 16;
+                    if (player.y + wheelOffset >= groundY) {
+                        player.y = groundY - wheelOffset;
+                        player.vy = 0;
+                        player.grounded = true;
+                        const targetAngle = getGroundSlope(player.x);
+                        player.angle += (targetAngle - player.angle) * 0.35;
+                    } else {
+                        player.grounded = false;
+                        if (brake) player.angle -= 0.045;
+                        if (gas) player.angle += 0.035;
+                        player.angle = Math.max(-0.75, Math.min(0.75, player.angle));
                     }
                 }
+
+                player.wheelRot += player.vx * 0.14;
             }
 
-            // Ground collision
-            const groundY = getGroundY(player.x);
-            const wheelOffset = 16;
-            if (player.y + wheelOffset >= groundY) {
-                player.y = groundY - wheelOffset;
-                player.vy = 0;
-                player.grounded = true;
-                const targetAngle = getGroundSlope(player.x);
-                player.angle += (targetAngle - player.angle) * 0.35;
-            } else {
-                player.grounded = false;
-                if (brake) player.angle -= 0.045;
-                if (gas) player.angle += 0.035;
-                player.angle = Math.max(-0.75, Math.min(0.75, player.angle));
-            }
-
-            player.wheelRot += player.vx * 0.14;
-
-            // CHECK FINISH LINE (~5 seconds after clearing the hill — NO countdown timer!)
+            // CHECK FINISH LINE
             if (player.x >= finishLineX) {
-                const levelBonus = 6;
+                const levelBonus = isEndOfWorld() ? 10 : 6;
                 coins += levelBonus;
                 gameState = 'LEVEL_CLEAR';
                 spawnParticles(player.x, player.y - 25, '#f6e58d', 34, 5);
                 updateHUD();
+
+                // Automatically open the Speed Shop at the end of each 5-level world!
+                if (isEndOfWorld()) {
+                    shopOpen = true;
+                    refreshShopUI();
+                    document.getElementById('shop-modal').style.display = 'block';
+                }
                 return;
             }
 
@@ -1072,20 +1294,20 @@
                 }
             }
 
-            // PICKUP: SPEED TANKS (Boost up hills & into loops!)
+            // PICKUP: SPEED TANKS
             for (const st of speedTanks) {
                 if (st.collected) continue;
                 const sty = getGroundY(st.x) - 22;
                 if (Math.hypot(player.x - st.x, player.y - sty) < 36) {
                     st.collected = true;
-                    player.boostTimer = 150;
-                    player.vx = Math.max(player.vx + 3.5, 9.5);
+                    player.boostTimer = 145;
+                    player.vx = Math.max(player.vx + 2.8, 8.8);
                     spawnParticles(st.x, sty, '#00d2d3', 18, 4.2);
                     spawnFloatingText(st.x, sty - 16, 'SPEED TANK BOOST!', '#00d2d3');
                 }
             }
 
-            // PICKUP: HEALTH CAPSULES (3x MORE HEALTH -> +9 HP!)
+            // PICKUP: HEALTH CAPSULES (+9 HP)
             for (const hc of healthCapsules) {
                 if (hc.collected) continue;
                 const hcy = getGroundY(hc.x) - 24;
@@ -1098,19 +1320,21 @@
                 }
             }
 
-            // HAZARD: WORLD-THEMED OBSTACLES (Cacti, Candy, Coral Reef, Space Spikes, Jungle Roots)
+            // HAZARD: WORLD-THEMED OBSTACLES — PLAYER FALLS OFF BIKE AND HAS TO GET BACK ON!
             const world = getCurrentWorld();
             for (const obs of obstacles) {
                 const obsy = getGroundY(obs.x) - 18 * obs.scale;
                 if (Math.abs(player.x - obs.x) < 22 && Math.abs(player.y - obsy) < 26 * obs.scale) {
-                    if (player.invulnTimer <= 0) {
+                    if (player.invulnTimer <= 0 && player.fallenTimer <= 0) {
                         player.hp = Math.max(0, player.hp - 2);
-                        player.invulnTimer = 55;
-                        player.vx = -2.6;
-                        player.vy = -5.5;
+                        player.invulnTimer = 85;
+                        player.fallenTimer = player.fallenMaxTimer;
+                        player.inLoop = null;
+                        player.vx = -2.2;
+                        player.vy = -4.2;
                         player.grounded = false;
-                        spawnParticles(obs.x, obsy, '#ff6b6b', 16, 3.8);
-                        spawnFloatingText(player.x, player.y - 28, `${world.obstacleLabel}! -2 HP`, '#ff6b6b');
+                        spawnParticles(obs.x, obsy, '#ff6b6b', 18, 4.0);
+                        spawnFloatingText(player.x, player.y - 32, `FELL OFF BIKE! -2 HP`, '#ff6b6b');
                         updateHUD();
 
                         if (player.hp <= 0) {
@@ -1121,7 +1345,7 @@
                 }
             }
 
-            // ENEMY: BLUE MONSTER (Bright blue stickman, good at jumps, fast patrol Left/Right, touch -> start of level!)
+            // ENEMY: BLUE MONSTER
             for (const bm of blueMonsters) {
                 bm.x += bm.dir * bm.speed;
                 if (bm.x <= bm.minX) {
@@ -1162,29 +1386,101 @@
             }
 
             // UPDATE AI RIVAL SOUR PATCH KID DIRT BIKE RACERS
+            // - Smoothly go up and launch off ramps without stopping!
+            // - Fall off their bikes and get back on when hitting obstacles!
             for (const r of rivalRacers) {
+                if (r.hitCooldown > 0) r.hitCooldown--;
+
+                if (r.fallenTimer > 0) {
+                    r.fallenTimer--;
+                    r.vx *= 0.86;
+                    r.x += r.vx;
+                    r.vy += 0.52;
+                    r.y += r.vy;
+
+                    const rGroundY = getGroundY(r.x);
+                    if (r.y + 16 >= rGroundY) {
+                        r.y = rGroundY - 16;
+                        r.vy = 0;
+                        r.grounded = true;
+                    }
+
+                    const elapsed = r.fallenMaxTimer - r.fallenTimer;
+                    if (elapsed < 30) {
+                        r.riderOffsetX = -elapsed * 1.0;
+                        r.riderOffsetY = -Math.sin((elapsed / 30) * Math.PI) * 24;
+                        r.riderSpin = -elapsed * 0.18;
+                        r.angle = -0.5;
+                    } else {
+                        const recoverT = (elapsed - 30) / (r.fallenMaxTimer - 30);
+                        r.riderOffsetX = -30 * (1 - recoverT);
+                        r.riderOffsetY = -Math.sin(recoverT * Math.PI) * 16;
+                        r.riderSpin = 0;
+                        r.angle = -0.5 * (1 - recoverT);
+                    }
+
+                    if (r.fallenTimer === 0) {
+                        r.riderOffsetX = 0;
+                        r.riderOffsetY = 0;
+                        r.riderSpin = 0;
+                        r.angle = getGroundSlope(r.x);
+                    }
+                    continue;
+                }
+
                 const rSlope = getGroundSlope(r.x);
                 const rUphill = Math.max(0, -Math.sin(rSlope));
-                const targetSpd = r.baseSpeed * (1 - rUphill * 0.45);
-                r.vx += (targetSpd - r.vx) * 0.08;
+                const targetSpd = r.baseSpeed * (1 - rUphill * 0.35);
+                r.vx += (targetSpd - r.vx) * 0.09;
                 r.x += r.vx;
 
-                if (r.grounded && rUphill < 0.02 && Math.sin(r.x * 0.02) > 0.98) {
-                    r.vy = -8.5;
-                    r.grounded = false;
+                // AI Rivals sometimes jump over obstacles
+                if (r.grounded && rUphill < 0.05) {
+                    for (const obs of obstacles) {
+                        const distAhead = obs.x - r.x;
+                        if (distAhead > 35 && distAhead < 85 && Math.random() < 0.14) {
+                            r.vy = -10.2;
+                            r.grounded = false;
+                            break;
+                        }
+                    }
                 }
 
                 r.vy += 0.52;
                 r.y += r.vy;
-                const rGroundY = getGroundY(r.x);
-                if (r.y + 16 >= rGroundY) {
-                    r.y = rGroundY - 16;
-                    r.vy = 0;
-                    r.grounded = true;
-                    r.angle += (rSlope - r.angle) * 0.35;
-                } else {
-                    r.grounded = false;
+
+                // Ramps never stop rival racers — they ride smoothly up and launch!
+                const rivalOnRamp = applyRampPhysics(r, false);
+
+                if (!rivalOnRamp) {
+                    const rGroundY = getGroundY(r.x);
+                    if (r.y + 16 >= rGroundY) {
+                        r.y = rGroundY - 16;
+                        r.vy = 0;
+                        r.grounded = true;
+                        r.angle += (rSlope - r.angle) * 0.35;
+                    } else {
+                        r.grounded = false;
+                    }
                 }
+
+                // Check if rival racer hits an obstacle -> falls off bike & gets back on!
+                if (r.hitCooldown <= 0) {
+                    for (const obs of obstacles) {
+                        const obsy = getGroundY(obs.x) - 18 * obs.scale;
+                        if (Math.abs(r.x - obs.x) < 20 && Math.abs(r.y - obsy) < 24 * obs.scale) {
+                            r.fallenTimer = r.fallenMaxTimer;
+                            r.hitCooldown = 110;
+                            r.vx = -1.5;
+                            r.vy = -3.8;
+                            r.grounded = false;
+                            spawnParticles(obs.x, obsy, r.kidColor.body, 12, 3.2);
+                            spawnFloatingText(r.x, r.y - 28, `${r.kidColor.name} FELL OFF!`, r.kidColor.body);
+                            break;
+                        }
+                    }
+                }
+
                 r.wheelRot += r.vx * 0.14;
             }
 
@@ -1209,9 +1505,8 @@
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Theme-specific sky details
+            // Theme-specific sky / underwater details
             if (world.obstacleType === 'space') {
-                // Twinkling stars & ringed planet
                 for (const st of bgStars) {
                     const sx = (st.x - cameraX * 0.06 + 1400) % canvas.width;
                     ctx.fillStyle = `rgba(255, 255, 255, ${0.5 + 0.5 * Math.sin(frameCount * 0.05 + st.phase)})`;
@@ -1231,7 +1526,6 @@
                 ctx.ellipse(px, py, 58, 13, -0.25, 0, Math.PI * 2);
                 ctx.stroke();
             } else if (world.obstacleType === 'candy') {
-                // Giant lollipop sun in Candy Land
                 const sunX = canvas.width * 0.78;
                 const sunY = canvas.height * 0.22;
                 ctx.fillStyle = '#ffffff';
@@ -1243,18 +1537,90 @@
                 ctx.beginPath();
                 ctx.arc(sunX, sunY, 26, 0, Math.PI * 1.5);
                 ctx.stroke();
-            } else if (world.obstacleType === 'ocean') {
-                // Rising ocean bubbles & light rays
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-                for (let i = 0; i < 14; i++) {
-                    const bx = ((i * 97 - cameraX * 0.15) % canvas.width + canvas.width) % canvas.width;
-                    const by = ((canvas.height - ((frameCount * 0.8 + i * 53) % canvas.height)));
+            } else if (world.obstacleType === 'coral') {
+                // IMMERSIVE DEEP OCEAN ATMOSPHERE!
+                // 1) Shimmering underwater caustic light rays from the ocean surface
+                ctx.save();
+                for (let i = 0; i < 7; i++) {
+                    const rayX = ((i * 210 - cameraX * 0.08 + Math.sin(frameCount * 0.015 + i) * 35) % (canvas.width + 200) + (canvas.width + 200)) % (canvas.width + 200) - 100;
+                    const rayGrad = ctx.createLinearGradient(rayX, 0, rayX + 90, canvas.height * 0.8);
+                    rayGrad.addColorStop(0, 'rgba(129, 236, 236, 0.22)');
+                    rayGrad.addColorStop(1, 'rgba(129, 236, 236, 0)');
+                    ctx.fillStyle = rayGrad;
                     ctx.beginPath();
-                    ctx.arc(bx, by, 4 + (i % 4) * 2, 0, Math.PI * 2);
+                    ctx.moveTo(rayX - 25, 0);
+                    ctx.lineTo(rayX + 35, 0);
+                    ctx.lineTo(rayX + 135, canvas.height * 0.85);
+                    ctx.lineTo(rayX + 15, canvas.height * 0.85);
+                    ctx.closePath();
                     ctx.fill();
                 }
+
+                // 2) Rolling ocean surface waves at the top of the screen
+                ctx.fillStyle = 'rgba(129, 236, 236, 0.24)';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                for (let wx = 0; wx <= canvas.width + 20; wx += 20) {
+                    const wy = 24 + Math.sin((wx + cameraX * 0.3 + frameCount * 2.2) * 0.025) * 7;
+                    ctx.lineTo(wx, wy);
+                }
+                ctx.lineTo(canvas.width, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // 3) Schools of swimming tropical fish!
+                for (const f of oceanFish) {
+                    const fx = ((f.x + frameCount * f.speed - cameraX * 0.22) % (canvas.width + 120) + (canvas.width + 120)) % (canvas.width + 120) - 60;
+                    const fy = f.y + Math.sin(frameCount * 0.05 + f.phase) * 8;
+                    const dir = f.speed >= 0 ? 1 : -1;
+
+                    ctx.save();
+                    ctx.translate(fx, fy);
+                    ctx.scale(dir, 1);
+
+                    // Fish body
+                    ctx.fillStyle = f.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, f.size, f.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Wagging tail
+                    const tailWag = Math.sin(frameCount * 0.2 + f.phase) * 3;
+                    ctx.beginPath();
+                    ctx.moveTo(-f.size * 0.8, 0);
+                    ctx.lineTo(-f.size * 1.45, -f.size * 0.45 + tailWag);
+                    ctx.lineTo(-f.size * 1.45, f.size * 0.45 + tailWag);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Fish eye
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(f.size * 0.45, -f.size * 0.12, f.size * 0.18, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#111111';
+                    ctx.beginPath();
+                    ctx.arc(f.size * 0.5, -f.size * 0.12, f.size * 0.09, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+
+                // 4) Rising ocean bubble streams
+                for (let i = 0; i < 24; i++) {
+                    const bx = ((i * 83 - cameraX * 0.16 + Math.sin(frameCount * 0.04 + i) * 10) % canvas.width + canvas.width) % canvas.width;
+                    const by = canvas.height - ((frameCount * (0.9 + (i % 3) * 0.3) + i * 53) % canvas.height);
+                    const br = 3 + (i % 4) * 2;
+                    ctx.strokeStyle = 'rgba(223, 249, 251, 0.55)';
+                    ctx.fillStyle = 'rgba(223, 249, 251, 0.16)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(bx, by, br, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+                ctx.restore();
             } else if (world.obstacleType === 'jungle') {
-                // Hanging jungle vines from top canopy
                 ctx.strokeStyle = '#14532d';
                 ctx.lineWidth = 4;
                 for (let i = 0; i < 12; i++) {
@@ -1265,8 +1631,17 @@
                     ctx.quadraticCurveTo(vx + Math.sin(frameCount * 0.03 + i) * 10, vLen * 0.5, vx, vLen);
                     ctx.stroke();
                 }
+            } else if (world.obstacleType === 'lava') {
+                // Glowing volcanic embers floating up
+                for (let i = 0; i < 20; i++) {
+                    const ex = ((i * 93 - cameraX * 0.2) % canvas.width + canvas.width) % canvas.width;
+                    const ey = canvas.height - ((frameCount * 1.1 + i * 47) % canvas.height);
+                    ctx.fillStyle = i % 2 === 0 ? '#ff9f1a' : '#ff3838';
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             } else {
-                // Desert Sun
                 const sunX = canvas.width * 0.78;
                 const sunY = canvas.height * 0.22;
                 ctx.fillStyle = 'rgba(255, 242, 166, 0.22)';
@@ -1279,7 +1654,7 @@
                 ctx.fill();
             }
 
-            // Far parallax mountains/hills
+            // Far parallax mountains/reefs
             const baseLine = canvas.height * 0.76;
             ctx.fillStyle = world.farMtn;
             for (const m of farMountains) {
@@ -1292,7 +1667,7 @@
                 ctx.fill();
             }
 
-            // Mid-ground hills
+            // Mid-ground hills/reefs
             ctx.fillStyle = world.midMtn;
             for (const m of midMountains) {
                 const screenX = ((m.x - cameraX * 0.36) % (midMountains.length * 210) + (midMountains.length * 210)) % (midMountains.length * 210) - 210;
@@ -1304,10 +1679,31 @@
                 ctx.closePath();
                 ctx.fill();
             }
+
+            // Swaying seabed kelp in Deep Ocean World!
+            if (world.obstacleType === 'coral') {
+                ctx.save();
+                for (const k of oceanKelp) {
+                    const sx = k.worldX - cameraX;
+                    if (sx < -40 || sx > canvas.width + 40) continue;
+                    const sy = getGroundY(k.worldX);
+                    ctx.strokeStyle = '#10ac84';
+                    ctx.lineWidth = 4;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+                    const segH = k.height / k.segments;
+                    for (let s = 1; s <= k.segments; s++) {
+                        const sway = Math.sin(frameCount * 0.04 + k.phase + s * 0.7) * (s * 2.4);
+                        ctx.lineTo(sx + sway, sy - s * segH);
+                    }
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
         }
 
         function drawLoopsAndRamps() {
-            // Draw 360° Loops behind/around track
             for (const lp of loops) {
                 const sx = lp.x - cameraX;
                 if (sx < -150 || sx > canvas.width + 150) continue;
@@ -1315,14 +1711,12 @@
                 const centerY = groundY - lp.radius;
 
                 ctx.save();
-                // Outer loop ring
                 ctx.strokeStyle = '#ff9f43';
                 ctx.lineWidth = 14;
                 ctx.beginPath();
                 ctx.arc(sx, centerY, lp.radius, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // Inner racing stripe
                 ctx.strokeStyle = '#ffffff';
                 ctx.setLineDash([12, 10]);
                 ctx.lineWidth = 3;
@@ -1331,7 +1725,6 @@
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                // Support pillars
                 ctx.fillStyle = '#3d2516';
                 ctx.fillRect(sx - lp.radius * 0.6, centerY + lp.radius * 0.7, 6, lp.radius * 0.35);
                 ctx.fillRect(sx + lp.radius * 0.6 - 6, centerY + lp.radius * 0.7, 6, lp.radius * 0.35);
@@ -1343,10 +1736,10 @@
                 ctx.restore();
             }
 
-            // Draw Wooden Launch Ramps
+            // Wooden Launch Ramps (with coins right on top!)
             for (const rmp of ramps) {
                 const sx = rmp.x - cameraX;
-                if (sx < -120 || sx > canvas.width + 120) continue;
+                if (sx < -140 || sx > canvas.width + 140) continue;
                 const leftX = sx - rmp.width * 0.5;
                 const rightX = sx + rmp.width * 0.5;
                 const leftY = getGroundY(rmp.x - rmp.width * 0.5);
@@ -1367,7 +1760,7 @@
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 9px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillText('RAMP ▲', sx + 8, rightY - rmp.height - 6);
+                ctx.fillText('RAMP ▲', sx + 10, rightY - rmp.height - 6);
                 ctx.restore();
             }
         }
@@ -1378,7 +1771,6 @@
             const startX = Math.floor(cameraX / step) * step;
             const endX = cameraX + canvas.width + step * 2;
 
-            // Main terrain body fill
             const dirtGrad = ctx.createLinearGradient(0, canvas.height * 0.45, 0, canvas.height);
             dirtGrad.addColorStop(0, world.groundTop);
             dirtGrad.addColorStop(0.4, world.groundMid);
@@ -1394,7 +1786,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Top track crust line
             ctx.strokeStyle = world.crust;
             ctx.lineWidth = 4;
             ctx.beginPath();
@@ -1427,7 +1818,6 @@
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(finScreenX - 4, finY - 95, 8, 95);
 
-                // Checkered banner
                 const cols = 6;
                 const rows = 4;
                 const sq = 7;
@@ -1442,7 +1832,6 @@
                 ctx.textAlign = 'center';
                 ctx.fillText('FINISH!', finScreenX + 24, finY - 103);
 
-                // Sour Patch Kids standing at the end of the world holding golden trophies!
                 SOUR_PATCH_COLORS.forEach((kid, idx) => {
                     const kx = finScreenX + 54 + idx * 34;
                     const ky = getGroundY(finishLineX + 54 + idx * 34);
@@ -1451,42 +1840,35 @@
             }
         }
 
-        // Draw a Sour Patch Kid holding a golden trophy at the end of the world!
         function drawSourPatchTrophyHolder(sx, sy, kid, idx) {
             const bounce = Math.abs(Math.sin(frameCount * 0.1 + idx)) * 4;
             ctx.save();
             ctx.translate(sx, sy - bounce);
 
-            // Chubby Sour Patch Kid legs & torso
             ctx.fillStyle = kid.body;
             ctx.strokeStyle = kid.shade;
             ctx.lineWidth = 1.5;
 
-            // Left & right legs
             ctx.beginPath();
             ctx.roundRect(-7, -14, 6, 14, 3);
             ctx.roundRect(1, -14, 6, 14, 3);
             ctx.fill();
             ctx.stroke();
 
-            // Torso
             ctx.beginPath();
             ctx.roundRect(-9, -29, 18, 17, 5);
             ctx.fill();
             ctx.stroke();
 
-            // Wavy gummy head
             ctx.beginPath();
             ctx.arc(0, -37, 8, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            // Top gummy tuft
             ctx.beginPath();
             ctx.arc(-3, -44, 3.2, 0, Math.PI * 2);
             ctx.arc(3, -44, 3.2, 0, Math.PI * 2);
             ctx.fill();
 
-            // Eyes & happy smile
             ctx.fillStyle = '#111111';
             ctx.beginPath();
             ctx.arc(-3, -38, 1.3, 0, Math.PI * 2);
@@ -1496,7 +1878,6 @@
             ctx.arc(0, -35, 3, 0.1 * Math.PI, 0.9 * Math.PI);
             ctx.stroke();
 
-            // Raised arms holding a Golden Trophy overhead!
             ctx.strokeStyle = kid.body;
             ctx.lineWidth = 3.5;
             ctx.beginPath();
@@ -1506,11 +1887,9 @@
             ctx.lineTo(10, -46);
             ctx.stroke();
 
-            // Golden Trophy
             ctx.fillStyle = '#ffd32a';
             ctx.strokeStyle = '#b38b00';
             ctx.lineWidth = 1.2;
-            // Cup
             ctx.beginPath();
             ctx.moveTo(-7, -60);
             ctx.lineTo(7, -60);
@@ -1519,7 +1898,6 @@
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
-            // Stem & Base
             ctx.fillRect(-1.5, -50, 3, 4);
             ctx.fillRect(-5, -46, 10, 2.5);
 
@@ -1538,10 +1916,9 @@
             ctx.scale(obs.scale, obs.scale);
 
             if (world.obstacleType === 'candy') {
-                // World 2: Candy Land Obstacles (Peppermint Lollipop & Candy Cane)
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(-3, -36, 6, 36);
-                ctx.fillStyle = '#ff3838';
+                ctx.fillStyle = obs.variant === 0 ? '#ff3838' : '#a55eea';
                 ctx.beginPath();
                 ctx.arc(0, -38, 15, 0, Math.PI * 2);
                 ctx.fill();
@@ -1551,20 +1928,39 @@
                 ctx.arc(0, -38, 9, 0, Math.PI * 1.4);
                 ctx.stroke();
             } else if (world.obstacleType === 'coral') {
-                // World 3: Ocean Coral Reef Obstacles
-                ctx.fillStyle = '#ff6b81';
-                ctx.strokeStyle = '#b33939';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.roundRect(-5, -40, 10, 40, 5);
-                ctx.roundRect(-16, -28, 12, 7, 4);
-                ctx.roundRect(-16, -38, 7, 14, 4);
-                ctx.roundRect(5, -24, 12, 7, 4);
-                ctx.roundRect(10, -35, 7, 15, 4);
-                ctx.fill();
-                ctx.stroke();
+                if (obs.variant === 0) {
+                    // Glowing Coral Reef
+                    ctx.fillStyle = '#ff6b81';
+                    ctx.strokeStyle = '#b33939';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-5, -40, 10, 40, 5);
+                    ctx.roundRect(-16, -28, 12, 7, 4);
+                    ctx.roundRect(-16, -38, 7, 14, 4);
+                    ctx.roundRect(5, -24, 12, 7, 4);
+                    ctx.roundRect(10, -35, 7, 15, 4);
+                    ctx.fill();
+                    ctx.stroke();
+                } else {
+                    // Bobbing Ocean Jellyfish hazard!
+                    const bob = Math.sin(frameCount * 0.08 + obs.x) * 4;
+                    ctx.fillStyle = 'rgba(255, 118, 117, 0.85)';
+                    ctx.strokeStyle = '#fab1a0';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.arc(0, -28 + bob, 14, Math.PI, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    // Tentacles
+                    for (let t = -9; t <= 9; t += 6) {
+                        ctx.beginPath();
+                        ctx.moveTo(t, -28 + bob);
+                        ctx.lineTo(t + Math.sin(frameCount * 0.12 + t) * 3, -6);
+                        ctx.stroke();
+                    }
+                }
             } else if (world.obstacleType === 'space') {
-                // World 4: Space Crystal / Meteor Spike
                 ctx.fillStyle = '#a29bfe';
                 ctx.strokeStyle = '#00d2d3';
                 ctx.lineWidth = 2;
@@ -1578,7 +1974,6 @@
                 ctx.fill();
                 ctx.stroke();
             } else if (world.obstacleType === 'roots') {
-                // World 5: Tangled Jungle Roots
                 ctx.strokeStyle = '#5d4037';
                 ctx.lineWidth = 6;
                 ctx.lineCap = 'round';
@@ -1592,6 +1987,22 @@
                 ctx.fillStyle = '#2ed573';
                 ctx.beginPath();
                 ctx.arc(0, -40, 6, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (world.obstacleType === 'lava') {
+                // Volcano Obsidian & Magma Spire
+                ctx.fillStyle = '#2f3640';
+                ctx.strokeStyle = '#ff5252';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-14, 0);
+                ctx.lineTo(-2, -44);
+                ctx.lineTo(14, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#ff793f';
+                ctx.beginPath();
+                ctx.arc(-1, -24, 4, 0, Math.PI * 2);
                 ctx.fill();
             } else {
                 // World 1: Desert Cactus
@@ -1780,21 +2191,23 @@
             }
         }
 
-        // DIRT BIKE RACER WITH SOUR PATCH KID RIDER (Blue, Red, Orange, Yellow)
-        function drawDirtBikeRacer(x, y, angle, wheelRot, bikeColor, kidColor, isPlayer, boosting = false) {
-            const sx = x - cameraX;
-            if (sx < -120 || sx > canvas.width + 120) return;
+        // DIRT BIKE RACER WITH SOUR PATCH KID RIDER (Supports falling off bike & getting back on!)
+        function drawDirtBikeRacer(racerObj, bikeColor, kidColor, isPlayer, boosting = false) {
+            const sx = racerObj.x - cameraX;
+            if (sx < -140 || sx > canvas.width + 140) return;
 
             ctx.save();
-            ctx.translate(sx, y);
-            ctx.rotate(angle);
+            ctx.translate(sx, racerObj.y);
 
             if (isPlayer && player.invulnTimer > 0 && frameCount % 6 < 3) {
-                ctx.globalAlpha = 0.45;
+                ctx.globalAlpha = 0.55;
             }
 
-            // Nitro flame when Speed Tank active
-            if (boosting) {
+            // 1) Draw Dirt Bike (tilted slightly if rider fell off)
+            ctx.save();
+            ctx.rotate(racerObj.angle);
+
+            if (boosting && racerObj.fallenTimer <= 0) {
                 ctx.fillStyle = frameCount % 4 < 2 ? '#00d2d3' : '#ff9f43';
                 ctx.beginPath();
                 ctx.moveTo(-22, 2);
@@ -1804,12 +2217,11 @@
                 ctx.fill();
             }
 
-            // Rear & Front Dirt Bike Wheels
             const wheelPositions = [-16, 16];
             for (const wx of wheelPositions) {
                 ctx.save();
                 ctx.translate(wx, 10);
-                ctx.rotate(wheelRot);
+                ctx.rotate(racerObj.wheelRot);
 
                 ctx.fillStyle = '#1e272e';
                 ctx.strokeStyle = '#000000';
@@ -1832,7 +2244,6 @@
                 ctx.restore();
             }
 
-            // Dirt Bike Frame & Suspension Forks
             ctx.strokeStyle = bikeColor;
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -1844,7 +2255,6 @@
             ctx.lineTo(-18, -6);
             ctx.stroke();
 
-            // Bike Fuel Tank
             ctx.fillStyle = bikeColor;
             ctx.beginPath();
             ctx.moveTo(-6, -3);
@@ -1853,19 +2263,26 @@
             ctx.lineTo(-2, 2);
             ctx.closePath();
             ctx.fill();
+            ctx.restore();
 
-            // SOUR PATCH KID RIDER ON THE DIRT BIKE!
+            // 2) Draw Sour Patch Kid Rider (on the bike OR fallen off & climbing back on!)
+            ctx.save();
+            if (racerObj.fallenTimer > 0) {
+                ctx.translate(racerObj.riderOffsetX, racerObj.riderOffsetY + 8);
+                ctx.rotate(racerObj.riderSpin);
+            } else {
+                ctx.rotate(racerObj.angle);
+            }
+
             ctx.fillStyle = kidColor.body;
             ctx.strokeStyle = kidColor.shade;
             ctx.lineWidth = 1.4;
 
-            // Rider chubby leg on footpeg
             ctx.beginPath();
             ctx.roundRect(-6, -6, 6, 12, 3);
             ctx.fill();
             ctx.stroke();
 
-            // Rider gummy torso leaning forward
             ctx.save();
             ctx.translate(-3, -6);
             ctx.rotate(0.22);
@@ -1874,13 +2291,11 @@
             ctx.fill();
             ctx.stroke();
 
-            // Sour sugar sparkles on torso
             ctx.fillStyle = kidColor.sugar;
             ctx.fillRect(-2, -10, 2, 2);
             ctx.fillRect(2, -7, 2, 2);
             ctx.restore();
 
-            // Rider arm holding handlebars
             ctx.strokeStyle = kidColor.body;
             ctx.lineWidth = 3.5;
             ctx.lineCap = 'round';
@@ -1889,7 +2304,6 @@
             ctx.lineTo(10, -8);
             ctx.stroke();
 
-            // Rider Sour Patch Kid head & gummy hair tuft
             ctx.fillStyle = kidColor.body;
             ctx.strokeStyle = kidColor.shade;
             ctx.lineWidth = 1.4;
@@ -1898,13 +2312,11 @@
             ctx.fill();
             ctx.stroke();
 
-            // Gummy tufts on top of head
             ctx.beginPath();
             ctx.arc(0, -30, 2.6, 0, Math.PI * 2);
             ctx.arc(5, -30, 2.6, 0, Math.PI * 2);
             ctx.fill();
 
-            // Eye & mischievous Sour Patch grin
             ctx.fillStyle = '#111111';
             ctx.beginPath();
             ctx.arc(5.5, -25, 1.3, 0, Math.PI * 2);
@@ -1912,6 +2324,15 @@
             ctx.beginPath();
             ctx.arc(5, -22, 2.5, 0.1 * Math.PI, 0.85 * Math.PI);
             ctx.stroke();
+
+            ctx.restore();
+
+            if (racerObj.fallenTimer > 0) {
+                ctx.fillStyle = '#ffbe76';
+                ctx.font = 'bold 9px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText('GETTING BACK ON...', 0, -40);
+            }
 
             ctx.restore();
         }
@@ -1938,14 +2359,14 @@
 
         function drawOverlays() {
             const world = getCurrentWorld();
+            const subLvl = getSubLevel();
 
-            // Top-left live event banner
             if (bannerTimer > 0 && gameState === 'PLAYING') {
                 ctx.fillStyle = 'rgba(18, 13, 10, 0.82)';
                 ctx.strokeStyle = world.accent;
                 ctx.lineWidth = 1;
-                ctx.fillRect(14, 14, 520, 50);
-                ctx.strokeRect(14, 14, 520, 50);
+                ctx.fillRect(14, 14, 540, 50);
+                ctx.strokeRect(14, 14, 540, 50);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 14px Courier New';
@@ -1967,24 +2388,24 @@
                 ctx.fillStyle = '#18110c';
                 ctx.strokeStyle = '#ffbe76';
                 ctx.lineWidth = 2;
-                ctx.fillRect(cx - 295, cy - 140, 590, 280);
-                ctx.strokeRect(cx - 295, cy - 140, 590, 280);
+                ctx.fillRect(cx - 305, cy - 145, 610, 290);
+                ctx.strokeRect(cx - 305, cy - 145, 610, 290);
 
                 ctx.fillStyle = '#ffbe76';
                 ctx.font = 'bold 23px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillText('DIRT BIKE RACE — SOUR PATCH EDITION', cx, cy - 96);
+                ctx.fillText('DIRT BIKE RACE — SOUR PATCH EDITION', cx, cy - 102);
 
                 ctx.fillStyle = '#00a8ff';
                 ctx.font = '13px Courier New';
-                ctx.fillText('Ride as Blue, Red, Orange, or Yellow Sour Patch Kids [C]!', cx, cy - 64);
+                ctx.fillText('Ride as Blue, Red, Orange, or Yellow Sour Patch Kids [C]!', cx, cy - 70);
 
                 ctx.fillStyle = '#dfe6e9';
                 ctx.font = '12px Courier New';
-                ctx.fillText('• Race across 5 Worlds: Desert → Candy Land → Ocean → Space → Jungle!', cx, cy - 30);
-                ctx.fillText('• Hit Wooden Ramps & 360° Loops for big air and bonus coins!', cx, cy - 4);
-                ctx.fillText('• Grab 3x Health Capsules (+9 HP) & Speed Tanks; buy upgrades [B]!', cx, cy + 22);
-                ctx.fillText('• Reach the Sour Patch Kids holding Trophies after the big hill!', cx, cy + 48);
+                ctx.fillText('• Race through 6 Creative Worlds with 5 Randomized Levels each!', cx, cy - 36);
+                ctx.fillText('• Collect coins right on the ramps — nobody stops on ramps!', cx, cy - 10);
+                ctx.fillText('• Hit a cactus/obstacle & fall off your bike before getting back on!', cx, cy + 16);
+                ctx.fillText('• Unlock the Speed Shop at the end of each world to upgrade!', cx, cy + 42);
 
                 ctx.fillStyle = '#7bed9f';
                 ctx.font = 'bold 16px Courier New';
@@ -1996,35 +2417,57 @@
 
                 const cx = canvas.width / 2;
                 const cy = canvas.height / 2;
-                const nextWorld = WORLDS[level % WORLDS.length];
+                const nextLevel = level + 1;
+                const nextWorld = WORLDS[Math.floor((nextLevel - 1) / LEVELS_PER_WORLD) % WORLDS.length];
+                const nextSubLvl = ((nextLevel - 1) % LEVELS_PER_WORLD) + 1;
+                const worldFinished = isEndOfWorld();
 
                 ctx.fillStyle = '#18110c';
                 ctx.strokeStyle = '#7bed9f';
                 ctx.lineWidth = 2;
-                ctx.fillRect(cx - 265, cy - 125, 530, 250);
-                ctx.strokeRect(cx - 265, cy - 125, 530, 250);
+                ctx.fillRect(cx - 275, cy - 130, 550, 260);
+                ctx.strokeRect(cx - 275, cy - 130, 550, 260);
 
-                // Sour Patch Kids holding trophies on the victory banner!
                 SOUR_PATCH_COLORS.forEach((kid, idx) => {
-                    drawSourPatchTrophyHolder(cx - 90 + idx * 60, cy - 38, kid, idx);
+                    drawSourPatchTrophyHolder(cx - 90 + idx * 60, cy - 42, kid, idx);
                 });
 
                 ctx.fillStyle = '#7bed9f';
-                ctx.font = 'bold 22px Courier New';
+                ctx.font = 'bold 21px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillText(`${world.fullName} COMPLETE!`, cx, cy - 92);
+                ctx.fillText(
+                    worldFinished
+                        ? `${world.fullName} COMPLETE!`
+                        : `LEVEL ${world.id}-${subLvl} OF 5 COMPLETE!`,
+                    cx,
+                    cy - 96
+                );
 
                 ctx.fillStyle = '#f6e58d';
                 ctx.font = '14px Courier New';
-                ctx.fillText(`Trophy Bonus: +6 Coins  |  Total Coins: ${coins}`, cx, cy + 6);
+                ctx.fillText(
+                    `Finish Bonus: +${worldFinished ? 10 : 6} Coins  |  Total Coins: ${coins}`,
+                    cx,
+                    cy + 4
+                );
 
                 ctx.fillStyle = '#70a1ff';
                 ctx.font = '13px Courier New';
-                ctx.fillText(`Press [B] for Speed Shop (Next Upgrade: ${getSpeedUpgradeCost()} Coins)`, cx, cy + 36);
+                ctx.fillText(
+                    worldFinished
+                        ? `END-OF-WORLD SHOP UNLOCKED! Press [B] to Upgrade Speed`
+                        : `Complete Level ${world.id}-5 to unlock the End-of-World Speed Shop!`,
+                    cx,
+                    cy + 34
+                );
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 15px Courier New';
-                ctx.fillText(`PRESS [SPACE] FOR ${nextWorld.fullName}`, cx, cy + 84);
+                ctx.fillText(
+                    `PRESS [SPACE] FOR ${nextWorld.name} — LEVEL ${nextWorld.id}-${nextSubLvl}`,
+                    cx,
+                    cy + 86
+                );
 
             } else if (gameState === 'GAME_OVER') {
                 ctx.fillStyle = 'rgba(12, 8, 5, 0.8)';
@@ -2070,16 +2513,13 @@
 
             // Draw AI rival Sour Patch Kid dirt bike racers
             for (const r of rivalRacers) {
-                drawDirtBikeRacer(r.x, r.y, r.angle, r.wheelRot, r.bikeColor, r.kidColor, false, false);
+                drawDirtBikeRacer(r, r.bikeColor, r.kidColor, false, false);
             }
 
             // Draw Player Sour Patch Kid Dirt Bike Racer
             const playerKid = SOUR_PATCH_COLORS[playerColorIdx];
             drawDirtBikeRacer(
-                player.x,
-                player.y,
-                player.angle,
-                player.wheelRot,
+                player,
                 playerKid.body,
                 playerKid,
                 true,
