@@ -34,13 +34,13 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             width: 100%;
-            max-width: 1340px;
+            max-width: 1380px;
             background: rgba(15, 23, 42, 0.94);
             border: 2px solid #f59e0b;
             border-radius: 14px;
-            padding: 6px 12px;
+            padding: 6px 11px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
         }
 
@@ -52,7 +52,7 @@
 
         h1 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 19px;
+            font-size: 18px;
             letter-spacing: 0.4px;
             color: #fde047;
             text-shadow: 0 2px 0 #9a3412;
@@ -73,7 +73,7 @@
         .hud-stats {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
@@ -81,7 +81,7 @@
             background: rgba(30, 41, 59, 0.95);
             border: 1.5px solid #475569;
             border-radius: 10px;
-            padding: 4px 8px;
+            padding: 4px 7px;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -108,7 +108,7 @@
         }
 
         .stamina-track {
-            width: 105px;
+            width: 96px;
             height: 12px;
             background: #0f172a;
             border-radius: 999px;
@@ -129,7 +129,7 @@
             font-family: 'Fredoka', sans-serif;
             font-size: 12px;
             color: #fde047;
-            min-width: 38px;
+            min-width: 36px;
             text-align: right;
         }
 
@@ -138,7 +138,7 @@
             color: #ffffff;
             border: 2px solid #fde68a;
             border-radius: 10px;
-            padding: 5px 10px;
+            padding: 5px 9px;
             font-family: 'Fredoka', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -158,7 +158,7 @@
             color: #ffffff;
             border: 2px solid #bfdbfe;
             border-radius: 10px;
-            padding: 5px 9px;
+            padding: 5px 8px;
             font-family: 'Fredoka', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -177,7 +177,7 @@
             color: #ffffff;
             border: 2px solid #fecaca;
             border-radius: 10px;
-            padding: 5px 10px;
+            padding: 5px 9px;
             font-family: 'Fredoka', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -197,7 +197,7 @@
         #canvas-wrapper {
             position: relative;
             width: 100%;
-            max-width: 1340px;
+            max-width: 1380px;
             flex-grow: 1;
             margin: 6px 0;
             border-radius: 16px;
@@ -213,12 +213,12 @@
             height: 100%;
         }
 
-        /* Overlay Modals (Start / Shop / Win / Game Over) */
+        /* Overlay Modals (Start / Shop / Celebration / Win / Game Over) */
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(3px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -230,16 +230,30 @@
             display: none;
         }
 
+        /* Celebration Overlay lets Cheese Confetti shine across the screen */
+        #celebration-overlay {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+        }
+
         .modal-card {
             background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
             color: #1e293b;
             border: 4px solid #b45309;
             border-radius: 20px;
-            max-width: 670px;
+            max-width: 680px;
             width: 100%;
             padding: 20px 24px;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+            position: relative;
+            z-index: 12;
+        }
+
+        .wooden-sign-card {
+            background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+            border: 5px solid #92400e;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), inset 0 0 0 3px #f59e0b;
         }
 
         .modal-card h2 {
@@ -277,10 +291,11 @@
 
         .legend-item span {
             display: block;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 600;
             color: #475569;
-            margin-top: 2px;
+            margin-top: 3px;
+            line-height: 1.35;
         }
 
         .shop-card {
@@ -369,6 +384,12 @@
                 <span id="hud-level" style="color:#38bdf8; font-size:13px;">Lv 1 / 15</span>
             </div>
 
+            <!-- Live Level Climb Timer -->
+            <div class="stat-box" style="border-color:#a7f3d0;" title="Time spent on current level">
+                <span class="stat-label">⏱️ Time</span>
+                <span id="hud-timer" style="color:#6ee7b7; font-family:'Fredoka',sans-serif;">0.0s</span>
+            </div>
+
             <!-- 30-Second Stamina Bar -->
             <div class="stamina-wrapper" title="Stamina drains in 30s unless you grab floor pizza slices!">
                 <span class="stat-label">⚡ Stamina</span>
@@ -376,6 +397,12 @@
                     <div id="stamina-fill"></div>
                 </div>
                 <span id="stamina-text">30.0s</span>
+            </div>
+
+            <!-- 5 Respawn Chances -->
+            <div class="stat-box" style="border-color:#fb7185;" title="5 Respawn Chances! After 4 deaths, the 5th sends you back to Level 1.">
+                <span class="stat-label">🔄 Respawns</span>
+                <span id="hud-respawns" style="color:#fda4af;">5 / 5</span>
             </div>
 
             <!-- Held Pizza Quality -->
@@ -397,7 +424,7 @@
             </div>
 
             <!-- Pizza Coins for Speed Powerups -->
-            <div class="stat-box" style="border-color:#facc15;" title="Collect pizza slices & good ingredients to earn coins for Fast Powerups!">
+            <div class="stat-box" style="border-color:#facc15;" title="Collect pizza slices, ingredients, and beat levels to earn coins!">
                 <span class="stat-label">🪙 Coins</span>
                 <span id="hud-coins" style="color:#fde047;">0</span>
             </div>
@@ -408,7 +435,7 @@
                 <span id="hud-power" style="color:#e879f9;">Lv 1</span>
             </div>
 
-            <button class="btn-shop" onclick="toggleShop()">🛒 Speed Shop (B)</button>
+            <button class="btn-shop" onclick="toggleShop()">🛒 Shop (B)</button>
             <button class="btn-hud" id="btn-sound" onclick="toggleSound()">🔊 SFX</button>
             <button class="btn-reset" onclick="resetSimulation(true)">Reset</button>
         </div>
@@ -423,28 +450,38 @@
             <div class="modal-card">
                 <h2>🐭👨‍🍳 Pizza Tower Climb!</h2>
                 <p>
-                    Climb <strong>15 unique brick tower levels</strong> where ladder layouts change every floor,
+                    Climb <strong>15 tall brick tower levels</strong> where ladder layouts change every floor,
                     then face <strong>Lord Italy of Pizza Tower</strong> (the fire-breathing Chef Dragon) at the summit!
                 </p>
                 <div class="legend-grid">
                     <div class="legend-item">
-                        🪜 Unique Ladders &amp; Fake Traps
-                        <span>Every level has new ladder orientations! Avoid ladders with cracks—they collapse and cost 1 heart!</span>
+                        🪜 Tall Towers &amp; Fake Ladder Traps
+                        <span>Every level is higher to climb with new ladder layouts! Dodge ladders with cracks—they collapse!</span>
                     </div>
                     <div class="legend-item">
-                        🍳 Pizza Pan Shields &amp; Speed Shop
-                        <span>Earn a Pizza Pan Shield every other level! Spend coins [B] on Fast Powerups to run faster.</span>
+                        🎉 Level Celebration &amp; Pizza Sign
+                        <span>Beat a level to shower in Cheese Confetti, earn bonus coins, and inspect your pizza's ingredients!</span>
                     </div>
                     <div class="legend-item">
-                        🌿 Labeled Food Ingredients
-                        <span>Catch Basil, Parmesan &amp; Garlic; dodge Moldy Peppers, Rotten Chilies &amp; Burnt Crusts!</span>
+                        🔄 5 Respawn Chances
+                        <span>If you die, you respawn on the same level! Use up 4 respawns and the next death resets you to Level 1.</span>
                     </div>
                     <div class="legend-item">
-                        🐉 Lord Italy of Pizza Tower
-                        <span>After Level 15, dodge the fast fire-breathing Chef Dragon—touching him is instant DEATH!</span>
+                        🐉 Lord Italy &amp; Speed Shop [B]
+                        <span>Earn Pizza Pan Shields every other level, buy Fast Powerups, and outrun Lord Italy after Level 15!</span>
                     </div>
                 </div>
                 <button class="btn-play" onclick="startGame()">Start Climbing!</button>
+            </div>
+        </div>
+
+        <!-- Level Celebration & Pop-Up Sign Overlay (With Cheese Confetti!) -->
+        <div id="celebration-overlay" class="overlay hidden">
+            <div class="modal-card wooden-sign-card">
+                <h2 id="celeb-title">🪧 LEVEL 1 COMPLETE! 🎉</h2>
+                <p id="celeb-subtitle">You reached the rooftop pizzeria! Here is your level report card:</p>
+                <div class="legend-grid" id="celeb-grid"></div>
+                <button class="btn-play" id="btn-next-level" onclick="continueAfterCelebration()">Climb Next Level! (SPACE / ENTER)</button>
             </div>
         </div>
 
@@ -514,7 +551,7 @@
         <span class="key-pill">A</span><span class="key-pill">D</span> Move &nbsp;•&nbsp;
         <span class="key-pill">SPACE</span> Jump &nbsp;•&nbsp;
         <span class="key-pill">B</span> Fast Powerup Shop &nbsp;•&nbsp;
-        <span class="key-pill">R</span> Quick Reset
+        <span class="key-pill">R</span> Full Reset
     </div>
 
     <script>
@@ -601,8 +638,15 @@
             cheeseWrap() {
                 playTone(310, 0.25, 'sawtooth', 0.13, 140);
             },
+            respawn() {
+                playTone(330, 0.12, 'triangle', 0.14);
+                playTone(440, 0.18, 'triangle', 0.14, null, 0.1);
+            },
             levelUp() {
                 [440, 554.37, 659.25, 880].forEach((n, i) => playTone(n, 0.16, 'square', 0.09, null, i * 0.07));
+            },
+            celebration() {
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => playTone(n, 0.22, 'triangle', 0.15, null, i * 0.07));
             },
             win() {
                 [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => playTone(n, 0.24, 'triangle', 0.15, null, i * 0.09));
@@ -616,11 +660,15 @@
         const keys = {};
 
         window.addEventListener('keydown', (e) => {
-            if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+            if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Enter'].includes(e.code)) {
                 e.preventDefault();
             }
             if (e.code === 'KeyR') {
                 resetSimulation(true);
+                return;
+            }
+            if (gameState === 'celebrating' && (e.code === 'Space' || e.code === 'Enter')) {
+                continueAfterCelebration();
                 return;
             }
             if (e.code === 'KeyB' && (gameState === 'playing' || gameState === 'shop')) {
@@ -652,15 +700,25 @@
         const TOWER_WIDTH = 590;
         const BASE_STAMINA_MAX = 30.0;
         const GRAVITY = 1280;
+        const MAX_RESPAWN_CHANCES = 5; // 5 chances to respawn; after 4 deaths, 5th sends back to Level 1
 
-        let worldHeight = 1350;
-        let gameState = 'start'; // 'start' | 'playing' | 'shop' | 'win' | 'lose'
+        let worldHeight = 1600;
+        let gameState = 'start'; // 'start' | 'playing' | 'shop' | 'celebrating' | 'win' | 'lose'
         let currentLevel = 1;
         let lastTime = 0;
         let cameraY = 0;
         let screenShake = 0;
         let climbPercent = 0;
         let stepSoundTimer = 0;
+
+        // Per-Level Timer & Pizza Ingredient Tracking (for Pop-Up Sign!)
+        let levelElapsedTime = 0;
+        let levelGoodIngredients = [];
+        let levelBadIngredients = [];
+        let pendingNextLevel = 2;
+
+        // Cheese Confetti Particles
+        let cheeseConfetti = [];
 
         // Tower Geometry
         let towerLeft = 0;
@@ -687,13 +745,14 @@
             grounded: true,
             coyoteTimer: 0,
             baseSpeed: 260,
-            baseJump: 515,
-            climbSpeed: 245,
+            baseJump: 525,
+            climbSpeed: 255,
             facing: 1,
             walkFrame: 0,
             onLadder: false,
             stamina: BASE_STAMINA_MAX,
             maxStamina: BASE_STAMINA_MAX,
+            respawnsLeft: MAX_RESPAWN_CHANCES, // 5 respawn chances!
             hearts: 3,
             maxHearts: 3,
             pizzaQuality: 3,
@@ -708,7 +767,7 @@
             tailPhase: 0,
             blinkTimer: 2.5,
             isBlinking: false,
-            thoughtText: "15 Levels to climb! Watch out for cracked ladders!",
+            thoughtText: "Taller towers ahead! Climb to the rooftop pizzeria!",
             thoughtTimer: 3.8,
             // RNG Pizza Power Upgrade System
             powerLevel: 1,
@@ -769,8 +828,8 @@
 
         function buildClouds() {
             bgClouds = [];
-            for (let i = 0; i < 20; i++) {
-                const y = 360 + i * 58 + Math.sin(i * 2.7) * 18;
+            for (let i = 0; i < 28; i++) {
+                const y = 340 + i * 65 + Math.sin(i * 2.7) * 18;
                 bgClouds.push({
                     x: (i * 213) % 1400,
                     y: y,
@@ -790,8 +849,12 @@
         function buildLevelGeometry(keepEntities = false) {
             const w = towerRight - towerLeft;
             const isBossStage = currentLevel === BOSS_STAGE_LEVEL;
-            const tierCount = isBossStage ? 4 : (currentLevel <= 5 ? 3 : 4);
-            const tierHeight = 195;
+
+            // Longer & higher towers! Scales from 5 tiers on Lv 1 up to 8 tiers on higher levels
+            const tierCount = isBossStage
+                ? 7
+                : Math.min(8, 5 + Math.floor((currentLevel - 1) / 4));
+            const tierHeight = 205;
             const topY = 300;
             const bottomY = topY + tierCount * tierHeight;
             worldHeight = bottomY + 190;
@@ -872,7 +935,7 @@
             restaurant.y = topY - restaurant.height;
 
             if (!keepEntities) {
-                // Floor-grounded pizza slices for stamina + coins
+                // Floor-grounded pizza slices for stamina + coins (extra slices for taller towers!)
                 pizzaSlices = [];
                 for (let i = 0; i < tierCount; i++) {
                     const floorY = bottomY - i * tierHeight;
@@ -898,25 +961,47 @@
 
                 for (let i = 1; i < tierCount; i++) {
                     const floorY = bottomY - i * tierHeight;
-                    const tierRealLadder = ladders.find((l) => !l.isFake && Math.abs(l.bottomY - floorY) < 5);
-                    const ladderX = tierRealLadder ? tierRealLadder.x : towerCenter;
-                    const spawnX = ladderX < towerCenter ? towerRight - 88 : towerLeft + 88;
 
-                    if ((i + currentLevel) % 2 === 0) {
+                    // Find ALL ladders touching this floor (both climbing up from this floor AND arriving down onto this floor)
+                    const nearbyLadders = ladders.filter(
+                        (l) => !l.isFake && (Math.abs(l.bottomY - floorY) < 8 || Math.abs(l.topY - floorY) < 8)
+                    );
+
+                    // Pick an AI placement far away from every ladder on this floor so William Miller NEVER spawn-camps a ladder!
+                    let bestX = towerCenter;
+                    let bestMinDist = -1;
+                    for (let step = 0; step <= 12; step++) {
+                        const candidateX = towerLeft + 52 + ((w - 104) * step) / 12;
+                        let minDist = Infinity;
+                        nearbyLadders.forEach((lad) => {
+                            minDist = Math.min(minDist, Math.abs(candidateX - lad.x));
+                        });
+                        if (minDist > bestMinDist) {
+                            bestMinDist = minDist;
+                            bestX = candidateX;
+                        }
+                    }
+
+                    // On Level 3+, cap William Miller count and strictly enforce ladder anti-camp distance (>= 115px)
+                    const williamCount = enemies.filter((e) => e.type === 'william').length;
+                    const maxWilliamsOnLevel = currentLevel >= 3 ? 2 : 2;
+                    const safeFromLadders = bestMinDist >= 115;
+
+                    if ((i + currentLevel) % 2 === 0 && williamCount < maxWilliamsOnLevel && safeFromLadders) {
                         enemies.push({
                             type: 'william',
                             name: 'William Miller',
-                            x: spawnX,
+                            x: bestX,
                             y: floorY,
-                            facing: spawnX > towerCenter ? -1 : 1,
-                            shootTimer: 1.45 + (i % 2) * 0.6,
+                            facing: bestX > towerCenter ? -1 : 1,
+                            shootTimer: 1.7 + (i % 2) * 0.65,
                             dripPhase: i * 0.8
                         });
                     } else {
                         enemies.push({
                             type: 'alfredo',
                             name: 'Chef Dough Alfredo II',
-                            x: spawnX,
+                            x: bestX,
                             baseY: floorY - 34,
                             y: floorY - 34,
                             bounceAmp: 38,
@@ -971,9 +1056,15 @@
             player.cheeseSlowTimer = 0;
             player.invulnTimer = 0.85;
 
+            // Reset per-level timer and ingredient log for the Level Complete Pop-Up Sign
+            levelElapsedTime = 0;
+            levelGoodIngredients = [];
+            levelBadIngredients = [];
+
             if (!preservePlayerStats) {
                 player.maxStamina = BASE_STAMINA_MAX;
                 player.stamina = BASE_STAMINA_MAX;
+                player.respawnsLeft = MAX_RESPAWN_CHANCES;
                 player.maxHearts = 3;
                 player.hearts = 3;
                 player.maxPizzaQuality = 3;
@@ -988,13 +1079,17 @@
                 player.sliceBoostBonus = 0;
                 player.speedBonus = 0;
                 player.jumpBonus = 0;
-                setThought("15 Levels to climb! Watch out for cracked ladders!", 3.8);
+                setThought("Tall tower ahead! Climb to the rooftop pizzeria!", 3.8);
             } else {
-                player.stamina = Math.min(player.maxStamina, player.stamina + 7.5);
+                // Refill stamina & restore hearts/pizza so a respawn or next level gives a fair climb!
+                player.stamina = Math.min(player.maxStamina, Math.max(player.stamina + 10.0, player.maxStamina * 0.8));
+                player.hearts = Math.max(player.hearts, Math.min(player.maxHearts, 2));
+                player.pizzaQuality = Math.max(player.pizzaQuality, Math.min(player.maxPizzaQuality, 2));
+
                 if (currentLevel === BOSS_STAGE_LEVEL) {
                     setThought("🐉 LORD ITALY OF PIZZA TOWER! Dodge his fire—touching him is DEATH!", 4.8);
                 } else {
-                    setThought(`Level ${currentLevel} / ${TOWER_LEVELS}! New ladder layout!`, 2.8);
+                    setThought(`Level ${currentLevel} / ${TOWER_LEVELS} (${ledges.length - 1} Floors)!`, 2.8);
                 }
             }
 
@@ -1006,6 +1101,7 @@
             ingredients = [];
             particles = [];
             floatingTexts = [];
+            cheeseConfetti = [];
             climbPercent = 0;
 
             cameraY = Math.max(0, player.y - canvas.height * 0.72);
@@ -1022,6 +1118,7 @@
             document.getElementById('start-overlay').classList.add('hidden');
             document.getElementById('end-overlay').classList.add('hidden');
             document.getElementById('shop-overlay').classList.add('hidden');
+            document.getElementById('celebration-overlay').classList.add('hidden');
             gameState = 'playing';
             lastTime = performance.now();
             SFX.levelUp();
@@ -1098,6 +1195,7 @@
         function resetSimulation(autoStart = false) {
             setupLevel(1, false);
             document.getElementById('shop-overlay').classList.add('hidden');
+            document.getElementById('celebration-overlay').classList.add('hidden');
             if (autoStart) {
                 initAudio();
                 document.getElementById('start-overlay').classList.add('hidden');
@@ -1111,12 +1209,127 @@
             }
         }
 
-        function restartCurrentLevel() {
-            SFX.damage();
+        // ==================== 5-CHANCE DEATH & RESPAWN HANDLER ====================
+        // Player has 5 chances (4 respawns on the same level; after dying 4 times, the 5th death resets to Level 1)
+        function handlePlayerDeath(deathReasonTitle, deathReasonMessage) {
             screenShake = 12;
-            setupLevel(currentLevel, true);
-            addFloatingText(player.x, player.y - 45, `WILLIAM MILLER ATE YOU! RETRYING LV ${currentLevel}`, '#f87171');
-            setThought("Whoa! Watch out for his sticky cheese!", 3.2);
+
+            if (player.respawnsLeft > 1) {
+                player.respawnsLeft -= 1;
+                const remaining = player.respawnsLeft;
+                SFX.respawn();
+
+                // Respawn on the exact same level with restored stamina/hearts/pizza
+                setupLevel(currentLevel, true);
+                player.stamina = player.maxStamina;
+                player.hearts = player.maxHearts;
+                player.pizzaQuality = player.maxPizzaQuality;
+                updateHUD();
+
+                addFloatingText(
+                    player.x,
+                    player.y - 48,
+                    `🔄 RESPAWNED ON LV ${currentLevel}! (${remaining} CHANCES LEFT)`,
+                    '#fde047'
+                );
+                setThought(`Whew! ${remaining} respawn ${remaining === 1 ? 'chance' : 'chances'} left!`, 3.4);
+            } else {
+                // All 4 respawns used up -> back all the way to Level 1!
+                player.respawnsLeft = 0;
+                updateHUD();
+                triggerEndGame(
+                    false,
+                    `${deathReasonTitle} — Back to Level 1!`,
+                    `${deathReasonMessage} You used all 4 respawn chances, so your tower climb resets back to Level 1!`
+                );
+            }
+        }
+
+        // ==================== LEVEL CELEBRATION & POP-UP SIGN ====================
+        function spawnCheeseConfetti(count = 135) {
+            cheeseConfetti = [];
+            const cheeseColors = ['#fde047', '#facc15', '#f59e0b', '#fef08a', '#fb923c', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                cheeseConfetti.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * canvas.height * 0.7,
+                    vx: (Math.random() - 0.5) * 140,
+                    vy: 110 + Math.random() * 190,
+                    size: 7 + Math.random() * 8,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    color: cheeseColors[i % cheeseColors.length],
+                    isTriangle: i % 3 !== 0 // Wedge of cheese vs golden shredded cheese confetti
+                });
+            }
+        }
+
+        function showLevelCelebrationSign(clearedLevel, nextLevel) {
+            gameState = 'celebrating';
+            pendingNextLevel = nextLevel;
+
+            const bonusCoins = 15;
+            player.coins += bonusCoins;
+
+            // Award a Pizza Pan Shield after every other level (Levels 2, 4, 6, 8, 10, 12, 14)!
+            let shieldEarnedText = '';
+            if (clearedLevel % 2 === 0) {
+                player.pizzaPanShields += 1;
+                shieldEarnedText = ' + 🍳 1 Pizza Pan Shield!';
+            }
+
+            SFX.celebration();
+            spawnCheeseConfetti(140);
+            updateHUD();
+
+            const timeFormatted = `${levelElapsedTime.toFixed(1)} seconds`;
+            const goodListText = levelGoodIngredients.length > 0
+                ? levelGoodIngredients.join(', ')
+                : 'Classic Cheese & Sauce (No extra toppings)';
+            const badListText = levelBadIngredients.length > 0
+                ? levelBadIngredients.join(', ')
+                : 'None! Clean Chef Pizza!';
+
+            document.getElementById('celeb-title').textContent = `🪧 LEVEL ${clearedLevel} COMPLETE! 🎉`;
+            document.getElementById('celeb-subtitle').textContent =
+                `You made it to the rooftop pizzeria! Celebrating with Cheese Confetti & +${bonusCoins} Bonus Coins${shieldEarnedText}`;
+
+            document.getElementById('celeb-grid').innerHTML = `
+                <div class="legend-item">
+                    ⏱️ Level Clear Time: ${timeFormatted}
+                    <span>Climbed all ${ledges.length - 1} floors of Level ${clearedLevel}!</span>
+                </div>
+                <div class="legend-item">
+                    🪙 Celebration Reward: +${bonusCoins} Coins
+                    <span>Total Coins: ${player.coins} • Respawns Left: ${player.respawnsLeft} / ${MAX_RESPAWN_CHANCES}</span>
+                </div>
+                <div class="legend-item" style="border-color:#22c55e;">
+                    🌿 Good Ingredients on Your Pizza (${levelGoodIngredients.length})
+                    <span style="color:#15803d;">${goodListText}</span>
+                </div>
+                <div class="legend-item" style="border-color:#ef4444;">
+                    ☠️ Bad Ingredients Hit (${levelBadIngredients.length})
+                    <span style="color:#b91c1c;">${badListText}</span>
+                </div>
+            `;
+
+            const btnNext = document.getElementById('btn-next-level');
+            btnNext.textContent = nextLevel === BOSS_STAGE_LEVEL
+                ? '🐉 Face Lord Italy of Pizza Tower! (SPACE)'
+                : `Climb Level ${nextLevel}! (SPACE / ENTER)`;
+
+            document.getElementById('celebration-overlay').classList.remove('hidden');
+        }
+
+        function continueAfterCelebration() {
+            if (gameState !== 'celebrating') return;
+            initAudio();
+            document.getElementById('celebration-overlay').classList.add('hidden');
+            cheeseConfetti = [];
+            gameState = 'playing';
+            lastTime = performance.now();
+            rollPizzaPowerUpgrade(`LV ${pendingNextLevel - 1} CELEBRATED!`);
+            setupLevel(pendingNextLevel, true);
         }
 
         // Consumes a Pizza Pan Shield if available; returns true if shield blocked the hit!
@@ -1141,6 +1354,7 @@
             else SFX.lose();
 
             document.getElementById('shop-overlay').classList.add('hidden');
+            document.getElementById('celebration-overlay').classList.add('hidden');
             document.getElementById('end-title').textContent = title;
             document.getElementById('end-title').style.color = won ? '#15803d' : '#b91c1c';
             document.getElementById('end-message').textContent = message;
@@ -1153,7 +1367,7 @@
             statsEl.innerHTML = `
                 <div class="legend-item">
                     🏰 Stage Reached: ${stageText}
-                    <span>${won ? 'Defeated Lord Italy of Pizza Tower!' : 'Progress reset to Level 1'}</span>
+                    <span>${won ? 'Defeated Lord Italy of Pizza Tower!' : 'Returned to Level 1'}</span>
                 </div>
                 <div class="legend-item">
                     👟 Speed &amp; Power: Lv ${player.powerLevel} (+${player.speedBonus} Speed)
@@ -1164,8 +1378,8 @@
                     <span>${player.seasoningCount} fresh ingredients collected</span>
                 </div>
                 <div class="legend-item">
-                    🐭 Rat Chef Hearts: ${player.hearts} / ${player.maxHearts}
-                    <span>Press R or click below to play again</span>
+                    🔄 Respawn Chances: ${player.respawnsLeft} / ${MAX_RESPAWN_CHANCES}
+                    <span>Press R or click below to climb again from Lv 1!</span>
                 </div>
             `;
             document.getElementById('end-overlay').classList.remove('hidden');
@@ -1271,6 +1485,8 @@
             document.getElementById('hud-level').textContent =
                 currentLevel === BOSS_STAGE_LEVEL ? '🐉 BOSS STAGE' : `Lv ${currentLevel} / ${TOWER_LEVELS}`;
 
+            document.getElementById('hud-timer').textContent = `${levelElapsedTime.toFixed(1)}s`;
+
             const pct = Math.max(0, Math.min(100, (player.stamina / player.maxStamina) * 100));
             const fill = document.getElementById('stamina-fill');
             fill.style.width = `${pct}%`;
@@ -1284,6 +1500,7 @@
             }
 
             document.getElementById('stamina-text').textContent = `${player.stamina.toFixed(1)}s`;
+            document.getElementById('hud-respawns').textContent = `${player.respawnsLeft} / ${MAX_RESPAWN_CHANCES}`;
             document.getElementById('hud-pizza').textContent =
                 '🍕'.repeat(Math.max(0, player.pizzaQuality)) + '⚪'.repeat(Math.max(0, player.maxPizzaQuality - player.pizzaQuality));
             document.getElementById('hud-hearts').textContent =
@@ -1296,7 +1513,7 @@
 
         // ==================== LABELED FOOD-SHAPED INGREDIENTS ====================
         function spawnIngredient() {
-            const isGood = Math.random() < 0.42;
+            const isGood = Math.random() < 0.44;
             const goodFoods = [
                 { name: 'BASIL LEAF', shape: 'basil', color: '#22c55e', accent: '#15803d' },
                 { name: 'PARMESAN CHEESE', shape: 'cheese', color: '#facc15', accent: '#eab308' },
@@ -1339,16 +1556,31 @@
                 if (c.x < -180) c.x = canvas.width + 180;
             });
 
+            // Animate Cheese Confetti during Level Celebration!
+            if (gameState === 'celebrating') {
+                cheeseConfetti.forEach((conf) => {
+                    conf.x += conf.vx * dt + Math.sin(performance.now() / 220 + conf.y * 0.02) * 28 * dt;
+                    conf.y += conf.vy * dt;
+                    conf.rot += conf.rotSpeed * dt;
+                    if (conf.y > canvas.height + 24) {
+                        conf.y = -20;
+                        conf.x = Math.random() * canvas.width;
+                    }
+                });
+                return;
+            }
+
             if (gameState !== 'playing') return;
+
+            // Track Level Elapsed Time for Pop-Up Sign
+            levelElapsedTime += dt;
 
             // 1. 30-SECOND STAMINA BAR COUNTDOWN
             player.stamina = Math.max(0, player.stamina - dt);
             if (player.stamina <= 0) {
-                updateHUD();
-                triggerEndGame(
-                    false,
+                handlePlayerDeath(
                     '⚡ Out of Stamina!',
-                    'Your stamina bar ran all the way down! Grab floor pizza slices to keep your energy up.'
+                    'Your stamina bar ran all the way down!'
                 );
                 return;
             }
@@ -1412,7 +1644,7 @@
                     targetLadder.breakTimer = 1.2;
                     player.onLadder = false;
                     player.grounded = false;
-                    player.vy = 140; // Fall downward!
+                    player.vy = 140;
                     SFX.ladderBreak();
                     screenShake = 11;
                     spawnParticles(targetLadder.x, (targetLadder.topY + targetLadder.bottomY) / 2, ['#d97706', '#fef08a', '#78350f'], 24);
@@ -1424,11 +1656,9 @@
                         setThought("Ack! That ladder had a crack in it!", 2.8);
 
                         if (player.hearts <= 0) {
-                            updateHUD();
-                            triggerEndGame(
-                                false,
+                            handlePlayerDeath(
                                 '🪜💥 Fell Through a Fake Ladder!',
-                                'A cracked Fake Ladder collapsed underneath you and took your last heart! Look closely for cracks before climbing.'
+                                'A cracked Fake Ladder collapsed underneath you!'
                             );
                             return;
                         }
@@ -1527,30 +1757,18 @@
 
             if (nearPizzeria) {
                 if (currentLevel >= BOSS_STAGE_LEVEL) {
-                    // Defeated Lord Italy of Pizza Tower after Level 15!
                     climbPercent = 100;
                     updateHUD();
                     spawnParticles(player.x, player.y - 25, ['#fde047', '#22c55e', '#ef4444', '#ffffff'], 42);
                     triggerEndGame(
                         true,
                         '🏆 CONQUERED ALL 15 LEVELS & LORD ITALY!',
-                        'You climbed all 15 unique brick tower levels, survived the Fake Ladders, and outsmarted Lord Italy of Pizza Tower!'
+                        'You climbed all 15 tall brick tower levels, survived the Fake Ladders, and outsmarted Lord Italy of Pizza Tower!'
                     );
                     return;
                 } else {
-                    const clearedLevel = currentLevel;
-                    player.coins += 10;
-                    SFX.levelUp();
-
-                    // Award a Pizza Pan Shield after every other level (Levels 2, 4, 6, 8, 10, 12, 14)!
-                    let bonusMsg = `LV ${clearedLevel} CLEAR! +10 COINS`;
-                    if (clearedLevel % 2 === 0) {
-                        player.pizzaPanShields += 1;
-                        bonusMsg = `🍳 LV ${clearedLevel} BONUS: +1 PIZZA PAN SHIELD!`;
-                    }
-
-                    rollPizzaPowerUpgrade(bonusMsg);
-                    setupLevel(clearedLevel + 1, true);
+                    // Show the Level Celebration Card + Pop-Up Sign + Cheese Confetti!
+                    showLevelCelebrationSign(currentLevel, currentLevel + 1);
                     return;
                 }
             }
@@ -1562,7 +1780,7 @@
                 const sy = slice.y + Math.sin(slice.bobPhase) * 2.5;
                 if (Math.abs(player.x - slice.x) < 30 && Math.abs((player.y - 18) - sy) < 32) {
                     slice.collected = true;
-                    const boost = 8.5 + player.sliceBoostBonus;
+                    const boost = 9.0 + player.sliceBoostBonus;
                     player.stamina = Math.min(player.maxStamina, player.stamina + boost);
                     player.coins += 5;
                     SFX.pickupPizza();
@@ -1577,27 +1795,41 @@
                     en.dripPhase += dt * 4;
                     en.facing = player.x < en.x ? -1 : 1;
                     en.shootTimer -= dt;
-                    if (en.shootTimer <= 0 && Math.abs(player.y - en.y) < 280) {
-                        en.shootTimer = Math.max(1.45, 2.3 - currentLevel * 0.03);
+
+                    // Fair AI check: don't shoot while player is actively climbing a ladder or standing right at a ladder exit
+                    const playerNearAnyLadder = ladders.some(
+                        (lad) => !lad.isFake && Math.abs(player.x - lad.x) < 58
+                    );
+
+                    if (
+                        en.shootTimer <= 0 &&
+                        Math.abs(player.y - en.y) < 120 &&
+                        !player.onLadder &&
+                        !playerNearAnyLadder
+                    ) {
+                        en.shootTimer = Math.max(1.85, 2.5 - currentLevel * 0.02);
                         cheeseProjectiles.push({
                             x: en.x + en.facing * 18,
                             y: en.y - 26,
-                            vx: en.facing * 205,
-                            life: 2.2
+                            vx: en.facing * 195,
+                            life: 2.0
                         });
                     }
 
                     if (Math.abs(player.x - en.x) < 28 && Math.abs(player.y - en.y) < 34) {
                         if (player.cheeseSlowTimer > 0) {
                             if (!tryConsumePanShield(player.x, player.y - 20, 'WILLIAM MILLER')) {
-                                restartCurrentLevel();
+                                handlePlayerDeath(
+                                    '🍕 William Miller Caught You!',
+                                    'William Miller caught you while you were wrapped in sticky cheese!'
+                                );
                                 return;
                             } else {
                                 player.cheeseSlowTimer = 0;
                                 player.x += (player.x < en.x ? -45 : 45);
                             }
                         } else {
-                            player.cheeseSlowTimer = 3.2;
+                            player.cheeseSlowTimer = 2.8;
                             SFX.cheeseWrap();
                             player.x += (player.x < en.x ? -34 : 34);
                             player.x = Math.max(towerLeft + 22, Math.min(towerRight - 22, player.x));
@@ -1628,11 +1860,9 @@
                         addFloatingText(en.x, en.y - 28, 'CHEF ALFREDO TOOK -1 PIZZA HEALTH!', '#f87171');
 
                         if (player.pizzaQuality <= 0) {
-                            updateHUD();
-                            triggerEndGame(
-                                false,
+                            handlePlayerDeath(
                                 '🍕 Pizza Health Depleted!',
-                                'Chef Dough Alfredo II ruined your held pizza! Jump over him with SPACE.'
+                                'Chef Dough Alfredo II ruined your held pizza!'
                             );
                             return;
                         }
@@ -1646,7 +1876,7 @@
                 cp.x += cp.vx * dt;
                 cp.life -= dt;
                 if (Math.hypot(player.x - cp.x, (player.y - 20) - cp.y) < 22) {
-                    player.cheeseSlowTimer = 2.8;
+                    player.cheeseSlowTimer = 2.5;
                     SFX.cheeseWrap();
                     spawnParticles(cp.x, cp.y, ['#facc15', '#fef08a'], 12);
                     addFloatingText(player.x, player.y - 40, '🧀 DRIPPING CHEESE SLOW!', '#facc15');
@@ -1690,14 +1920,11 @@
                     }
                 }
 
-                // Touching Lord Italy of Pizza Tower = INSTANT DEATH!
+                // Touching Lord Italy of Pizza Tower = INSTANT DEATH (uses a respawn chance if remaining)!
                 if (Math.hypot(player.x - lordItalyBoss.x, (player.y - 22) - lordItalyBoss.y) < 38) {
-                    player.hearts = 0;
-                    updateHUD();
-                    triggerEndGame(
-                        false,
+                    handlePlayerDeath(
                         '🐉🔥 DEATH — Lord Italy of Pizza Tower!',
-                        'You touched Lord Italy of Pizza Tower, the fire-breathing Chef Dragon! Use Fast Powerups and dash into the Pizzeria doors when he bounces high!'
+                        'You touched Lord Italy of Pizza Tower, the fire-breathing Chef Dragon!'
                     );
                     return;
                 }
@@ -1721,11 +1948,9 @@
                         spawnParticles(fb.x, fb.y, ['#ef4444', '#f97316', '#fde047'], 16);
                         addFloatingText(player.x, player.y - 40, '🔥 DRAGON FIRE! -1 HEART!', '#f87171');
                         if (player.hearts <= 0) {
-                            updateHUD();
-                            triggerEndGame(
-                                false,
+                            handlePlayerDeath(
                                 '🔥 Roasted by Lord Italy’s Dragon Fire!',
-                                'Lord Italy’s fire breath burned through your hearts! Grab Pizza Pan Shields or buy speed upgrades to dodge.'
+                                'Lord Italy’s fire breath burned through your hearts!'
                             );
                             return;
                         }
@@ -1772,6 +1997,9 @@
                     if (sp.isGood) {
                         player.seasoningCount += 1;
                         player.coins += 3;
+                        if (!levelGoodIngredients.includes(sp.label)) {
+                            levelGoodIngredients.push(sp.label);
+                        }
                         SFX.goodSpice();
                         if (player.pizzaQuality < player.maxPizzaQuality) {
                             player.pizzaQuality += 1;
@@ -1784,6 +2012,9 @@
                         ingredients.splice(i, 1);
                         continue;
                     } else {
+                        if (!levelBadIngredients.includes(sp.label)) {
+                            levelBadIngredients.push(sp.label);
+                        }
                         if (tryConsumePanShield(sp.x, sp.y, sp.label)) {
                             ingredients.splice(i, 1);
                             continue;
@@ -1803,11 +2034,9 @@
                             ingredients.splice(i, 1);
 
                             if (player.hearts <= 0) {
-                                updateHUD();
-                                triggerEndGame(
-                                    false,
+                                handlePlayerDeath(
                                     '🐭 Knocked Out by Bad Ingredients!',
-                                    'Too many spoiled ingredients hit the lil rat chef! Grab Pizza Pan Shields or dodge between floors.'
+                                    'Too many spoiled ingredients hit the lil rat chef!'
                                 );
                                 return;
                             }
@@ -1845,7 +2074,6 @@
 
         function drawSkyAndClouds(layer) {
             if (layer === 'back') {
-                // Richer, dramatic sky gradient that shifts warmer as you approach Level 15 & Lord Italy!
                 const progress = Math.min(1, (currentLevel - 1) / TOWER_LEVELS);
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
                 if (currentLevel === BOSS_STAGE_LEVEL) {
@@ -1860,7 +2088,6 @@
                 ctx.fillStyle = skyGrad;
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Warm sun with golden rays
                 const sunX = Math.max(90, towerLeft - 95);
                 const sunY = 95;
                 const sunGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 105);
@@ -1906,11 +2133,9 @@
             const topY = ledges[ledges.length - 1].y;
             const towerBodyHeight = worldHeight - topY + 120;
 
-            // Main terracotta brick facade
             ctx.fillStyle = '#b44127';
             ctx.fillRect(towerLeft, topY, w, towerBodyHeight);
 
-            // Subtle 3D cylindrical brick tower shading
             const sideShade = ctx.createLinearGradient(towerLeft, 0, towerRight, 0);
             sideShade.addColorStop(0, 'rgba(30, 10, 5, 0.36)');
             sideShade.addColorStop(0.14, 'rgba(255, 255, 255, 0.08)');
@@ -1919,7 +2144,6 @@
             ctx.fillStyle = sideShade;
             ctx.fillRect(towerLeft, topY, w, towerBodyHeight);
 
-            // Batched brick mortar lines
             const brickH = 22;
             const brickW = 48;
             const startRow = Math.max(0, Math.floor((cameraY - topY) / brickH) - 1);
@@ -1944,7 +2168,6 @@
             }
             ctx.stroke();
 
-            // Arched brick windows + glowing wall torches between ledges for better look!
             const flicker = Math.sin(performance.now() / 110) * 2;
             for (let i = 0; i < ledges.length - 1; i++) {
                 const winY = (ledges[i].y + ledges[i + 1].y) / 2 - 18;
@@ -1969,7 +2192,6 @@
                     ctx.fill();
                 });
 
-                // Glowing Wall Torch Sconce at center
                 const tx = towerCenter;
                 const ty = winY + 8;
                 const torchGlow = ctx.createRadialGradient(tx, ty - 8, 2, tx, ty - 8, 26 + flicker);
@@ -1992,7 +2214,6 @@
                 ctx.fill();
             }
 
-            // Stone corner quoins & decorative battlements along tower edges
             for (let row = startRow; row <= endRow; row += 2) {
                 const qy = topY + row * brickH;
                 ctx.fillStyle = '#fed7aa';
@@ -2000,7 +2221,6 @@
                 ctx.fillRect(towerRight - 10, qy, 15, brickH - 2);
             }
 
-            // Brick Ledges (Walkable Floors) with trim molding
             ledges.forEach((ledge) => {
                 if (ledge.y < cameraY - 40 || ledge.y > cameraY + canvas.height + 40) return;
                 ctx.fillStyle = 'rgba(28, 10, 4, 0.38)';
@@ -2014,7 +2234,6 @@
                 ctx.strokeRect(ledge.x - 8, ledge.y, ledge.width + 16, 11);
             });
 
-            // Ladders (Normal Ladders + Fake Ladders with a Crack!)
             ladders.forEach((lad) => {
                 if (lad.bottomY < cameraY - 40 || lad.topY > cameraY + canvas.height + 40) return;
                 if (lad.broken && lad.breakTimer <= 0) return;
@@ -2026,7 +2245,6 @@
                     ctx.translate(0, (1.2 - lad.breakTimer) * 45);
                 }
 
-                // Side Rails
                 ctx.strokeStyle = lad.isFake ? '#fde68a' : '#fef08a';
                 ctx.lineWidth = 6;
                 ctx.beginPath();
@@ -2040,7 +2258,6 @@
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
 
-                // Wooden Rungs
                 ctx.beginPath();
                 for (let ry = lad.topY + 12; ry < lad.bottomY; ry += 18) {
                     ctx.moveTo(lad.x - halfW, ry);
@@ -2053,7 +2270,6 @@
                 ctx.lineWidth = 2;
                 ctx.stroke();
 
-                // Visible Jagged Crack on Fake Ladders!
                 if (lad.isFake) {
                     const midY = (lad.topY + lad.bottomY) * 0.52;
                     ctx.strokeStyle = '#1e293b';
@@ -2065,7 +2281,6 @@
                     ctx.lineTo(lad.x + halfW + 3, midY + 14);
                     ctx.stroke();
 
-                    // Broken gap notch on the middle rung
                     ctx.fillStyle = '#b44127';
                     ctx.fillRect(lad.x - 4, midY - 2, 8, 6);
                 }
@@ -2081,7 +2296,6 @@
             const rh = restaurant.height;
             if (ry + rh < cameraY - 60 || ry > cameraY + canvas.height + 60) return;
 
-            // Brick pizza oven chimney with smoke puffs
             ctx.fillStyle = '#9a3412';
             ctx.fillRect(rx + rw - 44, ry - 36, 24, 40);
             ctx.fillStyle = '#fed7aa';
@@ -2112,7 +2326,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Italian Flag Striped Awning
             const stripeCount = 9;
             const stripeW = (rw + 16) / stripeCount;
             const awningColors = ['#16a34a', '#ffffff', '#dc2626'];
@@ -2135,7 +2348,6 @@
                 ry + 24
             );
 
-            // Entrance doors
             const doorW = 62;
             const doorH = 72;
             const doorX = rx + rw / 2 - doorW / 2;
@@ -2148,7 +2360,6 @@
         }
 
         function drawEnemiesAndBoss() {
-            // 1. William Miller & Chef Dough Alfredo II
             enemies.forEach((en) => {
                 if (en.y < cameraY - 90 || en.y > cameraY + canvas.height + 90) return;
 
@@ -2261,7 +2472,6 @@
                 ctx.restore();
             });
 
-            // Cheese turret projectiles
             cheeseProjectiles.forEach((cp) => {
                 ctx.fillStyle = '#facc15';
                 ctx.strokeStyle = '#b45309';
@@ -2272,7 +2482,6 @@
                 ctx.stroke();
             });
 
-            // Boss After Level 15: Lord Italy of Pizza Tower (Fire-Breathing Dragon with Chef Hat)
             if (lordItalyBoss) {
                 const bx = lordItalyBoss.x;
                 const by = lordItalyBoss.y;
@@ -2282,7 +2491,6 @@
                 ctx.save();
                 ctx.translate(bx, by);
 
-                // Fiery aura
                 const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 56);
                 aura.addColorStop(0, 'rgba(239, 68, 68, 0.85)');
                 aura.addColorStop(0.55, 'rgba(249, 115, 22, 0.45)');
@@ -2292,7 +2500,6 @@
                 ctx.arc(0, 0, 56, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Dragon Wings (Italian green & red membranes)
                 ctx.fillStyle = '#16a34a';
                 ctx.strokeStyle = '#0f172a';
                 ctx.lineWidth = 2.4;
@@ -2313,7 +2520,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Dragon Tail
                 ctx.strokeStyle = '#15803d';
                 ctx.lineWidth = 7;
                 ctx.lineCap = 'round';
@@ -2322,7 +2528,6 @@
                 ctx.quadraticCurveTo(-dir * 34, 18, -dir * 40, 2);
                 ctx.stroke();
 
-                // Dragon Body & Golden Belly Scales
                 ctx.fillStyle = '#15803d';
                 ctx.strokeStyle = '#0f172a';
                 ctx.lineWidth = 2.8;
@@ -2336,7 +2541,6 @@
                 ctx.ellipse(dir * 4, 8, 11, 16, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Dragon Head & Snout breathing fire
                 ctx.fillStyle = '#16a34a';
                 ctx.beginPath();
                 ctx.arc(dir * 4, -22, 14, 0, Math.PI * 2);
@@ -2348,7 +2552,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Glowing Dragon Eye
                 ctx.fillStyle = '#fde047';
                 ctx.beginPath();
                 ctx.arc(dir * 9, -25, 3.2, 0, Math.PI * 2);
@@ -2358,7 +2561,6 @@
                 ctx.arc(dir * 9.5, -25, 1.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Tall White Chef Hat on the Dragon!
                 const hatX = dir * 2;
                 const hatY = -36;
                 ctx.fillStyle = '#ffffff';
@@ -2373,7 +2575,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Boss Nameplate
                 ctx.font = 'bold 12px Fredoka, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.strokeStyle = '#0f172a';
@@ -2385,7 +2586,6 @@
                 ctx.restore();
             }
 
-            // Dragon Fireballs
             dragonFireballs.forEach((fb) => {
                 ctx.save();
                 ctx.translate(fb.x, fb.y);
@@ -2483,7 +2683,6 @@
             });
         }
 
-        // Draw Food-Shaped Ingredients with Clear Labels!
         function drawIngredients() {
             ingredients.forEach((sp) => {
                 if (sp.y < cameraY - 40 || sp.y > cameraY + canvas.height + 40) return;
@@ -2491,7 +2690,6 @@
                 ctx.save();
                 ctx.translate(sp.x, sp.y);
 
-                // Soft aura indicating fresh vs spoiled food
                 ctx.fillStyle = sp.isGood ? 'rgba(34, 197, 94, 0.28)' : 'rgba(220, 38, 38, 0.32)';
                 ctx.beginPath();
                 ctx.arc(0, 0, sp.radius + 7, 0, Math.PI * 2);
@@ -2502,7 +2700,6 @@
                 ctx.lineWidth = 1.8;
 
                 if (sp.shape === 'basil') {
-                    // Leaf shape with center vein
                     ctx.fillStyle = sp.color;
                     ctx.beginPath();
                     ctx.moveTo(0, -12);
@@ -2515,7 +2712,6 @@
                     ctx.lineTo(0, 10);
                     ctx.stroke();
                 } else if (sp.shape === 'cheese') {
-                    // Triangular Swiss/Parmesan Cheese Wedge
                     ctx.fillStyle = sp.color;
                     ctx.beginPath();
                     ctx.moveTo(-12, 8);
@@ -2530,7 +2726,6 @@
                     ctx.arc(5, 0, 1.7, 0, Math.PI * 2);
                     ctx.fill();
                 } else if (sp.shape === 'garlic') {
-                    // Garlic bulb shape
                     ctx.fillStyle = sp.color;
                     ctx.beginPath();
                     ctx.moveTo(0, -12);
@@ -2539,7 +2734,6 @@
                     ctx.fill();
                     ctx.stroke();
                 } else if (sp.shape === 'pepperoni') {
-                    // Round Pepperoni Slice with fat flecks
                     ctx.fillStyle = sp.color;
                     ctx.beginPath();
                     ctx.arc(0, 0, 11, 0, Math.PI * 2);
@@ -2552,7 +2746,6 @@
                     ctx.arc(0, 5, 1.5, 0, Math.PI * 2);
                     ctx.fill();
                 } else if (sp.shape === 'chili') {
-                    // Curved Chili Pepper with green stem
                     ctx.fillStyle = sp.color;
                     ctx.beginPath();
                     ctx.moveTo(-5, -8);
@@ -2567,7 +2760,6 @@
                     ctx.lineTo(-8, -13);
                     ctx.stroke();
                 } else {
-                    // Burnt Pizza Crust Triangle
                     ctx.fillStyle = sp.color;
                     ctx.beginPath();
                     ctx.moveTo(0, 10);
@@ -2580,7 +2772,6 @@
 
                 ctx.restore();
 
-                // High-contrast Pill Label above every thrown ingredient
                 ctx.save();
                 ctx.font = 'bold 10px Outfit, sans-serif';
                 const labelText = sp.isGood ? `✓ ${sp.label}` : `☠ ${sp.label}`;
@@ -2617,7 +2808,6 @@
             const headY = neckY - 7;
             const shoulderY = neckY + 4;
 
-            // Speed trail when Fast Powerup or Turbo is active
             if (player.turboBoostTimer > 0 || player.speedUpgradeLevel > 0) {
                 ctx.strokeStyle = player.turboBoostTimer > 0 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(250, 204, 21, 0.35)';
                 ctx.lineWidth = 3;
@@ -2629,7 +2819,6 @@
                 ctx.stroke();
             }
 
-            // 1. Pink Rat Tail
             const tailWag = Math.sin(player.tailPhase) * 4.5;
             ctx.strokeStyle = '#f472b6';
             ctx.lineWidth = 2.8;
@@ -2638,7 +2827,6 @@
             ctx.quadraticCurveTo(x - facing * 16, hipY - 4 + tailWag, x - facing * 22, hipY - 14 - tailWag);
             ctx.stroke();
 
-            // 2. Stickman Legs
             const legSwing = Math.sin(walkFrame) * 6.5;
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 4.2;
@@ -2652,7 +2840,6 @@
             ctx.lineWidth = 2.2;
             ctx.stroke();
 
-            // 3. Stickman Torso
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 4.4;
             ctx.beginPath();
@@ -2663,7 +2850,6 @@
             ctx.lineWidth = 2.4;
             ctx.stroke();
 
-            // 4. Back Arm
             const armSwing = Math.sin(walkFrame + Math.PI) * 4;
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 3.8;
@@ -2675,7 +2861,6 @@
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // 5. Front Arm holding up the Pizza Peel
             const handX = x + facing * 13;
             const handY = shoulderY - 3;
             ctx.strokeStyle = '#0f172a';
@@ -2688,7 +2873,6 @@
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // 6. Held Pizza on Wooden Peel
             const pizzaX = handX + facing * 6;
             const pizzaY = handY - 3;
 
@@ -2718,7 +2902,6 @@
             ctx.arc(pizzaX + 3, pizzaY - 0.5, 1.6, 0, Math.PI * 2);
             ctx.fill();
 
-            // 7. Lil Rat Head
             ctx.fillStyle = '#cbd5e1';
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 1.6;
@@ -2735,20 +2918,17 @@
             ctx.fill();
             ctx.stroke();
 
-            // Rat Ear
             ctx.fillStyle = '#94a3b8';
             ctx.beginPath();
             ctx.arc(x - facing * 1, headY - 6.5, 4.8, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
-            // Pink Nose
             ctx.fillStyle = '#ec4899';
             ctx.beginPath();
             ctx.arc(x + facing * 11.5, headY + 1, 2, 0, Math.PI * 2);
             ctx.fill();
 
-            // Blinking Eye
             if (player.isBlinking) {
                 ctx.strokeStyle = '#0f172a';
                 ctx.lineWidth = 1.5;
@@ -2763,7 +2943,6 @@
                 ctx.fill();
             }
 
-            // 8. Puffy White Chef Hat
             const hatBaseY = headY - 7;
             ctx.fillStyle = '#ffffff';
             ctx.strokeStyle = '#0f172a';
@@ -2777,7 +2956,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // 9. Orbiting Pizza Pan Shield Visual (Earned every other level!)
             if (player.pizzaPanShields > 0) {
                 const orbitAngle = performance.now() / 320;
                 const panX = x + Math.cos(orbitAngle) * 24;
@@ -2789,7 +2967,6 @@
                 ctx.ellipse(x, hipY - 6, 24, 14, 0, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // Metallic Pizza Pan
                 ctx.fillStyle = '#cbd5e1';
                 ctx.strokeStyle = '#334155';
                 ctx.lineWidth = 1.8;
@@ -2803,7 +2980,6 @@
                 ctx.fill();
             }
 
-            // 10. Dripping Cheese Wrap Overlay when slowed by William Miller!
             if (player.cheeseSlowTimer > 0) {
                 ctx.strokeStyle = '#facc15';
                 ctx.lineWidth = 4;
@@ -2812,7 +2988,6 @@
                 ctx.stroke();
             }
 
-            // 11. Rat Chef Speech Bubble
             if (player.thoughtTimer > 0 && player.thoughtText) {
                 ctx.font = 'bold 11px Outfit, sans-serif';
                 const textW = ctx.measureText(player.thoughtText).width + 16;
@@ -2854,6 +3029,43 @@
                 ctx.strokeText(ft.text, ft.x, ft.y);
                 ctx.fillStyle = ft.color;
                 ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            });
+        }
+
+        // Draw Cheese Confetti Rain over the Level Celebration Card!
+        function drawCheeseConfetti() {
+            if (cheeseConfetti.length === 0) return;
+
+            cheeseConfetti.forEach((conf) => {
+                ctx.save();
+                ctx.translate(conf.x, conf.y);
+                ctx.rotate(conf.rot);
+                ctx.fillStyle = conf.color;
+                ctx.strokeStyle = '#b45309';
+                ctx.lineWidth = 1.3;
+
+                if (conf.isTriangle) {
+                    // Mini Swiss/Cheddar Cheese Wedge!
+                    const s = conf.size;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -s);
+                    ctx.lineTo(-s * 0.9, s * 0.8);
+                    ctx.lineTo(s * 0.9, s * 0.8);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#d97706';
+                    ctx.beginPath();
+                    ctx.arc(-s * 0.15, s * 0.25, s * 0.18, 0, Math.PI * 2);
+                    ctx.arc(s * 0.25, s * 0.4, s * 0.14, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    // Shredded Mozzarella / Cheddar Confetti Ribbon
+                    ctx.fillRect(-conf.size * 0.7, -conf.size * 0.3, conf.size * 1.4, conf.size * 0.6);
+                    ctx.strokeRect(-conf.size * 0.7, -conf.size * 0.3, conf.size * 1.4, conf.size * 0.6);
+                }
                 ctx.restore();
             });
         }
@@ -2920,9 +3132,10 @@
 
             ctx.restore();
 
-            // 3. Foreground Clouds & Altitude Gauge
+            // 3. Foreground Clouds, Altitude Gauge & Cheese Confetti
             drawSkyAndClouds('front');
             drawAltitudeGauge();
+            drawCheeseConfetti();
 
             ctx.restore();
         }
