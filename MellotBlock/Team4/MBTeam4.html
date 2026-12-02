@@ -31,7 +31,7 @@
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 1220px;
+            max-width: 1260px;
             margin-bottom: 8px;
             padding: 8px 14px;
             background: #17120e;
@@ -48,8 +48,8 @@
         }
 
         h1 {
-            font-size: 15px;
-            letter-spacing: 1.8px;
+            font-size: 14.5px;
+            letter-spacing: 1.6px;
             text-transform: uppercase;
             font-weight: bold;
             color: #e5c171;
@@ -57,7 +57,7 @@
 
         .era-badge {
             font-size: 11px;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
             padding: 2px 7px;
             border: 1px solid #8a6c34;
             color: #c8a256;
@@ -68,8 +68,8 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 11px;
-            font-size: 11.5px;
+            gap: 10px;
+            font-size: 11px;
             font-weight: bold;
             color: #f2e4c9;
         }
@@ -81,6 +81,10 @@
         #hud-hearts {
             color: #ff595e;
             letter-spacing: 1px;
+        }
+
+        #hud-coins {
+            color: #ffd166;
         }
 
         .status-ready {
@@ -99,18 +103,24 @@
             color: #7d6d58 !important;
         }
 
+        .header-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
         .btn-reset {
             background: transparent;
             color: #e5c171;
             border: 1px solid #c8a256;
-            padding: 6px 12px;
-            font-size: 11.5px;
+            padding: 6px 11px;
+            font-size: 11px;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             transition: all 0.15s ease-in-out;
-            flex-shrink: 0;
         }
 
         .btn-reset:hover {
@@ -118,11 +128,30 @@
             color: #0d0a08;
         }
 
+        .btn-shop-hud {
+            background: #2b2113;
+            color: #ffd166;
+            border: 1px solid #ffd166;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: none;
+            transition: all 0.15s ease-in-out;
+        }
+
+        .btn-shop-hud:hover {
+            background: #ffd166;
+            color: #0d0a08;
+        }
+
         /* Main Canvas Container */
         #canvas-wrapper {
             position: relative;
             width: 100%;
-            max-width: 1220px;
+            max-width: 1260px;
             flex-grow: 1;
             display: flex;
             justify-content: center;
@@ -138,12 +167,12 @@
             height: 100%;
         }
 
-        /* Overlay Action Button (Next Level / Retry Level / Play Again) */
+        /* Overlay Action Button (Next Level / Open Cave Shop / Retry Level / Play Again) */
         #overlay-actions {
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, 44px);
+            transform: translate(-50%, 48px);
             display: none;
             gap: 14px;
             z-index: 10;
@@ -153,12 +182,12 @@
             background: #c8a256;
             color: #0d0a08;
             border: 2px solid #ffe49e;
-            padding: 10px 24px;
-            font-size: 15px;
+            padding: 10px 22px;
+            font-size: 14px;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.8px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
             transition: transform 0.12s ease, background 0.15s ease;
         }
@@ -166,6 +195,139 @@
         .btn-action:hover {
             background: #ffe08a;
             transform: scale(1.04);
+        }
+
+        .btn-shop-action {
+            background: #233827;
+            color: #8ef59b;
+            border: 2px solid #7ee081;
+        }
+
+        .btn-shop-action:hover {
+            background: #7ee081;
+            color: #0d0a08;
+        }
+
+        /* Cave Shop Modal Overlay */
+        #cave-shop-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 6, 4, 0.90);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            padding: 16px;
+        }
+
+        .shop-panel {
+            width: 100%;
+            max-width: 780px;
+            background: #17120d;
+            border: 3px solid #e5c171;
+            box-shadow: inset 0 0 0 2px #6b5225, 0 12px 36px rgba(0, 0, 0, 0.92);
+            padding: 20px 24px;
+            text-align: center;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #6b5225;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .shop-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #f3cf7a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .shop-wallet {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffd166;
+            background: #241b11;
+            border: 1px solid #c8a256;
+            padding: 5px 12px;
+        }
+
+        .shop-subtitle {
+            font-size: 12px;
+            color: #cbb894;
+            margin-bottom: 16px;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .shop-card {
+            background: #1f1811;
+            border: 1.5px solid #8a6c34;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .shop-card h3 {
+            font-size: 14px;
+            color: #ffe08a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .shop-tier {
+            font-size: 11px;
+            color: #7ee081;
+            font-weight: bold;
+        }
+
+        .shop-desc {
+            font-size: 11.5px;
+            color: #d9c8a9;
+            line-height: 1.4;
+        }
+
+        .shop-perk {
+            font-size: 11px;
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.08);
+            border: 1px dashed #8a6c34;
+            padding: 5px;
+        }
+
+        .btn-buy {
+            background: #c8a256;
+            color: #0d0a08;
+            border: 1.5px solid #ffe49e;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.14s ease;
+        }
+
+        .btn-buy:hover:not(:disabled) {
+            background: #ffe08a;
+        }
+
+        .btn-buy:disabled {
+            background: #2b231b;
+            color: #7a6b55;
+            border-color: #4a3c2c;
+            cursor: not-allowed;
         }
 
         .instructions {
@@ -188,6 +350,7 @@
 
         <div id="hud">
             <div class="hud-item">HEARTS: <span id="hud-hearts">♥ ♥ ♥ ♥ ♥</span></div>
+            <div class="hud-item">COINS: <span id="hud-coins">0</span></div>
             <div class="hud-item">CANDLES: <span id="hud-candles">2 (100%)</span></div>
             <div class="hud-item">KEYS: <span id="hud-keys">0 / 5</span></div>
             <div class="hud-item">SHIELD [SHIFT]: <span id="hud-shield" class="status-ready">READY</span></div>
@@ -196,21 +359,89 @@
             <div class="hud-item">GENS: <span id="hud-gens">0 / 3</span></div>
         </div>
 
-        <button class="btn-reset" onclick="restartFullGame()">Reset</button>
+        <div class="header-btns">
+            <button id="btn-hud-shop" class="btn-shop-hud" onclick="openCaveShop(false)">Cave Shop</button>
+            <button class="btn-reset" onclick="restartFullGame()">Reset</button>
+        </div>
     </div>
 
     <!-- Canvas Container -->
     <div id="canvas-wrapper">
         <canvas id="simCanvas"></canvas>
+
+        <!-- End of Level / Game Over Action Buttons -->
         <div id="overlay-actions">
+            <button id="btn-open-shop" class="btn-action btn-shop-action" onclick="openCaveShop(true)">Enter Cave Shop</button>
             <button id="btn-next-level" class="btn-action" onclick="advanceNextLevel()">Next Level</button>
             <button id="btn-retry-level" class="btn-action" onclick="retryCurrentLevel()">Retry Level</button>
             <button id="btn-play-again" class="btn-action" onclick="restartFullGame()">Play Again</button>
         </div>
+
+        <!-- 1920s Cave Shop Modal (Appears every 5 levels) -->
+        <div id="cave-shop-modal">
+            <div class="shop-panel">
+                <div class="shop-header">
+                    <div class="shop-title">⚒ 1920s Cave Shop ⚒</div>
+                    <div class="shop-wallet">COINS: <span id="shop-coin-count">0</span></div>
+                </div>
+                <div class="shop-subtitle">
+                    Spend coins earned from escaping levels (+5 coins per level) to upgrade your gear!
+                </div>
+
+                <div class="shop-grid">
+                    <!-- 1. Candle Shield Upgrade -->
+                    <div class="shop-card">
+                        <div>
+                            <h3>Candle Shield [SHIFT]</h3>
+                            <div class="shop-tier" id="shop-shield-tier">Tier 0 / 3</div>
+                        </div>
+                        <div class="shop-desc" id="shop-shield-desc">
+                            Blocks Bats, Bears &amp; Dracula for 4.0s (10s CD).
+                        </div>
+                        <div class="shop-perk" id="shop-shield-perk">
+                            Tier 1+: Protects from ALL monsters (including Ghosts!) + longer duration!
+                        </div>
+                        <button id="btn-buy-shield" class="btn-buy" onclick="buyUpgrade('shield')">Upgrade (10 Coins)</button>
+                    </div>
+
+                    <!-- 2. Bat Food Upgrade -->
+                    <div class="shop-card">
+                        <div>
+                            <h3>Bat Food [E]</h3>
+                            <div class="shop-tier" id="shop-batfood-tier">Tier 0 / 3</div>
+                        </div>
+                        <div class="shop-desc" id="shop-batfood-desc">
+                            Distracts Bats around corners for 6.0s (5s CD).
+                        </div>
+                        <div class="shop-perk" id="shop-batfood-perk">
+                            Next: Longer distraction, wider lure range &amp; faster cooldown!
+                        </div>
+                        <button id="btn-buy-batfood" class="btn-buy" onclick="buyUpgrade('batFood')">Upgrade (10 Coins)</button>
+                    </div>
+
+                    <!-- 3. Red Liquid Upgrade -->
+                    <div class="shop-card">
+                        <div>
+                            <h3>Red Liquid [Q]</h3>
+                            <div class="shop-tier" id="shop-redliquid-tier">Tier 0 / 3</div>
+                        </div>
+                        <div class="shop-desc" id="shop-redliquid-desc">
+                            Distracts ALL monsters for 10.0s (14s CD).
+                        </div>
+                        <div class="shop-perk" id="shop-redliquid-perk">
+                            Next: Longer distraction, wider range &amp; faster cooldown!
+                        </div>
+                        <button id="btn-buy-redliquid" class="btn-buy" onclick="buyUpgrade('redLiquid')">Upgrade (10 Coins)</button>
+                    </div>
+                </div>
+
+                <button id="btn-close-shop" class="btn-action" onclick="closeCaveShop()">Continue Adventure</button>
+            </div>
+        </div>
     </div>
 
     <div class="instructions">
-        [WASD / ARROWS] Move &nbsp;|&nbsp; [SHIFT] Candle Shield &nbsp;|&nbsp; [E] Bat Food (Distracts Bats, 5s CD) &nbsp;|&nbsp; [Q] Red Liquid (Lvl 3+, Distracts All Monsters 10s) &nbsp;|&nbsp; [HOLD SPACE] Fix Generator
+        [WASD / ARROWS] Move &nbsp;|&nbsp; [SHIFT] Candle Shield &nbsp;|&nbsp; [E] Bat Food &nbsp;|&nbsp; [Q] Red Liquid (Lvl 3+) &nbsp;|&nbsp; [HOLD SPACE] Fix Generator &nbsp;|&nbsp; Escape = +5 Coins (Cave Shop every 5 levels!)
     </div>
 
     <script>
@@ -279,14 +510,28 @@
         const ROWS = MAZE_LEVELS[0].length;
         const COLS = MAZE_LEVELS[0][0].length;
         const MAX_LEVEL = 100;
+        const COINS_PER_LEVEL = 5;
 
         // Maze viewport metrics
         let tileSize = 40;
         let offsetX = 0;
         let offsetY = 0;
 
-        // GAME PROGRESSION & ENTITIES
+        // GAME PROGRESSION, ECONOMY & UPGRADES
         let currentLevel = 1;
+        let coins = 0;
+        let shopUnlocked = false;
+        let shopOpen = false;
+        let shopAdvanceAfterClose = false;
+
+        const MAX_UPGRADE_TIER = 3;
+        const UPGRADE_COSTS = [10, 15, 25]; // Tier 1 = 10 coins (2 levels), Tier 2 = 15, Tier 3 = 25
+        const upgrades = {
+            shield: 0,    // Tier 1+: blocks ALL monsters (including Ghosts!) + longer duration & faster cooldown
+            batFood: 0,   // Tier 1+: longer duration, wider lure radius, faster cooldown
+            redLiquid: 0  // Tier 1+: longer duration, wider lure radius, faster cooldown
+        };
+
         let grid = [];
         let generators = [];
         let mazeKeys = [];
@@ -326,12 +571,33 @@
             repairingGen: null
         };
 
-        const SHIELD_DURATION = 4.0;
-        const SHIELD_COOLDOWN = 10.0;
-        const BAT_FOOD_DURATION = 6.0;
-        const BAT_FOOD_COOLDOWN = 5.0;     // 5-second cooldown per student spec
-        const RED_LIQUID_DURATION = 10.0;  // 10-second distraction per student spec
-        const RED_LIQUID_COOLDOWN = 14.0;
+        // Dynamic Upgrade Stat Getters
+        function getShieldStats() {
+            const t = upgrades.shield;
+            return {
+                duration: 4.0 + t * 1.5,
+                cooldown: Math.max(5.5, 10.0 - t * 1.5),
+                blocksAllMonsters: t >= 1
+            };
+        }
+
+        function getBatFoodStats() {
+            const t = upgrades.batFood;
+            return {
+                duration: 6.0 + t * 2.0,
+                cooldown: Math.max(2.5, 5.0 - t * 0.85),
+                range: 7.5 + t * 2.0
+            };
+        }
+
+        function getRedLiquidStats() {
+            const t = upgrades.redLiquid;
+            return {
+                duration: 10.0 + t * 3.3,
+                cooldown: Math.max(6.5, 14.0 - t * 2.5),
+                range: 8.5 + t * 2.2
+            };
+        }
 
         function getDifficultyMultiplier() {
             // Levels get harder by 1/2% (0.5%) per level
@@ -363,6 +629,13 @@
             }
             keys[e.code] = true;
 
+            if (shopOpen) {
+                if (e.code === 'Escape') {
+                    closeCaveShop();
+                }
+                return;
+            }
+
             if (gameState === 'playing') {
                 if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
                     activateCandleShield();
@@ -384,18 +657,24 @@
 
         function activateCandleShield() {
             if (player.shieldActiveTimer <= 0 && player.shieldCooldownTimer <= 0) {
-                player.shieldActiveTimer = SHIELD_DURATION;
-                player.shieldCooldownTimer = SHIELD_COOLDOWN;
-                spawnSparks(player.gx, player.gy, '#ffd166', 22);
-                addFloatingText(player.gx, player.gy - 0.5, 'CANDLE SHIELD!', '#ffd166');
+                const stats = getShieldStats();
+                player.shieldActiveTimer = stats.duration;
+                player.shieldCooldownTimer = stats.cooldown;
+                spawnSparks(player.gx, player.gy, stats.blocksAllMonsters ? '#67e8f9' : '#ffd166', 24);
+                addFloatingText(
+                    player.gx,
+                    player.gy - 0.5,
+                    stats.blocksAllMonsters ? 'OMNI-SHIELD ACTIVE!' : 'CANDLE SHIELD!',
+                    stats.blocksAllMonsters ? '#67e8f9' : '#ffd166'
+                );
                 updateHUD();
             }
         }
 
         function useBatFood() {
             if (player.batFoodCooldownTimer <= 0) {
-                player.batFoodCooldownTimer = BAT_FOOD_COOLDOWN;
-                // Toss Bat Food slightly ahead of Stickman to lure bats around corners
+                const stats = getBatFoodStats();
+                player.batFoodCooldownTimer = stats.cooldown;
                 let dropX = player.gx + player.facing * 0.55;
                 let dropY = player.gy;
                 if (!canMoveTo(dropX, dropY, 0.18)) {
@@ -405,10 +684,11 @@
                 batFoods.push({
                     gx: dropX,
                     gy: dropY,
-                    timer: BAT_FOOD_DURATION
+                    timer: stats.duration,
+                    range: stats.range
                 });
                 spawnSparks(dropX, dropY, '#4ade80', 18);
-                addFloatingText(dropX, dropY - 0.45, 'BAT FOOD TOSSED!', '#4ade80');
+                addFloatingText(dropX, dropY - 0.45, `BAT FOOD (${stats.duration.toFixed(0)}s)!`, '#4ade80');
                 updateHUD();
             }
         }
@@ -419,20 +699,31 @@
                 return;
             }
             if (player.redLiquidCooldownTimer <= 0) {
-                player.redLiquidCooldownTimer = RED_LIQUID_COOLDOWN;
+                const stats = getRedLiquidStats();
+                player.redLiquidCooldownTimer = stats.cooldown;
                 redLiquids.push({
                     gx: player.gx,
                     gy: player.gy,
-                    timer: RED_LIQUID_DURATION
+                    timer: stats.duration,
+                    range: stats.range
                 });
                 spawnSparks(player.gx, player.gy, '#ff4d6d', 28);
-                addFloatingText(player.gx, player.gy - 0.55, 'EDIBLE RED LIQUID! (10s)', '#ff4d6d');
+                addFloatingText(player.gx, player.gy - 0.55, `RED LIQUID (${stats.duration.toFixed(0)}s)!`, '#ff4d6d');
                 updateHUD();
             }
         }
 
         function restartFullGame() {
             currentLevel = 1;
+            coins = 0;
+            shopUnlocked = false;
+            shopOpen = false;
+            shopAdvanceAfterClose = false;
+            upgrades.shield = 0;
+            upgrades.batFood = 0;
+            upgrades.redLiquid = 0;
+            document.getElementById('cave-shop-modal').style.display = 'none';
+            document.getElementById('btn-hud-shop').style.display = 'none';
             loadLevel(currentLevel);
         }
 
@@ -446,6 +737,108 @@
                 currentLevel++;
             }
             loadLevel(currentLevel);
+        }
+
+        // CAVE SHOP LOGIC (Opens every 5 levels)
+        function openCaveShop(advanceOnClose) {
+            shopAdvanceAfterClose = advanceOnClose;
+            shopOpen = true;
+            renderCaveShop();
+            document.getElementById('cave-shop-modal').style.display = 'flex';
+        }
+
+        function closeCaveShop() {
+            shopOpen = false;
+            document.getElementById('cave-shop-modal').style.display = 'none';
+            updateHUD();
+            if (shopAdvanceAfterClose) {
+                shopAdvanceAfterClose = false;
+                advanceNextLevel();
+            }
+        }
+
+        function buyUpgrade(type) {
+            const currentTier = upgrades[type];
+            if (currentTier >= MAX_UPGRADE_TIER) return;
+            const cost = UPGRADE_COSTS[currentTier];
+            if (coins < cost) return;
+
+            coins -= cost;
+            upgrades[type] = currentTier + 1;
+            renderCaveShop();
+            updateHUD();
+        }
+
+        function renderCaveShop() {
+            document.getElementById('shop-coin-count').textContent = coins;
+
+            // 1. Candle Shield Card
+            const sTier = upgrades.shield;
+            const sStats = getShieldStats();
+            document.getElementById('shop-shield-tier').textContent = `Tier ${sTier} / ${MAX_UPGRADE_TIER}`;
+            document.getElementById('shop-shield-desc').textContent = sStats.blocksAllMonsters
+                ? `Protects from ALL monsters (including Ghosts!) for ${sStats.duration.toFixed(1)}s (${sStats.cooldown.toFixed(1)}s CD).`
+                : `Blocks Bats, Bears & Dracula for ${sStats.duration.toFixed(1)}s (${sStats.cooldown.toFixed(1)}s CD).`;
+            document.getElementById('shop-shield-perk').textContent = sTier === 0
+                ? 'Tier 1 Unlock: Protects you from ALL monsters (including Ghosts!) + 5.5s duration!'
+                : (sTier < MAX_UPGRADE_TIER
+                    ? `Next Tier: ${(sStats.duration + 1.5).toFixed(1)}s duration & ${(sStats.cooldown - 1.5).toFixed(1)}s cooldown!`
+                    : 'MAXED OUT: Full protection from ALL monsters!');
+
+            const btnShield = document.getElementById('btn-buy-shield');
+            if (sTier >= MAX_UPGRADE_TIER) {
+                btnShield.textContent = 'MAX LEVEL';
+                btnShield.disabled = true;
+            } else {
+                const cost = UPGRADE_COSTS[sTier];
+                btnShield.textContent = `Upgrade (${cost} Coins)`;
+                btnShield.disabled = coins < cost;
+            }
+
+            // 2. Bat Food Card
+            const bTier = upgrades.batFood;
+            const bStats = getBatFoodStats();
+            document.getElementById('shop-batfood-tier').textContent = `Tier ${bTier} / ${MAX_UPGRADE_TIER}`;
+            document.getElementById('shop-batfood-desc').textContent =
+                `Distracts Bats for ${bStats.duration.toFixed(1)}s across ${bStats.range.toFixed(1)} tiles (${bStats.cooldown.toFixed(1)}s CD).`;
+            document.getElementById('shop-batfood-perk').textContent = bTier < MAX_UPGRADE_TIER
+                ? `Next Tier: ${(bStats.duration + 2.0).toFixed(1)}s lure, ${(bStats.range + 2.0).toFixed(1)} tile range & ${Math.max(2.5, bStats.cooldown - 0.85).toFixed(1)}s CD!`
+                : 'MAXED OUT: Master Bat Lure!';
+
+            const btnBat = document.getElementById('btn-buy-batfood');
+            if (bTier >= MAX_UPGRADE_TIER) {
+                btnBat.textContent = 'MAX LEVEL';
+                btnBat.disabled = true;
+            } else {
+                const cost = UPGRADE_COSTS[bTier];
+                btnBat.textContent = `Upgrade (${cost} Coins)`;
+                btnBat.disabled = coins < cost;
+            }
+
+            // 3. Red Liquid Card
+            const rTier = upgrades.redLiquid;
+            const rStats = getRedLiquidStats();
+            document.getElementById('shop-redliquid-tier').textContent = `Tier ${rTier} / ${MAX_UPGRADE_TIER}`;
+            document.getElementById('shop-redliquid-desc').textContent =
+                `Distracts ALL monsters for ${rStats.duration.toFixed(1)}s across ${rStats.range.toFixed(1)} tiles (${rStats.cooldown.toFixed(1)}s CD).`;
+            document.getElementById('shop-redliquid-perk').textContent = rTier < MAX_UPGRADE_TIER
+                ? `Next Tier: ${(rStats.duration + 3.3).toFixed(1)}s lure, ${(rStats.range + 2.2).toFixed(1)} tile range & ${Math.max(6.5, rStats.cooldown - 2.5).toFixed(1)}s CD!`
+                : 'MAXED OUT: Potent 1920s Red Elixir!';
+
+            const btnRed = document.getElementById('btn-buy-redliquid');
+            if (rTier >= MAX_UPGRADE_TIER) {
+                btnRed.textContent = 'MAX LEVEL';
+                btnRed.disabled = true;
+            } else {
+                const cost = UPGRADE_COSTS[rTier];
+                btnRed.textContent = `Upgrade (${cost} Coins)`;
+                btnRed.disabled = coins < cost;
+            }
+
+            const closeBtn = document.getElementById('btn-close-shop');
+            closeBtn.textContent = shopAdvanceAfterClose
+                ? `Enter Level ${currentLevel + 1}`
+                : 'Resume Maze';
         }
 
         function spawnEnemyRosterForLevel(levelNum, spawnPoints, speedMult) {
@@ -480,7 +873,6 @@
 
             roster.forEach((type, idx) => {
                 const sp = sortedSpawns[idx % sortedSpawns.length];
-                // Slight offset if more enemies than spawn markers
                 const jitterX = idx >= sortedSpawns.length ? ((idx % 2 === 0 ? 1 : -1) * 0.15) : 0;
                 const gx = sp.gx + jitterX;
                 const gy = sp.gy;
@@ -496,13 +888,14 @@
                         wingPhase: Math.random() * 6
                     });
                 } else if (type === 'ghost') {
+                    // Balance fix: Ghosts are now significantly slower and fairer to dodge!
                     ghosts.push({
                         type: 'ghost',
                         gx,
                         gy,
                         dirX: 0,
                         dirY: 1,
-                        speed: 0.064 * speedMult,
+                        speed: 0.043 * speedMult,
                         anim: Math.random() * 6
                     });
                 } else if (type === 'bear') {
@@ -522,7 +915,7 @@
                         gy,
                         dirX: -1,
                         dirY: 0,
-                        speed: 0.068 * speedMult,
+                        speed: 0.064 * speedMult,
                         anim: Math.random() * 6
                     });
                 }
@@ -636,6 +1029,7 @@
         function updateHUD() {
             const levelEl = document.getElementById('hud-level');
             const heartsEl = document.getElementById('hud-hearts');
+            const coinsEl = document.getElementById('hud-coins');
             const candlesEl = document.getElementById('hud-candles');
             const keysEl = document.getElementById('hud-keys');
             const shieldEl = document.getElementById('hud-shield');
@@ -649,6 +1043,7 @@
                 : `LVL 1/${MAX_LEVEL}`;
 
             heartsEl.textContent = formatHeartsDisplay(player.hearts);
+            coinsEl.textContent = coins;
 
             if (player.candlesLeft > 0) {
                 candlesEl.textContent = `${player.candlesLeft} (${Math.ceil(player.candleFuel * 100)}%)`;
@@ -659,41 +1054,44 @@
             keysEl.textContent = `${player.keysHeld} / ${mazeKeys.length}`;
 
             // Candle Shield status
+            const shieldTierTag = upgrades.shield > 0 ? `★${upgrades.shield} ` : '';
             if (player.shieldActiveTimer > 0) {
-                shieldEl.textContent = `${player.shieldActiveTimer.toFixed(1)}s`;
+                shieldEl.textContent = `${shieldTierTag}${player.shieldActiveTimer.toFixed(1)}s`;
                 shieldEl.className = 'status-active';
             } else if (player.shieldCooldownTimer > 0) {
-                shieldEl.textContent = `${player.shieldCooldownTimer.toFixed(1)}s`;
+                shieldEl.textContent = `${shieldTierTag}${player.shieldCooldownTimer.toFixed(1)}s`;
                 shieldEl.className = 'status-cooldown';
             } else {
-                shieldEl.textContent = 'READY';
+                shieldEl.textContent = `${shieldTierTag}READY`;
                 shieldEl.className = 'status-ready';
             }
 
-            // Bat Food [E] status (5s cooldown)
+            // Bat Food [E] status
+            const batTierTag = upgrades.batFood > 0 ? `★${upgrades.batFood} ` : '';
             if (batFoods.length > 0) {
-                batFoodEl.textContent = `ACTIVE (${batFoods[0].timer.toFixed(1)}s)`;
+                batFoodEl.textContent = `${batTierTag}${batFoods[0].timer.toFixed(1)}s`;
                 batFoodEl.className = 'status-active';
             } else if (player.batFoodCooldownTimer > 0) {
-                batFoodEl.textContent = `${player.batFoodCooldownTimer.toFixed(1)}s`;
+                batFoodEl.textContent = `${batTierTag}${player.batFoodCooldownTimer.toFixed(1)}s`;
                 batFoodEl.className = 'status-cooldown';
             } else {
-                batFoodEl.textContent = 'READY';
+                batFoodEl.textContent = `${batTierTag}READY`;
                 batFoodEl.className = 'status-ready';
             }
 
-            // Edible Red Liquid [Q] status (Unlocks Level 3, lasts 10s)
+            // Edible Red Liquid [Q] status (Unlocks Level 3)
+            const redTierTag = upgrades.redLiquid > 0 ? `★${upgrades.redLiquid} ` : '';
             if (currentLevel < 3) {
                 redLiquidEl.textContent = 'LVL 3+';
                 redLiquidEl.className = 'status-locked';
             } else if (redLiquids.length > 0) {
-                redLiquidEl.textContent = `ACTIVE (${redLiquids[0].timer.toFixed(1)}s)`;
+                redLiquidEl.textContent = `${redTierTag}${redLiquids[0].timer.toFixed(1)}s`;
                 redLiquidEl.className = 'status-active';
             } else if (player.redLiquidCooldownTimer > 0) {
-                redLiquidEl.textContent = `${player.redLiquidCooldownTimer.toFixed(1)}s`;
+                redLiquidEl.textContent = `${redTierTag}${player.redLiquidCooldownTimer.toFixed(1)}s`;
                 redLiquidEl.className = 'status-cooldown';
             } else {
-                redLiquidEl.textContent = 'READY';
+                redLiquidEl.textContent = `${redTierTag}READY`;
                 redLiquidEl.className = 'status-ready';
             }
 
@@ -754,6 +1152,10 @@
         function updatePhysics() {
             frameTick++;
             const dt = 1 / 60;
+
+            if (shopOpen) {
+                return;
+            }
 
             if (gameState !== 'playing') {
                 updateParticlesAndTexts();
@@ -878,7 +1280,7 @@
                 }
             }
 
-            // 4. FIX GENERATORS (Hold [SPACE] — [E] is dedicated to Bat Food power)
+            // 4. FIX GENERATORS (Hold [SPACE])
             const isInteracting = keys['Space'];
             player.repairingGen = null;
 
@@ -906,7 +1308,7 @@
 
             // 5. UPDATE ALL ENEMIES
             updateEnemies(draculas, 0.23, 'dracula'); // 2.0 hearts damage
-            updateEnemies(ghosts, 0.22, 'ghost');     // 0.5 hearts damage
+            updateEnemies(ghosts, 0.22, 'ghost');     // 0.5 hearts damage (slower per balance fix!)
             updateEnemies(bats, 0.20, 'bat');         // 0.5 hearts damage, distracted by Bat Food [E]
             updateEnemies(bears, 0.24, 'bear');       // 0.5 hearts damage
 
@@ -914,11 +1316,17 @@
                 updateHUD();
             }
 
-            // 6. CHECK EXIT CONDITION
+            // 6. CHECK EXIT CONDITION (+5 Coins per level escaped!)
             const allGeneratorsFixed = generators.every(g => g.fixed);
             if (allGeneratorsFixed && Math.hypot(player.gx - exitPos.gx, player.gy - exitPos.gy) < 0.65) {
                 gameState = 'won';
+                coins += COINS_PER_LEVEL;
+                if (currentLevel % 5 === 0) {
+                    shopUnlocked = true;
+                    document.getElementById('btn-hud-shop').style.display = 'inline-block';
+                }
                 spawnSparks(exitPos.gx, exitPos.gy, '#ffdf73', 35);
+                updateHUD();
                 showEndOverlay(true);
             }
 
@@ -927,23 +1335,28 @@
 
         function showEndOverlay(didWin) {
             const actionsEl = document.getElementById('overlay-actions');
+            const openShopBtn = document.getElementById('btn-open-shop');
             const nextBtn = document.getElementById('btn-next-level');
             const retryLevelBtn = document.getElementById('btn-retry-level');
             const playAgainBtn = document.getElementById('btn-play-again');
 
             actionsEl.style.display = 'flex';
             if (didWin) {
+                retryLevelBtn.style.display = 'none';
+                playAgainBtn.style.display = 'none';
+
                 if (currentLevel < MAX_LEVEL) {
+                    const isShopMilestone = currentLevel % 5 === 0;
+                    openShopBtn.style.display = isShopMilestone ? 'inline-block' : 'none';
                     nextBtn.style.display = 'inline-block';
-                    retryLevelBtn.style.display = 'none';
-                    playAgainBtn.style.display = 'none';
+                    nextBtn.textContent = isShopMilestone ? 'Skip Shop → Next Level' : 'Next Level';
                 } else {
+                    openShopBtn.style.display = 'none';
                     nextBtn.style.display = 'none';
-                    retryLevelBtn.style.display = 'none';
                     playAgainBtn.style.display = 'inline-block';
                 }
             } else {
-                // Stay on the exact level you lost on when retrying
+                openShopBtn.style.display = 'none';
                 nextBtn.style.display = 'none';
                 retryLevelBtn.style.display = 'inline-block';
                 retryLevelBtn.textContent = `Retry Level ${currentLevel}`;
@@ -967,8 +1380,6 @@
                 }
 
                 // Check for active distractions!
-                // 1) Edible Red Liquid [Q] distracts ALL monsters within range for 10s
-                // 2) Bat Food [E] distracts BATS around corners/nearby
                 let targetX = player.gx;
                 let targetY = player.gy;
                 let chasingTarget = false;
@@ -976,7 +1387,7 @@
 
                 if (redLiquids.length > 0) {
                     const rl = redLiquids[0];
-                    if (Math.hypot(rl.gx - enemy.gx, rl.gy - enemy.gy) < 8.5) {
+                    if (Math.hypot(rl.gx - enemy.gx, rl.gy - enemy.gy) < rl.range) {
                         targetX = rl.gx;
                         targetY = rl.gy;
                         chasingTarget = true;
@@ -986,7 +1397,7 @@
 
                 if (!distracted && enemyType === 'bat' && batFoods.length > 0) {
                     const bf = batFoods[0];
-                    if (Math.hypot(bf.gx - enemy.gx, bf.gy - enemy.gy) < 7.5) {
+                    if (Math.hypot(bf.gx - enemy.gx, bf.gy - enemy.gy) < bf.range) {
                         targetX = bf.gx;
                         targetY = bf.gy;
                         chasingTarget = true;
@@ -998,9 +1409,9 @@
 
                 if (!distracted) {
                     if (enemyType === 'dracula') chasingTarget = distToPlayer < 6.5;
-                    else if (enemyType === 'ghost') chasingTarget = distToPlayer < 6.8;
+                    else if (enemyType === 'ghost') chasingTarget = distToPlayer < 6.2;
                     else if (enemyType === 'bear') chasingTarget = distToPlayer < 5.6;
-                    else if (enemyType === 'bat') chasingTarget = false; // Bats wander randomly unless lured by Bat Food
+                    else if (enemyType === 'bat') chasingTarget = false;
                 }
 
                 // Choose direction at tile intersections or when blocked
@@ -1036,11 +1447,11 @@
                     }
                 }
 
-                // Slow down slightly while snacking right on top of Bat Food / Red Liquid
                 const onBait = distracted && Math.hypot(targetX - enemy.gx, targetY - enemy.gy) < 0.45;
+                const chaseBoost = enemyType === 'ghost' ? 1.03 : 1.10;
                 const moveSpeed = onBait
                     ? enemy.speed * 0.25
-                    : (chasingTarget ? enemy.speed * 1.12 : enemy.speed * 0.90);
+                    : (chasingTarget ? enemy.speed * chaseBoost : enemy.speed * 0.88);
 
                 const nextX = enemy.gx + enemy.dirX * moveSpeed;
                 const nextY = enemy.gy + enemy.dirY * moveSpeed;
@@ -1048,27 +1459,32 @@
                 if (canMoveTo(nextX, enemy.gy, radius)) enemy.gx = nextX;
                 if (canMoveTo(enemy.gx, nextY, radius)) enemy.gy = nextY;
 
-                // Player collision check (distracted monsters won't bite while distracted!)
+                // Player collision check
                 if (!distracted && distToPlayer < 0.46 && gameState === 'playing') {
                     const shieldActive = player.shieldActiveTimer > 0;
-                    const blockedByShield = shieldActive && enemyType !== 'ghost';
+                    const shieldStats = getShieldStats();
+                    // Base Shield blocks Bats, Bears & Dracula; Upgraded Shield (Tier 1+) protects from ALL monsters including Ghosts!
+                    const blockedByShield = shieldActive && (shieldStats.blocksAllMonsters || enemyType !== 'ghost');
 
                     if (blockedByShield) {
                         enemy.dirX = -enemy.dirX;
                         enemy.dirY = -enemy.dirY;
                         const pushAngle = Math.atan2(enemy.gy - player.gy, enemy.gx - player.gx);
-                        const pushX = enemy.gx + Math.cos(pushAngle) * 0.45;
-                        const pushY = enemy.gy + Math.sin(pushAngle) * 0.45;
+                        const pushX = enemy.gx + Math.cos(pushAngle) * 0.48;
+                        const pushY = enemy.gy + Math.sin(pushAngle) * 0.48;
                         if (canMoveTo(pushX, enemy.gy, radius)) enemy.gx = pushX;
                         if (canMoveTo(enemy.gx, pushY, radius)) enemy.gy = pushY;
 
                         if (frameTick % 10 === 0) {
-                            spawnSparks(enemy.gx, enemy.gy, '#ffd166', 12);
-                            addFloatingText(enemy.gx, enemy.gy - 0.3, 'SHIELD BLOCK!', '#ffd166');
+                            spawnSparks(enemy.gx, enemy.gy, shieldStats.blocksAllMonsters ? '#67e8f9' : '#ffd166', 12);
+                            addFloatingText(
+                                enemy.gx,
+                                enemy.gy - 0.3,
+                                shieldStats.blocksAllMonsters ? 'OMNI-SHIELD BLOCK!' : 'SHIELD BLOCK!',
+                                shieldStats.blocksAllMonsters ? '#67e8f9' : '#ffd166'
+                            );
                         }
                     } else if (player.invulnTimer <= 0) {
-                        // Balance fix: Ghosts, Grizzly Bears, and Bats deal 0.5 hearts (10 bites to lose);
-                        // King Dracula deals 2.0 hearts!
                         const damage = enemyType === 'dracula' ? 2.0 : 0.5;
                         player.hearts = Math.max(0, Number((player.hearts - damage).toFixed(2)));
                         player.invulnTimer = 1.25;
@@ -1076,13 +1492,12 @@
                         spawnSparks(player.gx, player.gy, '#ff5947', 22);
                         const dmgLabel = damage === 0.5 ? '-½ ♥' : `-${damage} ♥`;
                         if (shieldActive && enemyType === 'ghost') {
-                            addFloatingText(player.gx, player.gy - 0.45, `GHOST PIERCED SHIELD! ${dmgLabel}`, '#a5f3fc');
+                            addFloatingText(player.gx, player.gy - 0.45, `GHOST PIERCED! (Upgrade Shield in Shop!) ${dmgLabel}`, '#a5f3fc');
                         } else {
                             addFloatingText(player.gx, player.gy - 0.45, dmgLabel, '#ff595e');
                         }
                         updateHUD();
 
-                        // Knockback away from monster
                         const angle = Math.atan2(player.gy - enemy.gy, player.gx - enemy.gx);
                         const kbX = player.gx + Math.cos(angle) * 0.42;
                         const kbY = player.gy + Math.sin(angle) * 0.42;
@@ -1271,7 +1686,6 @@
                 ctx.arc(0, 0, tileSize * 0.36 * pulse, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Green glowing bowl & berries/treats
                 ctx.fillStyle = '#15803d';
                 ctx.strokeStyle = '#86efac';
                 ctx.lineWidth = 1.5;
@@ -1305,7 +1719,6 @@
                 ctx.arc(0, 0, tileSize * 0.44 * pulse, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Vintage Glass Flask filled with glowing Edible Red Liquid
                 ctx.fillStyle = '#e63946';
                 ctx.strokeStyle = '#ffb3c1';
                 ctx.lineWidth = 1.6;
@@ -1368,21 +1781,29 @@
 
         function drawStickman(x, y, facing, walkFrame) {
             if (player.shieldActiveTimer > 0) {
+                const shieldStats = getShieldStats();
+                const isUpgraded = shieldStats.blocksAllMonsters;
                 const shieldR = tileSize * (0.64 + Math.sin(frameTick * 0.25) * 0.04);
                 ctx.save();
                 ctx.translate(x, y);
 
                 const grad = ctx.createRadialGradient(0, 0, shieldR * 0.3, 0, 0, shieldR);
-                grad.addColorStop(0, 'rgba(255, 209, 102, 0.08)');
-                grad.addColorStop(0.75, 'rgba(255, 190, 60, 0.28)');
-                grad.addColorStop(1, 'rgba(255, 230, 140, 0.65)');
+                if (isUpgraded) {
+                    grad.addColorStop(0, 'rgba(103, 232, 249, 0.10)');
+                    grad.addColorStop(0.75, 'rgba(56, 189, 248, 0.30)');
+                    grad.addColorStop(1, 'rgba(165, 243, 252, 0.72)');
+                } else {
+                    grad.addColorStop(0, 'rgba(255, 209, 102, 0.08)');
+                    grad.addColorStop(0.75, 'rgba(255, 190, 60, 0.28)');
+                    grad.addColorStop(1, 'rgba(255, 230, 140, 0.65)');
+                }
                 ctx.fillStyle = grad;
                 ctx.beginPath();
                 ctx.arc(0, 0, shieldR, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.strokeStyle = '#ffe082';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = isUpgraded ? '#67e8f9' : '#ffe082';
+                ctx.lineWidth = isUpgraded ? 2.5 : 2;
                 ctx.setLineDash([6, 4]);
                 ctx.rotate(frameTick * 0.04);
                 ctx.beginPath();
@@ -1780,8 +2201,8 @@
             ctx.fillStyle = 'rgba(10, 8, 6, 0.84)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            const boxW = Math.min(580, canvas.width - 40);
-            const boxH = 230;
+            const boxW = Math.min(600, canvas.width - 40);
+            const boxH = 240;
             const bx = (canvas.width - boxW) / 2;
             const by = (canvas.height - boxH) / 2;
 
@@ -1800,23 +2221,26 @@
                 ctx.fillStyle = '#f3cf7a';
                 ctx.font = 'bold 23px Courier New';
                 ctx.fillText(
-                    currentLevel >= MAX_LEVEL ? 'ALL 100 LEVELS ESCAPED!' : `LEVEL ${currentLevel} COMPLETE!`,
+                    currentLevel >= MAX_LEVEL ? 'ALL 100 LEVELS ESCAPED!' : `LEVEL ${currentLevel} COMPLETE! (+5 COINS)`,
                     canvas.width / 2,
-                    by + 62
+                    by + 58
                 );
 
-                ctx.fillStyle = '#d9c8a9';
-                ctx.font = '14px Courier New';
-                ctx.fillText(`You escaped the 1920 Haunted Maze in ${elapsedSeconds.toFixed(1)}s!`, canvas.width / 2, by + 100);
+                ctx.fillStyle = '#ffd166';
+                ctx.font = 'bold 14px Courier New';
+                ctx.fillText(`Escaped in ${elapsedSeconds.toFixed(1)}s  |  Total Coins: ${coins}`, canvas.width / 2, by + 92);
 
                 ctx.fillStyle = '#9cd68a';
                 ctx.font = '12px Courier New';
-                if (currentLevel === 2) {
-                    ctx.fillText('Level 3 unlocks a Grizzly Bear & [Q] Edible Red Liquid!', canvas.width / 2, by + 128);
+                if (currentLevel % 5 === 0 && currentLevel < MAX_LEVEL) {
+                    ctx.fillText('MILESTONE REACHED! The 1920s Cave Shop is now open below!', canvas.width / 2, by + 124);
+                } else if (currentLevel === 2) {
+                    ctx.fillText('Level 3 unlocks a Grizzly Bear & [Q] Edible Red Liquid!', canvas.width / 2, by + 124);
                 } else if (currentLevel < MAX_LEVEL) {
-                    ctx.fillText(`Click NEXT LEVEL below (monsters get +0.5% faster)`, canvas.width / 2, by + 128);
+                    const levelsUntilShop = 5 - (currentLevel % 5);
+                    ctx.fillText(`Cave Shop opens in ${levelsUntilShop} more level${levelsUntilShop === 1 ? '' : 's'}!`, canvas.width / 2, by + 124);
                 } else {
-                    ctx.fillText('Master of the 1920 Haunted Maze!', canvas.width / 2, by + 128);
+                    ctx.fillText('Master of the 1920 Haunted Maze!', canvas.width / 2, by + 124);
                 }
             } else {
                 ctx.fillStyle = '#ff6b5b';
@@ -1829,7 +2253,7 @@
 
                 ctx.fillStyle = '#b59d76';
                 ctx.font = '12px Courier New';
-                ctx.fillText(`Click RETRY LEVEL ${currentLevel} below to keep your level progress!`, canvas.width / 2, by + 128);
+                ctx.fillText(`Click RETRY LEVEL ${currentLevel} below to keep your coins & upgrades!`, canvas.width / 2, by + 128);
             }
         }
 
