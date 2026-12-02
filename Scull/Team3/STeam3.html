@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escape the Shcool — Scull / Team 3</title>
+    <title>Escape the School — Scull / Team 3</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
@@ -29,7 +29,7 @@
     <header class="w-full max-w-[1320px] mb-2 px-4 py-2 bg-slate-900/90 backdrop-blur-md border-2 border-amber-200/80 rounded-xl shadow-lg flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3">
             <h1 class="text-lg md:text-xl font-bold tracking-wide text-amber-200 drop-shadow">
-                ESCAPE THE SHCOOL <span class="text-xs font-semibold text-sky-300 bg-sky-950/80 border border-sky-500/40 px-2 py-0.5 rounded-full ml-1">TEAM 3</span>
+                ESCAPE THE SCHOOL <span class="text-xs font-semibold text-sky-300 bg-sky-950/80 border border-sky-500/40 px-2 py-0.5 rounded-full ml-1">TEAM 3</span>
             </h1>
             <span id="hudRoom" class="text-xs md:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-200">
                 SCHOOL HALLWAY
@@ -83,6 +83,40 @@
     <!-- Main 3D Over-the-Shoulder Game Canvas -->
     <main id="canvas-wrapper" class="relative w-full max-w-[1320px] flex-grow rounded-xl overflow-hidden border-2 border-amber-200/80 shadow-2xl bg-[#f6eedb]">
         <canvas id="simCanvas"></canvas>
+
+        <!-- Door #2 Library Tutorial Pop-Up Modal -->
+        <div id="tutorialModal" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-20">
+            <div class="max-w-lg w-full bg-slate-900 border-2 border-sky-400 rounded-2xl p-6 shadow-2xl text-left">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300">
+                        Door #2 Tutorial
+                    </span>
+                    <span class="text-xs font-bold text-amber-300">SCHOOL LIBRARY</span>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-white mb-2">How to Beat the Library Room</h2>
+                <p class="text-sm text-slate-300 mb-4">
+                    Watch out for the <span class="text-purple-300 font-bold">Wild Flying Jellyfish</span> spitting seawater bubbles, and complete all 3 challenges to get <span class="text-amber-300 font-bold">Key #2</span>:
+                </p>
+                <ol class="space-y-2.5 text-sm text-slate-200 mb-6 bg-slate-800/70 p-4 rounded-xl border border-slate-700">
+                    <li class="flex items-start gap-2.5">
+                        <span class="font-display font-bold text-amber-300 bg-amber-950 px-2 py-0.5 rounded">1</span>
+                        <span><strong>Outrun Falling Shelves:</strong> The library bookshelves will shake and tip over as you run past—keep moving forward!</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="font-display font-bold text-sky-300 bg-sky-950 px-2 py-0.5 rounded">2</span>
+                        <span><strong>Jump on the Books:</strong> Press <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-amber-200 font-bold">SPACE</kbd> to hop onto the blue stepping books so you don't touch the sharp <strong>thumb tacks</strong> on the floor!</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="font-display font-bold text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded">3</span>
+                        <span><strong>Move the Books at the End:</strong> Walk up to the book piles at the back of the room (or press <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-amber-200 font-bold">E</kbd>) to move the books and find <strong>Key #2</strong> hidden underneath!</span>
+                    </li>
+                </ol>
+                <button onclick="dismissTutorialModal()"
+                    class="w-full py-3 rounded-xl font-display font-bold text-base uppercase tracking-wider bg-sky-500 hover:bg-sky-400 text-slate-950 transition shadow-lg">
+                    Got It! Start Library [SPACE]
+                </button>
+            </div>
+        </div>
     </main>
 
     <!-- Controls Footer -->
@@ -90,7 +124,7 @@
         <span class="text-amber-300 font-bold">[W/A/S/D]</span> Move &nbsp;•&nbsp;
         <span class="text-amber-300 font-bold">[SPACE]</span> Jump &nbsp;•&nbsp;
         <span class="text-cyan-300 font-bold">[MOUSE CLICK]</span> Shield (3s Cooldown) &nbsp;•&nbsp;
-        <span class="text-orange-300 font-bold">[E]</span> Search Books &nbsp;•&nbsp;
+        <span class="text-orange-300 font-bold">[E]</span> Move Books &nbsp;•&nbsp;
         <span class="text-emerald-300 font-bold">[T]</span> Use Found Token (2 Hidden in Hallway)
     </footer>
 
@@ -98,7 +132,7 @@
         const canvas = document.getElementById('simCanvas');
         const ctx = canvas.getContext('2d');
 
-        // HUD DOM refs
+        // HUD & Modal DOM refs
         const hudRoomEl = document.getElementById('hudRoom');
         const hudHeartsEl = document.getElementById('hudHearts');
         const hudHpBarEl = document.getElementById('hudHpBar');
@@ -107,6 +141,7 @@
         const hudTokensEl = document.getElementById('hudTokens');
         const hudStatusEl = document.getElementById('hudStatus');
         const btnTokenEl = document.getElementById('btnToken');
+        const tutorialModalEl = document.getElementById('tutorialModal');
 
         // KEYBOARD INPUT STATE (Strict WASD + SPACE/T/R/E; Arrow keys ignored)
         const keys = {};
@@ -137,8 +172,8 @@
             facing: 1,
             walkFrame: 0,
             invulnTimer: 0,
-            shieldActiveTimer: 0,   // Power-up: Shield active frames
-            shieldCooldownTimer: 0, // Power-up: 3-second cooldown
+            shieldActiveTimer: 0,
+            shieldCooldownTimer: 0,
             bubbleTimer: 0,
             eraseProgress: 0,
             limbs: {
@@ -153,6 +188,7 @@
         const game = {
             mode: 'hallway',      // 'hallway', 'room', 'room_fail', 'finale_bus', 'victory', 'gameover'
             activeRoomId: null,   // 1..5
+            tutorialOpen: false,  // Door #2 tutorial pop-up flag
             hearts: 3,
             maxHearts: 3,
             heartHp: 100,
@@ -221,8 +257,22 @@
 
         window.addEventListener('resize', resizeCanvas);
 
+        function showTutorialModal() {
+            game.tutorialOpen = true;
+            clearAllKeys();
+            tutorialModalEl.classList.remove('hidden');
+        }
+
+        function dismissTutorialModal() {
+            game.tutorialOpen = false;
+            tutorialModalEl.classList.add('hidden');
+            clearAllKeys();
+            setBanner('Door #2 (School Library): Outrun falling shelves, jump on books over tacks & move end books!', 260);
+        }
+
         // POWER-UP: SHIELD (Trigger: Mouse Click | Cooldown: 3 seconds)
         function activateShield() {
+            if (game.tutorialOpen) return;
             if (game.mode !== 'hallway' && game.mode !== 'room') return;
             if (player.shieldActiveTimer > 0 || player.shieldCooldownTimer > 0) return;
 
@@ -238,6 +288,14 @@
                 e.preventDefault();
             }
             if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+                return;
+            }
+
+            // Dismiss Door #2 tutorial modal with Space or Enter
+            if (game.tutorialOpen) {
+                if (e.code === 'Space' || e.code === 'Enter') {
+                    dismissTutorialModal();
+                }
                 return;
             }
 
@@ -331,12 +389,12 @@
                 if (game.activeRoomId === 1) {
                     if (game.door1Stage === 'books') {
                         const aliveBooks = game.roomEntities.filter(e => e.hp > 0).length;
-                        hudStatusEl.textContent = `BOOKS LEFT: ${aliveBooks} | DEATHS: ${game.door1Deaths}/3`;
+                        hudStatusEl.textContent = `MONSTERS LEFT: ${aliveBooks} | DEATHS: ${game.door1Deaths}/3`;
                     } else if (game.door1Stage === 'spell') {
                         const built = game.spellTarget.slice(0, game.spellIndex).join('');
                         hudStatusEl.textContent = `SPELL SHCOOL: [${built.padEnd(6, '_')}]`;
                     } else {
-                        hudStatusEl.textContent = 'KEY #1 UNLOCKED!';
+                        hudStatusEl.textContent = 'MONSTERS DEFEATED — KEY #1 UNLOCKED!';
                     }
                 } else if (game.activeRoomId === 2) {
                     hudStatusEl.textContent = game.door2KeyRevealed
@@ -353,7 +411,7 @@
                 hudRoomEl.textContent = 'YELLOW SCHOOL BUS!';
                 hudStatusEl.classList.add('hidden');
             } else {
-                hudRoomEl.textContent = 'TRAPPED IN SHCOOL';
+                hudRoomEl.textContent = 'TRAPPED IN SCHOOL';
                 hudStatusEl.classList.add('hidden');
             }
 
@@ -407,6 +465,8 @@
 
             game.mode = 'hallway';
             game.activeRoomId = null;
+            game.tutorialOpen = false;
+            tutorialModalEl.classList.add('hidden');
             game.hearts = 3;
             game.heartHp = HP_PER_HEART;
             game.tokens = 0; // Token does NOT spawn with you!
@@ -430,7 +490,7 @@
             game.searchBookPiles = [];
 
             buildHallwayWorld();
-            setBanner('Escape the Shcool! Left-Click for Shield (3s cooldown). Collect 5 Keys & find 2 hidden Tokens!', 320);
+            setBanner('Escape the School! Defeat monsters in each room, collect 5 Keys & find 2 hidden Tokens!', 320);
             updateHUD();
         }
 
@@ -516,7 +576,7 @@
                     cooldown: 0
                 });
 
-                // Letter tiles for spelling "S H C O O L" (shuffled positions, unlocked after clearing books)
+                // Letter tiles for spelling "S H C O O L" (unlocked after clearing books)
                 const letters = [
                     { ch: 'S', x: -135, z: 540 },
                     { ch: 'H', x:  135, z: 620 },
@@ -534,9 +594,10 @@
                 }));
             } else if (roomId === 2) {
                 // DOOR #2:
-                // Challenge 1: Library shelves fall as you run
-                // Challenge 2: Jump on the books so you do NOT touch the thumb tacks on the floor!
-                // Challenge 3: At the end of the room, move the books to find the key underneath!
+                // Tutorial pops up first to explain the room!
+                // 1: Library shelves fall as you run
+                // 2: Jump on the books so you do NOT touch the thumb tacks on the floor!
+                // 3: At the end of the room, move the books to find the key underneath!
                 for (let i = 0; i < 4; i++) {
                     const side = i % 2 === 0 ? -1 : 1;
                     game.shelves.push({
@@ -551,7 +612,6 @@
                     });
                 }
 
-                // Thumb tack hazard zone (z = 420 to 645) with stepping-stone books to jump across!
                 const tackRows = [445, 505, 565, 625];
                 const safeBookX = [-85, 45, -45, 85];
                 tackRows.forEach((tz, idx) => {
@@ -563,7 +623,6 @@
                         d: 44,
                         h: 16
                     });
-                    // Sharp thumb tacks scattered everywhere around the stepping books
                     for (let tx = -185; tx <= 185; tx += 37) {
                         if (Math.abs(tx - bx) > 54) {
                             game.thumbTacks.push({
@@ -574,7 +633,6 @@
                     }
                 });
 
-                // At the end of the room: 3 book piles — move the books ([E] or walk up) to find Key #2 under one!
                 const winningPile = Math.floor(Math.random() * 3);
                 [-110, 0, 110].forEach((px, idx) => {
                     game.searchBookPiles.push({
@@ -598,6 +656,9 @@
                         spitTimer: 75 + j * 30
                     });
                 }
+
+                // Pop up the Door #2 Library Tutorial!
+                showTutorialModal();
             } else if (roomId === 3) {
                 // DOOR #3: WINDY WENDY (Fast white mist wandering randomly; makes tower fall & restart + drains heart!)
                 for (let w = 0; w < 2; w++) {
@@ -614,15 +675,12 @@
                 }
             } else if (roomId === 4) {
                 // DOOR #4: THE MATH ROOM — Spiky Fraction Tiles spaced out all over the floor!
-                // You have to jump over all of them without touching any to get out and succeed!
                 const fractions = ['1/2', '3/4', '2/5', '7/8', '1/3', '5/6', '3/10', '4/5', '2/3', '5/8', '1/4', '9/10'];
                 let fIdx = 0;
-                // Generously spaced-out Z rows (120 units apart) with clear landing gaps between tiles
                 const rowZs = [190, 310, 430, 550, 665];
                 rowZs.forEach((rz, rIndex) => {
                     const cols = [-130, 0, 130];
                     cols.forEach((cx, cIndex) => {
-                        // Staggered spaced-out grid across the whole floor so player jumps over them cleanly
                         if ((rIndex + cIndex) % 2 === 0 || rIndex === 2) {
                             game.fractionTiles.push({
                                 x: cx,
@@ -637,7 +695,6 @@
                     });
                 });
 
-                // Pencils, Eraser, and Failed Test (0%)
                 game.roomEntities.push({
                     kind: 'pencil',
                     x: -145,
@@ -719,14 +776,15 @@
             if (total >= TOTAL_KEYS_NEEDED) {
                 setBanner('ALL 5 KEYS COLLECTED! Run to the Giant 5-Keyhole Door & board the Yellow School Bus!', 360);
             } else if (usedToken) {
-                setBanner(`Token used! Earned Key #${idx + 1} (${total}/5). Head to Door #${total + 1}!`, 260);
+                setBanner(`Token used! Earned Key #${idx + 1} (${total}/5). Pick the next room: Door #${total + 1}!`, 260);
             } else {
-                setBanner(`Awesome! You got Key #${idx + 1} (${total}/5)! Next: Door #${total + 1}!`, 260);
+                setBanner(`Awesome! You got Key #${idx + 1} (${total}/5)! Now pick the next room: Door #${total + 1}!`, 260);
             }
             updateHUD();
         }
 
         function useEscapeToken() {
+            if (game.tutorialOpen) return;
             if (game.tokens <= 0) return;
             if (game.mode !== 'room' && game.mode !== 'room_fail') return;
 
@@ -748,7 +806,6 @@
                 if (game.activeRoomId === 1) {
                     game.door1Deaths += 1;
                     if (game.door1Deaths < 3) {
-                        // Automatically respawn in Door #1 until 3 deaths occur
                         setBanner(`Door #1 Death ${game.door1Deaths} / 3! At 3 deaths you must use a Token or restart!`, 220);
                         enterClassroom(1, true);
                         return;
@@ -805,6 +862,8 @@
         }
 
         function updatePhysics() {
+            if (game.tutorialOpen) return;
+
             if (game.screenShake > 0) game.screenShake -= 1;
             if (game.bannerTimer > 0) game.bannerTimer -= 1;
             if (player.invulnTimer > 0) player.invulnTimer -= 1;
@@ -919,7 +978,7 @@
             if (player.z > barrierZ) {
                 player.z = barrierZ;
                 if (game.bannerTimer <= 0 && collectedCount < TOTAL_KEYS_NEEDED) {
-                    setBanner(`Locked! Collect Key #${collectedCount + 1} from Door #${collectedCount + 1} first!`, 120);
+                    setBanner(`Locked! Defeat the monster & get Key #${collectedCount + 1} from Door #${collectedCount + 1} first!`, 120);
                 }
             }
 
@@ -987,7 +1046,6 @@
                 ? (game.searchBookPiles.find(p => p.hasKey)?.x || 0)
                 : 0;
 
-            // Check whether the room's key is currently accessible
             const canGrabKey =
                 (rId === 1 && game.door1Stage === 'key_ready') ||
                 (rId === 2 && game.door2KeyRevealed) ||
@@ -1010,16 +1068,11 @@
 
             // ==========================================
             // DOOR #1: READING ROOM
-            // - Books come off shelves sizing up chasing you
-            // - Center of room has fireballs you use to shoot the books
-            // - After clearing the books, spell "SHCOOL" right to access the key
-            // - 3 deaths = use token or restart
             // ==========================================
             if (rId === 1) {
                 const centerFireballX = 0;
                 const centerFireballZ = 400;
 
-                // Update any active enemies
                 for (const ent of game.roomEntities) {
                     if (ent.hp <= 0) continue;
                     if (ent.hitFlash > 0) ent.hitFlash -= 1;
@@ -1061,13 +1114,12 @@
                     }
                 }
 
-                // Step 1: Center Fireballs shoot at the chasing books when Stickman is near the center pedestal!
+                // Step 1: Center Fireballs shoot at the chasing books when Stickman stands in the center!
                 if (game.door1Stage === 'books') {
                     if (game.fireballCooldown > 0) game.fireballCooldown -= 1;
                     const distCenter = Math.hypot(player.x - centerFireballX, player.z - centerFireballZ);
 
                     if (distCenter < 75 && game.fireballCooldown <= 0) {
-                        // Find nearest living book
                         let nearest = null;
                         let bestDist = Infinity;
                         for (const ent of game.roomEntities) {
@@ -1093,7 +1145,6 @@
                         }
                     }
 
-                    // Update Fireball projectiles hitting the books
                     for (let i = game.playerFireballs.length - 1; i >= 0; i--) {
                         const fb = game.playerFireballs[i];
                         fb.x += fb.vx;
@@ -1116,13 +1167,12 @@
                         }
                     }
 
-                    // Check if all books are cleared -> Advance to Spelling "SHCOOL"!
                     const remaining = game.roomEntities.filter(e => e.hp > 0).length;
                     updateHUD();
                     if (remaining === 0) {
                         game.door1Stage = 'spell';
                         game.spellIndex = 0;
-                        setBanner('BOOKS CLEARED! Now step on the letter tiles in order to spell: S - H - C - O - O - L!', 320);
+                        setBanner('MONSTERS DEFEATED! Now step on the letter tiles in order to spell: S - H - C - O - O - L!', 320);
                         updateHUD();
                     }
                 }
@@ -1146,7 +1196,6 @@
                                     setBanner(`Correct! (${game.spellTarget.slice(0, game.spellIndex).join('')}) — Next letter: "${game.spellTarget[game.spellIndex]}"`, 140);
                                 }
                             } else if (player.invulnTimer <= 0) {
-                                // Wrong letter order resets spelling & warns player
                                 game.spellIndex = 0;
                                 game.spellTiles.forEach(t => t.collected = false);
                                 player.invulnTimer = 45;
@@ -1161,9 +1210,6 @@
 
             // ==========================================
             // DOOR #2: SCHOOL LIBRARY
-            // - Shelves start to fall as you run
-            // - Jump on the books so you don't touch the thumb tacks
-            // - At the end of the room, move the books to find the key under
             // ==========================================
             else if (rId === 2) {
                 for (const shelf of game.shelves) {
@@ -1203,7 +1249,6 @@
                     }
                 }
 
-                // Check if player is safely standing on one of the stepping books!
                 let standingOnBook = false;
                 for (const bk of game.steppingBooks) {
                     const onBookX = Math.abs(player.x - bk.x) < (bk.w * 0.55);
@@ -1214,7 +1259,6 @@
                     }
                 }
 
-                // Check sharp thumb tacks on the floor (hurt if you touch the floor without jumping onto books!)
                 if (!standingOnBook && player.y < 12) {
                     for (const tack of game.thumbTacks) {
                         if (Math.hypot(player.x - tack.x, player.z - tack.z) < 22) {
@@ -1225,12 +1269,10 @@
                     }
                 }
 
-                // Automatically nudge/move book piles at the end of the room when walking right up to them (or pressing [E])
                 if (!game.door2KeyRevealed && player.z > 700) {
                     tryMoveBookPiles();
                 }
 
-                // Wild Flying Jellyfish (Purple & blue metallic, bounces up & down, spits seawater bubbles)
                 for (const ent of game.roomEntities) {
                     if (ent.kind === 'jellyfish') {
                         ent.bobPhase += 0.09;
@@ -1261,7 +1303,6 @@
                     }
                 }
 
-                // Update seawater bubble projectiles
                 for (let i = game.projectiles.length - 1; i >= 0; i--) {
                     const b = game.projectiles[i];
                     b.x += b.vx;
@@ -1284,7 +1325,7 @@
             }
 
             // ==========================================
-            // DOOR #3: WINDY TOWER ROOM (Windy Wendy — White Mist)
+            // DOOR #3: WINDY TOWER ROOM
             // ==========================================
             else if (rId === 3) {
                 for (const ent of game.roomEntities) {
@@ -1327,7 +1368,7 @@
             }
 
             // ==========================================
-            // DOOR #4: THE MATH ROOM (Spaced-Out Spiky Fraction Tiles + Pencils, Eraser & Failed Test)
+            // DOOR #4: THE MATH ROOM
             // ==========================================
             else if (rId === 4) {
                 for (const tile of game.fractionTiles) {
@@ -1391,7 +1432,7 @@
             }
 
             // ==========================================
-            // DOOR #5: BAND ROOM (Rude Drume — Big, Shiny Pink & Blue)
+            // DOOR #5: BAND ROOM
             // ==========================================
             else if (rId === 5) {
                 for (const ent of game.roomEntities) {
@@ -1809,7 +1850,6 @@
             // DOOR #1 VISUALS: Center Fireballs Pedestal + SHCOOL Letter Tiles
             // ==========================================
             if (rId === 1) {
-                // Glowing Fireball Station in the center of the room (x=0, z=400)
                 if (400 > cam.z + 15) {
                     const fp = project3D(0, 6, 400, cam);
                     const r = Math.max(12, 42 * fp.scale);
@@ -1820,7 +1860,6 @@
                     ctx.ellipse(fp.x, fp.y, r * 1.4, r * 0.55, 0, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Orbiting fireballs in center of room
                     for (let f = 0; f < 3; f++) {
                         const ang = game.roomTimer * 0.08 + (f * Math.PI * 2) / 3;
                         const fx = fp.x + Math.cos(ang) * r * 0.65;
@@ -1845,7 +1884,6 @@
                     ctx.restore();
                 }
 
-                // Letter Tiles for Spelling "SHCOOL"
                 for (const tile of game.spellTiles) {
                     if (tile.z < cam.z + 12) continue;
                     const tp = project3D(tile.x, 2, tile.z, cam);
@@ -1875,7 +1913,6 @@
             // DOOR #2 VISUALS: Thumb Tacks + Stepping Books + End Book Piles
             // ==========================================
             if (rId === 2) {
-                // Sharp Thumb Tacks on floor
                 for (const tack of game.thumbTacks) {
                     if (tack.z < cam.z + 10) continue;
                     const pBase = project3D(tack.x, 1, tack.z, cam);
@@ -1895,7 +1932,6 @@
                     ctx.stroke();
                 }
 
-                // Stepping Books to jump across!
                 for (const bk of game.steppingBooks) {
                     if (bk.z < cam.z + 10) continue;
                     const p0L = project3D(bk.x - bk.w * 0.5, bk.h, bk.z - bk.d * 0.5, cam);
@@ -1905,7 +1941,6 @@
                     drawQuad3D([p0L, p0R, p1R, p1L], '#2563eb', '#fef08a', 2.2);
                 }
 
-                // End-of-Room Book Piles (Move books to find the key underneath!)
                 for (const pile of game.searchBookPiles) {
                     if (pile.z < cam.z + 12) continue;
                     const offset = pile.moved ? 48 : 0;
@@ -2492,7 +2527,7 @@
         // BANNERS & MODALS (TOKENS / WIN / LOSE)
         // ==========================================
         function drawOverlays() {
-            if (game.bannerTimer > 0 && (game.mode === 'hallway' || game.mode === 'room')) {
+            if (!game.tutorialOpen && game.bannerTimer > 0 && (game.mode === 'hallway' || game.mode === 'room')) {
                 const bw = Math.min(canvas.width - 36, 860);
                 const bx = (canvas.width - bw) * 0.5;
                 ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
@@ -2591,7 +2626,7 @@
                 ctx.fillStyle = '#fcc419';
                 ctx.font = 'bold 28px Fredoka';
                 ctx.textAlign = 'center';
-                ctx.fillText('YOU ESCAPED THE SHCOOL!', canvas.width * 0.5, my + 52);
+                ctx.fillText('YOU ESCAPED THE SCHOOL!', canvas.width * 0.5, my + 52);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '14px Outfit';
@@ -2622,7 +2657,7 @@
                 ctx.fillStyle = '#ef4444';
                 ctx.font = 'bold 26px Fredoka';
                 ctx.textAlign = 'center';
-                ctx.fillText('TRAPPED IN THE SHCOOL!', canvas.width * 0.5, my + 54);
+                ctx.fillText('TRAPPED IN THE SCHOOL!', canvas.width * 0.5, my + 54);
 
                 ctx.fillStyle = '#e2e8f0';
                 ctx.font = '14px Outfit';
@@ -2646,6 +2681,8 @@
 
         // MOUSE CLICK HANDLER: Modal buttons OR Shield Power-Up (3s cooldown)
         canvas.addEventListener('click', (e) => {
+            if (game.tutorialOpen) return;
+
             const rect = canvas.getBoundingClientRect();
             const scaleX = canvas.width / rect.width;
             const scaleY = canvas.height / rect.height;
