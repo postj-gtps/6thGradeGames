@@ -63,28 +63,28 @@
                     </span>
                 </div>
                 <p id="objectiveSubtext" class="text-[11px] text-pink-200/85 leading-tight mt-0.5">
-                    Swing your <b>Stick [F / Click]</b> to beat bosses, reach the <b>Tiny Door</b>, &amp; cross the <b>Chocolate River</b>!
+                    Swing your <b>Stick [F / Click]</b>, use your <b>Door Key</b> on the <b>Tiny Door</b>, &amp; cross the <b>Chocolate River</b>!
                 </p>
             </div>
         </div>
 
         <!-- Live Status Badges -->
         <div class="flex flex-wrap items-center gap-2">
-            <!-- 3 Candy Cane Lives -->
+            <!-- 3 Candy Cane Lives + Shield -->
             <div id="livesBadge" class="flex items-center gap-2 px-3 py-1 rounded-xl bg-rose-950/85 border border-rose-400/50">
                 <span class="text-sm">🍭</span>
                 <div class="leading-none">
-                    <div class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">Candy Canes</div>
+                    <div class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">Lives &amp; Shield</div>
                     <div id="candyCanesLabel" class="text-xs md:text-sm font-extrabold text-white tracking-wider">🍬 🍬 🍬</div>
                 </div>
             </div>
 
-            <!-- Stick Weapon Inventory -->
+            <!-- Stick Weapon & Door Key Inventory -->
             <div id="weaponBadge" class="flex items-center gap-2 px-3 py-1 rounded-xl bg-amber-950/85 border border-amber-400/50">
-                <span class="text-sm">🪄</span>
+                <span class="text-sm">🗝️</span>
                 <div class="leading-none">
-                    <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Inventory</div>
-                    <div id="weaponLabel" class="text-xs md:text-sm font-extrabold text-amber-200">Stick Lv.1 (1 DMG)</div>
+                    <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">In Hands</div>
+                    <div id="weaponLabel" class="text-xs md:text-sm font-extrabold text-amber-200">Key + Stick Lv.1 (1 DMG)</div>
                 </div>
             </div>
 
@@ -97,29 +97,19 @@
                 </div>
             </div>
 
-            <!-- Boss / Goal Status -->
+            <!-- Round Wave / Goal Status -->
             <div id="bossBadge" class="flex items-center gap-2 px-3 py-1 rounded-xl bg-purple-950/85 border border-purple-400/50">
                 <span class="text-sm">👑</span>
                 <div class="leading-none">
-                    <div class="text-[10px] uppercase tracking-wider text-purple-300 font-bold">Goal Status</div>
-                    <div id="bossStatusLabel" class="text-xs md:text-sm font-extrabold text-purple-200">Boss: 6/6 HP</div>
+                    <div class="text-[10px] uppercase tracking-wider text-purple-300 font-bold">Round Status</div>
+                    <div id="bossStatusLabel" class="text-xs md:text-sm font-extrabold text-purple-200">Lv.1: Green Knights</div>
                 </div>
             </div>
 
-            <!-- Controls Pill -->
-            <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-950/75 border border-emerald-400/40 text-[11px] font-bold text-emerald-200">
-                <span class="px-1.5 py-0.5 rounded bg-emerald-400/20 border border-emerald-300/40 text-white">WASD</span>
-                <span>Move</span>
-                <span class="text-white/30">|</span>
-                <span class="px-1.5 py-0.5 rounded bg-amber-400/25 border border-amber-300/40 text-amber-100">F / CLICK</span>
-                <span>Stick Hit</span>
-                <span class="text-white/30">|</span>
-                <span class="px-1.5 py-0.5 rounded bg-cyan-400/25 border border-cyan-300/40 text-cyan-100">SPACE</span>
-                <span>Slide</span>
-                <span class="text-white/30">|</span>
-                <span class="px-1.5 py-0.5 rounded bg-pink-400/25 border border-pink-300/40 text-pink-100">SHIFT / E</span>
-                <span>Jump</span>
-            </div>
+            <!-- Open Upgrade Shop Button -->
+            <button id="openShopBtn" onclick="openShopAnytime()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-95 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider shadow border border-amber-200 transition cursor-pointer">
+                🛒 Upgrades
+            </button>
 
             <!-- Reset Button -->
             <button id="resetBtn" onclick="resetFullGame()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-display font-bold text-xs md:text-sm uppercase tracking-wider shadow-lg shadow-pink-600/30 border border-pink-200/50 transition cursor-pointer">
@@ -134,71 +124,117 @@
 
         <!-- Bottom-Left Compact Legend -->
         <div class="pointer-events-none absolute bottom-2.5 left-3 hidden sm:flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-white/90">
-            <span class="text-amber-300 font-bold">1. Beat Bosses</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 font-bold">WASD</span>
+            <span>Move</span>
+            <span class="text-white/30">|</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 font-bold">F / CLICK</span>
+            <span>Swing Stick</span>
+            <span class="text-white/30">|</span>
+            <span class="px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 font-bold">SPACE</span>
+            <span>Slide</span>
+            <span class="text-white/30">|</span>
+            <span class="px-1.5 py-0.5 rounded bg-pink-400/20 text-pink-200 font-bold">SHIFT / E</span>
+            <span>Jump</span>
             <span class="text-white/30">→</span>
-            <span class="text-emerald-300 font-bold">2. Tiny Door (Bottom-Right)</span>
-            <span class="text-white/30">→</span>
-            <span class="text-cyan-300 font-bold">3. Cross Chocolate River to Village!</span>
+            <span class="text-yellow-300 font-bold">🗝️ Use Key on Tiny Door!</span>
         </div>
 
-        <!-- Level Up & Weapon Upgrade Shop Overlay -->
-        <div id="shopOverlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 z-20">
-            <div class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold uppercase tracking-widest mb-2">
-                Village Reached! Level Up!
+        <!-- Level Up & Multi-Upgrade Shop Overlay -->
+        <div id="shopOverlay" class="hidden absolute inset-0 bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center text-center p-4 md:p-6 z-20">
+            <div id="shopHeaderTag" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold uppercase tracking-widest mb-1.5">
+                Candy Upgrade Shop
             </div>
-            <h2 id="shopTitle" class="font-display text-3xl md:text-4xl font-bold text-amber-300">
-                LEVEL 1 COMPLETE! UPGRADE YOUR STICK
+            <h2 id="shopTitle" class="font-display text-2xl md:text-4xl font-bold text-amber-300">
+                UPGRADE YOUR GEAR &amp; POWERS
             </h2>
-            <p class="text-pink-100 text-sm max-w-lg mt-1">
-                Spend your Sugar Coins to level up your Stick weapon or restore Candy Cane lives before entering the next level!
+            <p class="text-pink-100 text-xs md:text-sm max-w-xl mt-1">
+                Don't rely only on a basic stick! Spend Sugar Coins to upgrade your <b>Stick Weapon</b>, <b>Sugar Speed Boots</b>, <b>Peppermint Shield</b>, or refill <b>Candy Canes</b>!
             </p>
 
-            <div class="mt-3 px-4 py-1.5 rounded-xl bg-yellow-950/80 border border-yellow-400/50 text-yellow-200 font-display font-bold text-lg">
+            <div class="mt-2.5 px-4 py-1 rounded-xl bg-yellow-950/85 border border-yellow-400/50 text-yellow-200 font-display font-bold text-base md:text-lg">
                 🪙 Your Coins: <span id="shopCoinsDisplay">0</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl w-full mt-5">
-                <!-- Upgrade Weapon Card -->
-                <div class="p-4 rounded-2xl bg-slate-900/90 border-2 border-amber-400/60 flex flex-col justify-between text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-5xl w-full mt-4">
+                <!-- 1. Upgrade Stick Weapon Card -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/95 border-2 border-amber-400/65 flex flex-col justify-between text-left">
                     <div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Weapon Upgrade</span>
-                            <span id="shopWeaponLvlTag" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 text-xs font-bold">Lv. 1 → Lv. 2</span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Stick Weapon</span>
+                            <span id="shopWeaponLvlTag" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[11px] font-bold">Lv.1 → Lv.2</span>
                         </div>
-                        <h3 id="shopNextWeaponName" class="font-display text-xl font-bold text-white mt-1">
+                        <h3 id="shopNextWeaponName" class="font-display text-lg font-bold text-white mt-1">
                             Peppermint Club
                         </h3>
                         <p id="shopNextWeaponDesc" class="text-xs text-slate-300 mt-1">
-                            Increases Stick damage (+1 DMG) and swings wider to hit enemies easily!
+                            Increases Stick damage &amp; swing reach to defeat enemies faster!
                         </p>
                     </div>
-                    <button id="buyWeaponBtn" onclick="buyWeaponUpgrade()" class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:opacity-45 text-slate-950 font-display font-extrabold text-sm uppercase tracking-wider shadow cursor-pointer">
-                        Buy Upgrade (15 Coins)
+                    <button id="buyWeaponBtn" onclick="buyWeaponUpgrade()" class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:opacity-45 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider shadow cursor-pointer">
+                        Upgrade (10 Coins)
                     </button>
                 </div>
 
-                <!-- Refill Candy Cane Life Card -->
-                <div class="p-4 rounded-2xl bg-slate-900/90 border-2 border-rose-400/60 flex flex-col justify-between text-left">
+                <!-- 2. Sugar Speed Boots Card -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/95 border-2 border-cyan-400/65 flex flex-col justify-between text-left">
                     <div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-300">Extra Life</span>
-                            <span id="shopLivesTag" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-xs font-bold">3 / 3 Canes</span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Speed &amp; Jump</span>
+                            <span id="shopBootsLvlTag" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[11px] font-bold">Lv.1 → Lv.2</span>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mt-1">
+                        <h3 class="font-display text-lg font-bold text-white mt-1">
+                            Sugar Rocket Boots
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Run faster through the prison and jump higher over the Chocolate River!
+                        </p>
+                    </div>
+                    <button id="buyBootsBtn" onclick="buyBootsUpgrade()" class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 disabled:opacity-45 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider shadow cursor-pointer">
+                        Upgrade (10 Coins)
+                    </button>
+                </div>
+
+                <!-- 3. Peppermint Armor Shield Card -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/95 border-2 border-purple-400/65 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-300">Candy Armor</span>
+                            <span id="shopShieldLvlTag" class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 text-[11px] font-bold">0 / 2 Shields</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mt-1">
+                            Peppermint Shield
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Blocks enemy hits before you lose any Candy Cane lives!
+                        </p>
+                    </div>
+                    <button id="buyShieldBtn" onclick="buyShieldUpgrade()" class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 disabled:opacity-45 text-white font-display font-extrabold text-xs uppercase tracking-wider shadow cursor-pointer">
+                        Buy Shield (10 Coins)
+                    </button>
+                </div>
+
+                <!-- 4. Refill Candy Cane Life Card -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/95 border-2 border-rose-400/65 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">Extra Life</span>
+                            <span id="shopLivesTag" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[11px] font-bold">3 / 3 Canes</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mt-1">
                             Refill 1 Candy Cane
                         </h3>
                         <p class="text-xs text-slate-300 mt-1">
                             Restore 1 lost Candy Cane life up to your maximum of 3 Candy Canes!
                         </p>
                     </div>
-                    <button id="buyLifeBtn" onclick="buyExtraLife()" class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 disabled:opacity-45 text-white font-display font-extrabold text-sm uppercase tracking-wider shadow cursor-pointer">
-                        Refill Candy Cane (10 Coins)
+                    <button id="buyLifeBtn" onclick="buyExtraLife()" class="mt-3 w-full py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 disabled:opacity-45 text-white font-display font-extrabold text-xs uppercase tracking-wider shadow cursor-pointer">
+                        Refill Cane (8 Coins)
                     </button>
                 </div>
             </div>
 
-            <button onclick="proceedAfterShop()" class="mt-6 px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg border border-emerald-200 cursor-pointer">
-                Start Next Level →
+            <button id="shopProceedBtn" onclick="proceedAfterShop()" class="mt-5 px-8 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg border border-emerald-200 cursor-pointer">
+                Continue →
             </button>
         </div>
 
@@ -209,7 +245,7 @@
                 YOU ESCAPED TO YOUR VILLAGE! YOU WIN!
             </h2>
             <p id="victorySubtitle" class="text-pink-100 text-sm md:text-base max-w-xl mt-2">
-                You escaped through the tiny door, crossed the Chocolate River, and conquered Candy Prison!
+                You defeated the stationary Big Bad Gingerbread Boss, unlocked the Tiny Door with your key, and crossed the Chocolate River!
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
                 <button onclick="resetFullGame()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-display font-bold text-base uppercase tracking-wider shadow-lg border border-pink-200/50 cursor-pointer">
@@ -228,7 +264,7 @@
                 OUT OF CANDY CANES! GAME OVER!
             </h2>
             <p class="text-pink-100 text-sm md:text-base max-w-md mt-2">
-                The enemies tagged you and took all <b>3 Candy Canes</b>! Press <b>[F]</b> or <b>Click</b> to swing your Stick and knock bad guys away!
+                The enemies tagged you and took all <b>3 Candy Canes</b>! Press <b>[F]</b> or <b>Click</b> to swing your upgraded weapon and knock bad guys away!
             </p>
             <button onclick="resetFullGame()" class="mt-6 px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg border border-emerald-200 cursor-pointer">
                 Try Again
@@ -251,14 +287,20 @@
         const resetBtn = document.getElementById('resetBtn');
 
         const shopOverlay = document.getElementById('shopOverlay');
+        const shopHeaderTag = document.getElementById('shopHeaderTag');
         const shopTitle = document.getElementById('shopTitle');
         const shopCoinsDisplay = document.getElementById('shopCoinsDisplay');
         const shopWeaponLvlTag = document.getElementById('shopWeaponLvlTag');
         const shopNextWeaponName = document.getElementById('shopNextWeaponName');
         const shopNextWeaponDesc = document.getElementById('shopNextWeaponDesc');
         const buyWeaponBtn = document.getElementById('buyWeaponBtn');
+        const shopBootsLvlTag = document.getElementById('shopBootsLvlTag');
+        const buyBootsBtn = document.getElementById('buyBootsBtn');
+        const shopShieldLvlTag = document.getElementById('shopShieldLvlTag');
+        const buyShieldBtn = document.getElementById('buyShieldBtn');
         const shopLivesTag = document.getElementById('shopLivesTag');
         const buyLifeBtn = document.getElementById('buyLifeBtn');
+        const shopProceedBtn = document.getElementById('shopProceedBtn');
 
         const victoryOverlay = document.getElementById('victoryOverlay');
         const victoryTitle = document.getElementById('victoryTitle');
@@ -280,17 +322,19 @@
 
         // STICK WEAPON TIERS (Spawns automatically at Level 1 in inventory & upgrades via coins!)
         const STICK_TIERS = [
-            { level: 1, name: 'Wooden Stick', damage: 1, range: 58, color: '#92400e', tipColor: '#d97706', cost: 0 },
-            { level: 2, name: 'Peppermint Club', damage: 2, range: 68, color: '#f43f5e', tipColor: '#ffffff', cost: 15 },
-            { level: 3, name: 'Jawbreaker Mace', damage: 3, range: 78, color: '#8b5cf6', tipColor: '#fde047', cost: 25 },
-            { level: 4, name: 'Sour Lightning Staff', damage: 4, range: 88, color: '#84cc16', tipColor: '#38bdf8', cost: 40 },
-            { level: 5, name: 'Royal Sugar Blade', damage: 6, range: 98, color: '#f59e0b', tipColor: '#fef08a', cost: 60 }
+            { level: 1, name: 'Wooden Stick', damage: 1, range: 62, color: '#92400e', tipColor: '#d97706', cost: 0 },
+            { level: 2, name: 'Peppermint Club', damage: 2, range: 74, color: '#f43f5e', tipColor: '#ffffff', cost: 10 },
+            { level: 3, name: 'Jawbreaker Mace', damage: 3, range: 86, color: '#8b5cf6', tipColor: '#fde047', cost: 18 },
+            { level: 4, name: 'Sour Lightning Staff', damage: 4, range: 98, color: '#84cc16', tipColor: '#38bdf8', cost: 28 },
+            { level: 5, name: 'Royal Sugar Blade', damage: 6, range: 112, color: '#f59e0b', tipColor: '#fef08a', cost: 40 }
         ];
 
         // GAME PROGRESSION STATE
         let currentLevel = 1;
         let targetWinLevel = 5;
         let gameState = 'PLAYING'; // 'PLAYING' | 'BACKYARD' | 'SHOP' | 'LEVEL_TRANSITION' | 'VICTORY' | 'GAMEOVER'
+        let prevGameStateBeforeShop = 'PLAYING';
+        let shopOpenedBetweenLevels = false;
         let levelTransitionTimer = 0;
         let nextLevelNumber = 2;
 
@@ -312,27 +356,31 @@
         const JAIL_SPAWN = { x: 120, y: 155 };
 
         // STICKMAN PLAYER STATE
-        const BASE_JUMP_VEL = 9.4;
+        const BASE_JUMP_VEL = 9.6;
         const player = {
             x: JAIL_SPAWN.x,
             y: JAIL_SPAWN.y,
             z: 0,
             zVel: 0,
             radius: 12,
-            speed: 5.0,
+            baseSpeed: 5.1,
             facing: 1,
             walkFrame: 0,
 
-            // 3 Candy Canes as Lives!
+            // 3 Candy Canes as Lives + Peppermint Shield Upgrade
             candyCanes: 3,
             maxCandyCanes: 3,
+            shieldCharges: 0,
+            maxShieldCharges: 2,
 
-            // Inventory & Coins
+            // Inventory, Door Key in Hands, & Coins
+            hasDoorKey: true,
             coins: 0,
             weaponLevel: 1,
+            bootsLevel: 1,
+            maxBootsLevel: 4,
             swingTimer: 0,
             swingCooldown: 0,
-            swingAngle: 0,
 
             invulnTimer: 0,
             jailGraceTimer: 3.5,
@@ -352,10 +400,6 @@
             wasSlideJump: false,
             slideStrikeUsed: false
         };
-
-        // BOSS DETECTION BAR (Red Bar on Bottom Right: 0 to 100)
-        let bossAlert = 0;
-        let bossChasing = false;
 
         let screenShake = 0;
         let globalTime = 0;
@@ -419,9 +463,17 @@
             return STICK_TIERS[Math.min(player.weaponLevel - 1, STICK_TIERS.length - 1)];
         }
 
+        function getPlayerSpeed() {
+            return player.baseSpeed + (player.bootsLevel - 1) * 0.65;
+        }
+
+        function getPlayerJumpVel() {
+            return BASE_JUMP_VEL + (player.bootsLevel - 1) * 0.55;
+        }
+
         function initCandyDecorations() {
             floorCandies.length = 0;
-            const candyTypes = ['lollipop', 'gummy_bear', 'peppermint', 'wrapped_candy', 'jellybean'];
+            const candyTypes = ['lollipop', 'peppermint', 'wrapped_candy', 'jellybean'];
             const palette = ['#ff4d8d', '#ff9f1c', '#2ec4b6', '#8338ec', '#3a86ff', '#ffbe0b', '#fb5607'];
 
             let seed = 42;
@@ -505,21 +557,27 @@
             }
         }
 
-        // SETUP ENEMIES & BOSSES FOR LEVEL (Balanced to be fun and beatable!)
+        // PROGRESSIVE ROUND-BY-ROUND LEVEL SETUP (Levels 1 to 5+)
+        // Level 1: Only slower Green Knight Guards
+        // Level 2: Guards + Red Gummy Men (10ft Red Gummy Bears)
+        // Level 3: More Guards + Red Gummy Men
+        // Level 4: Guards + Red Gummy Men + Gummy Fish
+        // Level 5+: Guards + Red Gummy Men + Gummy Fish + Stationary Big Bad Gingerbread Boss!
         function setupLevel(levelNum) {
             currentLevel = levelNum;
             gameState = 'PLAYING';
-            bossAlert = 0;
-            bossChasing = false;
             coinDrops = [];
+            enemies = [];
+            bosses = [];
 
-            // Reset player at Candy Jail Cell with Stick automatically in inventory
+            // Reset player at Candy Jail Cell with Door Key + Stick in hands
             player.x = JAIL_SPAWN.x;
             player.y = JAIL_SPAWN.y;
             player.z = 0;
             player.zVel = 0;
             player.facing = 1;
             player.walkFrame = 0;
+            player.hasDoorKey = true;
             player.invulnTimer = 0;
             player.jailGraceTimer = 3.5;
             player.shockCooldown = 0;
@@ -535,113 +593,66 @@
             player.wasSlideJump = false;
             player.slideStrikeUsed = false;
 
-            // Boss count: Level 1 & 2 = 1 boss; Level 3+ adds +1 boss!
-            const bossCount = levelNum < 3 ? 1 : (levelNum - 1);
-            const bossMaxHp = 6 + (levelNum - 1) * 2; // Fair 6 HP on Level 1 (easy with Stick + Slide-Jump!)
-            bosses = [];
-            const bossSpawns = [
-                { x: 890, y: 330, patrol: [{ x: 890, y: 120 }, { x: 890, y: 540 }, { x: 640, y: 330 }] },
-                { x: 1090, y: 320, patrol: [{ x: 1090, y: 90 }, { x: 1090, y: 550 }, { x: 890, y: 330 }] },
-                { x: 545, y: 540, patrol: [{ x: 350, y: 540 }, { x: 730, y: 540 }, { x: 545, y: 330 }] },
-                { x: 735, y: 110, patrol: [{ x: 545, y: 110 }, { x: 900, y: 110 }, { x: 735, y: 260 }] }
+            // --- WAVE 1 (ALL LEVELS): Slower Green Knight Guards ---
+            const guardSpawns = [
+                {
+                    x: 385,
+                    y: 110,
+                    patrol: [{ x: 385, y: 95 }, { x: 545, y: 95 }, { x: 545, y: 230 }, { x: 385, y: 230 }]
+                },
+                {
+                    x: 355,
+                    y: 555,
+                    patrol: [{ x: 355, y: 555 }, { x: 545, y: 555 }, { x: 545, y: 375 }, { x: 355, y: 375 }]
+                },
+                {
+                    x: 840,
+                    y: 230,
+                    patrol: [{ x: 740, y: 230 }, { x: 920, y: 230 }, { x: 920, y: 105 }, { x: 740, y: 105 }]
+                }
             ];
 
-            for (let i = 0; i < bossCount; i++) {
-                const sp = bossSpawns[i % bossSpawns.length];
-                bosses.push({
-                    id: i + 1,
-                    x: sp.x,
-                    y: sp.y,
-                    radius: 36,
-                    speed: 1.95, // Fair, beatable pace
-                    hp: bossMaxHp,
-                    maxHp: bossMaxHp,
+            const numGuards = levelNum === 1 ? 2 : 3;
+            for (let i = 0; i < numGuards; i++) {
+                const g = guardSpawns[i];
+                enemies.push({
+                    type: 'sour_guard',
+                    colorVariant: 'green', // Slow Green Knight Guards!
+                    x: g.x,
+                    y: g.y,
+                    radius: 17,
+                    hp: 2,
+                    maxHp: 2,
                     hitFlash: 0,
-                    facing: -1,
-                    walkFrame: i * 1.4,
-                    patrolPoints: sp.patrol,
+                    speed: 1.05, // Made slower per student request!
+                    facing: 1,
+                    walkFrame: i * 1.1,
+                    patrolPoints: g.patrol,
                     patrolIdx: 0
                 });
             }
 
-            // Enemies (Beatable with your Stick weapon! Drops coins when defeated!)
-            enemies = [
-                {
-                    type: 'sour_guard',
-                    colorVariant: 'red',
-                    x: 385,
-                    y: 110,
-                    radius: 17,
-                    hp: 2,
-                    maxHp: 2,
-                    hitFlash: 0,
-                    speed: 1.85,
-                    facing: 1,
-                    walkFrame: 0,
-                    patrolPoints: [{ x: 385, y: 95 }, { x: 545, y: 95 }, { x: 545, y: 230 }, { x: 385, y: 230 }],
-                    patrolIdx: 0
-                },
-                {
-                    type: 'sour_guard',
-                    colorVariant: 'green',
-                    x: 355,
-                    y: 555,
-                    radius: 17,
-                    hp: 2,
-                    maxHp: 2,
-                    hitFlash: 0,
-                    speed: 1.85,
-                    facing: 1,
-                    walkFrame: 1.2,
-                    patrolPoints: [{ x: 355, y: 555 }, { x: 545, y: 555 }, { x: 545, y: 375 }, { x: 355, y: 375 }],
-                    patrolIdx: 0
-                },
-                {
-                    type: 'gummy_shark',
-                    colorVariant: 'blue',
-                    x: 725,
-                    y: 250,
-                    radius: 19,
-                    hp: 2,
-                    maxHp: 2,
-                    hitFlash: 0,
-                    speed: 2.0,
-                    facing: -1,
-                    walkFrame: 0.7,
-                    patrolPoints: [{ x: 725, y: 100 }, { x: 910, y: 100 }, { x: 910, y: 265 }, { x: 725, y: 265 }],
-                    patrolIdx: 0
-                },
-                {
-                    type: 'gummy_shark',
-                    colorVariant: 'blue',
-                    x: 725,
-                    y: 560,
-                    radius: 19,
-                    hp: 2,
-                    maxHp: 2,
-                    hitFlash: 0,
-                    speed: 2.0,
-                    facing: 1,
-                    walkFrame: 2.1,
-                    patrolPoints: [{ x: 725, y: 395 }, { x: 910, y: 395 }, { x: 910, y: 565 }, { x: 725, y: 565 }],
-                    patrolIdx: 0
-                },
-                {
+            // --- WAVE 2 (LEVEL 2+): Add Red Gummy Men (No green gummy bears!) ---
+            if (levelNum >= 2) {
+                enemies.push({
                     type: 'gummy_bear',
-                    colorVariant: 'green',
+                    colorVariant: 'red',
                     x: 545,
                     y: 330,
                     radius: 25,
                     hp: 3,
                     maxHp: 3,
                     hitFlash: 0,
-                    speed: 1.75,
+                    speed: 1.35,
                     facing: -1,
                     walkFrame: 0.4,
                     patrolPoints: [{ x: 545, y: 115 }, { x: 545, y: 545 }],
                     patrolIdx: 0
-                },
-                {
+                });
+            }
+
+            if (levelNum >= 3) {
+                enemies.push({
                     type: 'gummy_bear',
                     colorVariant: 'red',
                     x: 1030,
@@ -650,20 +661,84 @@
                     hp: 3,
                     maxHp: 3,
                     hitFlash: 0,
-                    speed: 1.75,
+                    speed: 1.35,
                     facing: -1,
                     walkFrame: 1.8,
                     patrolPoints: [{ x: 1030, y: 95 }, { x: 1030, y: 510 }],
                     patrolIdx: 0
-                }
-            ];
+                });
+            }
+
+            // --- WAVE 3 (LEVEL 4+): Add Gummy Fish (Sharks completely removed!) ---
+            if (levelNum >= 4) {
+                enemies.push({
+                    type: 'gummy_fish',
+                    colorVariant: 'orange',
+                    x: 725,
+                    y: 250,
+                    radius: 18,
+                    hp: 2,
+                    maxHp: 2,
+                    hitFlash: 0,
+                    speed: 1.55,
+                    facing: -1,
+                    walkFrame: 0.7,
+                    patrolPoints: [{ x: 725, y: 100 }, { x: 910, y: 100 }, { x: 910, y: 265 }, { x: 725, y: 265 }],
+                    patrolIdx: 0
+                });
+                enemies.push({
+                    type: 'gummy_fish',
+                    colorVariant: 'pink',
+                    x: 725,
+                    y: 560,
+                    radius: 18,
+                    hp: 2,
+                    maxHp: 2,
+                    hitFlash: 0,
+                    speed: 1.55,
+                    facing: 1,
+                    walkFrame: 2.1,
+                    patrolPoints: [{ x: 725, y: 395 }, { x: 910, y: 395 }, { x: 910, y: 565 }, { x: 725, y: 565 }],
+                    patrolIdx: 0
+                });
+            }
+
+            // --- WAVE 4 (LEVEL 5+): Stationary Big Bad Gingerbread Boss! ---
+            // Does NOT move or chase Stickman per student request!
+            if (levelNum >= 5) {
+                const bossMaxHp = 6 + (levelNum - 5) * 2;
+                bosses.push({
+                    id: 1,
+                    x: 1075,
+                    y: 540,
+                    radius: 38,
+                    hp: bossMaxHp,
+                    maxHp: bossMaxHp,
+                    hitFlash: 0,
+                    facing: -1,
+                    idlePhase: 0
+                });
+            }
 
             updateHUD();
             spawnParticles(player.x, player.y, ['#f472b6', '#fde047', '#38bdf8', '#ffffff'], 18, 3.8);
-            spawnFloatingText(player.x + 25, player.y - 30, 'STICK EQUIPPED! PRESS [F] TO HIT!', '#fde047');
+
+            const roundAnnouncements = {
+                1: 'LEVEL 1: GREEN KNIGHTS ONLY! KEY & STICK IN HANDS!',
+                2: 'LEVEL 2: RED GUMMY MEN ADDED!',
+                3: 'LEVEL 3: EXTRA GUARDS & RED GUMMY MEN!',
+                4: 'LEVEL 4: GUMMY FISH ADDED!',
+                5: 'LEVEL 5: BIG GINGERBREAD BOSS AT THE EXIT!'
+            };
+            spawnFloatingText(
+                player.x + 85,
+                player.y - 30,
+                roundAnnouncements[levelNum] || `LEVEL ${levelNum}: BEAT ALL ENEMIES & BOSS!`,
+                '#fde047'
+            );
         }
 
-        // ENTER BACKYARD CHOCOLATE RIVER STAGE AFTER GOING THROUGH TINY DOOR
+        // ENTER BACKYARD CHOCOLATE RIVER STAGE AFTER UNLOCKING TINY DOOR WITH KEY
         function enterBackyardStage() {
             gameState = 'BACKYARD';
             clearKeys();
@@ -677,20 +752,19 @@
             player.vyKnock = 0;
             player.invulnTimer = 1.0;
 
-            // Create floating marshmallow & wafer stepping rafts across the Chocolate River!
             riverSteppingStones = [];
             const cols = 4;
             const colWidth = RIVER_BOUNDS.w / cols;
             for (let c = 0; c < cols; c++) {
                 const laneX = RIVER_BOUNDS.x + c * colWidth + colWidth * 0.5;
                 const dir = c % 2 === 0 ? 1 : -1;
-                const spd = 1.35 + (c % 2) * 0.35;
+                const spd = 1.3 + (c % 2) * 0.3;
                 for (let r = 0; r < 3; r++) {
                     riverSteppingStones.push({
                         x: laneX,
                         y: 110 + r * 200,
-                        w: 84,
-                        h: 64,
+                        w: 86,
+                        h: 66,
                         vy: dir * spd,
                         type: (c + r) % 2 === 0 ? 'marshmallow' : 'wafer_boat'
                     });
@@ -699,15 +773,17 @@
 
             updateHUD();
             spawnParticles(player.x, player.y, ['#34d399', '#fde047', '#ffffff'], 24, 4.2);
-            spawnFloatingText(player.x + 80, player.y - 40, 'BACKYARD! CROSS THE CHOCOLATE RIVER TO YOUR VILLAGE!', '#fde047');
+            spawnFloatingText(player.x + 95, player.y - 40, 'UNLOCKED WITH KEY! CROSS THE CHOCOLATE RIVER!', '#fde047');
         }
 
         function resetFullGame() {
             clearKeys();
             targetWinLevel = 5;
             player.candyCanes = 3;
+            player.shieldCharges = 0;
             player.coins = 0;
             player.weaponLevel = 1;
+            player.bootsLevel = 1;
             shopOverlay.classList.add('hidden');
             victoryOverlay.classList.add('hidden');
             gameOverOverlay.classList.add('hidden');
@@ -722,8 +798,20 @@
             openLevelUpShop(currentLevel + 1);
         }
 
+        // UPGRADE SHOP (Opens between levels OR anytime via top HUD button!)
+        function openShopAnytime() {
+            if (gameState !== 'PLAYING' && gameState !== 'BACKYARD') return;
+            prevGameStateBeforeShop = gameState;
+            shopOpenedBetweenLevels = false;
+            gameState = 'SHOP';
+            clearKeys();
+            refreshShopUI();
+            shopOverlay.classList.remove('hidden');
+        }
+
         function openLevelUpShop(nextLvl) {
             nextLevelNumber = nextLvl;
+            shopOpenedBetweenLevels = true;
             gameState = 'SHOP';
             clearKeys();
             refreshShopUI();
@@ -735,30 +823,63 @@
             const isMaxWeapon = player.weaponLevel >= STICK_TIERS.length;
             const nextW = isMaxWeapon ? curW : STICK_TIERS[player.weaponLevel];
 
-            shopTitle.textContent = `LEVEL ${currentLevel} COMPLETE! LEVEL UP & SHOP`;
+            if (shopOpenedBetweenLevels) {
+                shopHeaderTag.textContent = `Village Reached! Level ${currentLevel} Complete!`;
+                shopTitle.textContent = `LEVEL ${currentLevel} COMPLETE! UPGRADE YOUR GEAR`;
+                shopProceedBtn.textContent = `Start Level ${nextLevelNumber} →`;
+            } else {
+                shopHeaderTag.textContent = 'Candy Upgrade Shop';
+                shopTitle.textContent = 'UPGRADE YOUR STICK, BOOTS & SHIELD';
+                shopProceedBtn.textContent = 'Back to Game →';
+            }
+
             shopCoinsDisplay.textContent = player.coins;
 
+            // 1. Stick Weapon Upgrade
             if (isMaxWeapon) {
-                shopWeaponLvlTag.textContent = `MAX LEVEL (Lv.${curW.level})`;
+                shopWeaponLvlTag.textContent = `MAX (Lv.${curW.level})`;
                 shopNextWeaponName.textContent = `${curW.name} (MAXED!)`;
                 shopNextWeaponDesc.textContent = `Deals ${curW.damage} DMG with maximum reach!`;
-                buyWeaponBtn.textContent = 'MAX LEVEL REACHED';
+                buyWeaponBtn.textContent = 'MAX LEVEL';
                 buyWeaponBtn.disabled = true;
             } else {
                 shopWeaponLvlTag.textContent = `Lv.${curW.level} → Lv.${nextW.level}`;
                 shopNextWeaponName.textContent = nextW.name;
-                shopNextWeaponDesc.textContent = `Upgrades Stick to ${nextW.damage} DMG & longer swing reach!`;
-                buyWeaponBtn.textContent = `Buy Upgrade (${nextW.cost} Coins)`;
+                shopNextWeaponDesc.textContent = `Upgrades Stick to ${nextW.damage} DMG & wider swing reach!`;
+                buyWeaponBtn.textContent = `Upgrade (${nextW.cost} Coins)`;
                 buyWeaponBtn.disabled = player.coins < nextW.cost;
             }
 
+            // 2. Sugar Rocket Boots Upgrade
+            const bootsCost = 10 + (player.bootsLevel - 1) * 8;
+            if (player.bootsLevel >= player.maxBootsLevel) {
+                shopBootsLvlTag.textContent = `MAX (Lv.${player.bootsLevel})`;
+                buyBootsBtn.textContent = 'MAX SPEED';
+                buyBootsBtn.disabled = true;
+            } else {
+                shopBootsLvlTag.textContent = `Lv.${player.bootsLevel} → Lv.${player.bootsLevel + 1}`;
+                buyBootsBtn.textContent = `Upgrade (${bootsCost} Coins)`;
+                buyBootsBtn.disabled = player.coins < bootsCost;
+            }
+
+            // 3. Peppermint Shield Armor Upgrade
+            shopShieldLvlTag.textContent = `${player.shieldCharges} / ${player.maxShieldCharges} Shields`;
+            if (player.shieldCharges >= player.maxShieldCharges) {
+                buyShieldBtn.textContent = 'MAX SHIELDS (2/2)';
+                buyShieldBtn.disabled = true;
+            } else {
+                buyShieldBtn.textContent = 'Buy Shield (10 Coins)';
+                buyShieldBtn.disabled = player.coins < 10;
+            }
+
+            // 4. Refill Candy Cane Life
             shopLivesTag.textContent = `${player.candyCanes} / ${player.maxCandyCanes} Canes`;
             if (player.candyCanes >= player.maxCandyCanes) {
-                buyLifeBtn.textContent = 'Full Candy Canes (3/3)';
+                buyLifeBtn.textContent = 'Full Canes (3/3)';
                 buyLifeBtn.disabled = true;
             } else {
-                buyLifeBtn.textContent = 'Refill 1 Candy Cane (10 Coins)';
-                buyLifeBtn.disabled = player.coins < 10;
+                buyLifeBtn.textContent = 'Refill Cane (8 Coins)';
+                buyLifeBtn.disabled = player.coins < 8;
             }
         }
 
@@ -773,9 +894,28 @@
             refreshShopUI();
         }
 
-        function buyExtraLife() {
-            if (player.candyCanes >= player.maxCandyCanes || player.coins < 10) return;
+        function buyBootsUpgrade() {
+            if (player.bootsLevel >= player.maxBootsLevel) return;
+            const cost = 10 + (player.bootsLevel - 1) * 8;
+            if (player.coins < cost) return;
+
+            player.coins -= cost;
+            player.bootsLevel += 1;
+            updateHUD();
+            refreshShopUI();
+        }
+
+        function buyShieldUpgrade() {
+            if (player.shieldCharges >= player.maxShieldCharges || player.coins < 10) return;
             player.coins -= 10;
+            player.shieldCharges += 1;
+            updateHUD();
+            refreshShopUI();
+        }
+
+        function buyExtraLife() {
+            if (player.candyCanes >= player.maxCandyCanes || player.coins < 8) return;
+            player.coins -= 8;
             player.candyCanes += 1;
             updateHUD();
             refreshShopUI();
@@ -783,42 +923,50 @@
 
         function proceedAfterShop() {
             shopOverlay.classList.add('hidden');
-            startLevelTransition(nextLevelNumber);
+            if (shopOpenedBetweenLevels) {
+                startLevelTransition(nextLevelNumber);
+            } else {
+                gameState = prevGameStateBeforeShop;
+            }
         }
 
         function startLevelTransition(nextLvl) {
             gameState = 'LEVEL_TRANSITION';
             nextLevelNumber = nextLvl;
-            levelTransitionTimer = 3.0;
+            levelTransitionTimer = 2.6;
             clearKeys();
         }
 
         function updateHUD() {
             levelBadgeEl.textContent = `Level ${currentLevel} / ${targetWinLevel}`;
 
-            // Render 3 Candy Cane Lives
+            // Render 3 Candy Cane Lives + Shield Badges
             let canesStr = '';
             for (let i = 0; i < player.maxCandyCanes; i++) {
                 canesStr += i < player.candyCanes ? '🍬 ' : '✖️ ';
             }
+            if (player.shieldCharges > 0) {
+                canesStr += '🛡️'.repeat(player.shieldCharges);
+            }
             candyCanesLabelEl.textContent = canesStr.trim();
 
             const w = getCurrentWeapon();
-            weaponLabelEl.textContent = `${w.name} Lv.${w.level} (${w.damage} DMG)`;
+            weaponLabelEl.textContent = `🗝️ Key + ${w.name} Lv.${w.level} (${w.damage} DMG)`;
             coinsLabelEl.textContent = player.coins;
 
+            const remainingThreats = enemies.length + bosses.length;
             if (gameState === 'BACKYARD') {
                 bossStatusLabelEl.textContent = 'CROSS RIVER → VILLAGE!';
                 objectiveSubtextEl.innerHTML = 'Jump across the floating marshmallows over the <b>Chocolate River</b> to reach your <b>Village</b>!';
-            } else if (bosses.length === 0) {
-                bossStatusLabelEl.textContent = 'DOOR OPEN! (BOTTOM-RIGHT)';
-                objectiveSubtextEl.innerHTML = '<b>Bosses Defeated!</b> Run to the <b>Tiny Door</b> in the bottom-right corner to enter the Backyard!';
-            } else if (bosses.length === 1) {
-                bossStatusLabelEl.textContent = `Boss: ${bosses[0].hp}/${bosses[0].maxHp} HP`;
-                objectiveSubtextEl.innerHTML = 'Swing your <b>Stick [F / Click]</b> or <b>Slide + Jump</b> to defeat the Boss, then escape through the <b>Tiny Door</b>!';
+            } else if (remainingThreats === 0) {
+                bossStatusLabelEl.textContent = 'USE KEY ON TINY DOOR!';
+                objectiveSubtextEl.innerHTML = '<b>Area Clear!</b> Run to the <b>Tiny Door</b> in the bottom-right corner and unlock it with your <b>Golden Key</b>!';
+            } else if (bosses.length > 0) {
+                bossStatusLabelEl.textContent = `Boss: ${bosses[0].hp}/${bosses[0].maxHp} HP + ${enemies.length} Left`;
+                objectiveSubtextEl.innerHTML = 'Swing your <b>Stick [F / Click]</b> to clear enemies &amp; the stationary <b>Gingerbread Boss</b>, then unlock the <b>Tiny Door</b>!';
             } else {
-                const totalHp = bosses.reduce((acc, b) => acc + b.hp, 0);
-                bossStatusLabelEl.textContent = `${bosses.length} Bosses (${totalHp} HP)`;
+                bossStatusLabelEl.textContent = `Enemies Left: ${enemies.length}`;
+                objectiveSubtextEl.innerHTML = `Clear all <b>${enemies.length} remaining enemies</b> with your Stick, then unlock the <b>Tiny Door</b> with your <b>Key</b>!`;
             }
         }
 
@@ -831,14 +979,14 @@
 
         window.addEventListener('resize', resizeCanvas);
 
-        // STICK WEAPON ATTACK (Automatically in player's inventory!)
+        // STICK WEAPON ATTACK
         function swingStickWeapon() {
             if (gameState !== 'PLAYING' && gameState !== 'BACKYARD') return;
             if (player.swingCooldown > 0) return;
 
             const weapon = getCurrentWeapon();
             player.swingTimer = 0.24;
-            player.swingCooldown = 0.32;
+            player.swingCooldown = 0.30;
 
             const reach = weapon.range;
             const hitX = player.x + player.facing * (reach * 0.55);
@@ -848,7 +996,7 @@
 
             if (gameState !== 'PLAYING') return;
 
-            // Hit regular enemies (Sour Patch Guards, Gummy Sharks, 10ft Gummy Bears)
+            // Hit regular enemies (Slow Green Knights, Red Gummy Bears, Gummy Fish)
             for (let i = enemies.length - 1; i >= 0; i--) {
                 const en = enemies[i];
                 const d = Math.hypot(en.x - hitX, en.y - hitY);
@@ -864,17 +1012,18 @@
                         spawnFloatingText(en.x, en.y - 22, '+10 COINS!', '#fde047');
                         spawnCoinBurst(en.x, en.y, 2);
                         enemies.splice(i, 1);
+                        updateHUD();
                     } else {
                         spawnFloatingText(en.x, en.y - 22, `-${weapon.damage} HP!`, '#bef264');
                     }
                 }
             }
 
-            // Hit Big Bad Gingerbread Boss(es)
+            // Hit Stationary Big Bad Gingerbread Boss (Level 5+)
             for (let i = bosses.length - 1; i >= 0; i--) {
                 const b = bosses[i];
                 const d = Math.hypot(b.x - hitX, b.y - hitY);
-                if (d <= b.radius + reach * 0.65) {
+                if (d <= b.radius + reach * 0.68) {
                     damageBoss(b, i, weapon.damage);
                 }
             }
@@ -886,7 +1035,8 @@
             if (player.z > 1) return;
 
             const jumpedFromSlide = player.isSliding;
-            player.zVel = jumpedFromSlide ? BASE_JUMP_VEL * 1.25 : BASE_JUMP_VEL;
+            const jumpBase = getPlayerJumpVel();
+            player.zVel = jumpedFromSlide ? jumpBase * 1.25 : jumpBase;
             player.wasSlideJump = jumpedFromSlide;
             player.slideStrikeUsed = false;
 
@@ -926,17 +1076,14 @@
                 keys[e.code] = true;
             }
 
-            // F or J: Swing Stick Weapon!
             if ((e.code === 'KeyF' || e.code === 'KeyJ') && !e.repeat) {
                 swingStickWeapon();
             }
 
-            // Spacebar: Hold to Slide!
             if (e.code === 'Space' && !e.repeat) {
                 startSlide();
             }
 
-            // Jump keys: Shift, E, or ArrowUp
             if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE' || e.code === 'ArrowUp') && !e.repeat) {
                 triggerJump();
             }
@@ -1015,9 +1162,20 @@
             return true;
         }
 
-        // LOSE 1 CANDY CANE WHEN TAGGED BY ENEMIES OR BOSSES
+        // LOSE 1 CANDY CANE (OR BLOCK WITH PEPPERMINT SHIELD) WHEN TAGGED
         function loseCandyCane(attackerName, sendToJail = true) {
             if (player.invulnTimer > 0 || player.jailGraceTimer > 0) return;
+
+            // Peppermint Shield absorbs hit first!
+            if (player.shieldCharges > 0) {
+                player.shieldCharges -= 1;
+                player.invulnTimer = 1.4;
+                screenShake = 6;
+                spawnParticles(player.x, player.y, ['#c084fc', '#38bdf8', '#ffffff'], 20, 4.2);
+                spawnFloatingText(player.x, player.y - 26, 'PEPPERMINT SHIELD BLOCKED HIT!', '#d8b4fe');
+                updateHUD();
+                return;
+            }
 
             player.candyCanes = Math.max(0, player.candyCanes - 1);
             player.invulnTimer = 1.6;
@@ -1055,22 +1213,18 @@
             if (boss.hitFlash > 0) return;
 
             boss.hp -= dmgAmount;
-            boss.hitFlash = 0.38;
+            boss.hitFlash = 0.35;
             screenShake = 8;
-
-            const angleAway = Math.atan2(boss.y - player.y, boss.x - player.x);
-            boss.x += Math.cos(angleAway) * 24;
-            boss.y += Math.sin(angleAway) * 24;
 
             spawnParticles(boss.x, boss.y, ['#ffffff', '#ef4444', '#22c55e', '#fde047'], 20, 4.6);
 
             if (boss.hp <= 0) {
-                spawnFloatingText(boss.x, boss.y - 45, 'BOSS DEFEATED! +20 COINS!', '#fde047');
-                spawnCoinBurst(boss.x, boss.y, 4);
+                spawnFloatingText(boss.x, boss.y - 45, 'GINGERBREAD BOSS DEFEATED! +25 COINS!', '#fde047');
+                spawnCoinBurst(boss.x, boss.y, 5);
                 bosses.splice(idx, 1);
 
-                if (bosses.length === 0) {
-                    spawnFloatingText(TINY_DOOR.x - 90, TINY_DOOR.y - 28, 'TINY ESCAPE DOOR UNLOCKED!', '#34d399');
+                if (enemies.length === 0 && bosses.length === 0) {
+                    spawnFloatingText(TINY_DOOR.x - 95, TINY_DOOR.y - 28, 'TINY DOOR READY FOR YOUR KEY!', '#34d399');
                 }
             } else {
                 spawnFloatingText(boss.x, boss.y - 45, `-${dmgAmount} HP! (${boss.hp}/${boss.maxHp})`, '#bef264');
@@ -1153,7 +1307,7 @@
                 dy *= 0.7071;
             }
 
-            let moveSpeed = player.speed;
+            let moveSpeed = getPlayerSpeed();
             if (player.isSliding) moveSpeed *= 1.48;
             if (player.stickyTimer > 0) moveSpeed *= 0.72;
 
@@ -1170,11 +1324,9 @@
 
             // ==================== STAGE 2: BACKYARD CHOCOLATE RIVER ====================
             if (gameState === 'BACKYARD') {
-                // Keep player inside Backyard boundaries
                 player.x = Math.max(36, Math.min(WORLD_W - 36, player.x));
                 player.y = Math.max(36, Math.min(WORLD_H - 36, player.y));
 
-                // Move floating marshmallow/wafer stepping stones in Chocolate River
                 let standingOnStone = null;
                 for (const st of riverSteppingStones) {
                     st.y += st.vy;
@@ -1193,7 +1345,6 @@
                 } else if (player.z <= 3 &&
                            player.x > RIVER_BOUNDS.x + 14 &&
                            player.x < RIVER_BOUNDS.x + RIVER_BOUNDS.w - 14) {
-                    // Fell into the Chocolate River! Splash & respawn on west riverbank
                     spawnParticles(player.x, player.y, ['#78350f', '#d97706', '#ffffff'], 18, 3.8);
                     spawnFloatingText(player.x, player.y - 24, 'CHOCOLATE RIVER SPLASH! JUMP ON THE MARSHMALLOWS!', '#fde047');
                     player.x = RIVER_BOUNDS.x - 28;
@@ -1207,7 +1358,7 @@
                         clearKeys();
                         if (targetWinLevel === 5) {
                             victoryTitle.textContent = 'YOU BEAT LEVEL 5! WELCOME HOME!';
-                            victorySubtitle.textContent = 'You escaped through the tiny door, crossed the Chocolate River, and returned to your Candy Village!';
+                            victorySubtitle.textContent = 'You defeated the Big Gingerbread Boss, unlocked the Tiny Door with your key, and crossed the Chocolate River!';
                             continue15Btn.classList.remove('hidden');
                         } else {
                             victoryTitle.textContent = 'LEVEL 15 CHAMPION! YOU WIN!';
@@ -1216,8 +1367,7 @@
                         }
                         victoryOverlay.classList.remove('hidden');
                     } else {
-                        // Level up & open weapon upgrade shop!
-                        player.coins += 15; // Level completion bonus coins
+                        player.coins += 15;
                         updateHUD();
                         openLevelUpShop(currentLevel + 1);
                     }
@@ -1228,7 +1378,6 @@
             }
 
             // ==================== STAGE 1: CANDY PRISON ====================
-            // CANDY WALL COLLISIONS
             for (const wall of candyWalls) {
                 const res = resolveCircleWall(player.x, player.y, player.radius, wall);
                 if (res.collided) {
@@ -1260,34 +1409,34 @@
                 }
             }
 
-            // CHECK TINY ESCAPE DOOR IN BOTTOM-RIGHT CORNER!
+            // CHECK TINY ESCAPE DOOR IN BOTTOM-RIGHT CORNER (Unlocked using the Key in Stickman's hands!)
             const doorCenterX = TINY_DOOR.x + TINY_DOOR.w / 2;
             const doorCenterY = TINY_DOOR.y + TINY_DOOR.h / 2;
-            if (Math.hypot(player.x - doorCenterX, player.y - doorCenterY) < 34) {
-                if (bosses.length === 0) {
+            if (Math.hypot(player.x - doorCenterX, player.y - doorCenterY) < 36) {
+                if (bosses.length === 0 && enemies.length === 0 && player.hasDoorKey) {
                     enterBackyardStage();
                     return;
                 } else if (Math.random() < 0.08) {
-                    spawnFloatingText(TINY_DOOR.x - 80, TINY_DOOR.y - 24, 'DEFEAT THE BOSS FIRST TO UNLOCK!', '#fda4af');
+                    spawnFloatingText(TINY_DOOR.x - 105, TINY_DOOR.y - 24, 'CLEAR ALL ENEMIES FIRST, THEN USE YOUR KEY!', '#fda4af');
                 }
             }
 
-            // UPDATE ENEMIES
+            // UPDATE ENEMIES (Slower Green Knights, Red Gummy Bears, Gummy Fish)
             for (const en of enemies) {
-                en.walkFrame += 0.14;
+                en.walkFrame += 0.12;
                 if (en.hitFlash > 0) en.hitFlash -= dt;
 
                 const distToPlayer = Math.hypot(player.x - en.x, player.y - en.y);
                 const canSeePlayer = !isInsideJail(player.x, player.y) &&
                                      player.jailGraceTimer <= 0 &&
-                                     distToPlayer < 210 &&
+                                     distToPlayer < 195 &&
                                      hasLineOfSight(en.x, en.y, player.x, player.y);
 
                 let targetX, targetY, spd;
                 if (canSeePlayer) {
                     targetX = player.x;
                     targetY = player.y;
-                    spd = en.speed * 1.08;
+                    spd = en.speed * 1.05;
                 } else {
                     const pt = en.patrolPoints[en.patrolIdx];
                     targetX = pt.x;
@@ -1326,78 +1475,23 @@
 
                 // Tagged by enemy -> Lose 1 Candy Cane!
                 if (distToPlayer < en.radius + player.radius - 3 && player.z < 18 && player.jailGraceTimer <= 0 && !isInsideJail(player.x, player.y)) {
-                    const label = en.type === 'sour_guard' ? 'SOUR PATCH GUARD' :
-                                  en.type === 'gummy_shark' ? 'GUMMY SHARK' : '10FT GUMMY BEAR';
+                    const label = en.type === 'sour_guard' ? 'GREEN KNIGHT' :
+                                  en.type === 'gummy_fish' ? 'GUMMY FISH' : 'RED GUMMY BEAR';
                     loseCandyCane(label, true);
                     break;
                 }
             }
 
-            // UPDATE BIG BAD GINGERBREAD BOSSES & BOTTOM-RIGHT RED SIGHT METER
-            let anyBossSeesPlayer = false;
-            for (const b of bosses) {
-                const dist = Math.hypot(player.x - b.x, player.y - b.y);
-                if (!isInsideJail(player.x, player.y) && dist < 410 && hasLineOfSight(b.x, b.y, player.x, player.y)) {
-                    anyBossSeesPlayer = true;
-                    break;
-                }
-            }
-
-            if (anyBossSeesPlayer) {
-                bossAlert = Math.min(100, bossAlert + 36 * dt);
-                if (bossAlert >= 100) bossChasing = true;
-            } else {
-                bossAlert = Math.max(0, bossAlert - 25 * dt);
-                if (bossAlert <= 20) bossChasing = false;
-            }
-
+            // UPDATE STATIONARY BIG BAD GINGERBREAD BOSS (Level 5+)
+            // Gingerbread man NEVER moves or chases Stickman!
             for (let i = bosses.length - 1; i >= 0; i--) {
                 const b = bosses[i];
                 if (b.hitFlash > 0) b.hitFlash -= dt;
-                b.walkFrame += 0.13;
-
-                let targetX, targetY, spd;
-                if (bossChasing && !isInsideJail(player.x, player.y)) {
-                    targetX = player.x;
-                    targetY = player.y;
-                    spd = b.speed * 1.1;
-                } else {
-                    const pt = b.patrolPoints[b.patrolIdx];
-                    targetX = pt.x;
-                    targetY = pt.y;
-                    spd = b.speed * 0.85;
-                    if (Math.hypot(targetX - b.x, targetY - b.y) < 22) {
-                        b.patrolIdx = (b.patrolIdx + 1) % b.patrolPoints.length;
-                    }
-                }
-
-                const ang = Math.atan2(targetY - b.y, targetX - b.x);
-                const vx = Math.cos(ang) * spd;
-                const vy = Math.sin(ang) * spd;
-                if (Math.abs(vx) > 0.1) b.facing = vx >= 0 ? 1 : -1;
-
-                b.x += vx;
-                b.y += vy;
-
-                if (b.x < JAIL_ZONE.x + JAIL_ZONE.w + b.radius + 10 &&
-                    b.y < JAIL_ZONE.y + JAIL_ZONE.h + b.radius + 10) {
-                    if (b.x > JAIL_ZONE.x + JAIL_ZONE.w - 20) {
-                        b.x = JAIL_ZONE.x + JAIL_ZONE.w + b.radius + 10;
-                    } else if (b.y > JAIL_ZONE.y + JAIL_ZONE.h - 20) {
-                        b.y = JAIL_ZONE.y + JAIL_ZONE.h + b.radius + 10;
-                    }
-                }
-
-                for (const w of candyWalls) {
-                    const res = resolveCircleWall(b.x, b.y, b.radius, w);
-                    if (res.collided) {
-                        b.x += res.pushX;
-                        b.y += res.pushY;
-                    }
-                }
+                b.idlePhase += 0.08;
+                b.facing = player.x < b.x ? -1 : 1;
 
                 const distToBoss = Math.hypot(player.x - b.x, player.y - b.y);
-                if (distToBoss < b.radius + player.radius + 12) {
+                if (distToBoss < b.radius + player.radius + 10) {
                     if (player.z > 4 && (player.wasSlideJump || player.isSliding) && !player.slideStrikeUsed) {
                         player.slideStrikeUsed = true;
                         const weapon = getCurrentWeapon();
@@ -1500,11 +1594,10 @@
         }
 
         function drawTinyEscapeDoor() {
-            const isOpen = bosses.length === 0;
+            const isReady = bosses.length === 0 && enemies.length === 0;
             ctx.save();
 
-            // Glowing beacon ring when open
-            if (isOpen) {
+            if (isReady) {
                 const glow = 0.5 + 0.5 * Math.sin(globalTime * 5);
                 ctx.fillStyle = `rgba(52, 211, 153, ${0.25 + glow * 0.25})`;
                 ctx.beginPath();
@@ -1513,8 +1606,8 @@
             }
 
             // Tiny Wooden & Candy Door Frame
-            ctx.fillStyle = isOpen ? '#10b981' : '#78350f';
-            ctx.strokeStyle = isOpen ? '#fef08a' : '#451a03';
+            ctx.fillStyle = isReady ? '#10b981' : '#78350f';
+            ctx.strokeStyle = isReady ? '#fef08a' : '#451a03';
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.roundRect(TINY_DOOR.x, TINY_DOOR.y, TINY_DOOR.w, TINY_DOOR.h, [18, 18, 4, 4]);
@@ -1522,33 +1615,31 @@
             ctx.stroke();
 
             // Inner Doorway
-            ctx.fillStyle = isOpen ? '#ecfdf5' : '#92400e';
+            ctx.fillStyle = isReady ? '#ecfdf5' : '#92400e';
             ctx.beginPath();
             ctx.roundRect(TINY_DOOR.x + 6, TINY_DOOR.y + 6, TINY_DOOR.w - 12, TINY_DOOR.h - 8, [14, 14, 2, 2]);
             ctx.fill();
 
-            // Tiny Doorknob
+            // Golden Keyhole
             ctx.fillStyle = '#fbbf24';
             ctx.beginPath();
-            ctx.arc(TINY_DOOR.x + TINY_DOOR.w - 11, TINY_DOOR.y + TINY_DOOR.h * 0.55, 3, 0, Math.PI * 2);
+            ctx.arc(TINY_DOOR.x + TINY_DOOR.w - 12, TINY_DOOR.y + TINY_DOOR.h * 0.54, 3.5, 0, Math.PI * 2);
             ctx.fill();
 
             // Label above Tiny Door
             ctx.font = '800 12px "Fredoka", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillStyle = isOpen ? '#059669' : '#be123c';
-            ctx.fillText(isOpen ? 'TINY DOOR (ENTER!)' : 'TINY DOOR (LOCKED)', TINY_DOOR.x + TINY_DOOR.w / 2 - 22, TINY_DOOR.y - 8);
+            ctx.fillStyle = isReady ? '#059669' : '#be123c';
+            ctx.fillText(isReady ? '🗝️ USE KEY TO UNLOCK!' : 'TINY DOOR (CLEAR ROOM)', TINY_DOOR.x + TINY_DOOR.w / 2 - 28, TINY_DOOR.y - 8);
 
             ctx.restore();
         }
 
         // BACKYARD STAGE WITH FLOWING CHOCOLATE RIVER & CANDY VILLAGE
         function drawBackyardStage() {
-            // 1. Lush Mint-Candy Grass Backyard
             ctx.fillStyle = '#bbf7d0';
             ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-            // Grass blades & candy flowers
             ctx.fillStyle = '#86efac';
             for (let gx = 30; gx < RIVER_BOUNDS.x - 20; gx += 65) {
                 for (let gy = 40; gy < WORLD_H - 40; gy += 75) {
@@ -1558,7 +1649,7 @@
                 }
             }
 
-            // 2. Flowing Chocolate River (x = 370 to 870)
+            // Flowing Chocolate River (x = 370 to 870)
             ctx.fillStyle = '#451a03';
             ctx.fillRect(RIVER_BOUNDS.x - 10, 0, RIVER_BOUNDS.w + 20, WORLD_H);
 
@@ -1569,7 +1660,6 @@
             ctx.fillStyle = chocGrad;
             ctx.fillRect(RIVER_BOUNDS.x, 0, RIVER_BOUNDS.w, WORLD_H);
 
-            // Animated Chocolate Swirls & Waves
             ctx.strokeStyle = '#92400e';
             ctx.lineWidth = 4;
             for (let wx = RIVER_BOUNDS.x + 40; wx < RIVER_BOUNDS.x + RIVER_BOUNDS.w - 30; wx += 75) {
@@ -1581,7 +1671,6 @@
                 }
             }
 
-            // Banner text over Chocolate River
             ctx.save();
             ctx.font = '800 18px "Fredoka", sans-serif';
             ctx.fillStyle = 'rgba(254, 243, 199, 0.75)';
@@ -1589,7 +1678,7 @@
             ctx.fillText('🍫 CHOCOLATE RIVER — JUMP ACROSS THE FLOATING CANDIES! 🍫', RIVER_BOUNDS.x + RIVER_BOUNDS.w / 2, 34);
             ctx.restore();
 
-            // 3. Floating Marshmallow & Wafer Rafts
+            // Floating Marshmallow & Wafer Rafts
             for (const st of riverSteppingStones) {
                 ctx.save();
                 ctx.translate(st.x, st.y);
@@ -1615,7 +1704,7 @@
                 ctx.restore();
             }
 
-            // 4. Your Candy Village on the Right Side!
+            // Your Candy Village on the Right Side
             ctx.save();
             ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
             ctx.strokeStyle = '#eab308';
@@ -1627,7 +1716,6 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Cute Gingerbread & Candy Cottages in the Village
             const houses = [
                 { x: 1120, y: 210, roof: '#f43f5e' },
                 { x: 1140, y: 340, roof: '#38bdf8' },
@@ -1640,7 +1728,6 @@
                 ctx.fillRect(h.x - 28, h.y - 20, 56, 40);
                 ctx.strokeRect(h.x - 28, h.y - 20, 56, 40);
 
-                // Candy Roof
                 ctx.fillStyle = h.roof;
                 ctx.beginPath();
                 ctx.moveTo(h.x - 36, h.y - 20);
@@ -1650,7 +1737,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Door
                 ctx.fillStyle = '#78350f';
                 ctx.fillRect(h.x - 8, h.y, 16, 20);
             }
@@ -1789,10 +1875,10 @@
             }
         }
 
-        // 1. SOUR PATCH KIDS GUARD
+        // 1. SLOWER GREEN KNIGHT GUARD (Level 1+)
         function drawSourPatchGuard(en) {
             ctx.save();
-            const bob = Math.sin(en.walkFrame * 2) * 2.5;
+            const bob = Math.sin(en.walkFrame * 2) * 2.2;
             ctx.translate(en.x, en.y + bob);
 
             ctx.fillStyle = 'rgba(30, 27, 75, 0.25)';
@@ -1800,8 +1886,8 @@
             ctx.ellipse(0, 18 - bob, 13, 5, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            const bodyColor = en.hitFlash > 0 ? '#ffffff' : (en.colorVariant === 'red' ? '#ef4444' : '#22c55e');
-            const darkColor = en.colorVariant === 'red' ? '#b91c1c' : '#15803d';
+            const bodyColor = en.hitFlash > 0 ? '#ffffff' : '#22c55e';
+            const darkColor = '#15803d';
 
             ctx.fillStyle = bodyColor;
             ctx.strokeStyle = darkColor;
@@ -1822,7 +1908,7 @@
             ctx.fill();
             ctx.stroke();
 
-            // Knight Chestplate & Helmet
+            // Shiny Knight Chestplate & Helmet
             ctx.fillStyle = '#cbd5e1';
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = 1.8;
@@ -1846,59 +1932,62 @@
             ctx.restore();
         }
 
-        // 2. GUMMY SHARK
-        function drawGummyShark(en) {
+        // 2. GUMMY FISH (Added in Level 4+)
+        function drawGummyFish(en) {
             ctx.save();
-            const swim = Math.sin(en.walkFrame * 2) * 2.5;
+            const swim = Math.sin(en.walkFrame * 2.4) * 2.5;
             ctx.translate(en.x, en.y + swim);
             ctx.scale(en.facing, 1);
 
             ctx.fillStyle = 'rgba(30, 27, 75, 0.22)';
             ctx.beginPath();
-            ctx.ellipse(0, 15 - swim, 18, 5, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 15 - swim, 16, 5, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#0284c7';
+            const fishColor = en.hitFlash > 0 ? '#ffffff' : (en.colorVariant === 'pink' ? '#f43f5e' : '#f97316');
+            const finColor = en.colorVariant === 'pink' ? '#fb7185' : '#fb923c';
+
+            // Gummy Fish Tail Fin
+            ctx.fillStyle = finColor;
             ctx.beginPath();
-            ctx.moveTo(-16, 0);
-            ctx.lineTo(-27, -10);
-            ctx.lineTo(-23, 0);
-            ctx.lineTo(-27, 10);
+            ctx.moveTo(-13, 0);
+            ctx.lineTo(-24, -10);
+            ctx.lineTo(-20, 0);
+            ctx.lineTo(-24, 10);
             ctx.closePath();
             ctx.fill();
 
+            // Top Dorsal Fin
             ctx.beginPath();
-            ctx.moveTo(-3, -8);
-            ctx.lineTo(3, -19);
-            ctx.lineTo(8, -8);
+            ctx.moveTo(-4, -8);
+            ctx.lineTo(2, -16);
+            ctx.lineTo(7, -8);
             ctx.closePath();
             ctx.fill();
 
-            ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#0ea5e9';
+            // Glossy Swedish-Fish Style Gummy Body
+            ctx.fillStyle = fishColor;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.8;
             ctx.beginPath();
-            ctx.ellipse(0, -1, 20, 10, 0, Math.PI, 0);
+            ctx.ellipse(0, 0, 17, 10, 0, 0, Math.PI * 2);
             ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 19.5, 8.5, 0, 0, Math.PI);
-            ctx.fill();
-
-            ctx.strokeStyle = '#0369a1';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.ellipse(0, -0.5, 20, 9.5, 0, 0, Math.PI * 2);
             ctx.stroke();
 
+            // Cute Gummy Eye & Smile
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(9, -3, 3.2, 0, Math.PI * 2);
+            ctx.fill();
             ctx.fillStyle = '#0f172a';
             ctx.beginPath();
-            ctx.arc(11, -3, 2.2, 0, Math.PI * 2);
+            ctx.arc(10, -3, 1.6, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.restore();
         }
 
-        // 3. 10FT TALL GUMMY BEAR
+        // 3. RED 10FT TALL GUMMY BEAR (Added in Level 2+)
         function drawGiantGummyBear(en) {
             ctx.save();
             const stomp = Math.abs(Math.sin(en.walkFrame * 1.6)) * 3.5;
@@ -1909,8 +1998,8 @@
             ctx.ellipse(0, 28 + stomp, 22, 7, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            const bearFill = en.hitFlash > 0 ? '#ffffff' : (en.colorVariant === 'green' ? 'rgba(22, 163, 74, 0.90)' : 'rgba(220, 38, 38, 0.90)');
-            const bearStroke = en.colorVariant === 'green' ? '#14532d' : '#7f1d1d';
+            const bearFill = en.hitFlash > 0 ? '#ffffff' : 'rgba(220, 38, 38, 0.92)';
+            const bearStroke = '#7f1d1d';
 
             ctx.fillStyle = bearFill;
             ctx.strokeStyle = bearStroke;
@@ -1990,15 +2079,15 @@
             ctx.restore();
         }
 
-        // 4. BIG BAD GINGERBREAD BOSS
+        // 4. STATIONARY BIG BAD GINGERBREAD BOSS (Level 5+)
         function drawBigBadGingerbreadBoss(b) {
             ctx.save();
-            const stomp = Math.abs(Math.sin(b.walkFrame * 1.4)) * 4;
-            ctx.translate(b.x, b.y - stomp);
+            const breathe = Math.sin(b.idlePhase) * 1.5;
+            ctx.translate(b.x, b.y + breathe);
 
             ctx.fillStyle = 'rgba(30, 27, 75, 0.34)';
             ctx.beginPath();
-            ctx.ellipse(0, 44 + stomp, 34, 10, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 44 - breathe, 36, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
             const cookieFill = b.hitFlash > 0 ? '#fef08a' : '#a16207';
@@ -2083,7 +2172,7 @@
             ctx.restore();
 
             // Boss Overhead Health Bar
-            const barW = 68;
+            const barW = 74;
             const barH = 8;
             const bx = -barW / 2;
             const by = -88;
@@ -2105,7 +2194,7 @@
             ctx.restore();
         }
 
-        // STICKMAN PLAYER + EQUIPPED UPGRADABLE STICK WEAPON
+        // STICKMAN PLAYER + GOLDEN DOOR KEY IN ONE HAND + UPGRADABLE STICK WEAPON IN THE OTHER HAND
         function drawStickman() {
             ctx.save();
 
@@ -2115,12 +2204,21 @@
             ctx.ellipse(player.x, player.y + 12, 11 * shadowScale, 4.5 * shadowScale, 0, 0, Math.PI * 2);
             ctx.fill();
 
+            // Peppermint Shield Aura when active
+            if (player.shieldCharges > 0) {
+                ctx.strokeStyle = 'rgba(192, 132, 252, 0.85)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(player.x, player.y - player.z - 6, 23, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
             if (player.jailGraceTimer > 0 && gameState === 'PLAYING') {
                 ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
                 ctx.lineWidth = 2.5;
                 ctx.setLineDash([4, 3]);
                 ctx.beginPath();
-                ctx.arc(player.x, player.y - player.z - 4, 21, 0, Math.PI * 2);
+                ctx.arc(player.x, player.y - player.z - 4, 20, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.setLineDash([]);
             }
@@ -2188,7 +2286,7 @@
                 ctx.lineTo(drawX, drawY);
                 ctx.stroke();
 
-                // Legs
+                // Legs (with Sugar Rocket Boots highlight when upgraded)
                 const legSwing = player.z > 0 ? 5.5 : Math.sin(player.walkFrame) * 6.5;
                 ctx.beginPath();
                 ctx.moveTo(drawX, drawY);
@@ -2197,19 +2295,55 @@
                 ctx.lineTo(drawX + legSwing, drawY + legLength);
                 ctx.stroke();
 
-                // Arms & Upgradable Stick Weapon in Hand!
-                const handX = drawX + player.facing * 7;
-                const handY = shoulderY + 3;
+                if (player.bootsLevel >= 2) {
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(drawX - legSwing, drawY + legLength, 3, 0, Math.PI * 2);
+                    ctx.arc(drawX + legSwing, drawY + legLength, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Front Hand (holds Stick Weapon) & Back Hand (holds Golden Door Key!)
+                const frontHandX = drawX + player.facing * 7;
+                const frontHandY = shoulderY + 3;
+                const backHandX = drawX - player.facing * 7;
+                const backHandY = shoulderY + 4;
+
                 ctx.beginPath();
                 ctx.moveTo(drawX, shoulderY);
-                ctx.lineTo(handX, handY);
+                ctx.lineTo(frontHandX, frontHandY);
                 ctx.moveTo(drawX, shoulderY);
-                ctx.lineTo(drawX - player.facing * 5, shoulderY + 6);
+                ctx.lineTo(backHandX, backHandY);
                 ctx.stroke();
 
-                // Draw Stick Weapon (swings forward when pressing F / Click!)
+                // 1. GOLDEN JAIL DOOR KEY IN STICKMAN'S HAND
+                if (player.hasDoorKey) {
+                    ctx.save();
+                    ctx.translate(backHandX, backHandY);
+                    ctx.rotate(-player.facing * 0.45);
+                    // Key Ring Bow
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.fillStyle = '#fde047';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Key Shaft & Teeth
+                    ctx.beginPath();
+                    ctx.moveTo(-player.facing * 4, 0);
+                    ctx.lineTo(-player.facing * 13, 0);
+                    ctx.moveTo(-player.facing * 10, 0);
+                    ctx.lineTo(-player.facing * 10, 3.5);
+                    ctx.moveTo(-player.facing * 13, 0);
+                    ctx.lineTo(-player.facing * 13, 3.5);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 2. UPGRADABLE STICK WEAPON IN FRONT HAND
                 ctx.save();
-                ctx.translate(handX, handY);
+                ctx.translate(frontHandX, frontHandY);
                 const baseAngle = player.facing === 1 ? -0.55 : Math.PI + 0.55;
                 const swingOffset = player.swingTimer > 0
                     ? player.facing * (1.35 * (1 - player.swingTimer / 0.24))
@@ -2224,7 +2358,6 @@
                 ctx.lineTo(stickLen, 0);
                 ctx.stroke();
 
-                // Upgraded Stick Tip Ornament
                 if (weapon.level >= 2) {
                     ctx.fillStyle = weapon.tipColor;
                     ctx.beginPath();
@@ -2232,7 +2365,6 @@
                     ctx.fill();
                 }
 
-                // Slash Arc Effect during swing
                 if (player.swingTimer > 0) {
                     ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
                     ctx.lineWidth = 3;
@@ -2305,50 +2437,6 @@
             ctx.restore();
         }
 
-        function drawBossSightRedBar() {
-            if (gameState !== 'PLAYING') return;
-            const barW = 240;
-            const barH = 38;
-            const bx = WORLD_W - barW - 14;
-            const by = WORLD_H - barH - 12;
-
-            ctx.save();
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-            ctx.strokeStyle = bossChasing ? '#ef4444' : 'rgba(248, 113, 113, 0.55)';
-            ctx.lineWidth = bossChasing ? 2.5 : 2;
-            ctx.beginPath();
-            ctx.roundRect(bx, by, barW, barH, 10);
-            ctx.fill();
-            ctx.stroke();
-
-            const innerX = bx + 10;
-            const innerY = by + 20;
-            const innerW = barW - 20;
-            const innerH = 10;
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-            ctx.beginPath();
-            ctx.roundRect(innerX, innerY, innerW, innerH, 5);
-            ctx.fill();
-
-            const fillPct = Math.min(1, bossAlert / 100);
-            ctx.fillStyle = bossChasing ? '#dc2626' : '#ef4444';
-            ctx.beginPath();
-            ctx.roundRect(innerX, innerY, innerW * fillPct, innerH, 5);
-            ctx.fill();
-
-            ctx.font = '800 11px "Outfit", sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillStyle = bossChasing ? '#fca5a5' : '#fecaca';
-            ctx.fillText(bossChasing ? 'BOSS SEES YOU! CHASING!' : 'BOSS SIGHT METER', innerX, by + 14);
-
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(`${Math.round(bossAlert)}%`, bx + barW - 10, by + 14);
-
-            ctx.restore();
-        }
-
         function drawLevelTransitionBlackScreen() {
             ctx.save();
             ctx.fillStyle = '#000000';
@@ -2357,19 +2445,25 @@
             ctx.textAlign = 'center';
             ctx.font = '800 72px "Fredoka", sans-serif';
             ctx.fillStyle = '#ffffff';
-            ctx.fillText(`LEVEL ${nextLevelNumber}`, WORLD_W / 2, WORLD_H / 2 - 20);
+            ctx.fillText(`LEVEL ${nextLevelNumber}`, WORLD_W / 2, WORLD_H / 2 - 26);
 
             ctx.font = '700 22px "Outfit", sans-serif';
             ctx.fillStyle = '#f472b6';
-            if (nextLevelNumber >= 3) {
-                ctx.fillText(`WARNING: +1 EXTRA BIG BAD GINGERBREAD BOSS ADDED! (${nextLevelNumber - 1} BOSSES)`, WORLD_W / 2, WORLD_H / 2 + 32);
-            } else {
-                ctx.fillText('BEAT THE BOSSES, ESCAPE THROUGH THE TINY DOOR, & CROSS THE CHOCOLATE RIVER!', WORLD_W / 2, WORLD_H / 2 + 32);
-            }
+            const waveDescriptions = {
+                2: 'NEW WAVE: RED GUMMY MEN ADDED TO THE PRISON!',
+                3: 'NEW WAVE: MORE GREEN KNIGHTS & RED GUMMY MEN!',
+                4: 'NEW WAVE: GUMMY FISH ADDED TO THE HALLS!',
+                5: 'FINAL BOSS ROUND: THE BIG BAD GINGERBREAD BOSS AWAITS!'
+            };
+            ctx.fillText(
+                waveDescriptions[nextLevelNumber] || 'NEW ROUND: DEFEAT ALL ENEMIES & USE YOUR KEY ON THE TINY DOOR!',
+                WORLD_W / 2,
+                WORLD_H / 2 + 28
+            );
 
             ctx.font = '700 18px "Outfit", sans-serif';
             ctx.fillStyle = '#fde047';
-            ctx.fillText(`Starting in ${Math.ceil(levelTransitionTimer)}s...`, WORLD_W / 2, WORLD_H / 2 + 76);
+            ctx.fillText(`Starting in ${Math.ceil(levelTransitionTimer)}s...`, WORLD_W / 2, WORLD_H / 2 + 72);
             ctx.restore();
         }
 
@@ -2421,7 +2515,7 @@
 
                 for (const en of enemies) {
                     if (en.type === 'sour_guard') drawSourPatchGuard(en);
-                    else if (en.type === 'gummy_shark') drawGummyShark(en);
+                    else if (en.type === 'gummy_fish') drawGummyFish(en);
                     else drawGiantGummyBear(en);
                 }
 
@@ -2456,7 +2550,6 @@
             }
 
             drawSlideBarHUD();
-            drawBossSightRedBar();
 
             ctx.restore();
         }
