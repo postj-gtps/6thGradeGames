@@ -50,7 +50,7 @@
                     </span>
                 </div>
                 <p id="level-subtitle" class="text-[11px] font-semibold text-pink-600 leading-tight">
-                    Candy Forest — Dodge hazards &amp; rescue your friends!
+                    Candy Forest — Tap SPACE to flap &amp; rest on Starlight Steps!
                 </p>
             </div>
         </div>
@@ -64,13 +64,24 @@
                 <span id="hearts-numeric" class="text-[11px] font-extrabold text-rose-600 ml-0.5">(3/3)</span>
             </div>
 
-            <!-- 6-Second Caterpillar Flight Timer -->
-            <div id="flight-hud" class="flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-xl shadow-sm" title="Touch a Caterpillar (Mrs. Piller) to fly for 6 seconds!">
-                <span class="text-sm">🦋</span>
+            <!-- Flight & Bubble Upgrade Cooldown HUD -->
+            <div id="flight-hud" class="flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-xl shadow-sm" title="Tap SPACE to flap! Touch a Caterpillar for 6s free hover. Super Bubble has a 5s cooldown.">
+                <span class="text-sm">🪽</span>
                 <div class="flex flex-col">
-                    <span id="flight-status-text" class="text-[11px] font-extrabold text-purple-800 leading-tight">Walk &amp; Jump</span>
+                    <span id="flight-status-text" class="text-[11px] font-extrabold text-purple-800 leading-tight">Flap: SPACE</span>
                     <div class="w-20 h-1.5 bg-purple-200/70 rounded-full overflow-hidden mt-0.5">
-                        <div id="flight-bar" class="h-full bg-gradient-to-r from-purple-400 to-pink-400 transition-all duration-75" style="width: 0%;"></div>
+                        <div id="flight-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 transition-all duration-75" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bubble Upgrade Cooldown Badge (Visible when Super Bubble upgrade is owned) -->
+            <div id="bubble-hud" class="hidden items-center gap-1.5 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-xl shadow-sm" title="Super Bubble Power Cooldown (5 seconds)">
+                <span class="text-sm">🫧</span>
+                <div class="flex flex-col">
+                    <span id="bubble-status-text" class="text-[11px] font-extrabold text-sky-800 leading-tight">Super Ready!</span>
+                    <div class="w-16 h-1.5 bg-sky-200/70 rounded-full overflow-hidden mt-0.5">
+                        <div id="bubble-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-75" style="width: 100%;"></div>
                     </div>
                 </div>
             </div>
@@ -135,7 +146,7 @@
                 <div class="bg-gradient-to-r from-sky-50 via-pink-50 to-purple-50 border border-purple-200 rounded-2xl p-3 mb-3 text-left">
                     <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-0.5">📖 Story &amp; Mission</p>
                     <p class="text-xs md:text-sm text-slate-700 leading-snug">
-                        You were going to visit your fairy friend's house when you realized your friends have been captured by <strong class="text-rose-700">Mr. Mush</strong>! Journey across <strong class="text-purple-800">5 colorful worlds</strong> (Candy Forest, Ice Cream Tundra, Water Ice Swamp, Macaroon Playground &amp; Rainbow Wonderland), collect <strong class="text-amber-700">Fairy Dust</strong> to heal your 3 hearts, and rescue your friends! Every level has a <strong class="text-emerald-700">Checkpoint</strong> at the start so you never lose your world progress!
+                        You were going to visit your fairy friend's house when you realized your friends have been captured by <strong class="text-rose-700">Mr. Mush</strong>! Flap through <strong class="text-purple-800">5 extended worlds</strong> (Candy Forest, Ice Cream Tundra, Water Ice Swamp, Macaroon Playground &amp; Rainbow Wonderland), rest on glowing <strong class="text-indigo-700">Starlight Steps</strong>, collect <strong class="text-amber-700">Fairy Dust</strong>, and rescue your friends!
                     </p>
                 </div>
 
@@ -157,20 +168,20 @@
                 <!-- Rules Grid -->
                 <div class="grid grid-cols-4 gap-2 text-[11px] mb-4">
                     <div class="bg-purple-50 border border-purple-200 rounded-xl p-2">
-                        <div class="font-bold text-purple-700 mb-0.5">🐛 6-Sec Flight</div>
-                        <div class="text-slate-600">Walk &amp; jump with <strong>SPACE</strong>. Touch a Caterpillar to fly for 6s!</div>
+                        <div class="font-bold text-purple-700 mb-0.5">🪽 Tap SPACE to Fly</div>
+                        <div class="text-slate-600">Gravity pulls you down—tap <strong>SPACE</strong> to flap up &amp; shoot bubbles!</div>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2">
+                        <div class="font-bold text-indigo-700 mb-0.5">🌌 Starlight Steps</div>
+                        <div class="text-slate-600">Land on floating blue-purple platforms to take a break &amp; cool down!</div>
                     </div>
                     <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
-                        <div class="font-bold text-rose-700 mb-0.5">🖤 Corrupted Fairy</div>
-                        <div class="text-slate-600">Lurks in <strong>Level 3</strong> &amp; shoots dark dust—don't get corrupted!</div>
-                    </div>
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
-                        <div class="font-bold text-emerald-700 mb-0.5">🚩 Level Checkpoints</div>
-                        <div class="text-slate-600">Lose all 3 hearts? Respawn right at the start of the level you failed on!</div>
+                        <div class="font-bold text-rose-700 mb-0.5">👾 Tougher Enemies</div>
+                        <div class="text-slate-600">Randomized each run! Fewer enemies, but each takes more hits.</div>
                     </div>
                     <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">
-                        <div class="font-bold text-amber-700 mb-0.5">✨ Fairy Dust &amp; Shop</div>
-                        <div class="text-slate-600">5 Dust restores +1 ❤️. Spend Dust on outfits &amp; upgrades!</div>
+                        <div class="font-bold text-amber-700 mb-0.5">🫧 Balanced Upgrades</div>
+                        <div class="text-slate-600">Super Bubble upgrade has a <strong>5s cooldown</strong>. 5 Dust = +1 ❤️!</div>
                     </div>
                 </div>
 
@@ -222,7 +233,7 @@
                             <div id="shop-upgrades-list" class="space-y-2"></div>
                         </div>
                         <div class="mt-2 bg-white/80 border border-emerald-200 rounded-xl p-2 text-[11px] text-slate-600">
-                            <strong class="text-emerald-700">Tip:</strong> Upgrades stay with your fairy across all 5 worlds and checkpoints!
+                            <strong class="text-emerald-700">Note:</strong> Super Bubble Powers trigger on <strong>SPACE</strong> with a <strong>5-second cooldown</strong>!
                         </div>
                     </div>
                 </div>
@@ -281,12 +292,12 @@
     <!-- Bottom Controls Footer -->
     <footer class="w-full max-w-[1340px] flex items-center justify-between text-[11px] md:text-xs font-semibold text-purple-900/80 px-2 pt-1 shrink-0">
         <div>
-            Controls: <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">A</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">D</span> Walk &nbsp;
-            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">SPACE</span> Jump &amp; Shoot Bubble &nbsp;
-            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">W</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">S</span> Fly (when Caterpillar boost is active!)
+            Controls: <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">A</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">D</span> Move &nbsp;
+            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">SPACE</span> Tap to Flap Up &amp; Shoot Bubble (5s Super Bubble cooldown) &nbsp;
+            <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">W</span> / <span class="bg-white/85 border border-purple-200 px-1.5 py-0.5 rounded font-bold">S</span> Free Hover (when Caterpillar boost active)
         </div>
-        <div class="hidden sm:block text-pink-700">
-            🚩 Level Checkpoints active • 🐛 Touch Mrs. "Piller" to fly for 6 seconds!
+        <div class="hidden sm:block text-indigo-700">
+            🌌 Land on Starlight Steps to rest &amp; cool down!
         </div>
     </footer>
 
@@ -316,11 +327,14 @@
             const wasDown = keys[e.code];
             keys[e.code] = true;
 
+            // Flappy-Bird-style flap boost on every tap of Spacebar + shoot bubble!
             if (e.code === 'Space' && gameState === 'playing' && !wasDown) {
-                if (player.flyTimer <= 0 && player.onGround) {
-                    player.vy = -12.6;
+                if (player.flyTimer <= 0) {
+                    player.vy = -7.8;
                     player.onGround = false;
-                    spawnSparkles(player.x, player.y + 14, '#f9a8d4', 8);
+                    player.onStep = false;
+                    player.wingPhase += 1.4;
+                    spawnSparkles(player.x, player.y + 12, '#c4b5fd', 7);
                 }
                 shootBubble();
             }
@@ -451,7 +465,7 @@
                 key: 'speed',
                 name: 'Swift Fairy Boots & Wings',
                 icon: '🦋',
-                desc: 'Walk & fly faster across every world!',
+                desc: 'Move & glide faster across every world!',
                 costs: [5, 9, 14],
                 maxLevel: 3
             },
@@ -459,22 +473,22 @@
                 key: 'power',
                 name: 'Super Bubble Powers',
                 icon: '🫧',
-                desc: 'Faster, larger & multi-shot bubbles!',
-                costs: [5, 9, 14],
+                desc: 'Balanced power shot on SPACE (5s cooldown)!',
+                costs: [6, 11, 16],
                 maxLevel: 3
             },
             {
                 key: 'damage',
                 name: 'Starlight Damage Boost',
                 icon: '💥',
-                desc: 'Bubbles & bonks deal extra damage!',
+                desc: 'Bubbles & bonks deal +0.35 extra damage!',
                 costs: [6, 10, 15],
                 maxLevel: 3
             }
         ];
 
         // ==========================================
-        // 5-LEVEL CONFIGURATION (Corrupted Fairy ONLY in Level 3!)
+        // 5-LEVEL CONFIGURATION (Longer Levels + Fewer, Tougher Enemies!)
         // ==========================================
         const LEVEL_CONFIGS = [
             {
@@ -488,14 +502,15 @@
                 groundMid: '#fbcfe8',
                 groundBot: '#fce7f3',
                 grassLip: '#fff1f2',
-                worldWidth: 3500,
+                worldWidth: 4800,
+                stepCount: 9,
                 vineCount: 4,
                 vineSpeedMult: 0.85,
                 spikyCount: 4,
-                miniMushCount: 5,
+                miniMushCount: 4,
                 vineyCount: 1,
                 flyingMushkinCount: 0,
-                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
+                corruptedFairyCount: 0,
                 caterpillarCount: 4,
                 hasMrMush: false,
                 hasDragon: false,
@@ -512,14 +527,15 @@
                 groundMid: '#f8fafc',
                 groundBot: '#ede9fe',
                 grassLip: '#ffffff',
-                worldWidth: 3900,
+                worldWidth: 5200,
+                stepCount: 10,
                 vineCount: 5,
                 vineSpeedMult: 1.0,
                 spikyCount: 5,
-                miniMushCount: 5,
-                vineyCount: 2,
-                flyingMushkinCount: 4,
-                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
+                miniMushCount: 4,
+                vineyCount: 1,
+                flyingMushkinCount: 2,
+                corruptedFairyCount: 0,
                 caterpillarCount: 4,
                 hasMrMush: false,
                 hasDragon: false,
@@ -536,14 +552,15 @@
                 groundMid: '#99f6e4',
                 groundBot: '#bae6fd',
                 grassLip: '#ecfeff',
-                worldWidth: 4200,
-                vineCount: 7,
+                worldWidth: 5600,
+                stepCount: 11,
+                vineCount: 6,
                 vineSpeedMult: 1.15,
-                spikyCount: 6,
-                miniMushCount: 6,
-                vineyCount: 2,
-                flyingMushkinCount: 2,
-                corruptedFairyCount: 2, // ONLY level with the Corrupted Fairy!
+                spikyCount: 5,
+                miniMushCount: 5,
+                vineyCount: 1,
+                flyingMushkinCount: 1,
+                corruptedFairyCount: 1, // Single tougher Corrupted Fairy in Level 3 only!
                 caterpillarCount: 5,
                 hasMrMush: false,
                 hasDragon: false,
@@ -560,17 +577,18 @@
                 groundMid: '#fbcfe8',
                 groundBot: '#ddd6fe',
                 grassLip: '#fffbeb',
-                worldWidth: 4500,
-                vineCount: 8,
-                vineSpeedMult: 1.28,
-                spikyCount: 7,
-                miniMushCount: 7,
-                vineyCount: 3,
+                worldWidth: 6000,
+                stepCount: 12,
+                vineCount: 7,
+                vineSpeedMult: 1.25,
+                spikyCount: 6,
+                miniMushCount: 5,
+                vineyCount: 2,
                 flyingMushkinCount: 0,
-                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
+                corruptedFairyCount: 0,
                 caterpillarCount: 5,
                 hasMrMush: true,
-                mrMushHp: 5,
+                mrMushHp: 7,
                 hasDragon: false,
                 isFinalBossLevel: false
             },
@@ -585,19 +603,20 @@
                 groundMid: '#fef08a',
                 groundBot: '#fbcfe8',
                 grassLip: '#ffffff',
-                worldWidth: 4900,
-                vineCount: 9,
-                vineSpeedMult: 1.4,
-                spikyCount: 8,
-                miniMushCount: 8,
-                vineyCount: 3,
+                worldWidth: 6400,
+                stepCount: 13,
+                vineCount: 8,
+                vineSpeedMult: 1.35,
+                spikyCount: 6,
+                miniMushCount: 6,
+                vineyCount: 2,
                 flyingMushkinCount: 0,
-                corruptedFairyCount: 0, // Corrupted Fairy only appears in Level 3!
+                corruptedFairyCount: 0,
                 caterpillarCount: 6,
                 hasMrMush: false,
                 hasDragon: true,
                 dragonHasPurpleTail: true,
-                dragonHp: 6,
+                dragonHp: 8,
                 isFinalBossLevel: true
             }
         ];
@@ -607,7 +626,7 @@
         // ==========================================
         let gameState = 'menu'; // 'menu' | 'playing' | 'shop' | 'corrupting' | 'gameover' | 'victory'
         let currentLevel = 1;
-        let worldWidth = 3500;
+        let worldWidth = 4800;
         let groundY = 460;
         let cameraX = 0;
         let globalTime = 0;
@@ -615,6 +634,8 @@
         let shopOpenedBetweenLevels = false;
         let shopOutfitTab = 'girl';
         let corruptionTimer = 0;
+
+        const SUPER_BUBBLE_COOLDOWN_FRAMES = 300; // 5 seconds at 60fps
 
         const player = {
             x: 170,
@@ -624,6 +645,7 @@
             radius: 18,
             facing: 1,
             onGround: true,
+            onStep: false,
             walkPhase: 0,
             wingPhase: 0,
             flyTimer: 0,
@@ -635,6 +657,7 @@
             walletDust: 0,
             invulnTimer: 0,
             bubbleCooldown: 0,
+            superBubbleCooldown: 0,
             gender: 'girl',
             equippedOutfit: 'girl_rose',
             unlockedOutfits: new Set(['girl_rose', 'boy_sky']),
@@ -646,13 +669,10 @@
         };
 
         function getPlayerSpeed() {
-            return 4.6 + player.upgrades.speed * 0.75;
-        }
-        function getBubbleCooldownMax() {
-            return Math.max(12, 26 - player.upgrades.power * 4);
+            return 4.6 + player.upgrades.speed * 0.7;
         }
         function getPlayerDamage() {
-            return 1 + player.upgrades.damage * 0.75;
+            return 1 + player.upgrades.damage * 0.35;
         }
         function getEquippedOutfitObj() {
             return OUTFIT_CATALOG.find(o => o.id === player.equippedOutfit) || OUTFIT_CATALOG[0];
@@ -663,6 +683,7 @@
         let bgTrees = [];
         let mushroomHouses = [];
         let flowers = [];
+        let starlightSteps = [];
         let hangingVines = [];
         let spikyGrassPatches = [];
         let miniMushrooms = [];
@@ -679,7 +700,39 @@
         let caterpillars = [];
         let mrMushBoss = null;
         let dragonPop = null;
-        let levelGoal = { x: 3350, y: 0, isCage: false, opened: false, openAnim: 0 };
+        let levelGoal = { x: 4620, y: 0, isCage: false, opened: false, openAnim: 0 };
+
+        // ==========================================
+        // RANDOMIZATION HELPERS
+        // ==========================================
+        function randRange(min, max) {
+            return min + Math.random() * (max - min);
+        }
+
+        // Generates randomized X positions across a span with a guaranteed minimum spacing
+        function generateRandomizedPositions(count, minX, maxX, minGap) {
+            if (count <= 0) return [];
+            const positions = [];
+            let attempts = 0;
+            while (positions.length < count && attempts < count * 60) {
+                attempts++;
+                const candidate = randRange(minX, maxX);
+                if (positions.every(px => Math.abs(px - candidate) >= minGap)) {
+                    positions.push(candidate);
+                }
+            }
+            // Fallback jittered distribution if space is tight
+            if (positions.length < count) {
+                positions.length = 0;
+                const step = (maxX - minX) / count;
+                for (let i = 0; i < count; i++) {
+                    const base = minX + step * i + step * 0.5;
+                    const jitter = randRange(-step * 0.25, step * 0.25);
+                    positions.push(Math.max(minX, Math.min(maxX, base + jitter)));
+                }
+            }
+            return positions.sort((a, b) => a - b);
+        }
 
         // ==========================================
         // UI HELPERS & HEART RENDERER
@@ -730,7 +783,7 @@
                 cfg.hasMrMush ? 'Defeat Mr. Mush at the end!' :
                 cfg.isFinalBossLevel ? 'Defeat Mister Dragon Pop & Free Your Friends!' :
                 cfg.corruptedFairyCount > 0 ? 'Watch out for the Corrupted Fairy!' :
-                'Walk, jump & touch Caterpillars to fly!'
+                'Tap SPACE to flap & rest on Starlight Steps!'
             }`;
             document.getElementById('goal-icon').textContent = cfg.icon;
 
@@ -749,21 +802,46 @@
             heartsEl.innerHTML = heartsHTML;
             document.getElementById('hearts-numeric').textContent = `(${player.lives}/3)`;
 
-            // 6-Second Caterpillar Flight Timer HUD
+            // Flight Mode HUD (Flappy-Bird Flap vs 6s Caterpillar Hover)
             const flightHud = document.getElementById('flight-hud');
             const flightTxt = document.getElementById('flight-status-text');
             const flightBar = document.getElementById('flight-bar');
             if (player.flyTimer > 0) {
                 const secs = (player.flyTimer / 60).toFixed(1);
                 flightHud.className = 'flex items-center gap-1.5 bg-fuchsia-100 border-2 border-fuchsia-400 px-2.5 py-1 rounded-xl shadow-sm';
-                flightTxt.textContent = `FLYING! ${secs}s`;
+                flightTxt.textContent = `HOVER! ${secs}s`;
                 flightTxt.className = 'text-[11px] font-extrabold text-fuchsia-700 leading-tight';
                 flightBar.style.width = `${(player.flyTimer / player.maxFlyFrames) * 100}%`;
             } else {
                 flightHud.className = 'flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-xl shadow-sm';
-                flightTxt.textContent = 'Walk & Jump';
+                flightTxt.textContent = player.onStep ? 'Resting on Step ✨' : 'Flap: Tap SPACE';
                 flightTxt.className = 'text-[11px] font-extrabold text-purple-800 leading-tight';
-                flightBar.style.width = '0%';
+                flightBar.style.width = '100%';
+            }
+
+            // Super Bubble Upgrade 5-Second Cooldown HUD
+            const bubbleHud = document.getElementById('bubble-hud');
+            const bubbleTxt = document.getElementById('bubble-status-text');
+            const bubbleBar = document.getElementById('bubble-bar');
+            if (player.upgrades.power > 0) {
+                bubbleHud.classList.remove('hidden');
+                bubbleHud.classList.add('flex');
+                if (player.superBubbleCooldown > 0) {
+                    const cdSecs = (player.superBubbleCooldown / 60).toFixed(1);
+                    bubbleHud.className = 'flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-xl shadow-sm';
+                    bubbleTxt.textContent = `Super: ${cdSecs}s`;
+                    bubbleTxt.className = 'text-[11px] font-extrabold text-slate-600 leading-tight';
+                    const pct = Math.max(0, 100 - (player.superBubbleCooldown / SUPER_BUBBLE_COOLDOWN_FRAMES) * 100);
+                    bubbleBar.style.width = `${pct}%`;
+                } else {
+                    bubbleHud.className = 'flex items-center gap-1.5 bg-sky-100 border-2 border-sky-400 px-2.5 py-1 rounded-xl shadow-sm';
+                    bubbleTxt.textContent = 'Super Ready!';
+                    bubbleTxt.className = 'text-[11px] font-extrabold text-sky-800 leading-tight';
+                    bubbleBar.style.width = '100%';
+                }
+            } else {
+                bubbleHud.classList.add('hidden');
+                bubbleHud.classList.remove('flex');
             }
 
             // Fairy Dust Wallet & Healing Meter
@@ -847,6 +925,9 @@
             if (player.walletDust >= cost) {
                 player.walletDust -= cost;
                 player.upgrades[key] = curLvl + 1;
+                if (key === 'power') {
+                    player.superBubbleCooldown = 0;
+                }
                 feedback.textContent = `⚡ Upgraded ${def.name} to Lv.${curLvl + 1}!`;
                 feedback.className = 'text-xs font-bold text-emerald-700';
                 updateHUD();
@@ -961,7 +1042,7 @@
         }
 
         // ==========================================
-        // LEVEL BUILDER & CHECKPOINT RESPAWN (Levels 1 to 5)
+        // LEVEL BUILDER & CHECKPOINT RESPAWN (Randomized & Longer Levels!)
         // ==========================================
         function startNewRun() {
             flushKeys();
@@ -980,10 +1061,9 @@
 
             buildLevel(1, true);
             gameState = 'playing';
-            showBanner('🍭 Level 1: Candy Forest! Walk, jump with SPACE & touch Caterpillars to fly!', 'border-pink-300');
+            showBanner('🍭 Level 1: Candy Forest! Tap SPACE to flap & land on Starlight Steps!', 'border-pink-300');
         }
 
-        // Checkpoint Respawn: Restart from the beginning of the exact level you died on!
         function retryCurrentLevel() {
             flushKeys();
             player.dustMeter = 0;
@@ -1010,6 +1090,7 @@
             player.vx = 0;
             player.vy = 0;
             player.onGround = true;
+            player.onStep = false;
             player.flyTimer = 0;
             player.isCorruptedForm = false;
             player.facing = 1;
@@ -1020,6 +1101,7 @@
             }
             player.invulnTimer = 0;
             player.bubbleCooldown = 0;
+            player.superBubbleCooldown = 0;
             cameraX = 0;
 
             particles = [];
@@ -1066,7 +1148,7 @@
             const capColors = ['#fce7f3', '#ede9fe', '#fef3c7', '#e0f2fe', '#dcfce7'];
             mushroomHouses = [];
             let houseIdx = 0;
-            for (let x = 110; x < worldWidth - 350; x += 670) {
+            for (let x = 110; x < worldWidth - 350; x += 720) {
                 mushroomHouses.push({
                     x,
                     scale: houseIdx === 0 ? 1.12 : 0.92 + (houseIdx % 3) * 0.06,
@@ -1088,120 +1170,142 @@
                 });
             }
 
-            const playStart = 420;
-            const playEnd = worldWidth - 580;
-            const playSpan = playEnd - playStart;
+            const playStart = 430;
+            const playEnd = worldWidth - 650;
 
-            // 5. Darkish Spiky Grass Patches
+            // 5. Starlight Steps (Floating Stationary Pastel Platforms with Blue & Purple Swirls!)
+            starlightSteps = [];
+            const stepXs = generateRandomizedPositions(cfg.stepCount, playStart - 40, playEnd - 80, 320);
+            stepXs.forEach((sx, i) => {
+                const stepW = randRange(125, 165);
+                // Alternate comfortable heights so you can always land, rest & cool down
+                const heightOffset = (i % 3 === 0) ? randRange(115, 145) : (i % 3 === 1) ? randRange(185, 225) : randRange(145, 180);
+                starlightSteps.push({
+                    x: sx,
+                    y: Math.max(125, groundY - heightOffset),
+                    w: stepW,
+                    h: 22,
+                    swirlPhase: randRange(0, Math.PI * 2)
+                });
+            });
+
+            // 6. Randomized Darkish Spiky Grass Patches
             spikyGrassPatches = [];
-            for (let i = 0; i < cfg.spikyCount; i++) {
-                const px = playStart + (playSpan / cfg.spikyCount) * i + 45;
+            const spikeXs = generateRandomizedPositions(cfg.spikyCount, playStart, playEnd, 360);
+            spikeXs.forEach((px) => {
                 spikyGrassPatches.push({
                     x: px,
-                    w: 110 + (lvlNum * 6) + (i % 2) * 16
+                    w: Math.round(randRange(105, 138) + lvlNum * 4)
                 });
-            }
+            });
 
-            // 6. Vines Reaching Down from Canopy
+            // 7. Randomized Vines Reaching Down from Canopy
             hangingVines = [];
-            for (let i = 0; i < cfg.vineCount; i++) {
-                const vx = playStart + 120 + (playSpan / cfg.vineCount) * i;
+            const vineXs = generateRandomizedPositions(cfg.vineCount, playStart + 80, playEnd, 340);
+            vineXs.forEach((vx, i) => {
                 hangingVines.push({
                     x: vx,
-                    baseLen: 105 + (i % 3) * 24 + lvlNum * 5,
-                    reachExtra: 78 + (i % 2) * 30 + lvlNum * 5,
+                    baseLen: randRange(95, 135) + lvlNum * 4,
+                    reachExtra: randRange(70, 105) + lvlNum * 4,
                     currentLen: 110,
                     speedMult: cfg.vineSpeedMult,
-                    phase: i * 1.15
+                    phase: randRange(0, Math.PI * 2) + i
                 });
-            }
+            });
 
-            // 7. Mini Pink Mushrooms Popping Out of Grass
+            // 8. Randomized Mini Pink Mushrooms Popping Out of Grass
             miniMushrooms = [];
-            for (let i = 0; i < cfg.miniMushCount; i++) {
-                const mx = playStart - 30 + (playSpan / cfg.miniMushCount) * i;
-                miniMushrooms.push({
-                    x: mx,
-                    offsetY: 0,
-                    state: 'hidden',
-                    timer: (i * 31) % 95,
-                    radius: 16
-                });
-            }
+            const mushXs = generateRandomizedPositions(cfg.miniMushCount, playStart, playEnd, 350);
+            mushXs.forEach((mx, i) => {
+                // Keep clear of spiky grass patches
+                const overlapsSpike = spikyGrassPatches.some(p => mx > p.x - 28 && mx < p.x + p.w + 28);
+                if (!overlapsSpike) {
+                    miniMushrooms.push({
+                        x: mx,
+                        offsetY: 0,
+                        state: 'hidden',
+                        timer: (i * 37) % 90,
+                        radius: 16
+                    });
+                }
+            });
 
-            // 8. Collectible Fairy Dust
+            // 9. Collectible Fairy Dust (including bonus dust above Starlight Steps!)
             fairyDustItems = [];
-            const dustCount = 24 + lvlNum * 3;
+            const dustCount = 30 + lvlNum * 4;
             for (let i = 0; i < dustCount; i++) {
-                const dx = 310 + ((worldWidth - 780) / dustCount) * i;
-                const isHighArc = (i % 4 === 2);
+                const dx = 320 + ((worldWidth - 820) / dustCount) * i + randRange(-20, 20);
+                const isHighArc = (i % 3 === 1);
                 const waveY = isHighArc
-                    ? groundY - 195 - Math.abs(Math.sin(i * 0.7)) * 55
-                    : groundY - 42 - Math.abs(Math.sin(i * 0.85)) * 78;
+                    ? groundY - randRange(185, 255)
+                    : groundY - randRange(45, 120);
                 fairyDustItems.push({
                     x: dx,
-                    y: waveY,
+                    y: Math.max(70, waveY),
                     collected: false,
-                    bobPhase: i * 0.55
+                    bobPhase: randRange(0, Math.PI * 2)
                 });
             }
 
-            // 9. Viney the Octopus
+            // 10. Randomized Viney the Octopus (Fewer per level, tougher HP!)
             vineyEnemies = [];
-            for (let i = 0; i < cfg.vineyCount; i++) {
-                const ox = playStart + 280 + (playSpan / Math.max(1, cfg.vineyCount)) * i;
+            const vineyXs = generateRandomizedPositions(cfg.vineyCount, playStart + 320, playEnd - 150, 520);
+            vineyXs.forEach((ox, i) => {
+                const hy = groundY - randRange(115, 175);
                 vineyEnemies.push({
                     x: ox,
-                    y: groundY - 115 - (i % 2) * 35,
+                    y: hy,
                     homeX: ox,
-                    homeY: groundY - 115 - (i % 2) * 35,
+                    homeY: hy,
                     vx: 0,
                     vy: 0,
                     radius: 26,
-                    hp: 2 + Math.floor(lvlNum / 3),
+                    hp: 4 + Math.floor(lvlNum / 2), // Tougher to beat!
                     hurtTimer: 0,
-                    phase: i * 1.4
+                    phase: randRange(0, Math.PI * 2) + i
                 });
-            }
+            });
 
-            // 10. Flying Mushkin (Levels 2 & 3)
+            // 11. Randomized Flying Mushkin (Levels 2 & 3 — Fewer & Tougher!)
             flyingMushkins = [];
-            for (let i = 0; i < cfg.flyingMushkinCount; i++) {
-                const fx = playStart + 190 + (playSpan / Math.max(1, cfg.flyingMushkinCount)) * i;
+            const mushkinXs = generateRandomizedPositions(cfg.flyingMushkinCount, playStart + 260, playEnd - 160, 480);
+            mushkinXs.forEach((fx, i) => {
+                const by = groundY - randRange(130, 195);
                 flyingMushkins.push({
                     x: fx,
-                    baseY: groundY - 125 - (i % 3) * 35,
-                    y: groundY - 135,
+                    baseY: by,
+                    y: by,
                     radius: 20,
-                    hp: 2,
+                    hp: 4, // Tougher to beat!
                     hurtTimer: 0,
-                    phase: i * 1.3
+                    phase: randRange(0, Math.PI * 2) + i
                 });
-            }
+            });
 
-            // 11. Corrupted Fairies (ONLY spawns in Level 3!)
+            // 12. Randomized Corrupted Fairy (Level 3 ONLY — 1 Tougher Boss-like Enemy!)
             corruptedFairies = [];
-            for (let i = 0; i < cfg.corruptedFairyCount; i++) {
-                const cfx = playStart + 340 + (playSpan / Math.max(1, cfg.corruptedFairyCount)) * i;
+            const cfXs = generateRandomizedPositions(cfg.corruptedFairyCount, playStart + 450, playEnd - 220, 500);
+            cfXs.forEach((cfx, i) => {
+                const hy = groundY - randRange(115, 165);
                 corruptedFairies.push({
                     x: cfx,
-                    y: groundY - 95 - (i % 2) * 30,
-                    homeY: groundY - 95 - (i % 2) * 30,
+                    y: hy,
+                    homeY: hy,
                     vx: 0,
                     vy: 0,
                     facing: -1,
                     radius: 20,
-                    hp: 3,
+                    hp: 5, // Tougher to beat!
                     hurtTimer: 0,
-                    shootCooldown: 75 + i * 25,
-                    phase: i * 1.7
+                    shootCooldown: 85 + i * 25,
+                    phase: randRange(0, Math.PI * 2)
                 });
-            }
+            });
 
-            // 12. Caterpillars / Mrs. "Piller" (6 SECONDS OF FLIGHT!)
+            // 13. Randomized Caterpillars / Mrs. "Piller" (6 SECONDS OF FREE HOVER!)
             caterpillars = [];
-            for (let i = 0; i < cfg.caterpillarCount; i++) {
-                const cx = playStart + 110 + (playSpan / Math.max(1, cfg.caterpillarCount)) * i;
+            const catXs = generateRandomizedPositions(cfg.caterpillarCount, playStart + 120, playEnd - 100, 420);
+            catXs.forEach((cx, i) => {
                 caterpillars.push({
                     x: cx,
                     y: groundY - 15,
@@ -1211,19 +1315,19 @@
                     boostCooldown: 0,
                     isButterfly: false,
                     butterflyVy: -2.0,
-                    phase: i * 0.9
+                    phase: randRange(0, Math.PI * 2) + i
                 });
-            }
+            });
 
-            // 13. Mr. Mush Boss (End of Level 4)
+            // 14. Mr. Mush Boss (End of Level 4 — Tougher!)
             if (cfg.hasMrMush) {
-                const arenaCenter = worldWidth - 430;
+                const arenaCenter = worldWidth - 450;
                 mrMushBoss = {
                     x: arenaCenter,
                     baseY: groundY - 125,
                     y: groundY - 125,
-                    vy: -4.2,
-                    minY: groundY - 235,
+                    vy: -4.3,
+                    minY: groundY - 245,
                     maxY: groundY - 52,
                     facing: -1,
                     radius: 42,
@@ -1236,15 +1340,15 @@
                 mrMushBoss = null;
             }
 
-            // 14. Mister Dragon Pop Boss (End of Level 5)
+            // 15. Mister Dragon Pop Boss (End of Level 5 — Tougher!)
             if (cfg.hasDragon) {
-                const arenaCenter = worldWidth - 440;
+                const arenaCenter = worldWidth - 460;
                 dragonPop = {
                     x: arenaCenter + 80,
                     y: groundY - 46,
                     minX: arenaCenter - 190,
                     maxX: arenaCenter + 190,
-                    vx: -4.4,
+                    vx: -4.5,
                     facing: -1,
                     radius: 44,
                     hp: cfg.dragonHp,
@@ -1257,7 +1361,7 @@
                 dragonPop = null;
             }
 
-            // 15. Level Goal
+            // 16. Level Goal
             levelGoal = {
                 x: worldWidth - 175,
                 y: groundY,
@@ -1270,51 +1374,66 @@
         }
 
         // ==========================================
-        // ACTIONS, BUBBLES, CORRUPTION & CHECKPOINT GAME OVER
+        // ACTIONS, REBALANCED BUBBLES (5s SUPER COOLDOWN), CORRUPTION & GAME OVER
         // ==========================================
         function shootBubble() {
             if (player.bubbleCooldown > 0) return;
-            player.bubbleCooldown = getBubbleCooldownMax();
 
             const pwr = player.upgrades.power;
             const dmg = getPlayerDamage();
-            const baseRadius = 10 + pwr * 2.5;
-            const speed = (9.0 + pwr * 1.1) * player.facing;
+            const useSuper = pwr > 0 && player.superBubbleCooldown <= 0;
 
-            bubbles.push({
-                x: player.x + player.facing * 22,
-                y: player.y - 2,
-                vx: speed,
-                vy: 0,
-                radius: baseRadius,
-                damage: dmg,
-                life: 62
-            });
+            if (useSuper) {
+                // Rebalanced Super Bubble Power: triggers on SPACE with a 5-second cooldown!
+                player.superBubbleCooldown = SUPER_BUBBLE_COOLDOWN_FRAMES;
+                player.bubbleCooldown = 18;
 
-            if (pwr >= 2) {
+                const superRadius = 12 + pwr * 1.2;
+                const superSpeed = (8.8 + pwr * 0.4) * player.facing;
+                const superDamage = dmg + 0.5 + (pwr - 1) * 0.35;
+
                 bubbles.push({
-                    x: player.x + player.facing * 20,
-                    y: player.y - 8,
-                    vx: speed * 0.95,
-                    vy: -1.6,
-                    radius: baseRadius * 0.85,
-                    damage: dmg,
-                    life: 58
+                    x: player.x + player.facing * 22,
+                    y: player.y - 2,
+                    vx: superSpeed,
+                    vy: 0,
+                    radius: superRadius,
+                    damage: superDamage,
+                    life: 52,
+                    isSuper: true
                 });
-            }
-            if (pwr >= 3) {
-                bubbles.push({
-                    x: player.x + player.facing * 20,
-                    y: player.y + 6,
-                    vx: speed * 0.95,
-                    vy: 1.6,
-                    radius: baseRadius * 0.85,
-                    damage: dmg,
-                    life: 58
-                });
-            }
 
-            spawnSparkles(player.x + player.facing * 18, player.y, '#bae6fd', 6);
+                // At Lv.3 Super Bubble, fires a modest second angled bubble (nerfed from 3 giant bubbles)
+                if (pwr >= 3) {
+                    bubbles.push({
+                        x: player.x + player.facing * 20,
+                        y: player.y - 6,
+                        vx: superSpeed * 0.94,
+                        vy: -1.1,
+                        radius: superRadius * 0.85,
+                        damage: superDamage * 0.75,
+                        life: 48,
+                        isSuper: true
+                    });
+                }
+
+                spawnSparkles(player.x + player.facing * 20, player.y, '#818cf8', 10);
+                showBanner('🫧 Super Bubble Fired! (5s cooldown)', 'border-sky-400');
+            } else {
+                // Standard fairy bubble shot (when Super Bubble isn't purchased or is on 5s cooldown)
+                player.bubbleCooldown = 22;
+                bubbles.push({
+                    x: player.x + player.facing * 22,
+                    y: player.y - 2,
+                    vx: 8.6 * player.facing,
+                    vy: 0,
+                    radius: 9.5,
+                    damage: dmg,
+                    life: 46,
+                    isSuper: false
+                });
+                spawnSparkles(player.x + player.facing * 18, player.y, '#bae6fd', 5);
+            }
         }
 
         function spawnSparkles(x, y, color, count = 10) {
@@ -1382,6 +1501,7 @@
             player.vx = pushX;
             player.vy = pushY;
             player.onGround = false;
+            player.onStep = false;
 
             spawnSparkles(player.x, player.y, isCorruptedSource ? '#ef4444' : '#fb7185', 16);
             updateHUD();
@@ -1448,13 +1568,15 @@
 
             if (gameState !== 'playing') return;
 
-            // 1. Player Movement: Walk & Spacebar Jump normally; 6-Second Flight when Caterpillar boost active!
+            // 1. Player Movement: Flappy-Bird Gravity + Spacebar Flap Boost, Starlight Steps Landing & 6s Caterpillar Hover
             let ax = 0;
             if (keys['KeyA']) { ax -= 1; player.facing = -1; }
             if (keys['KeyD']) { ax += 1; player.facing = 1; }
 
             const spd = getPlayerSpeed();
             player.vx = player.vx * 0.78 + ax * (spd * 0.28);
+
+            const prevY = player.y;
 
             if (player.flyTimer > 0) {
                 player.flyTimer--;
@@ -1466,15 +1588,19 @@
                     player.vy += Math.sin(globalTime * 3) * 0.08;
                 }
                 player.onGround = false;
+                player.onStep = false;
                 player.wingPhase += 0.65;
 
                 if (player.flyTimer === 0) {
-                    showBanner('🦋 6-second flight ended! Touch another Caterpillar to fly again!', 'border-purple-300');
+                    showBanner('🦋 6-second free hover ended! Tap SPACE to flap or rest on Starlight Steps!', 'border-purple-300');
                 }
             } else {
-                player.vy += 0.56;
-                player.wingPhase += player.onGround ? 0.14 : 0.42;
-                if (Math.abs(player.vx) > 0.4 && player.onGround) {
+                // Gentle Flappy-Bird gravity pulls fairy downward unless resting on ground or a Starlight Step
+                player.vy += 0.36;
+                player.vy = Math.min(8.5, player.vy);
+                const isSupported = player.onGround || player.onStep;
+                player.wingPhase += isSupported ? 0.14 : 0.42;
+                if (Math.abs(player.vx) > 0.4 && isSupported) {
                     player.walkPhase += 0.28;
                 } else {
                     player.walkPhase = 0;
@@ -1485,13 +1611,36 @@
             player.y += player.vy;
 
             player.x = Math.max(35, Math.min(worldWidth - 40, player.x));
-            if (player.y >= groundY - 22) {
+            player.onGround = false;
+            player.onStep = false;
+
+            // One-way top landing onto floating Starlight Steps (so you can rest & cool down!)
+            if (player.vy >= 0) {
+                const prevFeet = prevY + 21;
+                const currFeet = player.y + 21;
+                for (const step of starlightSteps) {
+                    if (
+                        player.x + 12 > step.x &&
+                        player.x - 12 < step.x + step.w &&
+                        prevFeet <= step.y + 6 &&
+                        currFeet >= step.y
+                    ) {
+                        player.y = step.y - 21;
+                        player.vy = 0;
+                        player.onStep = true;
+                        break;
+                    }
+                }
+            }
+
+            // Ground collision
+            if (!player.onStep && player.y >= groundY - 22) {
                 player.y = groundY - 22;
                 player.vy = 0;
                 player.onGround = true;
-            } else {
-                player.onGround = false;
             }
+
+            // Ceiling clamp
             if (player.y < 36) {
                 player.y = 36;
                 if (player.vy < 0) player.vy = 0;
@@ -1511,6 +1660,7 @@
 
             if (player.invulnTimer > 0) player.invulnTimer--;
             if (player.bubbleCooldown > 0) player.bubbleCooldown--;
+            if (player.superBubbleCooldown > 0) player.superBubbleCooldown--;
 
             // Camera follow
             const targetCamX = player.x - canvas.width * 0.34;
@@ -1534,7 +1684,7 @@
                         player.flyTimer = player.maxFlyFrames;
                         spawnSparkles(cat.x, cat.y, '#c084fc', 18);
                         dropFairyDust(cat.x, cat.y - 12, 2);
-                        showBanner('🦋 Zapped Mrs. "Piller" into a butterfly! 6-Second Flight activated!', 'border-purple-400');
+                        showBanner('🦋 Zapped Mrs. "Piller" into a butterfly! 6-Second Free Hover!', 'border-purple-400');
                         break;
                     }
                 }
@@ -1549,9 +1699,9 @@
                             popped = true;
                             spawnSparkles(cf.x, cf.y, '#f87171', 14);
                             if (cf.hp <= 0) {
-                                dropFairyDust(cf.x, cf.y, 3);
+                                dropFairyDust(cf.x, cf.y, 4);
                                 corruptedFairies.splice(j, 1);
-                                showBanner('✨ Cleansed a Corrupted Fairy! (+✨ Fairy Dust)', 'border-pink-400');
+                                showBanner('✨ Cleansed the Corrupted Fairy! (+✨ Fairy Dust)', 'border-pink-400');
                             }
                             break;
                         }
@@ -1569,7 +1719,7 @@
                             spawnSparkles(v.x, v.y, '#86efac', 12);
                             if (v.hp <= 0) {
                                 goldDiamonds.push({ x: v.x, y: v.y, bobPhase: 0, collected: false });
-                                dropFairyDust(v.x, v.y, 2);
+                                dropFairyDust(v.x, v.y, 3);
                                 vineyEnemies.splice(j, 1);
                                 showBanner('💎 Defeated Viney the Octopus! Grab the Gold Diamond!', 'border-amber-400');
                             }
@@ -1588,7 +1738,7 @@
                             popped = true;
                             spawnSparkles(fm.x, fm.y, '#d8b4fe', 12);
                             if (fm.hp <= 0) {
-                                dropFairyDust(fm.x, fm.y, 2);
+                                dropFairyDust(fm.x, fm.y, 3);
                                 flyingMushkins.splice(j, 1);
                                 showBanner('🍄 Popped a Flying Mushkin! (+✨ Fairy Dust)', 'border-purple-300');
                             }
@@ -1738,21 +1888,21 @@
                 const dy = player.y - cf.y;
                 const dist = Math.hypot(dx, dy);
 
-                if (dist < 420) {
+                if (dist < 440) {
                     cf.facing = dx >= 0 ? 1 : -1;
-                    const chaseSpeed = 2.4;
+                    const chaseSpeed = 2.55;
                     cf.vx += ((dx / dist) * chaseSpeed - cf.vx) * 0.06;
                     cf.vy += ((dy / dist) * chaseSpeed - cf.vy) * 0.06;
 
                     cf.shootCooldown--;
                     if (cf.shootCooldown <= 0 && dist > 60) {
-                        cf.shootCooldown = 115;
+                        cf.shootCooldown = 105;
                         const aimAngle = Math.atan2(dy, dx);
                         darkDustProjectiles.push({
                             x: cf.x + cf.facing * 14,
                             y: cf.y,
-                            vx: Math.cos(aimAngle) * 4.4,
-                            vy: Math.sin(aimAngle) * 4.4,
+                            vx: Math.cos(aimAngle) * 4.6,
+                            vy: Math.sin(aimAngle) * 4.6,
                             radius: 7,
                             life: 95
                         });
@@ -1810,8 +1960,8 @@
                 const dy = player.y - v.y;
                 const dist = Math.hypot(dx, dy);
 
-                if (dist < 350) {
-                    const chaseSpeed = 2.2;
+                if (dist < 370) {
+                    const chaseSpeed = 2.35;
                     v.vx += ((dx / dist) * chaseSpeed - v.vx) * 0.06;
                     v.vy += ((dy / dist) * chaseSpeed - v.vy) * 0.06;
                 } else {
@@ -1831,14 +1981,14 @@
             // 10. Enemy: Flying Mushkin (Levels 2 & 3)
             for (const fm of flyingMushkins) {
                 if (fm.hurtTimer > 0) fm.hurtTimer--;
-                fm.y = fm.baseY + Math.sin(globalTime * 1.9 + fm.phase) * 52;
+                fm.y = fm.baseY + Math.sin(globalTime * 2.1 + fm.phase) * 56;
 
                 if (Math.hypot(player.x - fm.x, player.y - fm.y) < player.radius + fm.radius) {
                     damagePlayer(1, 'Flying Mushkin', player.x < fm.x ? -8.5 : 8.5, -7, false);
                 }
             }
 
-            // 11. Caterpillars (Mrs. "Piller") -> Grants 6 SECONDS OF FLIGHT
+            // 11. Caterpillars (Mrs. "Piller") -> Grants 6 SECONDS OF FREE HOVER FLIGHT
             for (let i = caterpillars.length - 1; i >= 0; i--) {
                 const cat = caterpillars[i];
                 if (cat.boostCooldown > 0) cat.boostCooldown--;
@@ -1860,8 +2010,9 @@
                         player.flyTimer = player.maxFlyFrames;
                         player.vy = -5.5;
                         player.onGround = false;
+                        player.onStep = false;
                         spawnSparkles(cat.x, cat.y - 10, '#e879f9', 20);
-                        showBanner('🦋 Caterpillar Boost! You can FLY for 6 seconds! (W/A/S/D)', 'border-fuchsia-400');
+                        showBanner('🦋 Caterpillar Boost! Free Hover for 6 seconds! (W/A/S/D)', 'border-fuchsia-400');
                     }
                 }
             }
@@ -1975,7 +2126,7 @@
         }
 
         // ==========================================
-        // RENDERING ENGINE (5 Distinct World Biomes!)
+        // RENDERING ENGINE (5 Distinct World Biomes + Starlight Steps!)
         // ==========================================
         function drawSky() {
             const cfg = LEVEL_CONFIGS[currentLevel - 1];
@@ -2017,6 +2168,101 @@
             ctx.restore();
         }
 
+        // Starlight Steps: Floating Pastel Platforms with Swirls of Blue and Purple!
+        function drawStarlightSteps() {
+            for (const step of starlightSteps) {
+                const sx = step.x - cameraX;
+                if (sx + step.w < -40 || sx > canvas.width + 40) continue;
+
+                ctx.save();
+
+                // Soft pastel starlight aura under platform
+                const glow = ctx.createRadialGradient(
+                    sx + step.w / 2, step.y + step.h / 2, 10,
+                    sx + step.w / 2, step.y + step.h / 2, step.w * 0.65
+                );
+                glow.addColorStop(0, 'rgba(196, 181, 253, 0.42)');
+                glow.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.ellipse(sx + step.w / 2, step.y + step.h / 2, step.w * 0.62, 24, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Main pastel platform pill
+                const bodyGrad = ctx.createLinearGradient(sx, step.y, sx + step.w, step.y + step.h);
+                bodyGrad.addColorStop(0, '#bae6fd');   // Pastel Sky Blue
+                bodyGrad.addColorStop(0.5, '#e9d5ff'); // Pastel Lavender Purple
+                bodyGrad.addColorStop(1, '#c7d2fe');   // Pastel Periwinkle Blue
+                ctx.fillStyle = bodyGrad;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.roundRect(sx, step.y, step.w, step.h, 11);
+                ctx.fill();
+                ctx.stroke();
+
+                // Swirls of Blue and Purple clipped inside the Starlight Step
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(sx + 2, step.y + 2, step.w - 4, step.h - 4, 9);
+                ctx.clip();
+
+                // Purple swirl ribbon
+                ctx.strokeStyle = '#a855f7';
+                ctx.globalAlpha = 0.55;
+                ctx.lineWidth = 3.2;
+                ctx.beginPath();
+                for (let px = 0; px <= step.w; px += 8) {
+                    const wy = step.y + step.h * 0.48 + Math.sin(px * 0.08 + step.swirlPhase + globalTime * 1.4) * 5.5;
+                    if (px === 0) ctx.moveTo(sx + px, wy);
+                    else ctx.lineTo(sx + px, wy);
+                }
+                ctx.stroke();
+
+                // Blue swirl ribbon
+                ctx.strokeStyle = '#38bdf8';
+                ctx.globalAlpha = 0.6;
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                for (let px = 0; px <= step.w; px += 8) {
+                    const wy = step.y + step.h * 0.52 + Math.cos(px * 0.08 - step.swirlPhase - globalTime * 1.2) * 5.5;
+                    if (px === 0) ctx.moveTo(sx + px, wy);
+                    else ctx.lineTo(sx + px, wy);
+                }
+                ctx.stroke();
+
+                // Spiral swirl medallions on left & right ends
+                ctx.globalAlpha = 0.7;
+                [sx + 18, sx + step.w - 18].forEach((cx, idx) => {
+                    ctx.strokeStyle = idx === 0 ? '#7e22ce' : '#0284c7';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    for (let a = 0; a < Math.PI * 3; a += 0.35) {
+                        const r = a * 0.85;
+                        const px = cx + Math.cos(a + globalTime) * r;
+                        const py = step.y + step.h / 2 + Math.sin(a + globalTime) * r * 0.75;
+                        if (a === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                });
+
+                ctx.restore();
+
+                // Twinkling starlight dots along the top rim
+                ctx.fillStyle = '#fef9c3';
+                const starPositions = [0.22, 0.5, 0.78];
+                starPositions.forEach((ratio, idx) => {
+                    const twinkle = 2 + Math.sin(globalTime * 4 + idx + step.swirlPhase) * 0.9;
+                    ctx.beginPath();
+                    ctx.arc(sx + step.w * ratio, step.y + 3, twinkle, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.restore();
+            }
+        }
+
         function drawCheckpointFlag() {
             const fx = 120 - cameraX;
             if (fx < -80 || fx > canvas.width + 80) return;
@@ -2024,7 +2270,6 @@
             ctx.save();
             ctx.translate(fx, groundY);
 
-            // Flagpole
             ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 4;
             ctx.beginPath();
@@ -2032,7 +2277,6 @@
             ctx.lineTo(0, -64);
             ctx.stroke();
 
-            // Waving Pastel Checkpoint Banner
             const wave = Math.sin(globalTime * 4) * 3;
             ctx.fillStyle = '#34d399';
             ctx.strokeStyle = '#ffffff';
@@ -2045,7 +2289,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Pole finial star
             ctx.fillStyle = '#fef08a';
             ctx.beginPath();
             ctx.arc(0, -66, 5, 0, Math.PI * 2);
@@ -2403,8 +2646,21 @@
         }
 
         // ==========================================
-        // DRAW ENEMIES & BOSSES
+        // DRAW ENEMIES & BOSSES (With HP indicators for tougher enemies!)
         // ==========================================
+        function drawEnemyHearts(hp) {
+            const count = Math.ceil(hp);
+            if (count <= 1) return;
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.beginPath();
+            ctx.roundRect(-24, -40, 48, 13, 6);
+            ctx.fill();
+            ctx.fillStyle = '#e11d48';
+            ctx.font = 'bold 9px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`❤️×${count}`, 0, -30);
+        }
+
         function drawCorruptedFairies() {
             for (const cf of corruptedFairies) {
                 const cx = cf.x - cameraX;
@@ -2415,6 +2671,8 @@
                 if (cf.hurtTimer > 0 && Math.floor(cf.hurtTimer / 2) % 2 === 0) {
                     ctx.globalAlpha = 0.55;
                 }
+
+                drawEnemyHearts(cf.hp);
 
                 ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
                 ctx.beginPath();
@@ -2504,7 +2762,7 @@
             ctx.fillStyle = '#9f1239';
             ctx.font = 'bold 11px Fredoka, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`MR. MUSH: ${'❤️'.repeat(Math.ceil(mrMushBoss.hp))}`, 0, -67);
+            ctx.fillText(`MR. MUSH: ❤️×${Math.ceil(mrMushBoss.hp)}`, 0, -67);
 
             const capeWave = Math.sin(globalTime * 6) * 6;
             ctx.fillStyle = '#be123c';
@@ -2596,6 +2854,8 @@
                     ctx.globalAlpha = 0.55;
                 }
 
+                drawEnemyHearts(v.hp);
+
                 for (let a = -2.5; a <= 2.5; a += 1) {
                     const wave = Math.sin(globalTime * 4 + a + v.phase) * 7;
                     ctx.strokeStyle = '#14532d';
@@ -2655,6 +2915,8 @@
                 if (fm.hurtTimer > 0 && Math.floor(fm.hurtTimer / 2) % 2 === 0) {
                     ctx.globalAlpha = 0.55;
                 }
+
+                drawEnemyHearts(fm.hp);
 
                 const wingFlap = Math.sin(globalTime * 8 + fm.phase) * 0.4;
                 ctx.fillStyle = 'rgba(243, 232, 255, 0.85)';
@@ -2731,13 +2993,13 @@
                 ctx.strokeStyle = '#d946ef';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
-                ctx.roundRect(-24, -34, 48, 15, 7);
+                ctx.roundRect(-26, -34, 52, 15, 7);
                 ctx.fill();
                 ctx.stroke();
                 ctx.fillStyle = '#a21caf';
                 ctx.font = 'bold 9px Fredoka, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('FLY 6s 🦋', 0, -23);
+                ctx.fillText('HOVER 6s 🦋', 0, -23);
 
                 ctx.scale(cat.facing, 1);
                 const wiggle = Math.sin(globalTime * 6 + cat.phase) * 2;
@@ -2791,7 +3053,7 @@
             ctx.fillStyle = '#991b1b';
             ctx.font = 'bold 11px Fredoka, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`MISTER DRAGON POP: ${'❤️'.repeat(Math.ceil(dragonPop.hp))}`, 0, -69);
+            ctx.fillText(`MISTER DRAGON POP: ❤️×${Math.ceil(dragonPop.hp)}`, 0, -69);
 
             ctx.scale(dragonPop.facing, 1);
 
@@ -2863,9 +3125,9 @@
             for (const b of bubbles) {
                 const bx = b.x - cameraX;
                 ctx.save();
-                ctx.fillStyle = 'rgba(186, 230, 253, 0.55)';
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 2;
+                ctx.fillStyle = b.isSuper ? 'rgba(165, 180, 252, 0.65)' : 'rgba(186, 230, 253, 0.55)';
+                ctx.strokeStyle = b.isSuper ? '#6366f1' : '#38bdf8';
+                ctx.lineWidth = b.isSuper ? 2.5 : 2;
                 ctx.beginPath();
                 ctx.arc(bx, b.y, b.radius, 0, Math.PI * 2);
                 ctx.fill();
@@ -3120,6 +3382,7 @@
             }
 
             drawVines();
+            drawStarlightSteps();
             drawGroundAndFlowers();
             drawCheckpointFlag();
             drawMiniMushrooms();
@@ -3162,6 +3425,7 @@
                     mrMushBoss.maxY += deltaY;
                 }
                 if (dragonPop) dragonPop.y = groundY - 46;
+                for (const step of starlightSteps) step.y += deltaY;
                 for (const dust of fairyDustItems) dust.y += deltaY;
                 for (const v of vineyEnemies) { v.y += deltaY; v.homeY += deltaY; }
                 for (const fm of flyingMushkins) { fm.y += deltaY; fm.baseY += deltaY; }
