@@ -39,24 +39,25 @@
         }
 
         h1 {
-            font-size: 17px;
-            letter-spacing: 2px;
+            font-size: 16px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             font-weight: bold;
         }
 
         .header-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .btn-ui {
             background: transparent;
             color: #ffffff;
             border: 1px solid #ffffff;
-            padding: 6px 14px;
-            font-size: 13px;
+            padding: 6px 12px;
+            font-size: 12px;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
@@ -76,6 +77,26 @@
 
         .btn-shop:hover {
             background: #ffd700;
+            color: #000000;
+        }
+
+        .btn-mode {
+            border-color: #ff3b6b;
+            color: #ff668c;
+        }
+
+        .btn-mode:hover {
+            background: #ff3b6b;
+            color: #ffffff;
+        }
+
+        .btn-help {
+            border-color: #38f2ff;
+            color: #38f2ff;
+        }
+
+        .btn-help:hover {
+            background: #38f2ff;
             color: #000000;
         }
 
@@ -117,10 +138,12 @@
 
     <!-- Header Section -->
     <div id="header">
-        <h1>Astronaut: Different Planets (10 Levels)</h1>
+        <h1 id="headerTitle">Astronaut: Different Planets (Regular Mode)</h1>
         <div class="header-actions">
-            <button class="btn-ui btn-shop" onclick="toggleShop()">[B] Power-Up Shop</button>
-            <button class="btn-ui" onclick="resetSimulation()">Reset</button>
+            <button class="btn-ui btn-mode" id="modeToggleBtn" onclick="toggleGameMode()">Mode: Regular</button>
+            <button class="btn-ui btn-help" onclick="openTutorialModal()">[H] Tutorial</button>
+            <button class="btn-ui btn-shop" onclick="toggleShop()">[B] Shop</button>
+            <button class="btn-ui" onclick="resetSimulation()">Reset [R]</button>
         </div>
     </div>
 
@@ -133,9 +156,9 @@
         <span>[WASD]</span> Move &nbsp;|&nbsp;
         <span>[CLICK]</span> Capture Orb &nbsp;|&nbsp;
         <span>[SPACE]</span> Invisibility (7s CD) &nbsp;|&nbsp;
-        <span>[F]</span> Big Beam &nbsp;|&nbsp;
+        <span>[F]</span> Big Beam (75%) &nbsp;|&nbsp;
         <span>[Q]</span> Phase (5s) &nbsp;|&nbsp;
-        <span>[E]</span> FOR SCIENCE &nbsp;|&nbsp;
+        <span>[E]</span> FOR SCIENCE (50%) &nbsp;|&nbsp;
         <span>[B]</span> Shop
     </div>
 
@@ -147,11 +170,12 @@
         const keys = {};
         const mouse = { x: 0, y: 0, active: false };
 
-        // 10 DISTINCT PLANETS & SCENERY THEMES
+        // 10 DISTINCT PLANETS & SCENERY THEMES (Planet Swap changes design every level!)
         const PLANETS = [
             {
                 level: 1,
                 name: 'PLANET 1: CRATERON-7 (ROCKY CRATERS)',
+                objective: 'Capture all 4 aliens on Crateron-7, then board the Alien Ship to claim the Crown!',
                 spaceTop: '#03040a',
                 spaceBottom: '#0c1022',
                 groundFill: '#242734',
@@ -163,12 +187,13 @@
                 distantPlanetColor: '#4e6fae',
                 sceneryType: 'craters',
                 lavaSpeedMult: 1.0,
-                o2DrainRate: 2.2,
+                o2DrainRate: 2.0,
                 isRush: false
             },
             {
                 level: 2,
                 name: 'PLANET 2: PYROSIA (MAGMA CRATERS)',
+                objective: 'Planet Swapped! Watch out for faster lava craters and capture all 5 aliens!',
                 spaceTop: '#090306',
                 spaceBottom: '#1f080e',
                 groundFill: '#2f191d',
@@ -180,12 +205,13 @@
                 distantPlanetColor: '#e06834',
                 sceneryType: 'magma',
                 lavaSpeedMult: 1.2,
-                o2DrainRate: 2.4,
+                o2DrainRate: 2.2,
                 isRush: false
             },
             {
                 level: 3,
                 name: 'PLANET 3: DIAMONDIA (DIAMOND WORLD)',
+                objective: 'Planet Swapped to Diamondia! Dodge Chocolate & Jon while capturing all 6 aliens!',
                 spaceTop: '#020814',
                 spaceBottom: '#071b36',
                 groundFill: '#122947',
@@ -197,12 +223,13 @@
                 distantPlanetColor: '#5ce1e6',
                 sceneryType: 'diamonds',
                 lavaSpeedMult: 1.3,
-                o2DrainRate: 2.6,
+                o2DrainRate: 2.4,
                 isRush: false
             },
             {
                 level: 4,
                 name: 'PLANET 4: AURUM-9 (SHINY GOLD WORLD)',
+                objective: 'Planet Swapped to Aurum-9! Watch out for Dicer\'s 1-6 rolls and capture all 6 aliens!',
                 spaceTop: '#0a0702',
                 spaceBottom: '#211705',
                 groundFill: '#38290b',
@@ -214,12 +241,13 @@
                 distantPlanetColor: '#ffca28',
                 sceneryType: 'gold',
                 lavaSpeedMult: 1.4,
-                o2DrainRate: 2.8,
+                o2DrainRate: 2.5,
                 isRush: false
             },
             {
                 level: 5,
                 name: 'PLANET 5: ENEMY RUSH — ASTEROID BELT!',
+                objective: 'ENEMY RUSH! Defeat all 6 aliens within 30 SECONDS before time runs out!',
                 spaceTop: '#120208',
                 spaceBottom: '#290612',
                 groundFill: '#2b1620',
@@ -231,12 +259,13 @@
                 distantPlanetColor: '#ff2e63',
                 sceneryType: 'rush',
                 lavaSpeedMult: 1.45,
-                o2DrainRate: 2.8,
+                o2DrainRate: 2.6,
                 isRush: true
             },
             {
                 level: 6,
                 name: 'PLANET 6: EMERALD NEBULA',
+                objective: 'Planet Swapped to Emerald Nebula! Capture all 6 aliens and claim the Crown!',
                 spaceTop: '#020b07',
                 spaceBottom: '#072417',
                 groundFill: '#123323',
@@ -248,12 +277,13 @@
                 distantPlanetColor: '#38c99b',
                 sceneryType: 'emeralds',
                 lavaSpeedMult: 1.55,
-                o2DrainRate: 3.0,
+                o2DrainRate: 2.7,
                 isRush: false
             },
             {
                 level: 7,
                 name: 'PLANET 7: OBSIDIAN RIFT',
+                objective: 'Planet Swapped to Obsidian Rift! Avoid Firey phill\'s burn and capture all 6 aliens!',
                 spaceTop: '#06020d',
                 spaceBottom: '#15072b',
                 groundFill: '#1a1229',
@@ -265,12 +295,13 @@
                 distantPlanetColor: '#9333ea',
                 sceneryType: 'obsidian',
                 lavaSpeedMult: 1.65,
-                o2DrainRate: 3.1,
+                o2DrainRate: 2.8,
                 isRush: false
             },
             {
                 level: 8,
                 name: 'PLANET 8: DIAMOND-GOLD DUALITY',
+                objective: 'Planet Swapped! Use [SPACE] Invisibility & [Q] Phase to outsmart all 6 aliens!',
                 spaceTop: '#040814',
                 spaceBottom: '#1a1508',
                 groundFill: '#1b2838',
@@ -282,12 +313,13 @@
                 distantPlanetColor: '#67e8f9',
                 sceneryType: 'diamond_gold',
                 lavaSpeedMult: 1.75,
-                o2DrainRate: 3.3,
+                o2DrainRate: 2.9,
                 isRush: false
             },
             {
                 level: 9,
                 name: 'PLANET 9: SOLAR INFERNO',
+                objective: 'Planet Swapped to Solar Inferno! Watch your O2 Tank and capture all 6 aliens!',
                 spaceTop: '#0f0401',
                 spaceBottom: '#2b0d03',
                 groundFill: '#3b1708',
@@ -299,12 +331,13 @@
                 distantPlanetColor: '#ff6b00',
                 sceneryType: 'magma',
                 lavaSpeedMult: 1.9,
-                o2DrainRate: 3.5,
+                o2DrainRate: 3.1,
                 isRush: false
             },
             {
                 level: 10,
                 name: 'PLANET 10: FINAL ENEMY RUSH — XENO THRONE!',
+                objective: 'FINAL ENEMY RUSH! Defeat all 6 aliens in 30 SECONDS to win the game!',
                 spaceTop: '#090314',
                 spaceBottom: '#241804',
                 groundFill: '#292012',
@@ -316,12 +349,51 @@
                 distantPlanetColor: '#ffd700',
                 sceneryType: 'diamond_gold',
                 lavaSpeedMult: 2.0,
-                o2DrainRate: 3.6,
+                o2DrainRate: 3.2,
                 isRush: true
             }
         ];
 
-        // SHOP ITEMS (+10 Coins per defeated alien)
+        // BOSS RUSH PLANET STAGES (Bosses and bosses only!)
+        const BOSS_RUSH_STAGES = [
+            {
+                level: 1,
+                name: 'BOSS RUSH 1/5: ALPHA K9 (CRATERON ARENA)',
+                objective: 'BOSS RUSH! Defeat BOSS ALPHA K9, then board the Alien Ship to swap planets!',
+                planetIndex: 0,
+                bossTypes: ['boss_k9']
+            },
+            {
+                level: 2,
+                name: 'BOSS RUSH 2/5: SUPREME SPACE GUARD (MAGMA CITADEL)',
+                objective: 'BOSS RUSH! Defeat the armored SUPREME SPACE GUARD boss! Dodge his heavy swing!',
+                planetIndex: 1,
+                bossTypes: ['boss_guard']
+            },
+            {
+                level: 3,
+                name: 'BOSS RUSH 3/5: INFERNO PHILL (SOLAR CORE)',
+                objective: 'BOSS RUSH! Defeat INFERNO PHILL before his flames burn down your suit!',
+                planetIndex: 8,
+                bossTypes: ['boss_phill']
+            },
+            {
+                level: 4,
+                name: 'BOSS RUSH 4/5: BOSS X (OBSIDIAN VOID)',
+                objective: 'BOSS RUSH! Defeat BOSS X! Never touch him directly or it is instant defeat!',
+                planetIndex: 6,
+                bossTypes: ['boss_x']
+            },
+            {
+                level: 5,
+                name: 'BOSS RUSH 5/5: FINAL BOSS X-2 (XENO THRONE)',
+                objective: 'FINAL BOSS! Defeat BOSS X-2 & his mini-X clones to become Boss Rush Champion!',
+                planetIndex: 9,
+                bossTypes: ['boss_x2']
+            }
+        ];
+
+        // SHOP ITEMS (+10 Coins per defeated alien, +25 Coins per Boss)
         const SHOP_ITEMS = [
             {
                 id: 'o2_refill',
@@ -393,11 +465,13 @@
         const MAX_ALIENS_PER_LEVEL = 6; // Strict 6-alien limit per level
 
         const game = {
+            mode: 'REGULAR', // 'REGULAR' or 'BOSS_RUSH'
             level: 1,
             maxLevels: 10,
             state: 'PLAYING', // 'PLAYING', 'LEVEL_CLEAR', 'GAME_OVER', 'VICTORY'
             shopOpen: false,
-            tutorialDismissed: false,
+            tutorialOpen: true, // Opens at start of every level so player knows exact controls & goal
+            isFirstStart: true,
             loseReason: '',
             frame: 0,
             lastTimestamp: 0,
@@ -453,7 +527,7 @@
             invisCooldown: 0,       // 7 seconds cooldown
             invisMaxCooldown: 7.0,
             bigBeamCharges: 1,      // [F] 1 per round (+ shop extras)
-            forScienceUsed: false,  // [E] Only once per game
+            forScienceUsed: false,  // [E] Deals 50% health of hit enemies (once per round)
             phaseActiveTimer: 0,    // [Q] Invulnerable dash duration
             phaseCooldown: 0,       // 5 seconds cooldown
             phaseMaxCooldown: 5.0,
@@ -476,7 +550,7 @@
             ensureCanvasSize();
 
             if (prevW === 0 || prevH === 0) {
-                resetSimulation();
+                resetSimulation(true);
             } else {
                 player.x = Math.max(40, Math.min(canvas.width - 40, player.x));
                 player.y = Math.max(85, Math.min(canvas.height - 40, player.y));
@@ -487,6 +561,37 @@
 
         window.addEventListener('resize', resizeCanvas);
 
+        function setGameMode(newMode) {
+            game.mode = newMode;
+            game.maxLevels = newMode === 'BOSS_RUSH' ? BOSS_RUSH_STAGES.length : PLANETS.length;
+            const titleEl = document.getElementById('headerTitle');
+            const btnEl = document.getElementById('modeToggleBtn');
+            if (titleEl) {
+                titleEl.textContent = newMode === 'BOSS_RUSH'
+                    ? 'Astronaut: Different Planets — BOSS RUSH MODE (5 Bosses)'
+                    : 'Astronaut: Different Planets — REGULAR MODE (10 Planets)';
+            }
+            if (btnEl) {
+                btnEl.textContent = newMode === 'BOSS_RUSH' ? 'Mode: Boss Rush' : 'Mode: Regular';
+            }
+            resetSimulation(true);
+        }
+
+        function toggleGameMode() {
+            setGameMode(game.mode === 'REGULAR' ? 'BOSS_RUSH' : 'REGULAR');
+        }
+
+        function openTutorialModal() {
+            if (game.state === 'PLAYING') {
+                game.tutorialOpen = true;
+            }
+        }
+
+        function dismissTutorialModal() {
+            game.tutorialOpen = false;
+            game.isFirstStart = false;
+        }
+
         // CONTROLS HANDLERS
         window.addEventListener('keydown', (e) => {
             if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
@@ -494,8 +599,41 @@
             }
             keys[e.code] = true;
 
-            if (['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code) && !game.tutorialDismissed) {
-                game.tutorialDismissed = true;
+            if (e.code === 'KeyH') {
+                if (game.state === 'PLAYING') {
+                    game.tutorialOpen = !game.tutorialOpen;
+                }
+                return;
+            }
+
+            // If the Tutorial Pop-Up is open, allow starting Level 1 / current level with R, SPACE, or ENTER, or switching modes with 1 / 2
+            if (game.tutorialOpen && game.state === 'PLAYING') {
+                if (e.code === 'Digit1') {
+                    if (game.mode !== 'REGULAR') setGameMode('REGULAR');
+                    return;
+                }
+                if (e.code === 'Digit2') {
+                    if (game.mode !== 'BOSS_RUSH') setGameMode('BOSS_RUSH');
+                    return;
+                }
+                if (e.code === 'KeyR') {
+                    if (game.isFirstStart && game.level === 1) {
+                        dismissTutorialModal();
+                    } else {
+                        resetSimulation(false);
+                    }
+                    return;
+                }
+                if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
+                    dismissTutorialModal();
+                    return;
+                }
+                return;
+            }
+
+            if (e.code === 'KeyR') {
+                resetSimulation(false);
+                return;
             }
 
             if (e.code === 'KeyB') {
@@ -521,18 +659,16 @@
             if (game.shopOpen) return;
 
             if (e.code === 'Space') {
-                game.tutorialDismissed = true;
                 if (game.state === 'PLAYING') {
                     activateInvisibility();
                 } else if (game.state === 'LEVEL_CLEAR') {
                     advanceNextPlanet();
                 } else if (game.state === 'GAME_OVER' || game.state === 'VICTORY') {
-                    resetSimulation();
+                    resetSimulation(false);
                 }
             }
 
             if (e.code === 'KeyF' && game.state === 'PLAYING') {
-                game.tutorialDismissed = true;
                 if (player.bigBeamCharges > 0) {
                     fireBigBeam();
                 } else {
@@ -541,17 +677,11 @@
             }
 
             if (e.code === 'KeyQ' && game.state === 'PLAYING') {
-                game.tutorialDismissed = true;
                 activatePhase();
             }
 
             if (e.code === 'KeyE' && game.state === 'PLAYING') {
-                game.tutorialDismissed = true;
                 activateForScience();
-            }
-
-            if (e.code === 'KeyR' && (game.state === 'GAME_OVER' || game.state === 'VICTORY')) {
-                resetSimulation();
             }
         });
 
@@ -582,8 +712,9 @@
                 return;
             }
 
-            if (!game.tutorialDismissed) {
-                game.tutorialDismissed = true;
+            if (game.tutorialOpen && game.state === 'PLAYING') {
+                handleTutorialClick(mouse.x, mouse.y);
+                return;
             }
 
             if (game.state === 'PLAYING') {
@@ -591,11 +722,59 @@
             } else if (game.state === 'LEVEL_CLEAR') {
                 advanceNextPlanet();
             } else if (game.state === 'GAME_OVER' || game.state === 'VICTORY') {
-                resetSimulation();
+                resetSimulation(false);
             }
         });
 
-        function getPlanetTheme(level) {
+        function handleTutorialClick(mx, my) {
+            const boxW = Math.min(820, canvas.width - 40);
+            const boxH = Math.min(480, canvas.height - 40);
+            const bx = (canvas.width - boxW) / 2;
+            const by = (canvas.height - boxH) / 2;
+
+            // Mode selector buttons inside tutorial popup
+            const modeBtnW = 210;
+            const modeBtnH = 34;
+            const modeY = by + 76;
+            const regBtnX = canvas.width / 2 - modeBtnW - 10;
+            const bossBtnX = canvas.width / 2 + 10;
+
+            if (my >= modeY && my <= modeY + modeBtnH) {
+                if (mx >= regBtnX && mx <= regBtnX + modeBtnW) {
+                    if (game.mode !== 'REGULAR') setGameMode('REGULAR');
+                    return;
+                }
+                if (mx >= bossBtnX && mx <= bossBtnX + modeBtnW) {
+                    if (game.mode !== 'BOSS_RUSH') setGameMode('BOSS_RUSH');
+                    return;
+                }
+            }
+
+            // Big Start Button at bottom of tutorial modal
+            const startBtnW = Math.min(460, boxW - 60);
+            const startBtnH = 48;
+            const startBtnX = (canvas.width - startBtnW) / 2;
+            const startBtnY = by + boxH - 64;
+
+            if (mx >= startBtnX && mx <= startBtnX + startBtnW && my >= startBtnY && my <= startBtnY + startBtnH) {
+                dismissTutorialModal();
+                return;
+            }
+        }
+
+        function getCurrentLevelInfo(level) {
+            if (game.mode === 'BOSS_RUSH') {
+                const stage = BOSS_RUSH_STAGES[(level - 1) % BOSS_RUSH_STAGES.length];
+                const basePlanet = PLANETS[stage.planetIndex % PLANETS.length];
+                return {
+                    ...basePlanet,
+                    level: stage.level,
+                    name: stage.name,
+                    objective: stage.objective,
+                    bossTypes: stage.bossTypes,
+                    isRush: false
+                };
+            }
             return PLANETS[(level - 1) % PLANETS.length];
         }
 
@@ -620,7 +799,7 @@
 
         function generateSceneryProps(theme) {
             game.sceneryProps = [];
-            const count = 26;
+            const count = 28;
             for (let i = 0; i < count; i++) {
                 const px = 45 + Math.random() * (canvas.width - 90);
                 const py = 95 + Math.random() * (canvas.height - 135);
@@ -647,6 +826,7 @@
             game.level = levelNum;
             game.state = 'PLAYING';
             game.shopOpen = false;
+            game.tutorialOpen = true; // Every level opens a clear tutorial pop-up telling what to do!
             game.loseReason = '';
             game.roundSeconds = 0;
             game.o2ZeroAccum = 0;
@@ -658,7 +838,7 @@
             game.popups = [];
             game.capturedAliens = 0;
 
-            const theme = getPlanetTheme(levelNum);
+            const theme = getCurrentLevelInfo(levelNum);
             game.rushTimeLeft = theme.isRush ? 30.0 : 0;
 
             // Refill Oxygen Bar & clear burn at the start of each planet
@@ -666,6 +846,7 @@
             player.burnTimer = 0;
             player.burnTickAccum = 0;
             player.invisibleTimer = 0;
+            player.forScienceUsed = false; // Reset FOR SCIENCE per round
             player.bigBeamCharges = Math.max(1, player.bigBeamCharges);
             player.x = Math.min(125, canvas.width * 0.13);
             player.y = canvas.height * 0.56;
@@ -685,13 +866,13 @@
             generateStars();
             generateSceneryProps(theme);
 
-            // Generate Rocky Boulders
+            // Generate Rocky Boulders (Planet swap changes layout every level!)
             game.rocks = [];
-            const rockCount = 4 + Math.min(4, Math.floor(levelNum / 2));
+            const rockCount = game.mode === 'BOSS_RUSH' ? 3 : (4 + Math.min(4, Math.floor(levelNum / 2)));
             for (let i = 0; i < rockCount; i++) {
-                const rx = canvas.width * (0.28 + (i % 4) * 0.16) + (Math.random() * 34 - 17);
-                const ry = canvas.height * (0.28 + Math.floor(i / 4) * 0.42) + (Math.random() * 34 - 17);
-                if (dist(rx, ry, player.x, player.y) < 120 || dist(rx, ry, game.ship.x, game.ship.y) < 130) {
+                const rx = canvas.width * (0.28 + (i % 4) * 0.16) + (Math.random() * 44 - 22);
+                const ry = canvas.height * (0.28 + Math.floor(i / 4) * 0.42) + (Math.random() * 44 - 22);
+                if (dist(rx, ry, player.x, player.y) < 125 || dist(rx, ry, game.ship.x, game.ship.y) < 135) {
                     continue;
                 }
                 game.rocks.push({
@@ -705,7 +886,7 @@
 
             // Generate Rocky Craters with random rising lava (ONLY damages Stickman, never aliens!)
             game.craters = [];
-            const craterCount = Math.min(10, 5 + Math.floor(levelNum * 0.6));
+            const craterCount = game.mode === 'BOSS_RUSH' ? 4 : Math.min(10, 5 + Math.floor(levelNum * 0.6));
             let attempts = 0;
             while (game.craters.length < craterCount && attempts < 140) {
                 attempts++;
@@ -728,74 +909,205 @@
                 });
             }
 
-            // Build Enemy Roster (STRICTLY CAPPED AT 6 ALIENS PER LEVEL!)
-            // Roster includes: K9, Space guard, Firey phill, Zappers + classic favorites
+            // Build Enemy Roster (Guaranteed non-empty so 0/0 enemies bug can NEVER occur!)
             game.enemies = [];
-            const spawnList = [];
-            if (levelNum === 1) {
-                spawnList.push('k9', 'space_guard', 'firey_phill', 'zappers');
-            } else if (levelNum === 2) {
-                spawnList.push('k9', 'k9', 'space_guard', 'firey_phill', 'zappers');
-            } else if (levelNum === 3) {
-                spawnList.push('k9', 'space_guard', 'firey_phill', 'zappers', 'chocolate', 'Jon');
-            } else if (levelNum === 4) {
-                spawnList.push('k9', 'k9', 'space_guard', 'firey_phill', 'zappers', 'dicer');
-            } else if (levelNum === 5) {
-                // ENEMY RUSH (Max 6 aliens, 30 seconds!)
-                spawnList.push('k9', 'k9', 'space_guard', 'firey_phill', 'zappers', 'zappers');
-            } else if (levelNum === 6) {
-                spawnList.push('k9', 'space_guard', 'space_guard', 'firey_phill', 'zappers', 'chocolate');
-            } else if (levelNum === 7) {
-                spawnList.push('k9', 'k9', 'space_guard', 'firey_phill', 'firey_phill', 'zappers');
-            } else if (levelNum === 8) {
-                spawnList.push('k9', 'space_guard', 'firey_phill', 'zappers', 'dicer', 'Jon');
-            } else if (levelNum === 9) {
-                spawnList.push('k9', 'k9', 'space_guard', 'space_guard', 'firey_phill', 'zappers');
+            let spawnList = [];
+
+            if (game.mode === 'BOSS_RUSH') {
+                spawnList = [...(theme.bossTypes || ['boss_k9'])];
             } else {
-                // LEVEL 10: FINAL ENEMY RUSH (Max 6 aliens, 30 seconds!)
-                spawnList.push('k9', 'k9', 'space_guard', 'firey_phill', 'zappers', 'dicer');
+                if (levelNum === 1) {
+                    spawnList = ['k9', 'space_guard', 'firey_phill', 'zappers'];
+                } else if (levelNum === 2) {
+                    spawnList = ['k9', 'k9', 'space_guard', 'firey_phill', 'zappers'];
+                } else if (levelNum === 3) {
+                    spawnList = ['k9', 'space_guard', 'firey_phill', 'zappers', 'chocolate', 'Jon'];
+                } else if (levelNum === 4) {
+                    spawnList = ['k9', 'k9', 'space_guard', 'firey_phill', 'zappers', 'dicer'];
+                } else if (levelNum === 5) {
+                    spawnList = ['k9', 'k9', 'space_guard', 'firey_phill', 'zappers', 'zappers'];
+                } else if (levelNum === 6) {
+                    spawnList = ['k9', 'space_guard', 'space_guard', 'firey_phill', 'zappers', 'chocolate'];
+                } else if (levelNum === 7) {
+                    spawnList = ['k9', 'k9', 'space_guard', 'firey_phill', 'firey_phill', 'zappers'];
+                } else if (levelNum === 8) {
+                    spawnList = ['k9', 'space_guard', 'firey_phill', 'zappers', 'dicer', 'Jon'];
+                } else if (levelNum === 9) {
+                    spawnList = ['k9', 'k9', 'space_guard', 'space_guard', 'firey_phill', 'zappers'];
+                } else {
+                    spawnList = ['k9', 'k9', 'space_guard', 'firey_phill', 'zappers', 'dicer'];
+                }
             }
 
-            // Guarantee enemy limit of 6 aliens per level
+            // Strict fallback guarantee: never allow an empty spawn list
+            if (!spawnList || spawnList.length === 0) {
+                spawnList = ['k9', 'space_guard', 'firey_phill', 'zappers'];
+            }
+
             const cappedList = spawnList.slice(0, MAX_ALIENS_PER_LEVEL);
 
             cappedList.forEach((type, idx) => {
-                let ex = canvas.width * 0.62;
-                let ey = canvas.height * 0.5;
+                let ex = canvas.width * 0.65;
+                let ey = canvas.height * 0.52;
                 for (let tries = 0; tries < 90; tries++) {
-                    const tx = 140 + Math.random() * (canvas.width - 210);
-                    const ty = 105 + Math.random() * (canvas.height - 165);
-                    if (dist(tx, ty, player.x, player.y) > 210 &&
-                        !game.rocks.some(rk => dist(tx, ty, rk.x, rk.y) < rk.r + 32)) {
+                    const tx = 180 + Math.random() * Math.max(120, canvas.width - 250);
+                    const ty = 110 + Math.random() * Math.max(120, canvas.height - 175);
+                    if (dist(tx, ty, player.x, player.y) > 200 &&
+                        !game.rocks.some(rk => dist(tx, ty, rk.x, rk.y) < rk.r + 36)) {
                         ex = tx;
                         ey = ty;
                         break;
                     }
                 }
-                game.enemies.push(createEnemy(type, ex, ey, idx));
+                const created = createEnemy(type, ex, ey, idx);
+                if (created) {
+                    game.enemies.push(created);
+                }
             });
+
+            // Double-check safeguard against 0/0 enemies
+            if (game.enemies.length === 0) {
+                game.enemies.push(createEnemy('k9', canvas.width * 0.65, canvas.height * 0.5, 0));
+            }
 
             game.totalAliens = game.enemies.length;
             if (theme.isRush) {
                 showBanner(`⚠ ENEMY RUSH! CAPTURE ALL ${game.totalAliens} ALIENS IN 30 SECONDS! ⚠`, 190);
             } else {
-                showBanner(`${theme.name} — CAPTURE ALL ${game.totalAliens} ALIENS!`, 150);
+                showBanner(`${theme.name} — CAPTURE ALL ${game.totalAliens} TARGETS!`, 150);
             }
         }
 
         function createEnemy(type, x, y, idx) {
             const levelScale = 1 + (game.level - 1) * 0.035;
 
+            // --- BOSS RUSH BOSSES ---
+            if (type === 'boss_k9') {
+                return {
+                    type: 'k9',
+                    isBoss: true,
+                    name: 'BOSS: ALPHA K9',
+                    x,
+                    y,
+                    radius: 30,
+                    speed: 2.55, // Normal balanced speed
+                    hp: 14,
+                    maxHp: 14,
+                    vx: 0,
+                    vy: 0,
+                    facing: -1,
+                    wanderAngle: Math.random() * Math.PI * 2,
+                    runPhase: 0,
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'boss_guard') {
+                return {
+                    type: 'space_guard',
+                    isBoss: true,
+                    name: 'BOSS: SUPREME SPACE GUARD',
+                    x,
+                    y,
+                    radius: 32,
+                    speed: 1.85,
+                    hp: 18,
+                    maxHp: 18,
+                    vx: 1.85,
+                    vy: 0,
+                    facing: 1,
+                    attackWindup: 0,
+                    attackCooldown: 0,
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'boss_phill') {
+                return {
+                    type: 'firey_phill',
+                    isBoss: true,
+                    name: 'BOSS: INFERNO PHILL',
+                    x,
+                    y,
+                    radius: 32,
+                    speed: 2.55,
+                    hp: 16,
+                    maxHp: 16,
+                    vx: 2.2,
+                    vy: 1.4,
+                    wanderTimer: 45,
+                    stepPhase: 0,
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'boss_x') {
+                return {
+                    type: 'boss_x',
+                    isBoss: true,
+                    name: 'BOSS: X',
+                    x,
+                    y,
+                    radius: 30,
+                    speed: 2.7,
+                    hp: 18,
+                    maxHp: 18,
+                    vx: -2.2,
+                    vy: 2.4,
+                    floatPhase: 0,
+                    shootTimer: 75,
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'boss_x2') {
+                return {
+                    type: 'boss_x2',
+                    isBoss: true,
+                    name: 'FINAL BOSS: X-2',
+                    x,
+                    y,
+                    radius: 34,
+                    speed: 2.9,
+                    hp: 22,
+                    maxHp: 22,
+                    vx: -2.4,
+                    vy: 2.6,
+                    floatPhase: 0,
+                    shootTimer: 65,
+                    spawnTimer: 210,
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'mini_x') {
+                return {
+                    type: 'mini_x',
+                    isBoss: false,
+                    name: 'Mini X',
+                    x,
+                    y,
+                    radius: 14,
+                    speed: 2.8,
+                    hp: 2,
+                    maxHp: 2,
+                    vx: 0,
+                    vy: 0,
+                    floatPhase: idx * 1.2,
+                    hitFlash: 0
+                };
+            }
+
+            // --- REGULAR ENEMIES ---
             if (type === 'k9') {
-                // K9: A dog with one eye and yellow body and purple spots.
-                // Chase Stickman when nearby, Fast (Tricky!), 6 damage on touch
+                // K9: Balanced to normal speed (2.35) per student balance report!
                 return {
                     type: 'k9',
                     name: 'K9',
                     x,
                     y,
                     radius: 19,
-                    speed: 4.15 * levelScale, // Fast (Tricky!)
+                    speed: 2.35 * levelScale, // Normal balanced pace!
                     hp: 3,
                     maxHp: 3,
                     vx: 0,
@@ -808,8 +1120,6 @@
             }
 
             if (type === 'space_guard') {
-                // Space guard: looks like a knight with red and black colors.
-                // Patrol back and forth (Left / Right), Slow (Easy to dodge), 11 damage but a slow attack
                 const dir = idx % 2 === 0 ? 1 : -1;
                 return {
                     type: 'space_guard',
@@ -817,21 +1127,19 @@
                     x,
                     y,
                     radius: 22,
-                    speed: 1.45 * levelScale, // Slow (Easy to dodge)
+                    speed: 1.45 * levelScale,
                     hp: 4,
                     maxHp: 4,
                     vx: dir * 1.45 * levelScale,
                     vy: 0,
                     facing: dir,
-                    attackWindup: 0,     // Slow attack wind-up before striking
+                    attackWindup: 0,
                     attackCooldown: 0,
                     hitFlash: 0
                 };
             }
 
             if (type === 'firey_phill') {
-                // Firey phill: A living pink and red flame with 4 rock legs and no arms or hands.
-                // Wander randomly around the screen, Medium (Normal pace), deals a burn effect chipping health
                 const ang = Math.random() * Math.PI * 2;
                 return {
                     type: 'firey_phill',
@@ -839,7 +1147,7 @@
                     x,
                     y,
                     radius: 20,
-                    speed: 2.35 * levelScale, // Medium (Normal pace)
+                    speed: 2.35 * levelScale,
                     hp: 3,
                     maxHp: 3,
                     vx: Math.cos(ang) * 2.35 * levelScale,
@@ -851,18 +1159,16 @@
             }
 
             if (type === 'zappers') {
-                // Zappers: looks like mini kittens with blue, brown, and black colors.
-                // Stationary trap / turret, Medium pace, takes 1 damage
                 return {
                     type: 'zappers',
                     name: 'Zappers',
                     x,
                     y,
                     radius: 16,
-                    speed: 0, // Stationary trap / turret
+                    speed: 0,
                     hp: 2,
                     maxHp: 2,
-                    zapTimer: 85 + (idx * 23) % 45, // Medium firing pace
+                    zapTimer: 85 + (idx * 23) % 45,
                     earTwitch: idx * 1.3,
                     hitFlash: 0
                 };
@@ -894,10 +1200,10 @@
                     x,
                     y,
                     radius: 20,
-                    speed: 3.9 * levelScale,
+                    speed: 3.5 * levelScale,
                     hp: 3,
                     maxHp: 3,
-                    vx: dir * 3.9 * levelScale,
+                    vx: dir * 3.5 * levelScale,
                     vy: 0,
                     wobble: idx * 0.9,
                     hitFlash: 0
@@ -922,7 +1228,7 @@
             };
         }
 
-        function resetSimulation() {
+        function resetSimulation(isInitialBoot = false) {
             player.hp = 100;
             player.maxHp = 100;
             player.o2 = 100;
@@ -944,6 +1250,7 @@
                 if (item.once) item.bought = false;
             });
 
+            game.isFirstStart = isInitialBoot;
             initLevel(1);
         }
 
@@ -951,12 +1258,14 @@
             player.hp = Math.min(player.maxHp, player.hp + 20);
             player.o2 = player.maxO2;
             player.bigBeamCharges = Math.max(1, player.bigBeamCharges);
+            game.isFirstStart = false;
             initLevel(game.level + 1);
         }
 
         function toggleShop() {
             if (game.state !== 'PLAYING' && game.state !== 'LEVEL_CLEAR') return;
             game.shopOpen = !game.shopOpen;
+            if (game.shopOpen) game.tutorialOpen = false;
         }
 
         function purchaseShopItem(index) {
@@ -1034,7 +1343,6 @@
         // O2 Vulnerability Multiplier: the more O2 you lose, the more damage you take!
         function getO2DamageMultiplier() {
             const o2LostPct = Math.max(0, (player.maxO2 - player.o2) / player.maxO2);
-            // Scales smoothly from 1.0x at 100% O2 up to 2.0x damage when O2 is empty
             return 1 + o2LostPct;
         }
 
@@ -1076,8 +1384,8 @@
                 return;
             }
 
-            player.invisibleTimer = 3.5; // 3.5s active stealth
-            player.invisCooldown = player.invisMaxCooldown; // 7-second cooldown
+            player.invisibleTimer = 3.5;
+            player.invisCooldown = player.invisMaxCooldown;
             addPopup(player.x, player.y - 32, 'INVISIBILITY! ENEMIES CANNOT SEE YOU!', '#a5f3fc');
             spawnParticles(player.x, player.y - 10, '#a5f3fc', 20, 1.3);
         }
@@ -1123,42 +1431,32 @@
             }
         }
 
-        // POWER: FOR SCIENCE ([E] — wins the round, once per game)
+        // POWER: FOR SCIENCE ([E] — Balanced! Deals 50% health of all enemies it hits)
         function activateForScience() {
             if (player.forScienceUsed) {
-                addPopup(player.x, player.y - 30, 'FOR SCIENCE ALREADY USED!', '#ffae00');
+                addPopup(player.x, player.y - 30, 'FOR SCIENCE ALREADY USED THIS ROUND!', '#ffae00');
                 return;
             }
             player.forScienceUsed = true;
-            game.shakeTimer = 24;
-            game.shakeIntensity = 10;
+            game.shakeTimer = 18;
+            game.shakeIntensity = 8;
 
+            const waveRadius = Math.max(canvas.width, canvas.height) * 1.1;
             game.scienceWaves.push({
                 x: player.x,
                 y: player.y - 10,
                 radius: 15,
-                maxRadius: Math.max(canvas.width, canvas.height) * 1.1,
-                life: 40,
-                maxLife: 40
+                maxRadius: waveRadius,
+                life: 36,
+                maxLife: 36
             });
 
-            const remaining = game.enemies.length;
-            for (const en of game.enemies) {
-                player.coins += 10;
-                game.capturedAliens++;
-                spawnParticles(en.x, en.y, '#4dff88', 18, 1.6);
-            }
-            game.enemies = [];
-            game.enemyProjectiles = [];
-            game.ship.unlocked = true;
+            addPopup(player.x, player.y - 38, 'FOR SCIENCE!! (-50% ENEMY HP)', '#4dff88');
 
-            addPopup(player.x, player.y - 38, `FOR SCIENCE!! (+${remaining * 10} COINS)`, '#4dff88');
-            spawnParticles(game.ship.x, game.ship.y, '#ffd700', 40, 2.0);
-
-            if (game.level >= game.maxLevels) {
-                game.state = 'VICTORY';
-            } else {
-                game.state = 'LEVEL_CLEAR';
+            for (let j = game.enemies.length - 1; j >= 0; j--) {
+                const en = game.enemies[j];
+                const halfDmg = Math.max(1, Math.ceil(en.maxHp * 0.5));
+                damageEnemy(j, halfDmg, '#4dff88', 'FOR SCIENCE -50%!');
             }
         }
 
@@ -1246,14 +1544,15 @@
 
             if (en.hp <= 0) {
                 game.capturedAliens++;
-                player.coins += 10;
-                addPopup(en.x, en.y - 22, `${en.name.toUpperCase()} CAPTURED! +10 COINS`, '#ffd700');
-                spawnParticles(en.x, en.y, '#ffd700', 22, 1.6);
+                const reward = en.isBoss ? 25 : 10;
+                player.coins += reward;
+                addPopup(en.x, en.y - 22, `${en.name.toUpperCase()} CAPTURED! +${reward} COINS`, '#ffd700');
+                spawnParticles(en.x, en.y, '#ffd700', 24, 1.6);
                 game.enemies.splice(index, 1);
 
                 if (game.enemies.length === 0) {
                     game.ship.unlocked = true;
-                    showBanner('ALL ALIENS CAPTURED! BOARD THE ALIEN SHIP FOR THE CROWN!', 220);
+                    showBanner('ALL TARGETS CAPTURED! BOARD THE ALIEN SHIP FOR THE CROWN!', 220);
                     spawnParticles(game.ship.x, game.ship.y, '#ffd700', 32, 1.8);
                 }
             } else {
@@ -1288,6 +1587,13 @@
             game.frame++;
             if (game.bannerTimer > 0) game.bannerTimer--;
             if (game.shakeTimer > 0) game.shakeTimer--;
+
+            // Pause gameplay physics while Tutorial Pop-Up or Power-Up Shop is open
+            if (game.state !== 'PLAYING' || game.shopOpen || game.tutorialOpen) {
+                updateVisualEffects();
+                return;
+            }
+
             if (player.invulnTimer > 0) player.invulnTimer--;
             if (player.shootCooldown > 0) player.shootCooldown--;
 
@@ -1301,14 +1607,9 @@
                 player.phaseCooldown = Math.max(0, player.phaseCooldown - dt);
             }
 
-            if (game.state !== 'PLAYING' || game.shopOpen) {
-                updateVisualEffects();
-                return;
-            }
+            const theme = getCurrentLevelInfo(game.level);
 
-            const theme = getPlanetTheme(game.level);
-
-            // 0. ENEMY RUSH 30-SECOND TIMER (Every 5 levels)
+            // 0. ENEMY RUSH 30-SECOND TIMER (Levels 5 & 10 in Regular Mode)
             if (theme.isRush) {
                 game.rushTimeLeft = Math.max(0, game.rushTimeLeft - dt);
                 if (game.rushTimeLeft <= 0 && game.enemies.length > 0) {
@@ -1319,10 +1620,7 @@
                 }
             }
 
-            // 0B. OXYGEN BAR (O2):
-            // - Depletes over time so you cannot stay on a planet forever
-            // - The more O2 you lose, the more damage you take (up to 2x)
-            // - If O2 hits 0, you lose 10 HP per second!
+            // 0B. OXYGEN BAR (O2)
             game.roundSeconds += dt;
             player.o2 = Math.max(0, player.o2 - theme.o2DrainRate * player.o2DrainMult * dt);
 
@@ -1339,7 +1637,7 @@
                 game.o2ZeroAccum = 0;
             }
 
-            // 0C. FIREY PHILL BURN EFFECT (Slowly chips away at health)
+            // 0C. FIREY PHILL BURN EFFECT
             if (player.burnTimer > 0) {
                 player.burnTimer = Math.max(0, player.burnTimer - dt);
                 player.burnTickAccum += dt;
@@ -1395,7 +1693,6 @@
             }
 
             // 2. CRATERS & RISING LAVA ERUPTIONS
-            // BUG FIX: Lava ONLY damages Stickman — aliens/monsters are completely immune to lava!
             const lavaDamage = 8 + Math.floor(game.level * 1.1);
             for (const crater of game.craters) {
                 crater.timer--;
@@ -1455,7 +1752,7 @@
                 }
             }
 
-            // 3. PLAYER CAPTURE ORB PROJECTILES (Only way aliens take damage!)
+            // 3. PLAYER CAPTURE ORB PROJECTILES
             for (let i = game.projectiles.length - 1; i >= 0; i--) {
                 const p = game.projectiles[i];
                 p.x += p.vx;
@@ -1496,7 +1793,7 @@
                 }
             }
 
-            // 4. ENEMY PROJECTILES (Zappers static bolts & dicer shots)
+            // 4. ENEMY PROJECTILES
             for (let i = game.enemyProjectiles.length - 1; i >= 0; i--) {
                 const ep = game.enemyProjectiles[i];
                 ep.x += ep.vx;
@@ -1527,25 +1824,26 @@
                 }
             }
 
-            // 5. UPDATE ENEMIES (Respecting Player Invisibility!)
+            // 5. UPDATE ENEMIES & BOSSES
             const playerIsInvisible = player.invisibleTimer > 0;
 
-            for (const en of game.enemies) {
+            for (let idx = 0; idx < game.enemies.length; idx++) {
+                const en = game.enemies[idx];
                 if (en.hitFlash > 0) en.hitFlash--;
                 const dPlayer = dist(en.x, en.y, player.x, player.y - 8);
                 const angToPlayer = Math.atan2((player.y - 8) - en.y, player.x - en.x);
 
                 if (en.type === 'k9') {
-                    // K9: Chase Stickman when nearby, Fast (Tricky!), 6 damage on touch
-                    en.runPhase += 0.28;
-                    const chaseRange = 350;
+                    // K9: Normal balanced speed (2.35), chases Stickman when nearby
+                    en.runPhase += 0.24;
+                    const chaseRange = en.isBoss ? 460 : 340;
                     if (!playerIsInvisible && dPlayer < chaseRange) {
                         en.vx = Math.cos(angToPlayer) * en.speed;
                         en.vy = Math.sin(angToPlayer) * en.speed;
                     } else {
                         en.wanderAngle += (Math.random() - 0.5) * 0.12;
-                        en.vx = Math.cos(en.wanderAngle) * (en.speed * 0.45);
-                        en.vy = Math.sin(en.wanderAngle) * (en.speed * 0.45);
+                        en.vx = Math.cos(en.wanderAngle) * (en.speed * 0.55);
+                        en.vy = Math.sin(en.wanderAngle) * (en.speed * 0.55);
                     }
 
                     if (Math.abs(en.vx) > 0.1) en.facing = en.vx >= 0 ? 1 : -1;
@@ -1560,25 +1858,23 @@
 
                     if (dPlayer < en.radius + 11) {
                         damagePlayer(
-                            6,
-                            'Bitten by K9!',
+                            en.isBoss ? 10 : 6,
+                            en.isBoss ? 'Mauled by Boss Alpha K9!' : 'Bitten by K9!',
                             Math.cos(angToPlayer) * 16,
                             Math.sin(angToPlayer) * 16
                         );
                     }
                 } else if (en.type === 'space_guard') {
-                    // Space guard: Patrol back and forth (Left / Right), Slow (Easy to dodge), 11 damage with slow attack
                     if (en.attackCooldown > 0) en.attackCooldown--;
 
                     if (en.attackWindup > 0) {
-                        // Slow knight swing wind-up (gives player time to dodge!)
                         en.attackWindup--;
                         if (en.attackWindup === 0) {
                             en.attackCooldown = 65;
-                            spawnParticles(en.x + en.facing * 20, en.y, '#ef4444', 12, 1.1);
-                            if (dPlayer < en.radius + 26) {
+                            spawnParticles(en.x + en.facing * 22, en.y, '#ef4444', 14, 1.1);
+                            if (dPlayer < en.radius + 28) {
                                 damagePlayer(
-                                    11,
+                                    en.isBoss ? 16 : 11,
                                     'Slashed by Space guard\'s heavy blade!',
                                     Math.cos(angToPlayer) * 20,
                                     Math.sin(angToPlayer) * 20
@@ -1600,14 +1896,12 @@
                             }
                         }
 
-                        // Begin slow attack wind-up when touching/close to visible player
-                        if (!playerIsInvisible && dPlayer < en.radius + 15 && en.attackCooldown <= 0) {
-                            en.attackWindup = 34; // ~0.55s visible wind-up
+                        if (!playerIsInvisible && dPlayer < en.radius + 16 && en.attackCooldown <= 0) {
+                            en.attackWindup = 34;
                             en.facing = player.x >= en.x ? 1 : -1;
                         }
                     }
                 } else if (en.type === 'firey_phill') {
-                    // Firey phill: Wander randomly around the screen, Medium pace, deals burn effect
                     en.stepPhase += 0.2;
                     en.wanderTimer--;
                     if (en.wanderTimer <= 0) {
@@ -1639,27 +1933,24 @@
                         });
                     }
 
-                    // Touch: applies burn effect, slowly chipping away at health
                     if (dPlayer < en.radius + 11) {
                         if (player.burnTimer <= 0) {
                             addPopup(player.x, player.y - 34, 'IGNITED BY FIREY PHILL!', '#ff4d94');
                         }
-                        player.burnTimer = 4.5; // Burns for 4.5s, chipping 2 HP/s
+                        player.burnTimer = 4.5;
                         damagePlayer(
-                            2,
+                            en.isBoss ? 5 : 2,
                             'Burned by Firey phill!',
                             Math.cos(angToPlayer) * 14,
                             Math.sin(angToPlayer) * 14
                         );
                     }
                 } else if (en.type === 'zappers') {
-                    // Zappers: Stationary trap / turret, Medium pace, takes 1 damage
                     en.earTwitch += 0.14;
                     en.zapTimer--;
 
-                    // Only fires if player is NOT invisible!
                     if (en.zapTimer <= 0) {
-                        en.zapTimer = 95; // Medium firing pace
+                        en.zapTimer = 95;
                         if (!playerIsInvisible && dPlayer < 430) {
                             const boltSpeed = 4.6;
                             game.enemyProjectiles.push({
@@ -1776,6 +2067,79 @@
                             Math.sin(angToPlayer) * 15
                         );
                     }
+                } else if (en.type === 'boss_x' || en.type === 'boss_x2') {
+                    // Float/bounce up and down while patrolling
+                    en.floatPhase += 0.09;
+                    en.x += en.vx;
+                    en.y += en.vy + Math.sin(en.floatPhase) * 1.4;
+
+                    if (en.x < 60) { en.x = 60; en.vx = Math.abs(en.vx); }
+                    if (en.x > canvas.width - 60) { en.x = canvas.width - 60; en.vx = -Math.abs(en.vx); }
+                    if (en.y < 110) { en.y = 110; en.vy = Math.abs(en.vy); }
+                    if (en.y > canvas.height - 55) { en.y = canvas.height - 55; en.vy = -Math.abs(en.vy); }
+
+                    en.shootTimer--;
+                    if (en.shootTimer <= 0) {
+                        en.shootTimer = en.type === 'boss_x2' ? 68 : 85;
+                        if (!playerIsInvisible) {
+                            const spread = en.type === 'boss_x2' ? [-0.24, 0, 0.24] : [-0.15, 0.15];
+                            for (const off of spread) {
+                                const a = angToPlayer + off;
+                                game.enemyProjectiles.push({
+                                    x: en.x + Math.cos(a) * 24,
+                                    y: en.y + Math.sin(a) * 24,
+                                    vx: Math.cos(a) * 4.8,
+                                    vy: Math.sin(a) * 4.8,
+                                    radius: 6.5,
+                                    damage: 12,
+                                    color: '#ff2438',
+                                    kind: 'zap_bolt',
+                                    reason: `Blasted by ${en.name}!`,
+                                    life: 130
+                                });
+                            }
+                        }
+                    }
+
+                    // Boss X-2 spawns mini X's
+                    if (en.type === 'boss_x2' && en.spawnTimer !== undefined) {
+                        en.spawnTimer--;
+                        if (en.spawnTimer <= 0 && game.enemies.length < MAX_ALIENS_PER_LEVEL) {
+                            en.spawnTimer = 240;
+                            game.enemies.push(createEnemy('mini_x', en.x - 28, en.y + 18, game.enemies.length));
+                            game.totalAliens++;
+                            addPopup(en.x, en.y - 36, 'X-2 SPAWNED MINI X!', '#ff2438');
+                        }
+                    }
+
+                    // Touching Boss X causes instant defeat!
+                    if (dPlayer < en.radius + 10) {
+                        damagePlayer(
+                            999,
+                            `Touched ${en.name} — instant defeat!`,
+                            0,
+                            0,
+                            true,
+                            false
+                        );
+                    }
+                } else if (en.type === 'mini_x') {
+                    en.floatPhase += 0.16;
+                    if (!playerIsInvisible) {
+                        en.vx = Math.cos(angToPlayer) * en.speed;
+                        en.vy = Math.sin(angToPlayer) * en.speed;
+                    }
+                    en.x += en.vx;
+                    en.y += en.vy + Math.sin(en.floatPhase) * 1.2;
+
+                    if (dPlayer < en.radius + 10) {
+                        damagePlayer(
+                            14,
+                            'Hit by Mini X!',
+                            Math.cos(angToPlayer) * 16,
+                            Math.sin(angToPlayer) * 16
+                        );
+                    }
                 }
             }
 
@@ -1827,7 +2191,7 @@
         // ==================== RENDERING ====================
 
         function drawSpaceAndPlanetBackground() {
-            const theme = getPlanetTheme(game.level);
+            const theme = getCurrentLevelInfo(game.level);
 
             const spaceGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
             spaceGrad.addColorStop(0, theme.spaceTop);
@@ -2122,13 +2486,13 @@
                 ctx.stroke();
                 ctx.restore();
 
+                const bossScale = en.isBoss ? 1.45 : 1.0;
+
                 if (en.type === 'k9') {
-                    // K9: A dog with one eye and yellow body and purple spots
                     const legSwing = Math.sin(en.runPhase) * 4;
                     ctx.save();
-                    ctx.scale(en.facing, 1);
+                    ctx.scale(en.facing * bossScale, bossScale);
 
-                    // Wagging Tail
                     ctx.strokeStyle = '#facc15';
                     ctx.lineWidth = 3;
                     ctx.beginPath();
@@ -2136,7 +2500,6 @@
                     ctx.lineTo(-20, -7 + Math.sin(en.runPhase * 1.5) * 3);
                     ctx.stroke();
 
-                    // Dog Legs
                     ctx.strokeStyle = '#ca8a04';
                     ctx.lineWidth = 3;
                     ctx.beginPath();
@@ -2144,7 +2507,6 @@
                     ctx.moveTo(9, 8); ctx.lineTo(10 + legSwing, 16);
                     ctx.stroke();
 
-                    // Yellow Dog Body & Snout
                     ctx.fillStyle = en.hitFlash > 0 ? '#fef9c3' : '#facc15';
                     ctx.strokeStyle = '#854d0e';
                     ctx.lineWidth = 1.8;
@@ -2153,7 +2515,6 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Dog Head & Snout
                     ctx.beginPath();
                     ctx.arc(10, -4, 9, 0, Math.PI * 2);
                     ctx.fill();
@@ -2161,13 +2522,11 @@
                     ctx.fillRect(14, -4, 7, 6);
                     ctx.strokeRect(14, -4, 7, 6);
 
-                    // Floppy Ear
                     ctx.fillStyle = '#9333ea';
                     ctx.beginPath();
                     ctx.ellipse(5, -6, 3.5, 6, 0.3, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Purple Spots on Yellow Body
                     ctx.fillStyle = '#9333ea';
                     ctx.beginPath();
                     ctx.arc(-6, 1, 3.2, 0, Math.PI * 2);
@@ -2175,7 +2534,6 @@
                     ctx.arc(-1, -3, 2.2, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // One Big Eye
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
                     ctx.arc(12, -5, 4.2, 0, Math.PI * 2);
@@ -2187,18 +2545,15 @@
 
                     ctx.restore();
                 } else if (en.type === 'space_guard') {
-                    // Space guard: Knight with red and black colors (slow wind-up sword attack)
                     ctx.save();
-                    ctx.scale(en.facing, 1);
+                    ctx.scale(en.facing * bossScale, bossScale);
 
-                    // Black Armor Torso & Legs
                     ctx.fillStyle = en.hitFlash > 0 ? '#fca5a5' : '#18181b';
                     ctx.strokeStyle = '#ef4444';
                     ctx.lineWidth = 2;
                     ctx.fillRect(-11, -6, 22, 22);
                     ctx.strokeRect(-11, -6, 22, 22);
 
-                    // Red Cape & Chest Emblem
                     ctx.fillStyle = '#dc2626';
                     ctx.beginPath();
                     ctx.moveTo(-11, -4);
@@ -2207,24 +2562,20 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    // Knight Helmet (Black with Red Plume & Visor)
                     ctx.fillStyle = '#18181b';
                     ctx.beginPath();
                     ctx.arc(0, -13, 10, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
 
-                    // Red Knight Plume
                     ctx.fillStyle = '#ef4444';
                     ctx.beginPath();
                     ctx.ellipse(-2, -24, 8, 3.5, -0.2, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Red Visor Slit
                     ctx.fillStyle = '#ff2438';
                     ctx.fillRect(1, -15, 8, 3);
 
-                    // Heavy Knight Blade (raises during slow attack wind-up!)
                     const swordAngle = en.attackWindup > 0 ? -1.1 : 0.25;
                     ctx.save();
                     ctx.translate(10, 2);
@@ -2242,14 +2593,14 @@
                         ctx.fillStyle = '#ffd700';
                         ctx.font = 'bold 10px Courier New';
                         ctx.textAlign = 'center';
-                        ctx.fillText('! HEAVY SWING !', 0, -45);
+                        ctx.fillText('! HEAVY SWING !', 0, -45 * bossScale);
                     }
                 } else if (en.type === 'firey_phill') {
-                    // Firey phill: Living pink and red flame with 4 rock legs and no arms or hands
+                    ctx.save();
+                    ctx.scale(bossScale, bossScale);
                     const flicker = Math.sin(game.frame * 0.28) * 3;
                     const legStep = Math.sin(en.stepPhase) * 3;
 
-                    // 4 Rock Legs (no arms or hands!)
                     const legOffsets = [-11, -4, 4, 11];
                     legOffsets.forEach((lx, idx) => {
                         const lift = (idx % 2 === 0 ? legStep : -legStep);
@@ -2262,7 +2613,6 @@
                         ctx.stroke();
                     });
 
-                    // Outer Red Flame Body
                     ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#ef4444';
                     ctx.beginPath();
                     ctx.moveTo(0, -24 + flicker);
@@ -2270,7 +2620,6 @@
                     ctx.bezierCurveTo(-16, 8, -16, -10, 0, -24 + flicker);
                     ctx.fill();
 
-                    // Inner Living Pink Flame Core
                     ctx.fillStyle = '#ff4d94';
                     ctx.beginPath();
                     ctx.moveTo(0, -16 - flicker * 0.7);
@@ -2278,17 +2627,15 @@
                     ctx.bezierCurveTo(-10, 7, -10, -5, 0, -16 - flicker * 0.7);
                     ctx.fill();
 
-                    // Glowing Eyes on the Flame
                     ctx.fillStyle = '#fef08a';
                     ctx.beginPath();
                     ctx.arc(-4, -3, 2.3, 0, Math.PI * 2);
                     ctx.arc(4, -3, 2.3, 0, Math.PI * 2);
                     ctx.fill();
+                    ctx.restore();
                 } else if (en.type === 'zappers') {
-                    // Zappers: Mini kittens with blue, brown, and black colors (stationary trap/turret)
                     const twitch = Math.sin(en.earTwitch) * 0.12;
 
-                    // Kitten Ears (Black & Brown)
                     ctx.fillStyle = '#18181b';
                     ctx.beginPath();
                     ctx.moveTo(-11, -6); ctx.lineTo(-13, -17 + twitch * 8); ctx.lineTo(-4, -10);
@@ -2301,8 +2648,7 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    // Kitten Head & Body (Blue, Brown & Black patchwork)
-                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#2563eb'; // Blue base
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#2563eb';
                     ctx.strokeStyle = '#09090b';
                     ctx.lineWidth = 1.8;
                     ctx.beginPath();
@@ -2310,7 +2656,6 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Brown & Black Calico Patches
                     ctx.fillStyle = '#78350f';
                     ctx.beginPath();
                     ctx.arc(-5, -3, 5.5, 0, Math.PI * 2);
@@ -2321,7 +2666,6 @@
                     ctx.arc(6, 4, 5, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Electric Kitten Eyes & Whiskers
                     ctx.fillStyle = '#38f2ff';
                     ctx.beginPath();
                     ctx.arc(-4.5, -1, 2.4, 0, Math.PI * 2);
@@ -2385,21 +2729,73 @@
                     ctx.beginPath();
                     ctx.arc(0, -2, 2.7, 0, Math.PI * 2);
                     ctx.fill();
+                } else if (en.type === 'boss_x' || en.type === 'boss_x2' || en.type === 'mini_x') {
+                    const sc = en.type === 'mini_x' ? 0.65 : 1.3;
+                    ctx.save();
+                    ctx.scale(sc, sc);
+
+                    // Dark Crimson Cloak (no body!)
+                    ctx.fillStyle = en.hitFlash > 0 ? '#fecaca' : '#1f0812';
+                    ctx.strokeStyle = '#ff2438';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -4);
+                    ctx.lineTo(18, 22);
+                    ctx.lineTo(-18, 22);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Floating Hands (2 for X, 4 for X-2)
+                    const handWave = Math.sin(game.frame * 0.16) * 4;
+                    ctx.fillStyle = '#ff2438';
+                    ctx.beginPath();
+                    ctx.arc(-22, 4 + handWave, 4.5, 0, Math.PI * 2);
+                    ctx.arc(22, 4 - handWave, 4.5, 0, Math.PI * 2);
+                    if (en.type === 'boss_x2') {
+                        ctx.arc(-26, -8 - handWave, 4.5, 0, Math.PI * 2);
+                        ctx.arc(26, -8 + handWave, 4.5, 0, Math.PI * 2);
+                    }
+                    ctx.fill();
+
+                    // Triangle Head with 2 X-Eyes and No Mouth
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#dc2626';
+                    ctx.strokeStyle = '#ffd700';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -26);
+                    ctx.lineTo(16, -2);
+                    ctx.lineTo(-16, -2);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Two Glowing X Eyes
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(-7, -13); ctx.lineTo(-3, -9);
+                    ctx.moveTo(-3, -13); ctx.lineTo(-7, -9);
+                    ctx.moveTo(3, -13); ctx.lineTo(7, -9);
+                    ctx.moveTo(7, -13); ctx.lineTo(3, -9);
+                    ctx.stroke();
+
+                    ctx.restore();
                 }
 
-                // Enemy Name & HP Bar
-                const barW = 32;
-                const topOffset = -32;
+                // Enemy / Boss Name & HP Bar
+                const barW = en.isBoss ? 68 : 34;
+                const topOffset = en.isBoss ? -46 : -32;
 
-                ctx.font = 'bold 10px Courier New';
+                ctx.font = en.isBoss ? 'bold 12px Courier New' : 'bold 10px Courier New';
                 ctx.textAlign = 'center';
-                ctx.fillStyle = '#ff858d';
-                ctx.fillText(en.name, 0, topOffset - 5);
+                ctx.fillStyle = en.isBoss ? '#ffd700' : '#ff858d';
+                ctx.fillText(en.name, 0, topOffset - 6);
 
-                ctx.fillStyle = 'rgba(0,0,0,0.7)';
-                ctx.fillRect(-barW / 2, topOffset, barW, 4);
-                ctx.fillStyle = '#ff2438';
-                ctx.fillRect(-barW / 2, topOffset, barW * (en.hp / en.maxHp), 4);
+                ctx.fillStyle = 'rgba(0,0,0,0.8)';
+                ctx.fillRect(-barW / 2, topOffset, barW, en.isBoss ? 6 : 4);
+                ctx.fillStyle = en.isBoss ? '#ffd700' : '#ff2438';
+                ctx.fillRect(-barW / 2, topOffset, barW * Math.max(0, en.hp / en.maxHp), en.isBoss ? 6 : 4);
 
                 ctx.restore();
             }
@@ -2419,7 +2815,6 @@
                 ctx.restore();
             }
 
-            // Invisibility visual effect: ghost-like translucent cloak!
             if (player.invisibleTimer > 0) {
                 ctx.globalAlpha = 0.28 + 0.1 * Math.sin(game.frame * 0.25);
             } else if (player.invulnTimer > 0 && player.phaseActiveTimer <= 0 && Math.floor(player.invulnTimer / 4) % 2 === 0) {
@@ -2441,7 +2836,7 @@
             const headY = neckY - headRadius;
             const shoulderY = neckY + 4;
 
-            // Astronaut Oxygen Backpack (tinted cyan with O2 level)
+            // Astronaut Oxygen Backpack
             ctx.fillStyle = player.o2 > 30 ? '#38bdf8' : '#ef4444';
             ctx.fillRect(x - facing * 8, neckY + 1, 5, 11);
 
@@ -2563,7 +2958,7 @@
                     ctx.textAlign = 'center';
                     ctx.fillText(ep.pip, ep.x, ep.y + 3);
                 } else {
-                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillStyle = ep.color || '#38bdf8';
                     ctx.strokeStyle = '#fef08a';
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
@@ -2593,9 +2988,9 @@
         }
 
         function drawHUD() {
-            const theme = getPlanetTheme(game.level);
+            const theme = getCurrentLevelInfo(game.level);
 
-            ctx.fillStyle = 'rgba(5, 7, 15, 0.9)';
+            ctx.fillStyle = 'rgba(5, 7, 15, 0.92)';
             ctx.fillRect(0, 0, canvas.width, 64);
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
             ctx.lineWidth = 1;
@@ -2638,7 +3033,7 @@
             // 2. CENTER: Planet / Level Title + Goal
             ctx.textAlign = 'center';
             ctx.font = 'bold 13px Courier New';
-            ctx.fillStyle = '#ffd700';
+            ctx.fillStyle = game.mode === 'BOSS_RUSH' ? '#ff668c' : '#ffd700';
             ctx.fillText(`${theme.name} (${game.level}/${game.maxLevels})`, canvas.width / 2, 18);
 
             if (theme.isRush && game.state === 'PLAYING') {
@@ -2652,33 +3047,38 @@
             } else {
                 ctx.font = '12px Courier New';
                 ctx.fillStyle = '#38f2ff';
-                ctx.fillText(`GOAL: CAPTURE ALL ALIENS (${game.capturedAliens} / ${game.totalAliens})`, canvas.width / 2, 37);
+                const labelWord = game.mode === 'BOSS_RUSH' ? 'BOSSES' : 'ALIENS';
+                ctx.fillText(`GOAL: CAPTURE ALL ${labelWord} (${game.capturedAliens} / ${game.totalAliens})`, canvas.width / 2, 37);
             }
 
-            // Powers Status Line (Center-Bottom of HUD)
+            // Powers Status Line
             ctx.font = 'bold 11px Courier New';
-            let invisLabel = `[SPACE] INVIS: READY`;
+            let invisLabel = `[SPACE] INVIS: RDY`;
             ctx.fillStyle = '#a5f3fc';
             if (player.invisibleTimer > 0) {
-                invisLabel = `[SPACE] INVIS: ACTIVE (${player.invisibleTimer.toFixed(1)}s)`;
+                invisLabel = `[SPACE] INVIS: ${player.invisibleTimer.toFixed(1)}s`;
                 ctx.fillStyle = '#4dff88';
             } else if (player.invisCooldown > 0) {
                 invisLabel = `[SPACE] INVIS: ${player.invisCooldown.toFixed(1)}s`;
                 ctx.fillStyle = '#94a3b8';
             }
-            ctx.fillText(invisLabel, canvas.width / 2 - 125, 55);
+            ctx.fillText(invisLabel, canvas.width / 2 - 155, 55);
 
             ctx.fillStyle = player.bigBeamCharges > 0 ? '#ffd700' : '#777777';
-            ctx.fillText(`[F] BEAM:${player.bigBeamCharges}`, canvas.width / 2 + 25, 55);
+            ctx.fillText(`[F] BEAM:${player.bigBeamCharges}`, canvas.width / 2 - 20, 55);
 
             ctx.fillStyle = player.phaseCooldown <= 0 ? '#38f2ff' : '#ffae00';
-            ctx.fillText(`[Q] PHASE:${player.phaseCooldown <= 0 ? 'RDY' : player.phaseCooldown.toFixed(1) + 's'}`, canvas.width / 2 + 125, 55);
+            ctx.fillText(`[Q] PHASE:${player.phaseCooldown <= 0 ? 'RDY' : player.phaseCooldown.toFixed(1) + 's'}`, canvas.width / 2 + 75, 55);
 
-            // 3. RIGHT: Captured Counter + Burn Warning + Shop Hint
+            ctx.fillStyle = !player.forScienceUsed ? '#4dff88' : '#777777';
+            ctx.fillText(`[E] SCI:${!player.forScienceUsed ? '50%' : 'USED'}`, canvas.width / 2 + 175, 55);
+
+            // 3. RIGHT: Captured Counter + Burn Warning + Tutorial Hint
             ctx.textAlign = 'right';
             ctx.font = 'bold 12px Courier New';
             ctx.fillStyle = '#ffffff';
-            ctx.fillText(`ALIENS: ${game.capturedAliens}/${game.totalAliens} (MAX 6)`, canvas.width - 14, 18);
+            const tag = game.mode === 'BOSS_RUSH' ? 'BOSSES' : 'ALIENS';
+            ctx.fillText(`${tag}: ${game.capturedAliens}/${game.totalAliens}`, canvas.width - 14, 18);
 
             if (player.burnTimer > 0) {
                 ctx.fillStyle = '#ff4d94';
@@ -2688,41 +3088,14 @@
                 ctx.fillText('⚠ O2 DEPLETED (-10 HP/s)', canvas.width - 14, 37);
             } else {
                 ctx.fillStyle = '#94a3b8';
-                ctx.fillText(`TIME ON PLANET: ${Math.floor(game.roundSeconds)}s`, canvas.width - 14, 37);
+                ctx.fillText(`TIME: ${Math.floor(game.roundSeconds)}s`, canvas.width - 14, 37);
             }
 
-            ctx.fillStyle = '#ffd700';
+            ctx.fillStyle = '#38f2ff';
             ctx.font = 'bold 11px Courier New';
-            ctx.fillText('[B] SHOP (+10 COINS/KILL)', canvas.width - 14, 55);
+            ctx.fillText('[H] TUTORIAL  |  [B] SHOP', canvas.width - 14, 55);
 
-            // TUTORIAL BOX (Appears at start of match so you know what to do)
-            if (!game.tutorialDismissed && game.state === 'PLAYING' && !game.shopOpen) {
-                const boxW = Math.min(640, canvas.width - 60);
-                const boxH = 74;
-                const bx = (canvas.width - boxW) / 2;
-                const by = 74;
-
-                ctx.save();
-                ctx.fillStyle = 'rgba(8, 14, 32, 0.92)';
-                ctx.strokeStyle = '#38f2ff';
-                ctx.lineWidth = 2;
-                ctx.fillRect(bx, by, boxW, boxH);
-                ctx.strokeRect(bx, by, boxW, boxH);
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#ffd700';
-                ctx.font = 'bold 14px Courier New';
-                ctx.fillText('HOW TO PLAY — TUTORIAL', canvas.width / 2, by + 22);
-
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 13px Courier New';
-                ctx.fillText('Capture all the aliens, then get the Alien Crown on the ship to reach the next level!', canvas.width / 2, by + 44);
-
-                ctx.fillStyle = '#a5f3fc';
-                ctx.font = '11px Courier New';
-                ctx.fillText('[WASD] Move  |  [CLICK] Capture Orb  |  [SPACE] Invisibility  |  Watch your O2 Bar!', canvas.width / 2, by + 62);
-                ctx.restore();
-            } else if (game.bannerTimer > 0 && game.state === 'PLAYING' && !game.shopOpen) {
+            if (game.bannerTimer > 0 && game.state === 'PLAYING' && !game.shopOpen && !game.tutorialOpen) {
                 ctx.save();
                 ctx.globalAlpha = Math.min(1, game.bannerTimer / 30);
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
@@ -2735,6 +3108,148 @@
                 ctx.fillText(game.bannerText, canvas.width / 2, 92);
                 ctx.restore();
             }
+        }
+
+        // LARGE PER-LEVEL TUTORIAL & MISSION POP-UP MODAL
+        function drawTutorialModal() {
+            if (!game.tutorialOpen || game.state !== 'PLAYING' || game.shopOpen) return;
+
+            const theme = getCurrentLevelInfo(game.level);
+
+            ctx.fillStyle = 'rgba(2, 4, 14, 0.88)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const boxW = Math.min(820, canvas.width - 40);
+            const boxH = Math.min(480, canvas.height - 40);
+            const bx = (canvas.width - boxW) / 2;
+            const by = (canvas.height - boxH) / 2;
+
+            // Main Modal Frame
+            ctx.fillStyle = '#0a1024';
+            ctx.strokeStyle = '#38f2ff';
+            ctx.lineWidth = 3;
+            ctx.fillRect(bx, by, boxW, boxH);
+            ctx.strokeRect(bx, by, boxW, boxH);
+
+            // Header Banner
+            ctx.fillStyle = '#111c3d';
+            ctx.fillRect(bx + 3, by + 3, boxW - 6, 58);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 20px Courier New';
+            ctx.fillText(`PLANET BRIEFING & TUTORIAL — LEVEL ${game.level}/${game.maxLevels}`, canvas.width / 2, by + 28);
+
+            ctx.fillStyle = '#38f2ff';
+            ctx.font = 'bold 13px Courier New';
+            ctx.fillText(theme.name, canvas.width / 2, by + 50);
+
+            // Game Mode Switcher Buttons (Regular Mode vs Boss Rush Mode)
+            const modeBtnW = 210;
+            const modeBtnH = 34;
+            const modeY = by + 76;
+            const regBtnX = canvas.width / 2 - modeBtnW - 10;
+            const bossBtnX = canvas.width / 2 + 10;
+
+            // Regular Mode Button
+            ctx.fillStyle = game.mode === 'REGULAR' ? '#1d4ed8' : '#131b33';
+            ctx.strokeStyle = game.mode === 'REGULAR' ? '#ffd700' : '#4b5563';
+            ctx.lineWidth = 2;
+            ctx.fillRect(regBtnX, modeY, modeBtnW, modeBtnH);
+            ctx.strokeRect(regBtnX, modeY, modeBtnW, modeBtnH);
+            ctx.fillStyle = game.mode === 'REGULAR' ? '#ffd700' : '#cbd5e1';
+            ctx.font = 'bold 13px Courier New';
+            ctx.fillText('[1] REGULAR MODE', regBtnX + modeBtnW / 2, modeY + 21);
+
+            // Boss Rush Mode Button
+            ctx.fillStyle = game.mode === 'BOSS_RUSH' ? '#be123c' : '#131b33';
+            ctx.strokeStyle = game.mode === 'BOSS_RUSH' ? '#ffd700' : '#4b5563';
+            ctx.lineWidth = 2;
+            ctx.fillRect(bossBtnX, modeY, modeBtnW, modeBtnH);
+            ctx.strokeRect(bossBtnX, modeY, modeBtnW, modeBtnH);
+            ctx.fillStyle = game.mode === 'BOSS_RUSH' ? '#ffd700' : '#cbd5e1';
+            ctx.fillText('[2] BOSS RUSH MODE', bossBtnX + modeBtnW / 2, modeY + 21);
+
+            // What To Do Box (Exact objective for this level)
+            const objY = by + 124;
+            ctx.fillStyle = 'rgba(255, 215, 0, 0.12)';
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(bx + 24, objY, boxW - 48, 56);
+            ctx.strokeRect(bx + 24, objY, boxW - 48, 56);
+
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 14px Courier New';
+            ctx.fillText('WHAT TO DO ON THIS PLANET:', canvas.width / 2, objY + 21);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px Courier New';
+            ctx.fillText(theme.objective, canvas.width / 2, objY + 42);
+
+            // Careful Button Controls Breakdown (2 Columns)
+            const ctrlY = by + 198;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#38f2ff';
+            ctx.font = 'bold 14px Courier New';
+            ctx.fillText('ALL BUTTONS & POWERS EXPLAINED:', bx + 28, ctrlY);
+
+            const leftControls = [
+                { key: '[W] [A] [S] [D]', desc: 'Move your Astronaut around the planet' },
+                { key: '[LEFT CLICK]', desc: 'Aim & fire Capture Orbs to capture aliens' },
+                { key: '[SPACEBAR]', desc: 'Invisibility (enemies cannot see you, 7s CD)' },
+                { key: '[Q] KEY', desc: 'Phase Dash through enemies invulnerably (5s CD)' }
+            ];
+
+            const rightControls = [
+                { key: '[F] KEY', desc: 'Big Beam Laser (deals 75% enemy HP, 1/round)' },
+                { key: '[E] KEY', desc: 'FOR SCIENCE! Deals 50% HP to hit enemies' },
+                { key: '[B] KEY', desc: 'Open Power-Up Shop (spend Coins for upgrades)' },
+                { key: 'O2 TANK', desc: 'Watch O2! Low O2 = extra damage taken!' }
+            ];
+
+            const col1X = bx + 28;
+            const col2X = bx + boxW / 2 + 10;
+            ctx.font = '12px Courier New';
+
+            leftControls.forEach((item, i) => {
+                const rowY = ctrlY + 24 + i * 38;
+                ctx.fillStyle = '#ffd700';
+                ctx.font = 'bold 12px Courier New';
+                ctx.fillText(item.key, col1X, rowY);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '11px Courier New';
+                ctx.fillText(item.desc, col1X, rowY + 15);
+            });
+
+            rightControls.forEach((item, i) => {
+                const rowY = ctrlY + 24 + i * 38;
+                ctx.fillStyle = '#4dff88';
+                ctx.font = 'bold 12px Courier New';
+                ctx.fillText(item.key, col2X, rowY);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '11px Courier New';
+                ctx.fillText(item.desc, col2X, rowY + 15);
+            });
+
+            // BIG LETTERS CALLOUT AT BOTTOM: RESET / START LEVEL 1
+            const startBtnW = Math.min(540, boxW - 48);
+            const startBtnH = 50;
+            const startBtnX = (canvas.width - startBtnW) / 2;
+            const startBtnY = by + boxH - 64;
+
+            ctx.fillStyle = '#16a34a';
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 3;
+            ctx.fillRect(startBtnX, startBtnY, startBtnW, startBtnH);
+            ctx.strokeRect(startBtnX, startBtnY, startBtnW, startBtnH);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 20px Courier New';
+            const bigLabel = game.level === 1
+                ? 'PRESS [R] OR [SPACE] TO START LEVEL 1'
+                : `PRESS [SPACE] OR CLICK TO START LEVEL ${game.level}`;
+            ctx.fillText(bigLabel, canvas.width / 2, startBtnY + 32);
         }
 
         function drawShopModal() {
@@ -2761,7 +3276,7 @@
 
             ctx.fillStyle = '#aaaaaa';
             ctx.font = '12px Courier New';
-            ctx.fillText('Click an item or press [1]-[6] to buy (+10 Coins per alien defeated)', px + 20, py + 54);
+            ctx.fillText('Click an item or press [1]-[6] to buy (+10 Coins per alien, +25 per boss)', px + 20, py + 54);
 
             ctx.fillStyle = '#ff2a55';
             ctx.fillRect(px + panelW - 95, py + 14, 78, 28);
@@ -2808,7 +3323,7 @@
         function drawOverlayScreens() {
             if (game.state === 'PLAYING' || game.shopOpen) return;
 
-            ctx.fillStyle = 'rgba(3, 5, 12, 0.84)';
+            ctx.fillStyle = 'rgba(3, 5, 12, 0.86)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             const cx = canvas.width / 2;
@@ -2818,11 +3333,11 @@
             if (game.state === 'LEVEL_CLEAR') {
                 ctx.fillStyle = '#ffd700';
                 ctx.font = 'bold 28px Courier New';
-                ctx.fillText('ALIEN CROWN OBTAINED!', cx, cy - 52);
+                ctx.fillText('ALIEN CROWN OBTAINED! PLANET SWAPPING...', cx, cy - 56);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '15px Courier New';
-                ctx.fillText(`Cleared ${getPlanetTheme(game.level).name}!`, cx, cy - 16);
+                ctx.fillText(`Cleared ${getCurrentLevelInfo(game.level).name}!`, cx, cy - 18);
 
                 ctx.fillStyle = '#4dff88';
                 ctx.fillText(`+20 HP Restored & O2 Refilled  |  Coins: ${player.coins}`, cx, cy + 12);
@@ -2832,20 +3347,23 @@
                 ctx.fillText('Press [B] to Open Power-Up Shop', cx, cy + 44);
 
                 ctx.fillStyle = '#38f2ff';
-                ctx.font = 'bold 15px Courier New';
-                ctx.fillText(`Press [SPACE] or [CLICK] to Travel to Planet ${game.level + 1} / ${game.maxLevels}`, cx, cy + 76);
+                ctx.font = 'bold 16px Courier New';
+                ctx.fillText(`Press [SPACE] or [CLICK] to Swap to Level ${game.level + 1} / ${game.maxLevels}`, cx, cy + 78);
             } else if (game.state === 'VICTORY') {
                 ctx.fillStyle = '#ffd700';
                 ctx.font = 'bold 30px Courier New';
-                ctx.fillText('VICTORY! ALL 10 PLANETS CONQUERED!', cx, cy - 48);
+                const winTitle = game.mode === 'BOSS_RUSH'
+                    ? 'BOSS RUSH CHAMPION! ALL 5 BOSSES DEFEATED!'
+                    : 'VICTORY! ALL 10 PLANETS CONQUERED!';
+                ctx.fillText(winTitle, cx, cy - 48);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '15px Courier New';
                 ctx.fillText(`You claimed the Supreme Alien Crown with ${player.coins} Coins!`, cx, cy - 10);
 
                 ctx.fillStyle = '#4dff88';
-                ctx.font = 'bold 15px Courier New';
-                ctx.fillText('Press [SPACE] or [CLICK] to Play Again', cx, cy + 45);
+                ctx.font = 'bold 18px Courier New';
+                ctx.fillText('PRESS [R], [SPACE], OR [CLICK] TO PLAY AGAIN', cx, cy + 45);
             } else if (game.state === 'GAME_OVER') {
                 ctx.fillStyle = '#ff2a55';
                 ctx.font = 'bold 32px Courier New';
@@ -2856,8 +3374,8 @@
                 ctx.fillText(game.loseReason, cx, cy - 8);
 
                 ctx.fillStyle = '#ffd700';
-                ctx.font = 'bold 15px Courier New';
-                ctx.fillText('Press [SPACE], [CLICK], or [R] to Restart', cx, cy + 46);
+                ctx.font = 'bold 18px Courier New';
+                ctx.fillText('PRESS [R], [SPACE], OR [CLICK] TO RESTART', cx, cy + 46);
             }
         }
 
@@ -2878,6 +3396,7 @@
             ctx.restore();
 
             drawHUD();
+            drawTutorialModal();
             drawOverlayScreens();
             drawShopModal();
         }
@@ -2892,7 +3411,7 @@
             requestAnimationFrame(animate);
         }
 
-        // Start immediately so players never need to click Reset to begin
+        // Start immediately with guaranteed enemies and Level 1 tutorial pop-up
         resizeCanvas();
         requestAnimationFrame(animate);
     </script>
