@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MBTeam2 — Winter Wonderland in Antarctica (10 Worlds + Boss)</title>
+    <title>MBTeam2 — Winter Wonderland in Antarctica (Top-Down + Santa's Shop)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Elementary-Friendly Typography: Fredoka & Outfit -->
@@ -50,33 +50,39 @@
 <body class="h-screen w-screen flex flex-col items-center overflow-hidden text-white p-2.5">
 
     <!-- Top DOM HUD / Header Bar -->
-    <header class="w-full max-w-[1380px] flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#071126]/90 backdrop-blur-md border border-sky-300/40 shadow-[0_0_24px_rgba(125,211,252,0.2)] shrink-0">
+    <header class="w-full max-w-[1420px] flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#071126]/90 backdrop-blur-md border border-sky-300/40 shadow-[0_0_24px_rgba(125,211,252,0.2)] shrink-0">
         <!-- Setting Title & Team Credit -->
         <div class="flex items-center gap-2.5">
             <span id="world-badge" class="px-2.5 py-1 rounded-xl bg-red-500/20 border border-red-400/60 text-red-200 font-ui font-extrabold text-xs tracking-wider uppercase shadow-[0_0_12px_rgba(239,68,68,0.28)]">
-                🌍 World 1 / 10
+                🌍 Level 1 / 10
             </span>
             <div>
                 <h1 id="world-title" class="font-display font-bold text-base sm:text-lg leading-tight text-white tracking-wide">
                     Classic Red &amp; Green Wonderland
                 </h1>
-                <p class="font-ui text-[11px] text-sky-300 font-semibold">
-                    Mellot / Block • Team 2 • 1st Person 3D
+                <p id="scale-subtitle" class="font-ui text-[11px] text-sky-300 font-semibold">
+                    Mellot / Block • Team 2 • Top-Down View • Map 100%
                 </p>
             </div>
         </div>
 
         <!-- Live Status Pill -->
         <div id="status-pill" class="px-3.5 py-1 rounded-xl bg-sky-500/20 border border-sky-300/50 text-sky-100 font-ui font-bold text-xs sm:text-sm shadow-[0_0_15px_rgba(125,211,252,0.25)] transition-all duration-200">
-            🎅 Complete 3 Tasks [E] &amp; Shoot Snowballs [SPACE]!
+            🎅 Complete 3 Tasks [E] • Parry Goobers [F] • Snowball [SPACE]!
         </div>
 
-        <!-- Hearts, Tasks, Snowball CD, Sprint, Flashlight & Reset -->
+        <!-- Hearts, Coins, Tasks, Shield [F], Snowball [SPACE], Sprint & Reset -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <!-- Hearts (Half-heart precision!) -->
-            <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/50" title="3 Hearts (Goober touch takes ½ heart)">
+            <!-- Player Hearts -->
+            <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/50" title="Goober touch takes 1 heart unless parried with [F]!">
                 <span class="font-ui text-[11px] uppercase tracking-wider text-rose-200 font-semibold">Hearts:</span>
-                <span id="lives-display" class="font-display font-bold text-sm text-rose-300">❤️❤️❤️ (3.0)</span>
+                <span id="lives-display" class="font-display font-bold text-sm text-rose-300">❤️❤️❤️ (3)</span>
+            </div>
+
+            <!-- Holiday Coins for Santa's Shop -->
+            <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-yellow-500/20 border border-yellow-400/50" title="Spend coins in Santa's Shop inside the house!">
+                <span class="text-sm">🪙</span>
+                <span id="coins-display" class="font-display font-bold text-sm text-yellow-200">10</span>
             </div>
 
             <!-- Tasks / Candy Canes / Boss HP Counter -->
@@ -86,24 +92,23 @@
                 <span id="objective-count" class="font-display font-bold text-sm text-emerald-300">0 / 3</span>
             </div>
 
+            <!-- Shield Parry Power ([F] key, 0.9s window) -->
+            <div id="shield-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/25 border border-indigo-300/60">
+                <span class="text-sm">🛡️</span>
+                <span class="font-ui text-[11px] uppercase tracking-wider text-indigo-200 font-semibold">Parry:</span>
+                <span id="shield-status" class="font-display font-bold text-xs text-indigo-200">READY [F]</span>
+            </div>
+
             <!-- Snowball Shooting Power (Spacebar, 5s Cooldown) -->
             <div id="snowball-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/60">
                 <span class="text-sm">❄️</span>
-                <span class="font-ui text-[11px] uppercase tracking-wider text-cyan-200 font-semibold">Snowball:</span>
                 <span id="snowball-status" class="font-display font-bold text-xs text-cyan-200">READY [SPACE]</span>
             </div>
 
             <!-- Sprint Power Gauge -->
             <div id="sprint-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50">
                 <span class="text-sm">⚡</span>
-                <span class="font-ui text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Sprint:</span>
                 <span id="sprint-status" class="font-display font-bold text-xs text-amber-300">READY</span>
-            </div>
-
-            <!-- Flashlight Indicator -->
-            <div id="flashlight-box" class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-700/60 border border-sky-300/40">
-                <span class="text-sm">🔦</span>
-                <span id="flashlight-status" class="font-display font-bold text-xs text-sky-200">OFF [R]</span>
             </div>
 
             <button onclick="resetSimulation()" class="px-3 py-1 rounded-xl bg-sky-300 hover:bg-white active:scale-95 text-[#04091a] font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_18px_rgba(125,211,252,0.45)] transition-all cursor-pointer">
@@ -112,8 +117,8 @@
         </div>
     </header>
 
-    <!-- Main 3D First-Person Viewport Canvas Container -->
-    <main id="canvas-wrapper" class="relative w-full max-w-[1380px] flex-1 min-h-0 my-2 rounded-xl overflow-hidden border-2 border-sky-300/50 bg-[#04091a] shadow-[0_0_35px_rgba(56,189,248,0.22)] cursor-crosshair">
+    <!-- Main Top-Down Viewport Canvas Container -->
+    <main id="canvas-wrapper" class="relative w-full max-w-[1420px] flex-1 min-h-0 my-2 rounded-xl overflow-hidden border-2 border-sky-300/50 bg-[#04091a] shadow-[0_0_35px_rgba(56,189,248,0.22)]">
         <canvas id="simCanvas" class="block w-full h-full"></canvas>
 
         <!-- Dynamic Event Popup Banner (DOM) -->
@@ -121,35 +126,111 @@
         </div>
 
         <!-- Contextual [E] Interact Prompt -->
-        <div id="interact-prompt" class="hidden absolute bottom-12 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-[#071126]/90 backdrop-blur-md border-2 border-emerald-400 text-emerald-100 font-display font-bold text-sm shadow-[0_0_20px_rgba(34,197,94,0.45)] pointer-events-none z-20 whitespace-nowrap">
+        <div id="interact-prompt" class="hidden absolute bottom-8 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-[#071126]/90 backdrop-blur-md border-2 border-emerald-400 text-emerald-100 font-display font-bold text-sm shadow-[0_0_20px_rgba(34,197,94,0.45)] pointer-events-none z-20 whitespace-nowrap">
         </div>
 
-        <!-- Subtle Mouse Look Hint Pill -->
-        <div id="look-hint" class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-[#071126]/80 border border-sky-300/30 text-[11px] font-ui text-sky-200 pointer-events-none z-10">
-            🖱️ Click view for Mouse Look (or drag / use ← → keys)
+        <!-- SANTA'S SHOP MODAL (Appears inside the house before entering the next level!) -->
+        <div id="santa-shop-modal" class="hidden absolute inset-0 bg-[#030714]/85 backdrop-blur-md flex items-center justify-center p-4 z-30">
+            <div class="w-full max-w-2xl rounded-2xl bg-gradient-to-b from-[#1a080d] via-[#0c1933] to-[#071126] border-2 border-red-400/80 shadow-[0_0_45px_rgba(239,68,68,0.45)] p-6 text-white">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🎅</span>
+                        <div>
+                            <h2 class="font-display font-bold text-2xl text-red-200 tracking-wide">Santa's North Pole Shop</h2>
+                            <p class="font-ui text-xs text-sky-200">Power up Stickman inside the house before warping to the next level!</p>
+                        </div>
+                    </div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-yellow-500/20 border border-yellow-400/70 text-yellow-200 font-display font-bold text-lg">
+                        🪙 <span id="shop-coins-label">10</span> Coins
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                    <!-- Upgrade 1: Reindeer Speed Boots -->
+                    <button onclick="buyShopUpgrade('speed')" class="flex flex-col justify-between text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-sky-300/40 hover:border-sky-300 transition-all cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-bold text-base text-sky-200">⚡ Reindeer Speed Boots</span>
+                                <span id="shop-speed-lvl" class="text-xs font-ui font-bold px-2 py-0.5 rounded bg-sky-500/30 text-sky-100">Lv. 0</span>
+                            </div>
+                            <p class="font-ui text-xs text-slate-300 mt-1">Boosts Stickman's movement speed by +12% permanently.</p>
+                        </div>
+                        <div class="mt-3 font-display font-bold text-sm text-yellow-300">
+                            Cost: <span id="shop-speed-cost">8</span> 🪙
+                        </div>
+                    </button>
+
+                    <!-- Upgrade 2: Heart Cocoa Refill & +1 Max Heart -->
+                    <button onclick="buyShopUpgrade('heart')" class="flex flex-col justify-between text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-300/40 hover:border-rose-300 transition-all cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-bold text-base text-rose-200">❤️ +1 Max Heart &amp; Full Heal</span>
+                                <span id="shop-heart-lvl" class="text-xs font-ui font-bold px-2 py-0.5 rounded bg-rose-500/30 text-rose-100">Max 3</span>
+                            </div>
+                            <p class="font-ui text-xs text-slate-300 mt-1">Adds +1 permanent Heart container and heals you completely!</p>
+                        </div>
+                        <div class="mt-3 font-display font-bold text-sm text-yellow-300">
+                            Cost: <span id="shop-heart-cost">10</span> 🪙
+                        </div>
+                    </button>
+
+                    <!-- Upgrade 3: Quick-Parry Shield Polish -->
+                    <button onclick="buyShopUpgrade('shield')" class="flex flex-col justify-between text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-indigo-300/40 hover:border-indigo-300 transition-all cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-bold text-base text-indigo-200">🛡️ Candy Shield Polish</span>
+                                <span id="shop-shield-lvl" class="text-xs font-ui font-bold px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-100">Lv. 0</span>
+                            </div>
+                            <p class="font-ui text-xs text-slate-300 mt-1">Reduces your [F] 0.9s Shield Parry cooldown so you can parry faster!</p>
+                        </div>
+                        <div class="mt-3 font-display font-bold text-sm text-yellow-300">
+                            Cost: <span id="shop-shield-cost">8</span> 🪙
+                        </div>
+                    </button>
+
+                    <!-- Upgrade 4: Mega Snowball Cannon -->
+                    <button onclick="buyShopUpgrade('snowball')" class="flex flex-col justify-between text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-cyan-300/40 hover:border-cyan-300 transition-all cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-bold text-base text-cyan-200">❄️ Mega Snowball Launcher</span>
+                                <span id="shop-snowball-lvl" class="text-xs font-ui font-bold px-2 py-0.5 rounded bg-cyan-500/30 text-cyan-100">Lv. 0</span>
+                            </div>
+                            <p class="font-ui text-xs text-slate-300 mt-1">Snowballs deal +1 Heart damage directly to Goobers &amp; recharge faster!</p>
+                        </div>
+                        <div class="mt-3 font-display font-bold text-sm text-yellow-300">
+                            Cost: <span id="shop-snowball-cost">10</span> 🪙
+                        </div>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/15">
+                    <span class="font-ui text-xs text-emerald-200">🎄 Tip: Parry Goobers with [F] (0.9s timing) to take away their 3 Hearts &amp; earn bonus Coins!</span>
+                    <button onclick="exitSantaShopToNextLevel()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#04091a] font-display font-bold text-base shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all cursor-pointer whitespace-nowrap">
+                        Continue to Next Level ➔
+                    </button>
+                </div>
+            </div>
         </div>
     </main>
 
     <!-- Compact Bottom Controls Bar (DOM) -->
-    <footer class="w-full max-w-[1380px] flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 rounded-xl bg-[#071126]/85 backdrop-blur-md border border-sky-400/25 text-xs font-ui text-sky-100 shrink-0">
+    <footer class="w-full max-w-[1420px] flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 rounded-xl bg-[#071126]/85 backdrop-blur-md border border-sky-400/25 text-xs font-ui text-sky-100 shrink-0">
         <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-red-500/25 border border-red-400/50 text-red-200 font-bold">W A S D</span>
-            <span>Move</span>
+            <span class="px-2 py-0.5 rounded-md bg-red-500/25 border border-red-400/50 text-red-200 font-bold">W A S D / ARROWS</span>
+            <span>Move (Top-Down)</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 font-bold">F</span>
+            <span>Shield Parry (0.9s Timing = -1 ❤️ to Goober!)</span>
             <span class="px-2 py-0.5 rounded-md bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold">SPACE</span>
             <span>Shoot Snowball (5s CD)</span>
             <span class="px-2 py-0.5 rounded-md bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold">SHIFT</span>
             <span>Sprint</span>
             <span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-bold">E</span>
             <span>Interact</span>
-            <span class="px-2 py-0.5 rounded-md bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold">C</span>
-            <span>Jump</span>
-            <span class="px-2 py-0.5 rounded-md bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold">R</span>
-            <span>Flashlight</span>
         </div>
-        <div class="hidden lg:flex items-center gap-2 text-sky-200 font-semibold">
-            <span>👻 Green, Red &amp; Yellow Goobers (-½ ❤️)</span>
+        <div class="hidden xl:flex items-center gap-2 text-sky-200 font-semibold">
+            <span>👻 Goobers have 3 ❤️ (Touch = -1 ❤️)</span>
             <span>•</span>
-            <span>🌍 10 Christmas Worlds + Final Boss</span>
+            <span>🎅 Santa's Shop inside House</span>
         </div>
     </footer>
 
@@ -160,21 +241,23 @@
         // DOM HUD Elements
         const worldBadge = document.getElementById('world-badge');
         const worldTitle = document.getElementById('world-title');
+        const scaleSubtitle = document.getElementById('scale-subtitle');
         const statusPill = document.getElementById('status-pill');
         const livesDisplay = document.getElementById('lives-display');
+        const coinsDisplay = document.getElementById('coins-display');
         const objectiveBox = document.getElementById('objective-box');
         const objectiveIcon = document.getElementById('objective-icon');
         const objectiveLabel = document.getElementById('objective-label');
         const objectiveCount = document.getElementById('objective-count');
+        const shieldStatusEl = document.getElementById('shield-status');
+        const shieldBox = document.getElementById('shield-box');
         const snowballStatusEl = document.getElementById('snowball-status');
         const snowballBox = document.getElementById('snowball-box');
         const sprintStatusEl = document.getElementById('sprint-status');
         const sprintBox = document.getElementById('sprint-box');
-        const flashlightStatusEl = document.getElementById('flashlight-status');
-        const flashlightBox = document.getElementById('flashlight-box');
         const eventBanner = document.getElementById('event-banner');
         const interactPrompt = document.getElementById('interact-prompt');
-        const lookHint = document.getElementById('look-hint');
+        const santaShopModal = document.getElementById('santa-shop-modal');
 
         // LIGHTWEIGHT WEB AUDIO SOUND EFFECTS
         let audioCtx = null;
@@ -204,17 +287,17 @@
             KeyA: false,
             KeyS: false,
             KeyD: false,
+            ArrowUp: false,
+            ArrowDown: false,
             ArrowLeft: false,
             ArrowRight: false,
-            ArrowUp: false,
-            KeyC: false,
             ShiftLeft: false,
             ShiftRight: false
         };
 
-        let isDraggingLook = false;
-        let lastMouseX = 0;
-        let lastMouseY = 0;
+        let mouseScreenX = 0;
+        let mouseScreenY = 0;
+        let hasMouseMoved = false;
 
         // =========================================================================
         // 10 DISTINCT CHRISTMAS WORLDS + LEVEL 11 FINAL BOSS THEME
@@ -223,15 +306,11 @@
             {
                 level: 1,
                 name: 'Classic Red & Green Wonderland',
-                skyTop: '#030714',
-                skyMid: '#08152e',
-                skyBottom: '#112a54',
-                aurora1: 'rgba(34, 197, 94, 0.16)',
-                aurora2: 'rgba(239, 68, 68, 0.14)',
-                snowTop: '#bae6fd',
-                snowMid: '#e0f2fe',
-                snowBot: '#ffffff',
-                iceFill: 'rgba(125, 211, 252, 0.55)',
+                skyBg: '#061126',
+                snowFill: '#e0f2fe',
+                snowEdge: '#bae6fd',
+                gridLine: 'rgba(56, 189, 248, 0.16)',
+                iceFill: 'rgba(125, 211, 252, 0.52)',
                 iceStroke: '#38bdf8',
                 houseWall: '#1e293b',
                 houseRoof: '#dc2626',
@@ -241,14 +320,10 @@
             {
                 level: 2,
                 name: 'Peppermint Candy Cane Ridge',
-                skyTop: '#19050d',
-                skyMid: '#360b1c',
-                skyBottom: '#591630',
-                aurora1: 'rgba(244, 63, 94, 0.2)',
-                aurora2: 'rgba(255, 255, 255, 0.15)',
-                snowTop: '#fecdd3',
-                snowMid: '#ffe4e6',
-                snowBot: '#ffffff',
+                skyBg: '#240712',
+                snowFill: '#ffe4e6',
+                snowEdge: '#fecdd3',
+                gridLine: 'rgba(244, 63, 94, 0.16)',
                 iceFill: 'rgba(251, 113, 133, 0.45)',
                 iceStroke: '#f43f5e',
                 houseWall: '#4c0519',
@@ -259,15 +334,11 @@
             {
                 level: 3,
                 name: 'Frosted Glacier Aurora',
-                skyTop: '#02131d',
-                skyMid: '#06283d',
-                skyBottom: '#0e4d64',
-                aurora1: 'rgba(56, 189, 248, 0.24)',
-                aurora2: 'rgba(45, 212, 191, 0.18)',
-                snowTop: '#a5f3fc',
-                snowMid: '#cffafe',
-                snowBot: '#f0f9ff',
-                iceFill: 'rgba(34, 211, 238, 0.52)',
+                skyBg: '#041c2b',
+                snowFill: '#cffafe',
+                snowEdge: '#a5f3fc',
+                gridLine: 'rgba(6, 182, 212, 0.16)',
+                iceFill: 'rgba(34, 211, 238, 0.5)',
                 iceStroke: '#06b6d4',
                 houseWall: '#0f2942',
                 houseRoof: '#0284c7',
@@ -277,14 +348,10 @@
             {
                 level: 4,
                 name: 'Golden Starlight Village',
-                skyTop: '#140f03',
-                skyMid: '#2b2108',
-                skyBottom: '#4a3810',
-                aurora1: 'rgba(250, 204, 21, 0.22)',
-                aurora2: 'rgba(251, 146, 60, 0.15)',
-                snowTop: '#fef08a',
-                snowMid: '#fef9c3',
-                snowBot: '#ffffff',
+                skyBg: '#1c1505',
+                snowFill: '#fef9c3',
+                snowEdge: '#fef08a',
+                gridLine: 'rgba(234, 179, 8, 0.16)',
                 iceFill: 'rgba(253, 224, 71, 0.42)',
                 iceStroke: '#eab308',
                 houseWall: '#3b2610',
@@ -295,14 +362,10 @@
             {
                 level: 5,
                 name: 'Sugarplum Purple Frost',
-                skyTop: '#120624',
-                skyMid: '#260e47',
-                skyBottom: '#421975',
-                aurora1: 'rgba(192, 132, 252, 0.24)',
-                aurora2: 'rgba(244, 114, 182, 0.18)',
-                snowTop: '#e9d5ff',
-                snowMid: '#f3e8ff',
-                snowBot: '#ffffff',
+                skyBg: '#190830',
+                snowFill: '#f3e8ff',
+                snowEdge: '#e9d5ff',
+                gridLine: 'rgba(168, 85, 247, 0.16)',
                 iceFill: 'rgba(192, 132, 252, 0.45)',
                 iceStroke: '#a855f7',
                 houseWall: '#2e1065',
@@ -313,14 +376,10 @@
             {
                 level: 6,
                 name: 'Evergreen Pine Sanctuary',
-                skyTop: '#03170d',
-                skyMid: '#072e1b',
-                skyBottom: '#0e4f2f',
-                aurora1: 'rgba(74, 222, 128, 0.24)',
-                aurora2: 'rgba(250, 204, 21, 0.14)',
-                snowTop: '#bbf7d0',
-                snowMid: '#dcfce7',
-                snowBot: '#ffffff',
+                skyBg: '#051f12',
+                snowFill: '#dcfce7',
+                snowEdge: '#bbf7d0',
+                gridLine: 'rgba(34, 197, 94, 0.16)',
                 iceFill: 'rgba(74, 222, 128, 0.42)',
                 iceStroke: '#22c55e',
                 houseWall: '#064e3b',
@@ -331,14 +390,10 @@
             {
                 level: 7,
                 name: 'Cranberry & Gold Gala',
-                skyTop: '#1a0608',
-                skyMid: '#3b0d12',
-                skyBottom: '#631720',
-                aurora1: 'rgba(248, 113, 113, 0.22)',
-                aurora2: 'rgba(253, 224, 71, 0.18)',
-                snowTop: '#fed7aa',
-                snowMid: '#ffedd5',
-                snowBot: '#ffffff',
+                skyBg: '#24080b',
+                snowFill: '#ffedd5',
+                snowEdge: '#fed7aa',
+                gridLine: 'rgba(249, 115, 22, 0.16)',
                 iceFill: 'rgba(251, 146, 60, 0.42)',
                 iceStroke: '#f97316',
                 houseWall: '#450a0a',
@@ -349,14 +404,10 @@
             {
                 level: 8,
                 name: 'Gingerbread & Cocoa Hollow',
-                skyTop: '#170c05',
-                skyMid: '#2e180a',
-                skyBottom: '#4d2912',
-                aurora1: 'rgba(251, 146, 60, 0.2)',
-                aurora2: 'rgba(52, 211, 153, 0.15)',
-                snowTop: '#fde68a',
-                snowMid: '#fef3c7',
-                snowBot: '#ffffff',
+                skyBg: '#211107',
+                snowFill: '#fef3c7',
+                snowEdge: '#fde68a',
+                gridLine: 'rgba(217, 119, 6, 0.16)',
                 iceFill: 'rgba(245, 158, 11, 0.4)',
                 iceStroke: '#d97706',
                 houseWall: '#78350f',
@@ -367,15 +418,11 @@
             {
                 level: 9,
                 name: 'Silver Bells & Mint Snow',
-                skyTop: '#061517',
-                skyMid: '#0e2c30',
-                skyBottom: '#19474d',
-                aurora1: 'rgba(110, 231, 183, 0.24)',
-                aurora2: 'rgba(226, 232, 240, 0.2)',
-                snowTop: '#cbd5e1',
-                snowMid: '#e2e8f0',
-                snowBot: '#f8fafc',
-                iceFill: 'rgba(148, 163, 184, 0.52)',
+                skyBg: '#081d20',
+                snowFill: '#e2e8f0',
+                snowEdge: '#cbd5e1',
+                gridLine: 'rgba(100, 116, 139, 0.18)',
+                iceFill: 'rgba(148, 163, 184, 0.5)',
                 iceStroke: '#64748b',
                 houseWall: '#1e293b',
                 houseRoof: '#0d9488',
@@ -385,14 +432,10 @@
             {
                 level: 10,
                 name: 'Royal North Pole Citadel',
-                skyTop: '#080624',
-                skyMid: '#131047',
-                skyBottom: '#211c73',
-                aurora1: 'rgba(129, 140, 248, 0.26)',
-                aurora2: 'rgba(244, 63, 94, 0.2)',
-                snowTop: '#c7d2fe',
-                snowMid: '#e0e7ff',
-                snowBot: '#ffffff',
+                skyBg: '#0c0933',
+                snowFill: '#e0e7ff',
+                snowEdge: '#c7d2fe',
+                gridLine: 'rgba(99, 102, 241, 0.18)',
                 iceFill: 'rgba(129, 140, 248, 0.48)',
                 iceStroke: '#6366f1',
                 houseWall: '#1e1b4b',
@@ -402,15 +445,11 @@
             },
             {
                 level: 11,
-                name: 'FINAL BOSS: Mega Frost Goober Citadel',
-                skyTop: '#170308',
-                skyMid: '#330612',
-                skyBottom: '#570a1e',
-                aurora1: 'rgba(239, 68, 68, 0.28)',
-                aurora2: 'rgba(34, 197, 94, 0.24)',
-                snowTop: '#fecaca',
-                snowMid: '#fee2e2',
-                snowBot: '#ffffff',
+                name: 'FINAL BOSS: Mega Frost Goober King',
+                skyBg: '#24050d',
+                snowFill: '#fee2e2',
+                snowEdge: '#fecaca',
+                gridLine: 'rgba(220, 38, 38, 0.18)',
                 iceFill: 'rgba(239, 68, 68, 0.42)',
                 iceStroke: '#dc2626',
                 houseWall: '#1f2937',
@@ -429,9 +468,12 @@
             radio: { id: 'radio', name: 'Tune North Pole Radio', color: '#a855f7' }
         };
 
-        // GAME STATE
-        let currentLevel = 1; // 1..10 = Worlds, 11 = Final Boss Battle!
+        // =========================================================================
+        // GAME STATE & LEVEL SCALING FORMULAS (FROM STUDENT INPUT FORM)
+        // =========================================================================
+        let currentLevel = 1; // 1..10 = Worlds, 11 = Final Boss!
         let scene = 'outside'; // 'outside' | 'house' | 'boss'
+        let shopOpen = false;
         let worldTime = 0;
         let bannerTimeout = null;
         let gameOver = false;
@@ -439,245 +481,272 @@
         let screenFlash = { color: '#22c55e', alpha: 0 };
         let screenShake = 0;
 
-        // FIRST-PERSON PLAYER STATE (3.0 Hearts = 6 half-hearts!)
+        // Top-down camera smooth position
+        const camera = { x: 0, y: 0 };
+
+        // Level scaling helper:
+        // - Level 1: Map 1.0x (100%), Player 1.0x, Enemy 1.0x, 1 Green Goober
+        // - Levels 2..4: Map +10%/lvl, Player +10%/lvl, Enemy +5%/lvl, +1 Green Goober/lvl
+        // - Levels 5..10: Map +10%/lvl, Player +5%/lvl, Enemy +10%/lvl, +3 Green Goobers/lvl
+        function getLevelModifiers(lvl) {
+            if (lvl <= 1) {
+                return {
+                    mapScale: 1.0,
+                    playerSpeedMult: 1.0,
+                    enemySpeedMult: 1.0,
+                    greenGooberCount: 1
+                };
+            }
+            const mapScale = Number((1 + 0.10 * (lvl - 1)).toFixed(2));
+            let playerSpeedMult = 1.0;
+            let enemySpeedMult = 1.0;
+            let greenGooberCount = 1;
+
+            for (let i = 2; i <= lvl; i++) {
+                if (i <= 4) {
+                    playerSpeedMult *= 1.10; // +10% faster each level
+                    enemySpeedMult *= 1.05;  // +5% faster each level
+                    greenGooberCount += 1;   // +1 extra enemy each level
+                } else {
+                    playerSpeedMult *= 1.05; // +5% faster each new level (levels 5-10)
+                    enemySpeedMult *= 1.10;  // +10% faster each new level (levels 5-10)
+                    greenGooberCount += 3;   // +3 extra enemies each level (levels 5-10)
+                }
+            }
+
+            return {
+                mapScale,
+                playerSpeedMult,
+                enemySpeedMult,
+                greenGooberCount
+            };
+        }
+
+        // PLAYER STATE (Top-Down Blond Stickman with Santa Hat!)
         const player = {
             x: 0,
-            y: -11,
-            z: 0,
-            vz: 0,
-            grounded: true,
-            yaw: 0,
-            pitch: 0,
-            eyeHeight: 1.65,
-            baseWalkSpeed: 3.85,
-            hearts: 3.0,
-            maxHearts: 3.0,
+            y: 420,
+            radius: 18,
+            facingAngle: -Math.PI / 2,
+            baseWalkSpeed: 235,
+            hearts: 3,
+            maxHearts: 3,
+            coins: 10,
             immunity: 0,
-            flashlightOn: false,
-            bobPhase: 0,
-            doorOpenProgress: 0,
-            doorOpening: false
+            walkCycle: 0
         };
 
-        // SPRINT POWER (5.0s duration, 7.0s cooldown)
+        // SANTA'S SHOP UPGRADES
+        const shopUpgrades = {
+            speedLvl: 0,
+            heartLvl: 0,
+            shieldLvl: 0,
+            snowballLvl: 0
+        };
+
+        // SHIELD PARRY ABILITY ([F] key, 0.9s active parry timing window!)
+        const shieldPower = {
+            activeTimer: 0,
+            maxActive: 0.9,     // Exact 0.9 seconds timing window!
+            cooldown: 0,
+            baseCooldown: 2.2
+        };
+
+        // SPRINT POWER (Shift)
         const sprint = {
             active: false,
-            maxDuration: 5.0,
-            remaining: 5.0,
-            maxCooldown: 7.0,
+            maxDuration: 4.5,
+            remaining: 4.5,
+            maxCooldown: 6.0,
             cooldown: 0
         };
 
-        // SNOWBALL SHOOTING POWER (Spacebar, 5.0s Cooldown!)
+        // SNOWBALL SHOOTING POWER (Spacebar, 5.0s Cooldown)
         const snowballPower = {
             cooldown: 0,
-            maxCooldown: 5.0,
-            throwAnim: 0,
-            closeRange: 13.5 // Can shoot when monster gets close to the player!
+            baseCooldown: 5.0
         };
-        let snowballs3D = [];
+        let snowballs = [];
 
-        // ENEMIES: 1. Green Goober, 2. Red Goober, 3. Yellow Goober (with random spooky colors!)
+        // ENEMIES: Green Goobers (3 Hearts each!) + Red & Yellow Goobers
         let goobers = [];
-
-        // LEVEL 11 FINAL BOSS STATE
         let boss = null;
 
-        // LEVEL TASK STATIONS & INDOOR CANDY CANES
+        // WORLD GEOMETRY (Scaled by mapScale!)
+        let mapHalfW = 760;
+        let mapHalfH = 560;
+        let houses = [];
+        let icePatches = [];
+        let outdoorProps = [];
         let taskStations = [];
         let indoorCandyCanes = [];
-        let targetCandyCanes = 6;
+        let targetCandyCanes = 5;
 
-        // HOUSES IN THE ANTARCTIC WINTER WONDERLAND
-        const houses = [
-            {
-                id: 'west_cabin',
-                cx: -10.5,
-                cy: 7.5,
-                halfW: 2.6,
-                halfD: 2.2,
-                wallH: 2.7,
-                roofH: 1.5,
-                isHome: false
-            },
-            {
-                id: 'east_cabin',
-                cx: 11.0,
-                cy: 4.5,
-                halfW: 2.6,
-                halfD: 2.2,
-                wallH: 2.7,
-                roofH: 1.5,
-                isHome: false
-            },
-            {
-                id: 'home_house',
-                cx: 0.0,
-                cy: 12.2,
-                halfW: 3.3,
-                halfD: 2.6,
-                wallH: 3.1,
-                roofH: 1.7,
-                isHome: true
-            }
-        ];
+        let footprints = [];
+        let particles = [];
+        let zapBeams = [];
+        let floatingTexts = [];
 
-        const icePatches = [
-            { x: -3.8, y: -5.2, r: 2.4 },
-            { x: 4.6, y: -2.0, r: 2.7 },
-            { x: -1.5, y: 5.2, r: 2.2 },
-            { x: 6.2, y: 8.5, r: 2.1 }
-        ];
-
-        const outdoorProps = [
-            { x: -7.5, y: -8.5, type: 'candycane' },
-            { x: 7.2, y: -8.0, type: 'snowman' },
-            { x: -9.5, y: -1.0, type: 'tree' },
-            { x: 8.8, y: -1.5, type: 'tree' },
-            { x: -4.2, y: 9.2, type: 'presents' },
-            { x: 4.2, y: 9.2, type: 'presents' },
-            { x: -5.8, y: -2.5, type: 'lamp' },
-            { x: 5.5, y: 3.2, type: 'lamp' },
-            { x: -12.5, y: 11.5, type: 'tree' },
-            { x: 12.5, y: 11.5, type: 'tree' }
-        ];
-
-        let particles3D = [];
-        let zapBeams3D = [];
-
-        const skyStars = Array.from({ length: 110 }, (_, i) => ({
-            yaw: (i / 110) * Math.PI * 2 + Math.random() * 0.2,
-            elev: 0.05 + Math.random() * 0.42,
-            r: 0.8 + Math.random() * 1.9,
-            phase: i * 0.7
-        }));
-
-        const snowParticles = Array.from({ length: 140 }, () => ({
-            x: (Math.random() - 0.5) * 28,
-            y: (Math.random() - 0.5) * 28,
-            z: Math.random() * 8,
-            speedZ: 1.1 + Math.random() * 1.3,
-            driftPhase: Math.random() * Math.PI * 2
+        const fallingSnow = Array.from({ length: 120 }, () => ({
+            x: (Math.random() - 0.5) * 1800,
+            y: (Math.random() - 0.5) * 1400,
+            r: 1.5 + Math.random() * 2.5,
+            vy: 35 + Math.random() * 45,
+            vx: -15 + Math.random() * 30
         }));
 
         // =========================================================================
-        // RANDOMIZED GOOBER COLOR GENERATOR & ENEMY SPAWNER
+        // GOOBER SPAWNER (3 HEARTS EACH, GREEN GHOST LOOK)
         // =========================================================================
-        function pickRandomGooberPalette(type) {
+        function createGoober(type, index, x, y, enemySpeedMult) {
             const palettes = {
-                green: [
-                    { top: '#bbf7d0', mid: '#22c55e', deep: '#15803d', aura: 'rgba(34, 197, 94, 0.78)' },
-                    { top: '#a7f3d0', mid: '#10b981', deep: '#047857', aura: 'rgba(16, 185, 129, 0.78)' },
-                    { top: '#d9f99d', mid: '#84cc16', deep: '#4d7c0f', aura: 'rgba(132, 204, 22, 0.78)' },
-                    { top: '#99f6e4', mid: '#14b8a6', deep: '#0f766e', aura: 'rgba(20, 184, 166, 0.78)' }
-                ],
-                red: [
-                    { top: '#fecaca', mid: '#ef4444', deep: '#b91c1c', aura: 'rgba(239, 68, 68, 0.78)' },
-                    { top: '#fecdd3', mid: '#f43f5e', deep: '#be123c', aura: 'rgba(244, 63, 94, 0.78)' },
-                    { top: '#fed7aa', mid: '#f97316', deep: '#c2410c', aura: 'rgba(249, 115, 22, 0.78)' },
-                    { top: '#fbcfe8', mid: '#ec4899', deep: '#be185d', aura: 'rgba(236, 72, 153, 0.78)' }
-                ],
-                yellow: [
-                    { top: '#fef08a', mid: '#eab308', deep: '#a16207', aura: 'rgba(234, 179, 8, 0.78)' },
-                    { top: '#fde68a', mid: '#f59e0b', deep: '#b45309', aura: 'rgba(245, 158, 11, 0.78)' },
-                    { top: '#fef9c3', mid: '#facc15', deep: '#ca8a04', aura: 'rgba(250, 204, 21, 0.78)' },
-                    { top: '#ecfccb', mid: '#a3e635', deep: '#65a30d', aura: 'rgba(163, 230, 53, 0.78)' }
-                ]
+                green: { body: '#22c55e', light: '#bbf7d0', dark: '#15803d', aura: 'rgba(34, 197, 94, 0.35)' },
+                red: { body: '#ef4444', light: '#fecaca', dark: '#b91c1c', aura: 'rgba(239, 68, 68, 0.35)' },
+                yellow: { body: '#eab308', light: '#fef08a', dark: '#a16207', aura: 'rgba(234, 179, 8, 0.35)' }
             };
-            const list = palettes[type] || palettes.green;
-            return list[Math.floor(Math.random() * list.length)];
-        }
-
-        function createGoober(type, index, x, y) {
             const labels = {
                 green: 'Green Goober',
                 red: 'Red Goober',
                 yellow: 'Yellow Goober'
             };
+
             return {
                 id: `${type}_${index}_${Math.random().toString(36).slice(2, 6)}`,
                 type,
                 label: labels[type],
-                palette: pickRandomGooberPalette(type),
+                palette: palettes[type] || palettes.green,
                 x,
                 y,
-                z: 0.45,
-                chaseSpeed: 3.65,   // Medium normal pace
-                patrolSpeed: 1.95,
-                chaseRadius: 11.5,  // Chases Stickman when nearby!
+                radius: 22,
+                hearts: 3,        // Every goober has 3 hearts!
+                maxHearts: 3,
+                chaseSpeed: 158 * enemySpeedMult,  // Medium normal pace + level scaling
+                patrolSpeed: 88 * enemySpeedMult,
+                chaseRadius: 430, // Chases Stickman when nearby!
                 active: true,
                 chasing: false,
                 stunTimer: 0,
-                respawnTimer: 0,
+                hitFlash: 0,
                 wobble: Math.random() * Math.PI * 2,
                 patrolAngle: Math.random() * Math.PI * 2
             };
         }
 
-        function spawnGoobersForLevel(lvl) {
-            goobers = [];
-
-            // Rule from prompt: "After 2 levels you add another green goober."
-            // Levels 1-2: 1 Green Goober | Levels 3-4: 2 | Levels 5-6: 3 | Levels 7-8: 4 | Levels 9-10: 5
-            const extraGreenGoobers = Math.floor((lvl - 1) / 2);
-            const greenCount = 1 + extraGreenGoobers;
-
-            const spawnSpots = [
-                [-5.5, 3.5],
-                [5.8, 2.5],
-                [-7.5, -1.5],
-                [7.2, -3.5],
-                [0.0, 6.5],
-                [-4.2, 7.8],
-                [4.8, 7.2],
-                [-8.5, 3.0]
-            ];
-
-            let spotIdx = 0;
-            for (let g = 0; g < greenCount; g++) {
-                const [sx, sy] = spawnSpots[spotIdx % spawnSpots.length];
-                spotIdx++;
-                goobers.push(createGoober('green', g + 1, sx, sy));
-            }
-
-            // Also spawn 2. Red Goober and 3. Yellow Goober!
-            const [rx, ry] = spawnSpots[spotIdx % spawnSpots.length];
-            spotIdx++;
-            goobers.push(createGoober('red', 1, rx, ry));
-
-            const [yx, yy] = spawnSpots[spotIdx % spawnSpots.length];
-            spotIdx++;
-            goobers.push(createGoober('yellow', 1, yx, yy));
+        function spawnFloatingText(x, y, text, color = '#ffffff') {
+            floatingTexts.push({
+                x,
+                y,
+                text,
+                color,
+                life: 1.15
+            });
         }
 
+        function spawnBurst(x, y, colors, count = 18, speedScale = 1.0) {
+            const palette = Array.isArray(colors) ? colors : [colors];
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = (55 + Math.random() * 165) * speedScale;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    life: 1.0,
+                    decay: 1.1 + Math.random() * 0.7,
+                    size: 3 + Math.random() * 4.5,
+                    color: palette[i % palette.length]
+                });
+            }
+        }
+
+        // =========================================================================
+        // LEVEL SETUP (LEVEL 1 = BASE LAYOUT & 1 GREEN GOOBER; LEVELS 2-10 SCALE!)
+        // =========================================================================
         function setupLevel(lvl) {
             currentLevel = lvl;
+            shopOpen = false;
+            santaShopModal.classList.add('hidden');
+
             const cfg = WORLD_CONFIGS[Math.min(lvl - 1, WORLD_CONFIGS.length - 1)];
+            const mods = getLevelModifiers(lvl);
+            const s = mods.mapScale;
 
-            player.x = 0.0;
-            player.y = -11.5;
-            player.z = 0;
-            player.vz = 0;
-            player.grounded = true;
-            player.yaw = 0;
-            player.pitch = 0;
+            // Scale map dimensions (+10% each level after Level 1)
+            mapHalfW = Math.round(760 * s);
+            mapHalfH = Math.round(560 * s);
+
+            // Spawn Stickman at bottom path looking north toward the village
+            player.x = 0;
+            player.y = mapHalfH - 95;
+            player.facingAngle = -Math.PI / 2;
             player.immunity = 1.4;
-            player.doorOpening = false;
-            player.doorOpenProgress = 0;
+            camera.x = player.x;
+            camera.y = player.y;
 
-            snowballs3D = [];
-            particles3D = [];
-            zapBeams3D = [];
+            snowballs = [];
+            particles = [];
+            zapBeams = [];
+            footprints = [];
+            floatingTexts = [];
 
             if (lvl <= 10) {
                 scene = 'outside';
                 boss = null;
 
-                // Level-specific task positions & task types
-                const offsets = [
-                    { x: -6.8 + ((lvl % 3) - 1) * 1.1, y: -3.8 + ((lvl % 2) * 1.4) },
-                    { x: 6.5 - ((lvl % 3) - 1) * 1.1, y: -3.2 + (((lvl + 1) % 2) * 1.5) },
-                    { x: ((lvl % 3) - 1) * 2.2, y: 4.2 + ((lvl % 2) * 0.9) }
+                // Level 1 uses the exact classic layout; Levels 2+ scale the map by +10% each level
+                houses = [
+                    {
+                        id: 'west_cabin',
+                        cx: -430 * s,
+                        cy: -240 * s,
+                        halfW: 105,
+                        halfD: 85,
+                        isHome: false
+                    },
+                    {
+                        id: 'east_cabin',
+                        cx: 440 * s,
+                        cy: -160 * s,
+                        halfW: 105,
+                        halfD: 85,
+                        isHome: false
+                    },
+                    {
+                        id: 'home_house',
+                        cx: 0,
+                        cy: -mapHalfH + 145,
+                        halfW: 145,
+                        halfD: 105,
+                        isHome: true
+                    }
+                ];
+
+                icePatches = [
+                    { x: -210 * s, y: 180 * s, rx: 110 * s, ry: 75 * s },
+                    { x: 240 * s, y: 110 * s, rx: 120 * s, ry: 80 * s },
+                    { x: -90 * s, y: -150 * s, rx: 95 * s, ry: 68 * s },
+                    { x: 290 * s, y: -310 * s, rx: 95 * s, ry: 65 * s }
+                ];
+
+                outdoorProps = [
+                    { x: -330 * s, y: 320 * s, type: 'candycane' },
+                    { x: 320 * s, y: 300 * s, type: 'snowman' },
+                    { x: -460 * s, y: 40 * s, type: 'tree' },
+                    { x: 450 * s, y: 55 * s, type: 'tree' },
+                    { x: -195 * s, y: -mapHalfH + 215, type: 'presents' },
+                    { x: 195 * s, y: -mapHalfH + 215, type: 'presents' },
+                    { x: -270 * s, y: 65 * s, type: 'lamp' },
+                    { x: 260 * s, y: -60 * s, type: 'lamp' },
+                    { x: -560 * s, y: -390 * s, type: 'tree' },
+                    { x: 560 * s, y: -390 * s, type: 'tree' }
+                ];
+
+                // Task stations (Level 1 has fixed classic positions; Levels 2+ scale with map)
+                const baseTaskCoords = [
+                    { x: -310 * s, y: 155 * s },
+                    { x: 315 * s, y: 145 * s },
+                    { x: 0, y: -120 * s }
                 ];
 
                 taskStations = cfg.taskTypes.map((tKey, idx) => {
@@ -686,72 +755,97 @@
                         id: meta.id,
                         name: meta.name,
                         color: meta.color,
-                        x: offsets[idx].x,
-                        y: offsets[idx].y,
+                        x: baseTaskCoords[idx].x,
+                        y: baseTaskCoords[idx].y,
                         completed: false
                     };
                 });
 
-                // Candy canes inside the house for after beating tasks
-                targetCandyCanes = Math.min(10, 5 + Math.floor(lvl / 2));
-                const allCanes = [
-                    { x: -4.2, y: 2.2, collected: false, phase: 0.0 },
-                    { x: 4.2, y: 2.2, collected: false, phase: 0.6 },
-                    { x: -5.0, y: 5.5, collected: false, phase: 1.2 },
-                    { x: 5.0, y: 5.5, collected: false, phase: 1.8 },
-                    { x: -2.4, y: 6.8, collected: false, phase: 2.4 },
-                    { x: 2.4, y: 6.8, collected: false, phase: 3.0 },
-                    { x: 0.0, y: 4.6, collected: false, phase: 3.6 },
-                    { x: -4.5, y: 8.6, collected: false, phase: 4.2 },
-                    { x: 4.5, y: 8.6, collected: false, phase: 4.8 },
-                    { x: 0.0, y: 8.8, collected: false, phase: 5.4 }
+                // Spawn Green Goobers according to level rules:
+                // Level 1: ONLY 1 enemy (1 Green Goober)!
+                // Level 2+: 1 extra Green Goober each level (and +3 extra each level in 5-10)
+                goobers = [];
+                const greenCount = mods.greenGooberCount;
+                for (let g = 0; g < greenCount; g++) {
+                    const angle = (g / Math.max(1, greenCount)) * Math.PI * 2 + 0.5;
+                    const dist = lvl === 1 ? 260 : (240 + (g % 3) * 95) * Math.min(1.5, s);
+                    const gx = Math.max(-mapHalfW + 80, Math.min(mapHalfW - 80, Math.cos(angle) * dist));
+                    const gy = Math.max(-mapHalfH + 260, Math.min(mapHalfH - 220, Math.sin(angle) * dist - 40));
+                    goobers.push(createGoober('green', g + 1, gx, gy, mods.enemySpeedMult));
+                }
+
+                // Candy canes inside the Christmas house
+                targetCandyCanes = Math.min(8, 4 + Math.floor(lvl / 2));
+                const interiorSpots = [
+                    { x: -165, y: -95 },
+                    { x: 165, y: -95 },
+                    { x: -185, y: 85 },
+                    { x: 185, y: 85 },
+                    { x: 0, y: -135 },
+                    { x: 0, y: 115 },
+                    { x: -95, y: 0 },
+                    { x: 95, y: 0 }
                 ];
-                indoorCandyCanes = allCanes.slice(0, targetCandyCanes);
+                indoorCandyCanes = interiorSpots.slice(0, targetCandyCanes).map((pt, idx) => ({
+                    x: pt.x,
+                    y: pt.y,
+                    collected: false,
+                    phase: idx * 0.7
+                }));
 
-                spawnGoobersForLevel(lvl);
-                const greenCount = goobers.filter(g => g.type === 'green').length;
+                const pctMap = Math.round(mods.mapScale * 100);
+                const pctPlr = Math.round(mods.playerSpeedMult * 100);
+                const pctEnm = Math.round(mods.enemySpeedMult * 100);
 
-                worldBadge.textContent = `🌍 World ${lvl} / 10`;
+                worldBadge.textContent = `🌍 Level ${lvl} / 10`;
                 worldTitle.textContent = cfg.name;
-                setStatusPill(`🎄 World ${lvl}: Do 3 Tasks [E] & Blast Goobers [SPACE]!`, 'sky');
+                scaleSubtitle.textContent = `Top-Down View • Map ${pctMap}% • Speed ${pctPlr}% • Goobers ${pctEnm}% (${greenCount} Green Goober${greenCount > 1 ? 's' : ''})`;
+                setStatusPill(`🎄 Level ${lvl}: Do 3 Tasks [E] • Parry Goobers [F] (0.9s)!`, 'sky');
                 showBanner(
-                    `🌍 World ${lvl}: ${cfg.name} (${greenCount} Green, 1 Red, 1 Yellow Goober!)`,
+                    lvl === 1
+                        ? `🌍 Level 1: 1 Green Goober (3 ❤️)! Press [F] (0.9s timing) to Parry!`
+                        : `🌍 Level ${lvl}: Map ${pctMap}% • ${greenCount} Green Goobers (${pctEnm}% speed)!`,
                     'sky'
                 );
             } else {
                 // LEVEL 11: FINAL BOSS BATTLE!
                 scene = 'boss';
+                houses = [];
+                icePatches = [
+                    { x: -240, y: 120, rx: 120, ry: 85 },
+                    { x: 240, y: 120, rx: 120, ry: 85 }
+                ];
+                outdoorProps = [];
+
                 boss = {
                     name: 'MEGA FROST GOOBER KING',
                     x: 0,
-                    y: 7.5,
-                    z: 1.2,
-                    hp: 10,
-                    maxHp: 10,
-                    speed: 3.35,
+                    y: -240,
+                    radius: 48,
+                    hp: 12,
+                    maxHp: 12,
+                    speed: 195,
                     wobble: 0,
-                    stunTimer: 0,
-                    palette: pickRandomGooberPalette('green')
+                    stunTimer: 0
                 };
 
-                // 3 Boss Power Pylons that zap the Boss for 2 damage when activated!
                 taskStations = [
-                    { id: 'beacon', name: 'Overcharge North Pylon', x: -7.5, y: 5.5, color: '#38bdf8', completed: false },
-                    { id: 'beacon', name: 'Overcharge East Pylon', x: 7.5, y: 5.5, color: '#22c55e', completed: false },
-                    { id: 'beacon', name: 'Overcharge South Pylon', x: 0.0, y: -4.5, color: '#ef4444', completed: false }
+                    { id: 'beacon', name: 'Zap West Pylon', x: -340, y: -120, color: '#38bdf8', completed: false },
+                    { id: 'beacon', name: 'Zap East Pylon', x: 340, y: -120, color: '#22c55e', completed: false },
+                    { id: 'beacon', name: 'Zap South Pylon', x: 0, y: 220, color: '#ef4444', completed: false }
                 ];
 
-                // Boss summons 1 Green, 1 Red, and 1 Yellow Goober minion
                 goobers = [
-                    createGoober('green', 1, -6.5, 2.0),
-                    createGoober('red', 1, 6.5, 2.0),
-                    createGoober('yellow', 1, 0.0, 3.5)
+                    createGoober('green', 1, -260, 40, 1.35),
+                    createGoober('green', 2, 260, 40, 1.35),
+                    createGoober('green', 3, 0, -40, 1.35)
                 ];
 
                 worldBadge.textContent = '👑 FINAL BOSS';
                 worldTitle.textContent = cfg.name;
-                setStatusPill('👑 BOSS FIGHT! Shoot Snowballs [SPACE] & Zap Pylons [E]!', 'red');
-                showBanner('👑 FINAL BOSS! Shoot Snowballs [SPACE] at the Mega Frost Goober!', 'red');
+                scaleSubtitle.textContent = 'Top-Down Final Arena • Parry [F] & Shoot Snowballs [SPACE]!';
+                setStatusPill('👑 BOSS FIGHT! Parry [F], Shoot Snowballs [SPACE] & Zap Pylons [E]!', 'red');
+                showBanner('👑 FINAL BOSS! Defeat the Mega Frost Goober King!', 'red');
             }
 
             updateHUD();
@@ -771,15 +865,10 @@
                 'border-amber-400', 'text-amber-100'
             );
 
-            if (tone === 'red') {
-                eventBanner.classList.add('border-red-400', 'text-red-100');
-            } else if (tone === 'emerald') {
-                eventBanner.classList.add('border-emerald-400', 'text-emerald-100');
-            } else if (tone === 'amber') {
-                eventBanner.classList.add('border-amber-400', 'text-amber-100');
-            } else {
-                eventBanner.classList.add('border-sky-300', 'text-white');
-            }
+            if (tone === 'red') eventBanner.classList.add('border-red-400', 'text-red-100');
+            else if (tone === 'emerald') eventBanner.classList.add('border-emerald-400', 'text-emerald-100');
+            else if (tone === 'amber') eventBanner.classList.add('border-amber-400', 'text-amber-100');
+            else eventBanner.classList.add('border-sky-300', 'text-white');
 
             eventBanner.classList.remove('banner-pop');
             void eventBanner.offsetWidth;
@@ -805,18 +894,11 @@
             }
         }
 
-        function formatHeartsDisplay(hearts) {
-            if (hearts <= 0) return '💔 0.0';
-            const full = Math.floor(hearts);
-            const hasHalf = (hearts - full) >= 0.25;
-            let str = '❤️'.repeat(full);
-            if (hasHalf) str += '💔';
-            return `${str} (${hearts.toFixed(1)})`;
-        }
-
         function updateHUD() {
-            // Hearts (shows exact half-hearts like 2.5, 2.0, 1.5!)
-            livesDisplay.textContent = formatHeartsDisplay(player.hearts);
+            // Hearts (Integer hearts: 1 heart lost on touch!)
+            const heartIcons = player.hearts > 0 ? '❤️'.repeat(player.hearts) : '💔';
+            livesDisplay.textContent = `${heartIcons} (${player.hearts}/${player.maxHearts})`;
+            coinsDisplay.textContent = player.coins;
 
             // Objective Counter
             if (scene === 'boss' && boss) {
@@ -831,8 +913,23 @@
             } else {
                 const grabbed = indoorCandyCanes.filter(c => c.collected).length;
                 objectiveIcon.textContent = '🍬';
-                objectiveLabel.textContent = 'Candy Canes:';
+                objectiveLabel.textContent = 'Canes:';
                 objectiveCount.textContent = `${grabbed} / ${targetCandyCanes}`;
+            }
+
+            // Shield Parry Status ([F], 0.9s active window)
+            if (shieldPower.activeTimer > 0) {
+                shieldStatusEl.textContent = `PARRY! ${shieldPower.activeTimer.toFixed(1)}s`;
+                shieldStatusEl.className = 'font-display font-bold text-xs text-emerald-200';
+                shieldBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/35 border border-emerald-300 shadow-[0_0_16px_rgba(34,197,94,0.5)]';
+            } else if (shieldPower.cooldown > 0) {
+                shieldStatusEl.textContent = `CD ${shieldPower.cooldown.toFixed(1)}s`;
+                shieldStatusEl.className = 'font-display font-bold text-xs text-red-300';
+                shieldBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-red-500/20 border border-red-400/50';
+            } else {
+                shieldStatusEl.textContent = 'READY [F]';
+                shieldStatusEl.className = 'font-display font-bold text-xs text-indigo-200';
+                shieldBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/25 border border-indigo-300/60 shadow-[0_0_12px_rgba(129,140,248,0.3)]';
             }
 
             // Snowball Shooting Cooldown (Spacebar, 5s CD)
@@ -843,7 +940,7 @@
             } else {
                 snowballStatusEl.textContent = 'READY [SPACE]';
                 snowballStatusEl.className = 'font-display font-bold text-xs text-cyan-200';
-                snowballBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/60 shadow-[0_0_12px_rgba(34,211,238,0.28)]';
+                snowballBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/60';
             }
 
             // Sprint Status
@@ -860,45 +957,37 @@
                 sprintStatusEl.className = 'font-display font-bold text-xs text-amber-300';
                 sprintBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50';
             }
-
-            // Flashlight Status
-            if (player.flashlightOn) {
-                flashlightStatusEl.textContent = 'ON [R]';
-                flashlightStatusEl.className = 'font-display font-bold text-xs text-yellow-200';
-                flashlightBox.className = 'flex items-center gap-1 px-2.5 py-1 rounded-xl bg-yellow-400/25 border border-yellow-300/70 shadow-[0_0_12px_rgba(253,224,71,0.3)]';
-            } else {
-                flashlightStatusEl.textContent = 'OFF [R]';
-                flashlightStatusEl.className = 'font-display font-bold text-xs text-sky-200';
-                flashlightBox.className = 'flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-700/60 border border-sky-300/40';
-            }
         }
 
-        function spawnBurst3D(x, y, z, colors, count = 20, speedScale = 1.0) {
-            const palette = Array.isArray(colors) ? colors : [colors];
-            for (let i = 0; i < count; i++) {
-                const theta = Math.random() * Math.PI * 2;
-                const phi = (Math.random() - 0.25) * Math.PI * 0.7;
-                const spd = (1.5 + Math.random() * 4.2) * speedScale;
-                particles3D.push({
-                    x,
-                    y,
-                    z,
-                    vx: Math.cos(theta) * Math.cos(phi) * spd,
-                    vy: Math.sin(theta) * Math.cos(phi) * spd,
-                    vz: Math.sin(phi) * spd + 1.8,
-                    life: 1.0,
-                    decay: 0.7 + Math.random() * 0.6,
-                    size: 0.08 + Math.random() * 0.14,
-                    color: palette[i % palette.length]
-                });
+        // =========================================================================
+        // SHIELD PARRY ABILITY ([F] KEY — 0.9 SECOND TIMING WINDOW!)
+        // =========================================================================
+        function activateShieldParry() {
+            if (gameOver || gameWon || shopOpen) return;
+
+            if (shieldPower.activeTimer > 0) return;
+
+            if (shieldPower.cooldown > 0) {
+                playTone(180, 'square', 0.1, 0.05, 130);
+                showBanner(`🛡️ Shield recharging! (${shieldPower.cooldown.toFixed(1)}s)`, 'amber');
+                return;
             }
+
+            // Activate 0.9-second Parry Shield!
+            shieldPower.activeTimer = shieldPower.maxActive; // 0.9 seconds!
+            const effectiveCd = Math.max(0.8, shieldPower.baseCooldown - shopUpgrades.shieldLvl * 0.35);
+            shieldPower.cooldown = effectiveCd;
+
+            playTone(620, 'triangle', 0.18, 0.09, 980);
+            spawnBurst(player.x, player.y, ['#818cf8', '#38bdf8', '#ffffff'], 14, 0.8);
+            updateHUD();
         }
 
         // =========================================================================
         // SNOWBALL SHOOTING POWER (SPACEBAR, 5-SECOND COOLDOWN)
         // =========================================================================
         function shootSnowball() {
-            if (gameOver || gameWon) return;
+            if (gameOver || gameWon || shopOpen) return;
 
             if (snowballPower.cooldown > 0) {
                 playTone(190, 'square', 0.1, 0.05, 140);
@@ -906,55 +995,48 @@
                 return;
             }
 
-            // Check if a monster is close to the player (or always allow aiming near monsters!)
-            let nearestMonsterDist = Infinity;
-            for (const g of goobers) {
-                if (!g.active) continue;
-                const d = Math.hypot(g.x - player.x, g.y - player.y);
-                if (d < nearestMonsterDist) nearestMonsterDist = d;
-            }
-            if (boss && boss.hp > 0) {
-                const bd = Math.hypot(boss.x - player.x, boss.y - player.y);
-                if (bd < nearestMonsterDist) nearestMonsterDist = bd;
-            }
-
             if (scene === 'house') {
                 showBanner('🏠 No monsters inside the house! Grab the Candy Canes [E]!', 'sky');
                 return;
             }
 
-            if (nearestMonsterDist > snowballPower.closeRange) {
-                playTone(240, 'sine', 0.1, 0.05, 180);
-                showBanner('👻 Wait until a Goober gets closer to shoot a Snowball!', 'sky');
-                return;
+            // Aim toward nearest Goober/Boss if close, otherwise shoot in facing direction!
+            let aimAngle = player.facingAngle;
+            let bestDist = 360;
+            for (const g of goobers) {
+                if (!g.active) continue;
+                const d = Math.hypot(g.x - player.x, g.y - player.y);
+                if (d < bestDist) {
+                    bestDist = d;
+                    aimAngle = Math.atan2(g.y - player.y, g.x - player.x);
+                }
+            }
+            if (boss && boss.hp > 0) {
+                const bd = Math.hypot(boss.x - player.x, boss.y - player.y);
+                if (bd < bestDist) {
+                    aimAngle = Math.atan2(boss.y - player.y, boss.x - player.x);
+                }
             }
 
-            // Fire a fast 3D Snowball forward along player's aim!
-            snowballPower.cooldown = snowballPower.maxCooldown;
-            snowballPower.throwAnim = 0.35;
+            snowballPower.cooldown = Math.max(2.0, snowballPower.baseCooldown - shopUpgrades.snowballLvl * 0.65);
             playTone(520, 'sine', 0.16, 0.09, 920);
 
-            const fx = Math.sin(player.yaw);
-            const fy = Math.cos(player.yaw);
-            const speed = 19.5;
-
-            snowballs3D.push({
-                x: player.x + fx * 0.65,
-                y: player.y + fy * 0.65,
-                z: player.eyeHeight + player.z - 0.18,
-                vx: fx * speed,
-                vy: fy * speed,
-                vz: Math.sin(player.pitch) * speed + 1.1,
-                life: 1.4
+            const speed = 560;
+            snowballs.push({
+                x: player.x + Math.cos(aimAngle) * 22,
+                y: player.y + Math.sin(aimAngle) * 22,
+                vx: Math.cos(aimAngle) * speed,
+                vy: Math.sin(aimAngle) * speed,
+                damage: 1 + shopUpgrades.snowballLvl,
+                life: 1.1
             });
 
             updateHUD();
         }
 
-        // KEYBOARD & DRIFT PREVENTION ENGINE
+        // KEYBOARD & DRIFT PREVENTION
         function flushKeys() {
             for (const k in keys) keys[k] = false;
-            isDraggingLook = false;
         }
 
         window.addEventListener('keydown', (e) => {
@@ -966,33 +1048,18 @@
                 keys[e.code] = true;
             }
 
-            // SPACEBAR -> SHOOT SNOWBALL AT NEARBY MONSTERS!
+            // F KEY -> SHIELD PARRY (0.9s TIMING!)
+            if (e.code === 'KeyF' && !e.repeat) {
+                activateShieldParry();
+            }
+
+            // SPACEBAR -> SHOOT SNOWBALL
             if (e.code === 'Space' && !e.repeat) {
                 shootSnowball();
             }
 
-            // C or UP ARROW -> JUMP!
-            if ((e.code === 'KeyC' || e.code === 'ArrowUp') && !e.repeat && !gameOver) {
-                if (player.grounded) {
-                    player.vz = 6.2;
-                    player.grounded = false;
-                    playTone(260, 'sine', 0.14, 0.07, 460);
-                }
-            }
-
-            // R KEY -> TOGGLE FLASHLIGHT!
-            if (e.code === 'KeyR' && !e.repeat && !gameOver) {
-                player.flashlightOn = !player.flashlightOn;
-                playTone(player.flashlightOn ? 780 : 520, 'triangle', 0.08, 0.06);
-                showBanner(
-                    player.flashlightOn ? '🔦 Flashlight ON!' : '🔦 Flashlight OFF',
-                    player.flashlightOn ? 'amber' : 'sky'
-                );
-                updateHUD();
-            }
-
-            // E KEY -> UNIVERSAL INTERACT!
-            if (e.code === 'KeyE' && !e.repeat && !gameOver) {
+            // E KEY -> INTERACT
+            if (e.code === 'KeyE' && !e.repeat && !gameOver && !shopOpen) {
                 handleInteractKey();
             }
         });
@@ -1004,60 +1071,25 @@
         });
 
         window.addEventListener('blur', flushKeys);
-        document.addEventListener('mouseleave', flushKeys);
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) flushKeys();
         });
 
-        // MOUSE LOOK (Pointer Lock + Click-Drag Fallback for Iframes)
-        canvas.addEventListener('click', () => {
-            if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
-                try {
-                    canvas.requestPointerLock();
-                } catch (_) {}
-            }
-        });
-
-        document.addEventListener('pointerlockchange', () => {
-            if (document.pointerLockElement === canvas) {
-                lookHint.textContent = '🖱️ Mouse Look Active (ESC to release cursor)';
-            } else {
-                lookHint.textContent = '🖱️ Click view for Mouse Look (or drag / use ← → keys)';
-            }
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (document.pointerLockElement === canvas) {
-                player.yaw += e.movementX * 0.0028;
-                player.pitch = Math.max(-0.42, Math.min(0.42, player.pitch - e.movementY * 0.0022));
-            } else if (isDraggingLook) {
-                const dx = e.clientX - lastMouseX;
-                const dy = e.clientY - lastMouseY;
-                lastMouseX = e.clientX;
-                lastMouseY = e.clientY;
-                player.yaw += dx * 0.0055;
-                player.pitch = Math.max(-0.42, Math.min(0.42, player.pitch - dy * 0.004));
-            }
-        });
-
-        canvas.addEventListener('mousedown', (e) => {
-            isDraggingLook = true;
-            lastMouseX = e.clientX;
-            lastMouseY = e.clientY;
-        });
-
-        window.addEventListener('mouseup', () => {
-            isDraggingLook = false;
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseScreenX = e.clientX - rect.left;
+            mouseScreenY = e.clientY - rect.top;
+            hasMouseMoved = true;
         });
 
         // =========================================================================
-        // UNIVERSAL [E] INTERACT HANDLER (TASKS, HOUSE DOOR, CANDY CANES, BOSS PYLONS)
+        // UNIVERSAL [E] INTERACT HANDLER
         // =========================================================================
         function handleInteractKey() {
             if (scene === 'outside') {
-                // 1. Check nearby incomplete Task Stations
+                // 1. Check nearby Task Stations
                 let nearestTask = null;
-                let nearestDist = 3.5;
+                let nearestDist = 92;
                 for (const task of taskStations) {
                     if (task.completed) continue;
                     const d = Math.hypot(player.x - task.x, player.y - task.y);
@@ -1069,104 +1101,94 @@
 
                 if (nearestTask) {
                     nearestTask.completed = true;
+                    player.coins += 3;
                     const doneCount = taskStations.filter(t => t.completed).length;
                     playTone(440, 'sine', 0.25, 0.09, 880);
+                    spawnFloatingText(nearestTask.x, nearestTask.y - 30, '+3 🪙', '#fde047');
 
-                    // Zap active Goobers!
                     for (const g of goobers) {
                         if (!g.active) continue;
-                        zapBeams3D.push({
+                        zapBeams.push({
                             x1: nearestTask.x,
                             y1: nearestTask.y,
-                            z1: 1.8,
                             x2: g.x,
                             y2: g.y,
-                            z2: g.z + 0.8,
                             color: nearestTask.color,
                             life: 1.0
                         });
                     }
 
                     if (doneCount < 3) {
-                        // Knock back & stun active Goobers briefly
                         for (const g of goobers) {
                             if (!g.active) continue;
                             const away = Math.atan2(g.y - player.y, g.x - player.x);
-                            g.x += Math.cos(away) * 3.2;
-                            g.y += Math.sin(away) * 3.2;
-                            g.stunTimer = 2.0;
-                            spawnBurst3D(g.x, g.y, 1.0, [g.palette.mid, nearestTask.color, '#ffffff'], 12);
+                            g.x += Math.cos(away) * 95;
+                            g.y += Math.sin(away) * 95;
+                            g.stunTimer = 1.6;
+                            spawnBurst(g.x, g.y, [g.palette.body, nearestTask.color, '#ffffff'], 12);
                         }
-                        setStatusPill(`⚡ World ${currentLevel}: ${doneCount}/3 Tasks Done!`, 'emerald');
+                        setStatusPill(`⚡ Level ${currentLevel}: ${doneCount}/3 Tasks Done! (+3 Coins)`, 'emerald');
                         showBanner(`🎄 ${nearestTask.name} Complete! (${doneCount}/3)`, 'emerald');
                     } else {
-                        // ALL 3 TASKS DONE -> BANISH ALL GOOBERS & UNLOCK HOUSE DOOR!
                         for (const g of goobers) {
                             if (g.active) {
-                                spawnBurst3D(g.x, g.y, 1.1, [g.palette.mid, g.palette.top, '#ffffff'], 32, 1.3);
+                                spawnBurst(g.x, g.y, [g.palette.body, g.palette.light, '#ffffff'], 26, 1.3);
                                 g.active = false;
                             }
                         }
-                        screenShake = 0.4;
-                        screenFlash = { color: '#22c55e', alpha: 0.32 };
-                        playTone(180, 'sawtooth', 0.42, 0.1, 55);
-                        setStatusPill(`💥 Goobers Banished! Run to House Door & Press [E]!`, 'emerald');
-                        showBanner(`💥 ALL GOOBERS DEFEATED! Run to the House Door & press [E]!`, 'emerald');
+                        screenShake = 0.35;
+                        screenFlash = { color: '#22c55e', alpha: 0.28 };
+                        playTone(180, 'sawtooth', 0.38, 0.1, 55);
+                        setStatusPill(`💥 Goobers Banished! Run to the House Door & Press [E]!`, 'emerald');
+                        showBanner(`💥 ALL GOOBERS BANISHED! Run to the House Door & press [E]!`, 'emerald');
                     }
                     updateHUD();
                     return;
                 }
 
-                // 2. Check Stickman's Home Door (x: 0, y: 9.5)
-                const doorDist = Math.hypot(player.x - 0.0, player.y - 9.5);
-                if (doorDist < 3.5) {
-                    const allTasksDone = taskStations.every(t => t.completed);
-                    if (!allTasksDone) {
-                        playTone(170, 'square', 0.18, 0.06, 130);
-                        showBanner('🔒 Locked! Finish all 3 tasks first!', 'red');
-                    } else if (!player.doorOpening) {
-                        player.doorOpening = true;
-                        playTone(330, 'triangle', 0.32, 0.09, 660);
-                        showBanner('🚪 Door Unlocked! Going inside the house...', 'emerald');
-                        setTimeout(() => {
+                // 2. Check Home House Door
+                const home = houses.find(h => h.isHome);
+                if (home) {
+                    const doorX = home.cx;
+                    const doorY = home.cy + home.halfD + 22;
+                    const doorDist = Math.hypot(player.x - doorX, player.y - doorY);
+                    if (doorDist < 95) {
+                        const allTasksDone = taskStations.every(t => t.completed);
+                        if (!allTasksDone) {
+                            playTone(170, 'square', 0.18, 0.06, 130);
+                            showBanner('🔒 Locked! Finish all 3 tasks first!', 'red');
+                        } else {
+                            playTone(330, 'triangle', 0.32, 0.09, 660);
                             enterHouseInterior();
-                        }, 380);
+                        }
                     }
                 }
             } else if (scene === 'house') {
-                let grabbedAny = false;
                 for (const cc of indoorCandyCanes) {
                     if (cc.collected) continue;
                     const d = Math.hypot(player.x - cc.x, player.y - cc.y);
-                    if (d < 3.5) {
+                    if (d < 85) {
                         collectCandyCane(cc);
-                        grabbedAny = true;
                     }
                 }
-                if (!grabbedAny) {
-                    showBanner('🍬 Walk closer to a Candy Cane and press [E]!', 'sky');
-                }
             } else if (scene === 'boss' && boss && boss.hp > 0) {
-                // Activate Boss Power Pylons to deal 2 heavy damage to the Final Boss!
                 for (const pylon of taskStations) {
                     if (pylon.completed) continue;
                     const d = Math.hypot(player.x - pylon.x, player.y - pylon.y);
-                    if (d < 3.5) {
+                    if (d < 95) {
                         pylon.completed = true;
                         boss.hp = Math.max(0, boss.hp - 2);
-                        boss.stunTimer = 2.2;
-                        screenShake = 0.45;
-                        zapBeams3D.push({
+                        boss.stunTimer = 2.0;
+                        screenShake = 0.4;
+                        zapBeams.push({
                             x1: pylon.x,
                             y1: pylon.y,
-                            z1: 2.0,
                             x2: boss.x,
                             y2: boss.y,
-                            z2: boss.z + 1.4,
                             color: pylon.color,
                             life: 1.2
                         });
-                        spawnBurst3D(boss.x, boss.y, boss.z + 1.2, [pylon.color, '#22c55e', '#fde047'], 35, 1.3);
+                        spawnBurst(boss.x, boss.y, [pylon.color, '#22c55e', '#fde047'], 30, 1.3);
                         playTone(300, 'sawtooth', 0.35, 0.1, 700);
                         showBanner(`⚡ Pylon Blast hit the Boss for 2 DMG! (${boss.hp} HP left)`, 'emerald');
                         checkBossDefeated();
@@ -1180,66 +1202,123 @@
         function enterHouseInterior() {
             scene = 'house';
             player.x = 0;
-            player.y = 1.0;
-            player.z = 0;
-            player.vz = 0;
-            player.grounded = true;
-            player.yaw = 0;
-            player.pitch = 0;
-            player.doorOpening = false;
-            particles3D = [];
+            player.y = 175;
+            player.facingAngle = -Math.PI / 2;
+            camera.x = player.x;
+            camera.y = player.y;
+            particles = [];
+            footprints = [];
 
-            setStatusPill(`🏠 World ${currentLevel}: Grab All ${targetCandyCanes} Candy Canes [E]!`, 'emerald');
-            showBanner(`🍬 Collect all ${targetCandyCanes} Candy Canes to advance!`, 'emerald');
+            setStatusPill(`🏠 Inside Christmas House: Grab ${targetCandyCanes} Candy Canes to Open Santa's Shop!`, 'emerald');
+            showBanner(`🎄 Welcome Home! Grab all ${targetCandyCanes} Candy Canes to open Santa's Shop!`, 'emerald');
             updateHUD();
         }
 
         function collectCandyCane(cc) {
             if (cc.collected || gameWon) return;
             cc.collected = true;
-            spawnBurst3D(cc.x, cc.y, 1.1, ['#ef4444', '#ffffff', '#22c55e', '#fde047'], 20, 0.9);
+            player.coins += 2;
+            spawnBurst(cc.x, cc.y, ['#ef4444', '#ffffff', '#22c55e', '#fde047'], 18, 0.9);
+            spawnFloatingText(cc.x, cc.y - 20, '+2 🪙', '#fde047');
             playTone(587.33, 'sine', 0.16, 0.08, 880);
 
             const count = indoorCandyCanes.filter(c => c.collected).length;
             updateHUD();
 
             if (count >= targetCandyCanes) {
-                screenFlash = { color: '#22c55e', alpha: 0.32 };
+                screenFlash = { color: '#22c55e', alpha: 0.28 };
                 playTone(523.25, 'triangle', 0.35, 0.1, 1046.5);
-
-                // Heal +0.5 heart as a level-clear reward!
-                player.hearts = Math.min(player.maxHearts, player.hearts + 0.5);
-
-                if (currentLevel < 10) {
-                    const nextLvl = currentLevel + 1;
-                    setStatusPill(`🎉 World ${currentLevel} Complete! Warping to World ${nextLvl}...`, 'emerald');
-                    showBanner(`🎉 World ${currentLevel} Cleared! Entering World ${nextLvl} (+½ ❤️)!`, 'emerald');
-                    setTimeout(() => {
-                        setupLevel(nextLvl);
-                    }, 1250);
-                } else {
-                    // Beat Level 10 -> Fight the Final Boss!
-                    setStatusPill('👑 All 10 Worlds Cleared! Entering FINAL BOSS Arena...', 'red');
-                    showBanner('👑 10 Worlds Cleared! Prepare to fight the FINAL BOSS!', 'red');
-                    setTimeout(() => {
-                        setupLevel(11);
-                    }, 1400);
-                }
+                openSantaShop();
             } else {
                 showBanner(`🍬 Candy Cane Collected! (${count} / ${targetCandyCanes})`, 'emerald');
+            }
+        }
+
+        // =========================================================================
+        // SANTA'S SHOP (APPEARS INSIDE THE HOUSE BEFORE THE NEXT LEVEL!)
+        // =========================================================================
+        function getUpgradeCost(type) {
+            if (type === 'speed') return 8 + shopUpgrades.speedLvl * 5;
+            if (type === 'heart') return 10 + shopUpgrades.heartLvl * 6;
+            if (type === 'shield') return 8 + shopUpgrades.shieldLvl * 5;
+            if (type === 'snowball') return 10 + shopUpgrades.snowballLvl * 6;
+            return 10;
+        }
+
+        function refreshShopUI() {
+            document.getElementById('shop-coins-label').textContent = player.coins;
+            document.getElementById('shop-speed-lvl').textContent = `Lv. ${shopUpgrades.speedLvl}`;
+            document.getElementById('shop-speed-cost').textContent = getUpgradeCost('speed');
+
+            document.getElementById('shop-heart-lvl').textContent = `Max ${player.maxHearts}`;
+            document.getElementById('shop-heart-cost').textContent = getUpgradeCost('heart');
+
+            document.getElementById('shop-shield-lvl').textContent = `Lv. ${shopUpgrades.shieldLvl}`;
+            document.getElementById('shop-shield-cost').textContent = getUpgradeCost('shield');
+
+            document.getElementById('shop-snowball-lvl').textContent = `Lv. ${shopUpgrades.snowballLvl}`;
+            document.getElementById('shop-snowball-cost').textContent = getUpgradeCost('snowball');
+        }
+
+        function openSantaShop() {
+            flushKeys();
+            shopOpen = true;
+            refreshShopUI();
+            santaShopModal.classList.remove('hidden');
+            setStatusPill("🎅 Santa's Shop is Open! Upgrade Stickman before the next level!", 'amber');
+        }
+
+        function buyShopUpgrade(type) {
+            const cost = getUpgradeCost(type);
+            if (player.coins < cost) {
+                playTone(165, 'square', 0.15, 0.06, 120);
+                showBanner(`🪙 Need ${cost} Coins for that upgrade!`, 'red');
+                return;
+            }
+
+            player.coins -= cost;
+            playTone(660, 'triangle', 0.22, 0.09, 990);
+
+            if (type === 'speed') {
+                shopUpgrades.speedLvl += 1;
+                showBanner('⚡ Purchased Reindeer Speed Boots (+12% Speed)!', 'emerald');
+            } else if (type === 'heart') {
+                shopUpgrades.heartLvl += 1;
+                player.maxHearts += 1;
+                player.hearts = player.maxHearts;
+                showBanner('❤️ Purchased +1 Max Heart & Full Heal!', 'emerald');
+            } else if (type === 'shield') {
+                shopUpgrades.shieldLvl += 1;
+                showBanner('🛡️ Purchased Candy Shield Polish (Faster Parry Recharge)!', 'emerald');
+            } else if (type === 'snowball') {
+                shopUpgrades.snowballLvl += 1;
+                showBanner('❄️ Purchased Mega Snowball Launcher (+1 Goober Heart Damage)!', 'emerald');
+            }
+
+            refreshShopUI();
+            updateHUD();
+        }
+
+        function exitSantaShopToNextLevel() {
+            shopOpen = false;
+            santaShopModal.classList.add('hidden');
+            if (currentLevel < 10) {
+                setupLevel(currentLevel + 1);
+            } else {
+                setupLevel(11);
             }
         }
 
         function checkBossDefeated() {
             if (boss && boss.hp <= 0 && !gameWon) {
                 gameWon = true;
-                spawnBurst3D(boss.x, boss.y, 1.8, ['#22c55e', '#ef4444', '#eab308', '#ffffff', '#fde047'], 85, 1.7);
+                spawnBurst(boss.x, boss.y, ['#22c55e', '#ef4444', '#eab308', '#ffffff', '#fde047'], 75, 1.6);
                 for (const g of goobers) g.active = false;
-                screenShake = 0.65;
-                screenFlash = { color: '#22c55e', alpha: 0.42 };
+                screenShake = 0.55;
+                screenFlash = { color: '#22c55e', alpha: 0.38 };
                 playTone(523.25, 'triangle', 0.55, 0.12, 1046.5);
                 setStatusPill('🏆 YOU DEFEATED THE FINAL BOSS & BEAT ALL 10 WORLDS!', 'emerald');
-                showBanner('🏆 VICTORY! You beat all 10 Worlds & defeated the Mega Frost Goober Boss!', 'emerald');
+                showBanner('🏆 VICTORY! You beat all 10 Levels & defeated the Mega Frost Goober Boss!', 'emerald');
             }
         }
 
@@ -1254,15 +1333,26 @@
             flushKeys();
             gameOver = false;
             gameWon = false;
+            shopOpen = false;
+            santaShopModal.classList.add('hidden');
 
-            player.hearts = 3.0;
-            player.flashlightOn = false;
+            shopUpgrades.speedLvl = 0;
+            shopUpgrades.heartLvl = 0;
+            shopUpgrades.shieldLvl = 0;
+            shopUpgrades.snowballLvl = 0;
+
+            player.maxHearts = 3;
+            player.hearts = 3;
+            player.coins = 10;
+
+            shieldPower.activeTimer = 0;
+            shieldPower.cooldown = 0;
+
             sprint.active = false;
             sprint.remaining = sprint.maxDuration;
             sprint.cooldown = 0;
 
             snowballPower.cooldown = 0;
-            snowballPower.throwAnim = 0;
 
             screenFlash.alpha = 0;
             screenShake = 0;
@@ -1279,122 +1369,105 @@
             if (screenFlash.alpha > 0) screenFlash.alpha = Math.max(0, screenFlash.alpha - dt * 0.9);
             if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 1.6);
             if (player.immunity > 0) player.immunity = Math.max(0, player.immunity - dt);
+            if (shieldPower.activeTimer > 0) shieldPower.activeTimer = Math.max(0, shieldPower.activeTimer - dt);
+            if (shieldPower.cooldown > 0) shieldPower.cooldown = Math.max(0, shieldPower.cooldown - dt);
             if (snowballPower.cooldown > 0) snowballPower.cooldown = Math.max(0, snowballPower.cooldown - dt);
-            if (snowballPower.throwAnim > 0) snowballPower.throwAnim = Math.max(0, snowballPower.throwAnim - dt);
 
-            // Update 3D particles & zap beams
-            for (let i = particles3D.length - 1; i >= 0; i--) {
-                const p = particles3D[i];
+            // Falling snow
+            for (const s of fallingSnow) {
+                s.y += s.vy * dt;
+                s.x += s.vx * dt;
+                if (s.y > mapHalfH + 150) {
+                    s.y = -mapHalfH - 150;
+                    s.x = (Math.random() - 0.5) * (mapHalfW * 2 + 300);
+                }
+            }
+
+            // Update particles, footprints, zap beams, floating texts
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
-                p.z += p.vz * dt;
-                p.vz -= 6.5 * dt;
-                if (p.z < 0.05) {
-                    p.z = 0.05;
-                    p.vz *= -0.35;
-                    p.vx *= 0.7;
-                    p.vy *= 0.7;
-                }
+                p.vx *= 0.94;
+                p.vy *= 0.94;
                 p.life -= p.decay * dt;
-                if (p.life <= 0) particles3D.splice(i, 1);
+                if (p.life <= 0) particles.splice(i, 1);
             }
 
-            for (let i = zapBeams3D.length - 1; i >= 0; i--) {
-                zapBeams3D[i].life -= dt * 2.4;
-                if (zapBeams3D[i].life <= 0) zapBeams3D.splice(i, 1);
+            for (let i = footprints.length - 1; i >= 0; i--) {
+                footprints[i].life -= dt * 0.45;
+                if (footprints[i].life <= 0) footprints.splice(i, 1);
             }
 
-            // Update 3D Snowballs in flight!
-            for (let i = snowballs3D.length - 1; i >= 0; i--) {
-                const sb = snowballs3D[i];
-                sb.x += sb.vx * dt;
-                sb.y += sb.vy * dt;
-                sb.z += sb.vz * dt;
-                sb.vz -= 4.2 * dt;
-                sb.life -= dt;
-
-                let hitSomething = false;
-
-                // Check hit against Green, Red, and Yellow Goobers
-                for (const g of goobers) {
-                    if (!g.active) continue;
-                    const dist = Math.hypot(sb.x - g.x, sb.y - g.y);
-                    if (dist < 1.25 && Math.abs(sb.z - (g.z + 0.75)) < 1.35) {
-                        hitSomething = true;
-                        spawnBurst3D(g.x, g.y, g.z + 0.8, ['#ffffff', '#7dd3fc', g.palette.mid], 34, 1.3);
-                        playTone(320, 'triangle', 0.25, 0.1, 120);
-
-                        // Knock back & freeze/banish Goober for 6 seconds!
-                        g.active = false;
-                        g.respawnTimer = 6.0;
-                        showBanner(`❄️ Snowball HIT! ${g.label} blasted into snow!`, 'emerald');
-                        break;
-                    }
-                }
-
-                // Check hit against Level 11 Final Boss
-                if (!hitSomething && boss && boss.hp > 0) {
-                    const bDist = Math.hypot(sb.x - boss.x, sb.y - boss.y);
-                    if (bDist < 2.2 && Math.abs(sb.z - (boss.z + 1.4)) < 2.4) {
-                        hitSomething = true;
-                        boss.hp = Math.max(0, boss.hp - 1);
-                        boss.stunTimer = 1.4;
-                        const pushAng = Math.atan2(boss.y - player.y, boss.x - player.x);
-                        boss.x = Math.max(-13, Math.min(13, boss.x + Math.cos(pushAng) * 2.2));
-                        boss.y = Math.max(-13, Math.min(13, boss.y + Math.sin(pushAng) * 2.2));
-                        spawnBurst3D(boss.x, boss.y, boss.z + 1.4, ['#ffffff', '#38bdf8', '#22c55e', '#fde047'], 38, 1.35);
-                        playTone(220, 'sawtooth', 0.3, 0.1, 80);
-                        showBanner(`❄️ Direct Snowball Hit on BOSS! (${boss.hp} / ${boss.maxHp} HP)`, 'emerald');
-                        checkBossDefeated();
-                    }
-                }
-
-                if (hitSomething || sb.z <= 0.05 || sb.life <= 0) {
-                    if (!hitSomething && sb.z <= 0.05) {
-                        spawnBurst3D(sb.x, sb.y, 0.1, ['#ffffff', '#bae6fd'], 10, 0.7);
-                    }
-                    snowballs3D.splice(i, 1);
-                }
+            for (let i = zapBeams.length - 1; i >= 0; i--) {
+                zapBeams[i].life -= dt * 2.5;
+                if (zapBeams[i].life <= 0) zapBeams.splice(i, 1);
             }
 
-            // Falling snow around camera
-            for (const s of snowParticles) {
-                s.z -= s.speedZ * dt;
-                s.x += Math.sin(worldTime + s.driftPhase) * 0.35 * dt;
-                if (s.z < 0) {
-                    s.z = 8.0;
-                    s.x = player.x + (Math.random() - 0.5) * 26;
-                    s.y = player.y + (Math.random() - 0.5) * 26;
-                }
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                floatingTexts[i].y -= 38 * dt;
+                floatingTexts[i].life -= dt;
+                if (floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
             }
 
-            if (gameOver || gameWon) {
+            if (gameOver || gameWon || shopOpen) {
                 updateHUD();
                 return;
             }
 
-            // Arrow keys turning support
-            const turnSpeed = 2.1;
-            if (keys.ArrowLeft) player.yaw -= turnSpeed * dt;
-            if (keys.ArrowRight) player.yaw += turnSpeed * dt;
+            // Update Snowballs in flight
+            for (let i = snowballs.length - 1; i >= 0; i--) {
+                const sb = snowballs[i];
+                sb.x += sb.vx * dt;
+                sb.y += sb.vy * dt;
+                sb.life -= dt;
 
-            // SPRINT POWER LOGIC
+                let hit = false;
+                for (const g of goobers) {
+                    if (!g.active) continue;
+                    if (Math.hypot(sb.x - g.x, sb.y - g.y) < g.radius + 12) {
+                        hit = true;
+                        damageGoober(g, sb.damage, sb.x, sb.y, '❄️ Snowball');
+                        break;
+                    }
+                }
+
+                if (!hit && boss && boss.hp > 0) {
+                    if (Math.hypot(sb.x - boss.x, sb.y - boss.y) < boss.radius + 14) {
+                        hit = true;
+                        boss.hp = Math.max(0, boss.hp - sb.damage);
+                        boss.stunTimer = 1.2;
+                        spawnBurst(boss.x, boss.y, ['#ffffff', '#38bdf8', '#22c55e'], 28, 1.2);
+                        spawnFloatingText(boss.x, boss.y - 45, `-${sb.damage} ❤️`, '#7dd3fc');
+                        playTone(220, 'sawtooth', 0.28, 0.1, 80);
+                        showBanner(`❄️ Snowball hit Boss! (${boss.hp}/${boss.maxHp} HP)`, 'emerald');
+                        checkBossDefeated();
+                    }
+                }
+
+                if (hit || sb.life <= 0) {
+                    if (!hit) spawnBurst(sb.x, sb.y, ['#ffffff', '#bae6fd'], 8, 0.6);
+                    snowballs.splice(i, 1);
+                }
+            }
+
+            // SPRINT POWER
             const shiftHeld = keys.ShiftLeft || keys.ShiftRight;
-            const movingAny = keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD;
+            const moveX = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+            const moveY = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
+            const movingAny = moveX !== 0 || moveY !== 0;
 
             if (sprint.cooldown > 0) {
                 sprint.cooldown = Math.max(0, sprint.cooldown - dt);
                 sprint.active = false;
-                if (sprint.cooldown === 0) {
-                    sprint.remaining = sprint.maxDuration;
-                }
+                if (sprint.cooldown === 0) sprint.remaining = sprint.maxDuration;
             } else if (shiftHeld && movingAny && sprint.remaining > 0) {
                 sprint.active = true;
                 sprint.remaining = Math.max(0, sprint.remaining - dt);
                 if (sprint.remaining === 0) {
                     sprint.active = false;
                     sprint.cooldown = sprint.maxCooldown;
-                    showBanner('⏳ Sprint tired! Recharging for 7 seconds...', 'amber');
+                    showBanner('⏳ Sprint tired! Recharging...', 'amber');
                 }
             } else {
                 if (sprint.active && sprint.remaining < sprint.maxDuration) {
@@ -1403,167 +1476,168 @@
                 sprint.active = false;
             }
 
-            const currentMoveSpeed = sprint.active ? 5.3 : player.baseWalkSpeed;
+            // Calculate Player Speed (Base + Level Scaling + Santa's Shop Speed Boots)
+            const mods = getLevelModifiers(currentLevel);
+            const shopSpeedMult = 1 + shopUpgrades.speedLvl * 0.12;
+            const sprintMult = sprint.active ? 1.42 : 1.0;
+            const speed = player.baseWalkSpeed * mods.playerSpeedMult * shopSpeedMult * sprintMult;
 
-            // First-Person WASD Movement
-            let forwardInput = 0;
-            let strafeInput = 0;
-            if (keys.KeyW) forwardInput += 1;
-            if (keys.KeyS) forwardInput -= 1;
-            if (keys.KeyD) strafeInput += 1;
-            if (keys.KeyA) strafeInput -= 1;
+            if (movingAny) {
+                const len = Math.hypot(moveX, moveY);
+                const nx = moveX / len;
+                const ny = moveY / len;
+                player.x += nx * speed * dt;
+                player.y += ny * speed * dt;
+                player.facingAngle = Math.atan2(ny, nx);
 
-            if (forwardInput !== 0 && strafeInput !== 0) {
-                forwardInput *= 0.7071;
-                strafeInput *= 0.7071;
-            }
-
-            const fx = Math.sin(player.yaw);
-            const fy = Math.cos(player.yaw);
-            const rx = Math.cos(player.yaw);
-            const ry = -Math.sin(player.yaw);
-
-            player.x += (fx * forwardInput + rx * strafeInput) * currentMoveSpeed * dt;
-            player.y += (fy * forwardInput + ry * strafeInput) * currentMoveSpeed * dt;
-
-            if (forwardInput !== 0 || strafeInput !== 0) {
-                player.bobPhase += dt * (sprint.active ? 14 : 9.5);
-            }
-
-            // Jump & Vertical Gravity
-            if (!player.grounded) {
-                player.z += player.vz * dt;
-                player.vz -= 16.5 * dt;
-                if (player.z <= 0) {
-                    player.z = 0;
-                    player.vz = 0;
-                    player.grounded = true;
+                const prevCycle = Math.floor(player.walkCycle);
+                player.walkCycle += dt * (sprint.active ? 14 : 9.5);
+                if (scene === 'outside' && Math.floor(player.walkCycle) !== prevCycle) {
+                    footprints.push({
+                        x: player.x + (Math.random() - 0.5) * 8,
+                        y: player.y + 10,
+                        life: 1.0
+                    });
                 }
+            } else if (hasMouseMoved) {
+                const worldMouseX = mouseScreenX - canvas.width * 0.5 + camera.x;
+                const worldMouseY = mouseScreenY - canvas.height * 0.5 + camera.y;
+                player.facingAngle = Math.atan2(worldMouseY - player.y, worldMouseX - player.x);
             }
 
-            // SCENE-SPECIFIC UPDATES
+            // SCENE-SPECIFIC COLLISIONS & ENEMIES
             if (scene === 'outside' || scene === 'boss') {
-                player.x = Math.max(-16.0, Math.min(16.0, player.x));
-                player.y = Math.max(-16.0, Math.min(16.0, player.y));
+                player.x = Math.max(-mapHalfW + 30, Math.min(mapHalfW - 30, player.x));
+                player.y = Math.max(-mapHalfH + 30, Math.min(mapHalfH - 30, player.y));
 
-                if (scene === 'outside') {
-                    // Push out of house walls
-                    for (const h of houses) {
-                        const pad = 0.65;
-                        const minX = h.cx - h.halfW - pad;
-                        const maxX = h.cx + h.halfW + pad;
-                        const minY = h.cy - h.halfD - pad;
-                        const maxY = h.cy + h.halfD + pad;
+                // House solid wall collisions
+                for (const h of houses) {
+                    const pad = player.radius + 4;
+                    const minX = h.cx - h.halfW - pad;
+                    const maxX = h.cx + h.halfW + pad;
+                    const minY = h.cy - h.halfD - pad;
+                    const maxY = h.cy + h.halfD + pad;
 
-                        if (player.x > minX && player.x < maxX && player.y > minY && player.y < maxY) {
-                            const penLeft = player.x - minX;
-                            const penRight = maxX - player.x;
-                            const penBottom = player.y - minY;
-                            const penTop = maxY - player.y;
-                            const minPen = Math.min(penLeft, penRight, penBottom, penTop);
-                            if (minPen === penLeft) player.x = minX;
-                            else if (minPen === penRight) player.x = maxX;
-                            else if (minPen === penBottom) player.y = minY;
-                            else player.y = maxY;
-                        }
-                    }
-
-                    if (player.doorOpening) {
-                        player.doorOpenProgress = Math.min(1, player.doorOpenProgress + dt * 2.5);
+                    if (player.x > minX && player.x < maxX && player.y > minY && player.y < maxY) {
+                        const penLeft = player.x - minX;
+                        const penRight = maxX - player.x;
+                        const penTop = player.y - minY;
+                        const penBottom = maxY - player.y;
+                        const minPen = Math.min(penLeft, penRight, penTop, penBottom);
+                        if (minPen === penLeft) player.x = minX;
+                        else if (minPen === penRight) player.x = maxX;
+                        else if (minPen === penTop) player.y = minY;
+                        else player.y = maxY;
                     }
                 }
 
-                // UPDATE ALL GOOBERS (1. Green Goober, 2. Red Goober, 3. Yellow Goober)
-                const tasksDone = scene === 'outside' ? taskStations.filter(t => t.completed).length : 0;
-
+                // Update Green Goobers (Chase Stickman when nearby + 0.9s Shield Parry!)
                 for (const g of goobers) {
-                    if (!g.active) {
-                        if (tasksDone < 3) {
-                            g.respawnTimer -= dt;
-                            if (g.respawnTimer <= 0) {
-                                g.active = true;
-                                // Pick a fresh random spooky color on reform!
-                                g.palette = pickRandomGooberPalette(g.type);
-                                const spawnAngle = player.yaw + Math.PI + (Math.random() - 0.5) * 1.4;
-                                g.x = Math.max(-13, Math.min(13, player.x + Math.sin(spawnAngle) * 11));
-                                g.y = Math.max(-13, Math.min(13, player.y + Math.cos(spawnAngle) * 11));
-                                spawnBurst3D(g.x, g.y, 1.0, [g.palette.mid, g.palette.top], 16);
-                            }
-                        }
-                        continue;
-                    }
-
+                    if (!g.active) continue;
                     g.wobble += dt * 5.2;
-                    g.z = 0.45 + Math.sin(g.wobble) * 0.16;
+                    if (g.hitFlash > 0) g.hitFlash = Math.max(0, g.hitFlash - dt);
 
                     if (g.stunTimer > 0) {
                         g.stunTimer = Math.max(0, g.stunTimer - dt);
                         continue;
                     }
 
-                    const distToPlayer = Math.hypot(player.x - g.x, player.y - g.y);
-                    if (distToPlayer <= g.chaseRadius) {
+                    const dist = Math.hypot(player.x - g.x, player.y - g.y);
+                    if (dist <= g.chaseRadius) {
                         if (!g.chasing) {
                             g.chasing = true;
-                            playTone(230, 'sawtooth', 0.18, 0.05, 310);
+                            playTone(230, 'sawtooth', 0.14, 0.04, 310);
                         }
                         const chaseAngle = Math.atan2(player.y - g.y, player.x - g.x);
                         g.x += Math.cos(chaseAngle) * g.chaseSpeed * dt;
                         g.y += Math.sin(chaseAngle) * g.chaseSpeed * dt;
                     } else {
                         g.chasing = false;
-                        g.patrolAngle += dt * 0.55;
+                        g.patrolAngle += dt * 0.6;
                         g.x += Math.cos(g.patrolAngle) * g.patrolSpeed * dt;
                         g.y += Math.sin(g.patrolAngle * 0.7) * g.patrolSpeed * dt;
                     }
 
-                    g.x = Math.max(-15.0, Math.min(15.0, g.x));
-                    g.y = Math.max(-15.0, Math.min(15.0, g.y));
+                    g.x = Math.max(-mapHalfW + 40, Math.min(mapHalfW - 40, g.x));
+                    g.y = Math.max(-mapHalfH + 40, Math.min(mapHalfH - 40, g.y));
 
-                    // Touch Check -> Takes away HALF OF ONE HEART (-0.5) & knocks Goober back!
-                    if (distToPlayer < 1.12 && player.z < 1.35 && player.immunity <= 0) {
-                        damagePlayerHalfHeart(g.label, g.x, g.y, g.palette.mid);
-                        // Knock Goober back so it doesn't chain-hit instantly
-                        const pushAng = Math.atan2(g.y - player.y, g.x - player.x);
-                        g.x = Math.max(-14.5, Math.min(14.5, g.x + Math.cos(pushAng) * 3.8));
-                        g.y = Math.max(-14.5, Math.min(14.5, g.y + Math.sin(pushAng) * 3.8));
-                        g.stunTimer = 1.1;
+                    // Touch / Attack Collision Check
+                    const touchRadius = player.radius + g.radius + (shieldPower.activeTimer > 0 ? 18 : 0);
+                    if (dist < touchRadius) {
+                        if (shieldPower.activeTimer > 0) {
+                            // SUCCESSFUL 0.9s SHIELD PARRY!
+                            // Takes 1 heart away from the Goober that tried to attack you!
+                            shieldPower.activeTimer = 0; // Consumes parry window cleanly
+                            player.immunity = 0.65;
+                            screenShake = 0.28;
+                            screenFlash = { color: '#818cf8', alpha: 0.25 };
+                            playTone(740, 'triangle', 0.22, 0.11, 1180);
+
+                            const knockAng = Math.atan2(g.y - player.y, g.x - player.x);
+                            g.x = Math.max(-mapHalfW + 50, Math.min(mapHalfW - 50, g.x + Math.cos(knockAng) * 125));
+                            g.y = Math.max(-mapHalfH + 50, Math.min(mapHalfH - 50, g.y + Math.sin(knockAng) * 125));
+                            g.stunTimer = 0.95;
+
+                            damageGoober(g, 1, g.x, g.y, '🛡️ SHIELD PARRY');
+                        } else if (player.immunity <= 0) {
+                            // Unblocked touch -> You lose 1 heart!
+                            damagePlayerOneHeart(g.label, g.x, g.y, g.palette.body);
+                            const pushAng = Math.atan2(g.y - player.y, g.x - player.x);
+                            g.x = Math.max(-mapHalfW + 50, Math.min(mapHalfW - 50, g.x + Math.cos(pushAng) * 110));
+                            g.y = Math.max(-mapHalfH + 50, Math.min(mapHalfH - 50, g.y + Math.sin(pushAng) * 110));
+                            g.stunTimer = 0.9;
+                        }
                     }
                 }
 
-                // UPDATE LEVEL 11 FINAL BOSS
+                // Level 11 Final Boss Update
                 if (scene === 'boss' && boss && boss.hp > 0) {
                     boss.wobble += dt * 4.0;
-                    boss.z = 1.1 + Math.sin(boss.wobble) * 0.25;
-
                     if (boss.stunTimer > 0) {
                         boss.stunTimer = Math.max(0, boss.stunTimer - dt);
                     } else {
-                        const bAngle = Math.atan2(player.y - boss.y, player.x - boss.x);
-                        boss.x += Math.cos(bAngle) * boss.speed * dt;
-                        boss.y += Math.sin(bAngle) * boss.speed * dt;
+                        const bAng = Math.atan2(player.y - boss.y, player.x - boss.x);
+                        boss.x += Math.cos(bAng) * boss.speed * dt;
+                        boss.y += Math.sin(bAng) * boss.speed * dt;
                     }
 
-                    const bossDist = Math.hypot(player.x - boss.x, player.y - boss.y);
-                    if (bossDist < 1.95 && player.z < 1.8 && player.immunity <= 0) {
-                        damagePlayerHalfHeart(boss.name, boss.x, boss.y, '#ef4444');
-                        const pushAng = Math.atan2(boss.y - player.y, boss.x - player.x);
-                        boss.x = Math.max(-13, Math.min(13, boss.x + Math.cos(pushAng) * 4.2));
-                        boss.y = Math.max(-13, Math.min(13, boss.y + Math.sin(pushAng) * 4.2));
+                    const bDist = Math.hypot(player.x - boss.x, player.y - boss.y);
+                    const bTouch = player.radius + boss.radius + (shieldPower.activeTimer > 0 ? 22 : 0);
+                    if (bDist < bTouch) {
+                        if (shieldPower.activeTimer > 0) {
+                            shieldPower.activeTimer = 0;
+                            player.immunity = 0.7;
+                            boss.hp = Math.max(0, boss.hp - 1);
+                            boss.stunTimer = 1.1;
+                            const pushAng = Math.atan2(boss.y - player.y, boss.x - player.x);
+                            boss.x += Math.cos(pushAng) * 120;
+                            boss.y += Math.sin(pushAng) * 120;
+                            spawnBurst(boss.x, boss.y, ['#818cf8', '#22c55e', '#ffffff'], 26, 1.2);
+                            spawnFloatingText(boss.x, boss.y - 45, 'PARRY -1 ❤️!', '#a5b4fc');
+                            playTone(740, 'triangle', 0.25, 0.11, 1180);
+                            showBanner(`🛡️ PARRIED THE BOSS! -1 Boss Heart (${boss.hp}/${boss.maxHp})`, 'emerald');
+                            checkBossDefeated();
+                        } else if (player.immunity <= 0) {
+                            damagePlayerOneHeart(boss.name, boss.x, boss.y, '#ef4444');
+                            const pushAng = Math.atan2(boss.y - player.y, boss.x - player.x);
+                            boss.x += Math.cos(pushAng) * 125;
+                            boss.y += Math.sin(pushAng) * 125;
+                        }
                     }
                 }
 
                 updateOutsideInteractPrompt();
             } else if (scene === 'house') {
-                player.x = Math.max(-6.0, Math.min(6.0, player.x));
-                player.y = Math.max(0.7, Math.min(10.0, player.y));
+                // Inside the Christmas House (Room bounds: -240..240 x -180..210)
+                player.x = Math.max(-215, Math.min(215, player.x));
+                player.y = Math.max(-155, Math.min(185, player.y));
 
                 let nearestCC = null;
-                let minCCDist = 3.4;
+                let minCCDist = 85;
                 for (const cc of indoorCandyCanes) {
                     if (cc.collected) continue;
                     const d = Math.hypot(player.x - cc.x, player.y - cc.y);
-                    if (d < 1.35) {
+                    if (d < 36) {
                         collectCandyCane(cc);
                     } else if (d < minCCDist) {
                         minCCDist = d;
@@ -1571,33 +1645,55 @@
                     }
                 }
 
-                if (nearestCC && !gameWon) {
-                    interactPrompt.textContent = '🍬 Press [E] (or walk up) to Grab Candy Cane!';
+                if (nearestCC && !shopOpen) {
+                    interactPrompt.textContent = "🍬 Press [E] (or walk up) to Grab Candy Cane & Open Santa's Shop!";
                     interactPrompt.classList.remove('hidden');
                 } else {
                     interactPrompt.classList.add('hidden');
                 }
             }
 
+            // Smooth Top-Down Camera Follow
+            camera.x += (player.x - camera.x) * Math.min(1, dt * 8.5);
+            camera.y += (player.y - camera.y) * Math.min(1, dt * 8.5);
+
             updateHUD();
         }
 
-        function damagePlayerHalfHeart(attackerName, ax, ay, color) {
-            player.hearts = Math.max(0, Number((player.hearts - 0.5).toFixed(1)));
-            player.immunity = 1.65;
-            screenShake = 0.42;
-            screenFlash = { color: '#ef4444', alpha: 0.38 };
+        function damageGoober(g, dmg, hx, hy, sourceLabel) {
+            g.hearts = Math.max(0, g.hearts - dmg);
+            g.hitFlash = 0.28;
+            spawnBurst(hx, hy, ['#818cf8', g.palette.body, '#ffffff'], 20, 1.1);
 
-            spawnBurst3D(ax, ay, 1.0, [color, '#ef4444', '#ffffff'], 24, 1.1);
+            if (g.hearts <= 0) {
+                g.active = false;
+                player.coins += 2;
+                spawnFloatingText(g.x, g.y - 25, 'DEFEATED! +2 🪙', '#4ade80');
+                playTone(300, 'triangle', 0.26, 0.1, 110);
+                showBanner(`${sourceLabel}! ${g.label} defeated (+2 Coins)!`, 'emerald');
+            } else {
+                spawnFloatingText(g.x, g.y - 25, `-${dmg} ❤️ (${g.hearts}/3)`, '#fde047');
+                showBanner(`${sourceLabel}! ${g.label} lost ${dmg} heart (${g.hearts}/3 left)!`, 'emerald');
+            }
+        }
+
+        function damagePlayerOneHeart(attackerName, ax, ay, color) {
+            player.hearts = Math.max(0, player.hearts - 1);
+            player.immunity = 1.45;
+            screenShake = 0.4;
+            screenFlash = { color: '#ef4444', alpha: 0.36 };
+
+            spawnBurst(ax, ay, [color, '#ef4444', '#ffffff'], 22, 1.1);
+            spawnFloatingText(player.x, player.y - 28, '-1 ❤️', '#f87171');
             playTone(155, 'sawtooth', 0.32, 0.1, 55);
 
             if (player.hearts <= 0) {
                 gameOver = true;
                 setStatusPill('💔 Out of Hearts! Click Reset to Play Again!', 'red');
-                showBanner(`💔 ${attackerName} took your last ½ heart! Press Reset!`, 'red');
+                showBanner(`💔 ${attackerName} took your last heart! Press Reset!`, 'red');
             } else {
-                setStatusPill(`👻 ${attackerName} touched you! -½ Heart (${player.hearts.toFixed(1)} left)`, 'red');
-                showBanner(`💥 ${attackerName} took ½ a heart! (${player.hearts.toFixed(1)} hearts left)`, 'red');
+                setStatusPill(`👻 ${attackerName} touched you! -1 Heart (${player.hearts} left) — Use [F] to Parry!`, 'red');
+                showBanner(`💥 ${attackerName} took 1 heart! Press [F] (0.9s timing) to parry!`, 'red');
             }
         }
 
@@ -1605,7 +1701,7 @@
             for (const task of taskStations) {
                 if (task.completed) continue;
                 const d = Math.hypot(player.x - task.x, player.y - task.y);
-                if (d < 3.5) {
+                if (d < 92) {
                     interactPrompt.textContent = `✨ Press [E] to ${task.name}`;
                     interactPrompt.classList.remove('hidden');
                     return;
@@ -1613,14 +1709,17 @@
             }
 
             if (scene === 'outside') {
-                const doorDist = Math.hypot(player.x - 0.0, player.y - 9.5);
-                if (doorDist < 3.5) {
-                    const allDone = taskStations.every(t => t.completed);
-                    interactPrompt.textContent = allDone
-                        ? '🚪 Press [E] to Open Door & Go Inside the House!'
-                        : '🔒 House Door Locked — Finish all 3 Tasks first!';
-                    interactPrompt.classList.remove('hidden');
-                    return;
+                const home = houses.find(h => h.isHome);
+                if (home) {
+                    const doorDist = Math.hypot(player.x - home.cx, player.y - (home.cy + home.halfD + 22));
+                    if (doorDist < 95) {
+                        const allDone = taskStations.every(t => t.completed);
+                        interactPrompt.textContent = allDone
+                            ? "🚪 Press [E] to Enter the Christmas House & Visit Santa's Shop!"
+                            : '🔒 House Door Locked — Finish all 3 Tasks first!';
+                        interactPrompt.classList.remove('hidden');
+                        return;
+                    }
                 }
             }
 
@@ -1628,990 +1727,724 @@
         }
 
         // =========================================================================
-        // 3D PERSPECTIVE CAMERA PROJECTION HELPERS
+        // TOP-DOWN RENDERER (OUTDOOR / BOSS WORLD + CHRISTMAS HOUSE INTERIOR)
         // =========================================================================
-        function getCameraState() {
-            const shakeX = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 0.35 : 0;
-            const shakeZ = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 0.35 : 0;
-            const bobOffset = player.grounded ? Math.sin(player.bobPhase) * 0.045 : 0;
-            const fov = sprint.active ? (79 * Math.PI) / 180 : (72 * Math.PI) / 180;
-            const focal = (canvas.width * 0.5) / Math.tan(fov * 0.5);
-            const horizonY = canvas.height * 0.5 + player.pitch * focal;
-
-            return {
-                x: player.x + shakeX,
-                y: player.y,
-                z: player.eyeHeight + player.z + bobOffset + shakeZ,
-                yaw: player.yaw,
-                fx: Math.sin(player.yaw),
-                fy: Math.cos(player.yaw),
-                rx: Math.cos(player.yaw),
-                ry: -Math.sin(player.yaw),
-                focal,
-                horizonY
-            };
-        }
-
-        function worldToCameraSpace(wx, wy, wz, cam) {
-            const dx = wx - cam.x;
-            const dy = wy - cam.y;
-            const dz = wz - cam.z;
-            return {
-                depth: dx * cam.fx + dy * cam.fy,
-                side: dx * cam.rx + dy * cam.ry,
-                up: dz
-            };
-        }
-
-        function projectPoint3D(wx, wy, wz, cam) {
-            const cs = worldToCameraSpace(wx, wy, wz, cam);
-            if (cs.depth <= 0.15) return null;
-            return {
-                x: canvas.width * 0.5 + (cs.side / cs.depth) * cam.focal,
-                y: cam.horizonY - (cs.up / cs.depth) * cam.focal,
-                scale: cam.focal / cs.depth,
-                depth: cs.depth
-            };
-        }
-
-        function drawQuad3D(pts3D, cam, fillStyle, strokeStyle = null, lineWidth = 1.5) {
-            const near = 0.18;
-            const camPts = pts3D.map(p => worldToCameraSpace(p[0], p[1], p[2], cam));
-            const clipped = [];
-
-            for (let i = 0; i < camPts.length; i++) {
-                const curr = camPts[i];
-                const next = camPts[(i + 1) % camPts.length];
-                const currIn = curr.depth >= near;
-                const nextIn = next.depth >= near;
-
-                if (currIn) clipped.push(curr);
-                if (currIn !== nextIn) {
-                    const t = (near - curr.depth) / (next.depth - curr.depth);
-                    clipped.push({
-                        depth: near,
-                        side: curr.side + (next.side - curr.side) * t,
-                        up: curr.up + (next.up - curr.up) * t
-                    });
-                }
-            }
-
-            if (clipped.length < 3) return;
-
-            ctx.beginPath();
-            for (let i = 0; i < clipped.length; i++) {
-                const sx = canvas.width * 0.5 + (clipped[i].side / clipped[i].depth) * cam.focal;
-                const sy = cam.horizonY - (clipped[i].up / clipped[i].depth) * cam.focal;
-                if (i === 0) ctx.moveTo(sx, sy);
-                else ctx.lineTo(sx, sy);
-            }
-            ctx.closePath();
-
-            if (fillStyle) {
-                ctx.fillStyle = fillStyle;
-                ctx.fill();
-            }
-            if (strokeStyle) {
-                ctx.strokeStyle = strokeStyle;
-                ctx.lineWidth = lineWidth;
-                ctx.stroke();
-            }
-        }
-
-        function normalizeAngleDiff(a) {
-            while (a > Math.PI) a -= Math.PI * 2;
-            while (a < -Math.PI) a += Math.PI * 2;
-            return a;
-        }
-
-        // =========================================================================
-        // RENDER OUTDOOR / BOSS WORLD WITH LEVEL-SPECIFIC CHRISTMAS COLOR SCHEME
-        // =========================================================================
-        function drawOutdoorOrBossScene(cam) {
+        function drawTopDownOutdoorOrBoss() {
             const cfg = getCurrentWorldConfig();
-            const hY = Math.max(0, Math.min(canvas.height, cam.horizonY));
 
-            // 1. Level-Themed Sky Gradient
-            const skyGrad = ctx.createLinearGradient(0, 0, 0, Math.max(10, hY));
-            skyGrad.addColorStop(0, cfg.skyTop);
-            skyGrad.addColorStop(0.55, cfg.skyMid);
-            skyGrad.addColorStop(1, cfg.skyBottom);
-            ctx.fillStyle = skyGrad;
-            ctx.fillRect(0, 0, canvas.width, hY + 2);
+            // 1. Night Sky / Arctic Void Outside Map Border
+            ctx.fillStyle = cfg.skyBg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Aurora Borealis Ribbon
             ctx.save();
-            const auroraGrad = ctx.createLinearGradient(0, hY * 0.15, canvas.width, hY * 0.75);
-            auroraGrad.addColorStop(0, cfg.aurora1);
-            auroraGrad.addColorStop(0.5, cfg.aurora2);
-            auroraGrad.addColorStop(1, cfg.aurora1);
-            ctx.fillStyle = auroraGrad;
-            ctx.beginPath();
-            ctx.moveTo(0, hY * 0.65);
-            for (let x = 0; x <= canvas.width; x += 50) {
-                const worldAngle = cam.yaw + (x - canvas.width * 0.5) / cam.focal;
-                const wave = Math.sin(worldAngle * 3 + worldTime * 1.1) * 18;
-                ctx.lineTo(x, hY * 0.32 + wave);
-            }
-            ctx.lineTo(canvas.width, hY * 0.78);
-            ctx.lineTo(0, hY * 0.78);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
+            const shakeX = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 18 : 0;
+            const shakeY = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 18 : 0;
+            ctx.translate(canvas.width * 0.5 - camera.x + shakeX, canvas.height * 0.5 - camera.y + shakeY);
 
-            // Twinkling Stars
-            for (const star of skyStars) {
-                const relYaw = normalizeAngleDiff(star.yaw - cam.yaw);
-                if (Math.abs(relYaw) < 1.1) {
-                    const sx = canvas.width * 0.5 + Math.tan(relYaw) * cam.focal;
-                    const sy = cam.horizonY - Math.tan(star.elev) * cam.focal;
-                    if (sy >= 0 && sy <= hY) {
-                        const alpha = 0.45 + Math.sin(worldTime * 2.6 + star.phase) * 0.4;
-                        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-                        ctx.beginPath();
-                        ctx.arc(sx, sy, star.r, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-            }
-
-            // Distant Glacier Peaks
-            ctx.fillStyle = cfg.skyBottom;
+            // 2. 3-Inch Thick Snowy Ground Arena
+            ctx.fillStyle = cfg.snowEdge;
             ctx.beginPath();
-            ctx.moveTo(0, hY + 2);
-            for (let sx = 0; sx <= canvas.width + 40; sx += 40) {
-                const worldAngle = cam.yaw + Math.atan((sx - canvas.width * 0.5) / cam.focal);
-                const h = 24 + Math.sin(worldAngle * 4) * 14 + Math.cos(worldAngle * 9) * 10;
-                ctx.lineTo(sx, hY - h);
-            }
-            ctx.lineTo(canvas.width, hY + 2);
-            ctx.closePath();
+            ctx.roundRect(-mapHalfW - 14, -mapHalfH - 14, (mapHalfW + 14) * 2, (mapHalfH + 14) * 2, 26);
             ctx.fill();
 
-            // 2. Level-Themed Snowy Ground Plane
-            const snowGrad = ctx.createLinearGradient(0, hY, 0, canvas.height);
-            snowGrad.addColorStop(0, cfg.snowTop);
-            snowGrad.addColorStop(0.25, cfg.snowMid);
-            snowGrad.addColorStop(1, cfg.snowBot);
-            ctx.fillStyle = snowGrad;
-            ctx.fillRect(0, hY, canvas.width, canvas.height - hY);
+            ctx.fillStyle = cfg.snowFill;
+            ctx.beginPath();
+            ctx.roundRect(-mapHalfW, -mapHalfH, mapHalfW * 2, mapHalfH * 2, 20);
+            ctx.fill();
 
-            // Ground perspective grid lines
-            ctx.save();
-            ctx.strokeStyle = cfg.iceFill;
-            ctx.lineWidth = 1.4;
-            for (let g = -16; g <= 16; g += 4) {
-                const p1 = projectPoint3D(g, -16, 0, cam);
-                const p2 = projectPoint3D(g, 16, 0, cam);
-                if (p1 && p2) {
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.stroke();
-                }
-                const p3 = projectPoint3D(-16, g, 0, cam);
-                const p4 = projectPoint3D(16, g, 0, cam);
-                if (p3 && p4) {
-                    ctx.beginPath();
-                    ctx.moveTo(p3.x, p3.y);
-                    ctx.lineTo(p4.x, p4.y);
-                    ctx.stroke();
-                }
+            // Subtle Snow Grid Lines
+            ctx.strokeStyle = cfg.gridLine;
+            ctx.lineWidth = 1.5;
+            for (let gx = -mapHalfW; gx <= mapHalfW; gx += 120) {
+                ctx.beginPath();
+                ctx.moveTo(gx, -mapHalfH);
+                ctx.lineTo(gx, mapHalfH);
+                ctx.stroke();
             }
-            ctx.restore();
+            for (let gy = -mapHalfH; gy <= mapHalfH; gy += 120) {
+                ctx.beginPath();
+                ctx.moveTo(-mapHalfW, gy);
+                ctx.lineTo(mapHalfW, gy);
+                ctx.stroke();
+            }
 
-            // Ice Patches
+            // 3. Ice Patches
             for (const ice of icePatches) {
-                const pts = [];
-                for (let k = 0; k < 10; k++) {
-                    const ang = (k / 10) * Math.PI * 2;
-                    pts.push([ice.x + Math.cos(ang) * ice.r, ice.y + Math.sin(ang) * ice.r * 0.75, 0.01]);
-                }
-                drawQuad3D(pts, cam, cfg.iceFill, cfg.iceStroke, 1.5);
+                ctx.fillStyle = cfg.iceFill;
+                ctx.strokeStyle = cfg.iceStroke;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.ellipse(ice.x, ice.y, ice.rx, ice.ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
             }
 
-            // 3. Draw Houses (in Worlds 1-10)
-            if (scene === 'outside') {
-                const sortedHouses = [...houses].sort((a, b) => {
-                    const da = Math.hypot(a.cx - cam.x, a.cy - cam.y);
-                    const db = Math.hypot(b.cx - cam.x, b.cy - cam.y);
-                    return db - da;
-                });
-                for (const h of sortedHouses) {
-                    drawHouse3D(h, cam, cfg);
-                }
+            // 4. Snow Footprints
+            for (const fp of footprints) {
+                ctx.fillStyle = `rgba(148, 163, 184, ${fp.life * 0.42})`;
+                ctx.beginPath();
+                ctx.ellipse(fp.x, fp.y, 5, 3, 0, 0, Math.PI * 2);
+                ctx.fill();
             }
 
-            // 4. Depth-Sorted Renderables (Props, Tasks, Goobers, Boss, Snowballs, Particles)
-            const renderables = [];
-
-            if (scene === 'outside') {
-                for (const prop of outdoorProps) {
-                    renderables.push({ kind: 'prop', data: prop, depth: Math.hypot(prop.x - cam.x, prop.y - cam.y) });
-                }
+            // 5. Top-Down Houses with Twinkling Christmas Lights
+            for (const h of houses) {
+                drawTopDownHouse(h, cfg);
             }
 
+            // 6. Outdoor Christmas Decorations
+            for (const prop of outdoorProps) {
+                drawTopDownProp(prop);
+            }
+
+            // 7. Task Stations
             for (const task of taskStations) {
-                renderables.push({ kind: 'task', data: task, depth: Math.hypot(task.x - cam.x, task.y - cam.y) });
+                drawTopDownTask(task);
             }
 
+            // 8. Green Goobers (Top-Down Ghost View + 3 Hearts HUD Bar)
             for (const g of goobers) {
-                if (g.active) {
-                    renderables.push({ kind: 'goober', data: g, depth: Math.hypot(g.x - cam.x, g.y - cam.y) });
-                }
+                if (g.active) drawTopDownGoober(g);
             }
 
+            // 9. Level 11 Final Boss
             if (scene === 'boss' && boss && boss.hp > 0) {
-                renderables.push({ kind: 'boss', data: boss, depth: Math.hypot(boss.x - cam.x, boss.y - cam.y) });
+                drawTopDownBoss(boss);
             }
 
-            for (const sb of snowballs3D) {
-                renderables.push({ kind: 'snowball', data: sb, depth: Math.hypot(sb.x - cam.x, sb.y - cam.y) });
-            }
+            // 10. Blond Stickman with Santa Hat + 0.9s Shield Parry Aura
+            drawTopDownStickman();
 
-            for (const p of particles3D) {
-                renderables.push({ kind: 'particle', data: p, depth: Math.hypot(p.x - cam.x, p.y - cam.y) });
-            }
-
-            renderables.sort((a, b) => b.depth - a.depth);
-
-            for (const item of renderables) {
-                if (item.kind === 'prop') drawOutdoorProp3D(item.data, cam);
-                else if (item.kind === 'task') drawTaskStation3D(item.data, cam);
-                else if (item.kind === 'goober') drawGooberGhost3D(item.data, cam, 1.0);
-                else if (item.kind === 'boss') drawBossGoober3D(item.data, cam);
-                else if (item.kind === 'snowball') drawSnowball3D(item.data, cam);
-                else if (item.kind === 'particle') drawParticle3D(item.data, cam);
-            }
-
-            // Zap Beams
-            for (const beam of zapBeams3D) {
-                const p1 = projectPoint3D(beam.x1, beam.y1, beam.z1, cam);
-                const p2 = projectPoint3D(beam.x2, beam.y2, beam.z2, cam);
-                if (p1 && p2) {
-                    ctx.save();
-                    ctx.globalAlpha = Math.max(0, Math.min(1, beam.life));
-                    ctx.strokeStyle = beam.color;
-                    ctx.shadowColor = beam.color;
-                    ctx.shadowBlur = 18;
-                    ctx.lineWidth = 8 * Math.min(1, beam.life);
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.stroke();
-                    ctx.restore();
-                }
-            }
-        }
-
-        function drawHouse3D(h, cam, cfg) {
-            const x0 = h.cx - h.halfW;
-            const x1 = h.cx + h.halfW;
-            const y0 = h.cy - h.halfD;
-            const y1 = h.cy + h.halfD;
-            const z0 = 0;
-            const z1 = h.wallH;
-            const zPeak = h.wallH + h.roofH;
-
-            const faces = [
-                {
-                    pts: [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]],
-                    dist: Math.hypot(h.cx - cam.x, y1 - cam.y),
-                    color: cfg.houseWall,
-                    isFront: false
-                },
-                {
-                    pts: [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]],
-                    dist: Math.hypot(x0 - cam.x, h.cy - cam.y),
-                    color: cfg.skyBottom,
-                    isFront: false
-                },
-                {
-                    pts: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]],
-                    dist: Math.hypot(x1 - cam.x, h.cy - cam.y),
-                    color: cfg.skyBottom,
-                    isFront: false
-                },
-                {
-                    pts: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]],
-                    dist: Math.hypot(h.cx - cam.x, y0 - cam.y),
-                    color: cfg.houseWall,
-                    isFront: true
-                }
-            ];
-
-            faces.sort((a, b) => b.dist - a.dist);
-
-            for (const f of faces) {
-                drawQuad3D(f.pts, cam, f.color, '#0f172a', 2);
-                if (f.isFront) {
-                    const winY = y0 - 0.02;
-                    drawQuad3D(
-                        [[h.cx - h.halfW * 0.68, winY, 1.1], [h.cx - h.halfW * 0.32, winY, 1.1], [h.cx - h.halfW * 0.32, winY, 1.95], [h.cx - h.halfW * 0.68, winY, 1.95]],
-                        cam, '#fef08a', '#ffffff', 2
-                    );
-                    drawQuad3D(
-                        [[h.cx + h.halfW * 0.32, winY, 1.1], [h.cx + h.halfW * 0.68, winY, 1.1], [h.cx + h.halfW * 0.68, winY, 1.95], [h.cx + h.halfW * 0.32, winY, 1.95]],
-                        cam, '#fef08a', '#ffffff', 2
-                    );
-
-                    const allTasksDone = taskStations.every(t => t.completed);
-                    const doorW = 0.62;
-                    const doorH = 2.05;
-                    const doorColor = h.isHome
-                        ? (allTasksDone ? '#22c55e' : '#991b1b')
-                        : '#7f1d1d';
-
-                    drawQuad3D(
-                        [[h.cx - doorW, winY - 0.01, 0], [h.cx + doorW, winY - 0.01, 0], [h.cx + doorW, winY - 0.01, doorH], [h.cx - doorW, winY - 0.01, doorH]],
-                        cam, doorColor, '#ffffff', 2.2
-                    );
-
-                    // Twinkling Christmas lights matching the World's Christmas Color Scheme
-                    const bulbs = 11;
-                    for (let b = 0; b < bulbs; b++) {
-                        const frac = b / (bulbs - 1);
-                        const bx = x0 + frac * (x1 - x0);
-                        const bz = z1 - 0.08 - Math.sin(frac * Math.PI * 3) * 0.08;
-                        const bp = projectPoint3D(bx, winY - 0.03, bz, cam);
-                        if (bp) {
-                            const col = cfg.lightColors[(b + Math.floor(worldTime * 3.5)) % cfg.lightColors.length];
-                            ctx.save();
-                            ctx.fillStyle = col;
-                            ctx.shadowColor = col;
-                            ctx.shadowBlur = 10;
-                            ctx.beginPath();
-                            ctx.arc(bp.x, bp.y, Math.max(2.5, bp.scale * 0.065), 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.restore();
-                        }
-                    }
-
-                    if (h.isHome) {
-                        const signProj = projectPoint3D(h.cx, y0, zPeak + 0.55, cam);
-                        if (signProj) {
-                            const txt = allTasksDone
-                                ? '🏠 HOUSE UNLOCKED! Press [E] at Door'
-                                : `🔒 WORLD ${currentLevel} HOME (Finish 3 Tasks)`;
-                            ctx.save();
-                            ctx.font = 'bold 13px Fredoka, sans-serif';
-                            const tw = ctx.measureText(txt).width + 18;
-                            ctx.fillStyle = allTasksDone ? '#16a34a' : '#071126';
-                            ctx.strokeStyle = allTasksDone ? '#ffffff' : '#7dd3fc';
-                            ctx.lineWidth = 2;
-                            ctx.beginPath();
-                            ctx.roundRect(signProj.x - tw / 2, signProj.y - 13, tw, 24, 8);
-                            ctx.fill();
-                            ctx.stroke();
-                            ctx.fillStyle = '#ffffff';
-                            ctx.textAlign = 'center';
-                            ctx.fillText(txt, signProj.x, signProj.y + 3);
-                            ctx.restore();
-                        }
-                    }
-                }
-            }
-
-            drawQuad3D(
-                [[x0 - 0.25, y0 - 0.25, z1], [x1 + 0.25, y0 - 0.25, z1], [x1 + 0.25, h.cy, zPeak], [x0 - 0.25, h.cy, zPeak]],
-                cam, cfg.houseRoof, '#ffffff', 2.5
-            );
-            drawQuad3D(
-                [[x0 - 0.25, y1 + 0.25, z1], [x1 + 0.25, y1 + 0.25, z1], [x1 + 0.25, h.cy, zPeak], [x0 - 0.25, h.cy, zPeak]],
-                cam, cfg.houseRoof, '#ffffff', 2.5
-            );
-            drawQuad3D([[x0, y0, z1], [x0, y1, z1], [x0, h.cy, zPeak]], cam, cfg.houseWall, '#ffffff', 1.5);
-            drawQuad3D([[x1, y0, z1], [x1, y1, z1], [x1, h.cy, zPeak]], cam, cfg.houseWall, '#ffffff', 1.5);
-        }
-
-        function drawTaskStation3D(task, cam) {
-            const base = projectPoint3D(task.x, task.y, 0.02, cam);
-            if (!base) return;
-
-            const s = base.scale;
-            ctx.save();
-
-            const ringRx = Math.max(12, s * 1.15);
-            const ringRy = Math.max(4, ringRx * 0.28);
-            ctx.fillStyle = task.completed ? 'rgba(34, 197, 94, 0.22)' : 'rgba(125, 211, 252, 0.2)';
-            ctx.strokeStyle = task.completed ? '#22c55e' : task.color;
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.ellipse(base.x, base.y, ringRx, ringRy, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            if (task.id === 'tree') {
-                ctx.fillStyle = '#78350f';
-                ctx.fillRect(base.x - s * 0.14, base.y - s * 0.45, s * 0.28, s * 0.45);
-                ctx.fillStyle = '#15803d';
-                for (let t = 0; t < 3; t++) {
-                    const tierBottom = base.y - s * (0.35 + t * 0.55);
-                    const tierTop = tierBottom - s * 0.85;
-                    const halfW = s * (0.85 - t * 0.18);
-                    ctx.beginPath();
-                    ctx.moveTo(base.x - halfW, tierBottom);
-                    ctx.lineTo(base.x, tierTop);
-                    ctx.lineTo(base.x + halfW, tierBottom);
-                    ctx.closePath();
-                    ctx.fill();
-                }
-                const starY = base.y - s * 2.35;
-                ctx.fillStyle = task.completed ? '#fde047' : '#64748b';
-                if (task.completed) {
-                    ctx.shadowColor = '#fde047';
-                    ctx.shadowBlur = 16;
-                }
-                ctx.beginPath();
-                ctx.arc(base.x, starY, Math.max(4, s * 0.16), 0, Math.PI * 2);
-                ctx.fill();
-                ctx.shadowBlur = 0;
-            } else if (task.id === 'beacon') {
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(base.x - s * 0.35, base.y - s * 0.45, s * 0.7, s * 0.45);
-                const floatY = base.y - s * (1.2 + Math.sin(worldTime * 3) * 0.12);
-                ctx.fillStyle = task.completed ? '#7dd3fc' : task.color;
-                if (task.completed) {
-                    ctx.shadowColor = '#7dd3fc';
-                    ctx.shadowBlur = 20;
-                }
-                ctx.beginPath();
-                ctx.moveTo(base.x, floatY - s * 0.65);
-                ctx.lineTo(base.x + s * 0.35, floatY);
-                ctx.lineTo(base.x, floatY + s * 0.55);
-                ctx.lineTo(base.x - s * 0.35, floatY);
-                ctx.closePath();
-                ctx.fill();
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 1.8;
-                ctx.stroke();
-                ctx.shadowBlur = 0;
-            } else if (task.id === 'bell') {
-                ctx.strokeStyle = '#ef4444';
-                ctx.lineWidth = Math.max(3, s * 0.14);
-                ctx.beginPath();
-                ctx.moveTo(base.x - s * 0.65, base.y);
-                ctx.lineTo(base.x - s * 0.65, base.y - s * 1.4);
-                ctx.arc(base.x, base.y - s * 1.4, s * 0.65, Math.PI, 0);
-                ctx.lineTo(base.x + s * 0.65, base.y);
-                ctx.stroke();
-
-                const swing = task.completed ? Math.sin(worldTime * 9) * 0.25 : 0;
+            // 11. Snowballs & Particles & Zap Beams
+            for (const sb of snowballs) {
                 ctx.save();
-                ctx.translate(base.x, base.y - s * 1.85);
-                ctx.rotate(swing);
-                ctx.fillStyle = task.completed ? '#fef08a' : '#cbd5e1';
-                ctx.beginPath();
-                ctx.arc(0, s * 0.18, s * 0.24, Math.PI, 0);
-                ctx.lineTo(s * 0.3, s * 0.42);
-                ctx.lineTo(-s * 0.3, s * 0.42);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            } else if (task.id === 'gift') {
-                // Giant Wrapped Present Box
-                ctx.fillStyle = task.completed ? '#22c55e' : '#ef4444';
-                ctx.fillRect(base.x - s * 0.55, base.y - s * 1.05, s * 1.1, s * 1.05);
-                ctx.fillStyle = '#fde047';
-                ctx.fillRect(base.x - s * 0.11, base.y - s * 1.05, s * 0.22, s * 1.05);
-                ctx.fillRect(base.x - s * 0.55, base.y - s * 0.6, s * 1.1, s * 0.2);
-                // Bow on top
-                ctx.beginPath();
-                ctx.arc(base.x - s * 0.18, base.y - s * 1.15, s * 0.16, 0, Math.PI * 2);
-                ctx.arc(base.x + s * 0.18, base.y - s * 1.15, s * 0.16, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (task.id === 'cocoa') {
-                // Warm Cocoa Cauldron
-                ctx.fillStyle = '#1e293b';
-                ctx.beginPath();
-                ctx.arc(base.x, base.y - s * 0.55, s * 0.55, 0, Math.PI);
-                ctx.fill();
-                ctx.fillStyle = task.completed ? '#fb923c' : '#78350f';
-                ctx.beginPath();
-                ctx.ellipse(base.x, base.y - s * 0.55, s * 0.55, s * 0.18, 0, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (task.id === 'radio') {
-                // North Pole Radio Tower
-                ctx.strokeStyle = '#e2e8f0';
-                ctx.lineWidth = Math.max(2, s * 0.09);
-                ctx.beginPath();
-                ctx.moveTo(base.x - s * 0.35, base.y);
-                ctx.lineTo(base.x, base.y - s * 1.9);
-                ctx.lineTo(base.x + s * 0.35, base.y);
-                ctx.stroke();
-                ctx.fillStyle = task.completed ? '#a855f7' : '#64748b';
-                ctx.beginPath();
-                ctx.arc(base.x, base.y - s * 1.95, Math.max(4, s * 0.16), 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            if (base.depth < 18) {
-                const labelY = base.y - s * 2.55;
-                const labelText = task.completed ? `✅ ${task.name}` : `[E] ${task.name}`;
-                ctx.font = 'bold 12px Outfit, sans-serif';
-                const tw = ctx.measureText(labelText).width + 14;
-                ctx.fillStyle = task.completed ? '#14532d' : '#071126';
-                ctx.strokeStyle = task.completed ? '#4ade80' : '#7dd3fc';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.roundRect(base.x - tw / 2, labelY - 12, tw, 20, 7);
-                ctx.fill();
-                ctx.stroke();
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'center';
-                ctx.fillText(labelText, base.x, labelY + 2);
-            }
-
-            ctx.restore();
-        }
-
-        function drawOutdoorProp3D(prop, cam) {
-            const base = projectPoint3D(prop.x, prop.y, 0, cam);
-            if (!base) return;
-            const s = base.scale;
-            ctx.save();
-
-            if (prop.type === 'snowman') {
-                ctx.fillStyle = '#ffffff';
-                ctx.strokeStyle = '#7dd3fc';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.arc(base.x, base.y - s * 0.38, s * 0.38, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.arc(base.x, base.y - s * 0.92, s * 0.26, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-                ctx.fillStyle = '#ef4444';
-                ctx.fillRect(base.x - s * 0.25, base.y - s * 0.72, s * 0.5, s * 0.11);
-                ctx.fillStyle = '#16a34a';
-                ctx.fillRect(base.x - s * 0.28, base.y - s * 1.18, s * 0.56, s * 0.08);
-                ctx.fillRect(base.x - s * 0.18, base.y - s * 1.45, s * 0.36, s * 0.28);
-            } else if (prop.type === 'candycane') {
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = Math.max(3, s * 0.16);
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(base.x, base.y);
-                ctx.lineTo(base.x, base.y - s * 1.15);
-                ctx.arc(base.x + s * 0.25, base.y - s * 1.15, s * 0.25, Math.PI, 0);
-                ctx.stroke();
-
-                ctx.strokeStyle = '#ef4444';
-                ctx.setLineDash([Math.max(3, s * 0.14), Math.max(3, s * 0.14)]);
-                ctx.beginPath();
-                ctx.moveTo(base.x, base.y);
-                ctx.lineTo(base.x, base.y - s * 1.15);
-                ctx.arc(base.x + s * 0.25, base.y - s * 1.15, s * 0.25, Math.PI, 0);
-                ctx.stroke();
-                ctx.setLineDash([]);
-            } else if (prop.type === 'tree') {
-                ctx.fillStyle = '#15803d';
-                for (let t = 0; t < 3; t++) {
-                    const tb = base.y - s * (0.2 + t * 0.45);
-                    const tt = tb - s * 0.7;
-                    const hw = s * (0.65 - t * 0.15);
-                    ctx.beginPath();
-                    ctx.moveTo(base.x - hw, tb);
-                    ctx.lineTo(base.x, tt);
-                    ctx.lineTo(base.x + hw, tb);
-                    ctx.closePath();
-                    ctx.fill();
-                }
-            } else if (prop.type === 'presents') {
-                ctx.fillStyle = '#ef4444';
-                ctx.fillRect(base.x - s * 0.45, base.y - s * 0.42, s * 0.42, s * 0.42);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(base.x - s * 0.27, base.y - s * 0.42, s * 0.08, s * 0.42);
-                ctx.fillStyle = '#22c55e';
-                ctx.fillRect(base.x + s * 0.04, base.y - s * 0.55, s * 0.46, s * 0.55);
-                ctx.fillStyle = '#ef4444';
-                ctx.fillRect(base.x + s * 0.23, base.y - s * 0.55, s * 0.08, s * 0.55);
-            } else if (prop.type === 'lamp') {
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(base.x - s * 0.06, base.y - s * 1.65, s * 0.12, s * 1.65);
-                ctx.fillStyle = '#e0f2fe';
-                ctx.shadowColor = '#7dd3fc';
-                ctx.shadowBlur = 16;
-                ctx.beginPath();
-                ctx.arc(base.x, base.y - s * 1.75, Math.max(3, s * 0.18), 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.restore();
-        }
-
-        // DRAW 1. GREEN GOOBER, 2. RED GOOBER & 3. YELLOW GOOBER IN 3D
-        function drawGooberGhost3D(g, cam) {
-            const groundProj = projectPoint3D(g.x, g.y, 0.02, cam);
-            const bodyProj = projectPoint3D(g.x, g.y, g.z + 0.75, cam);
-            if (!bodyProj) return;
-
-            const s = bodyProj.scale;
-            ctx.save();
-
-            if (groundProj) {
-                ctx.fillStyle = g.palette.aura;
-                ctx.globalAlpha = 0.35;
-                ctx.beginPath();
-                ctx.ellipse(groundProj.x, groundProj.y, s * 0.75, s * 0.22, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.globalAlpha = 1;
-            }
-
-            ctx.translate(bodyProj.x, bodyProj.y);
-            const sway = Math.sin(g.wobble * 1.1) * s * 0.08;
-            ctx.translate(sway, 0);
-
-            const glowGrad = ctx.createRadialGradient(0, -s * 0.1, s * 0.1, 0, 0, s * 0.95);
-            glowGrad.addColorStop(0, g.palette.top);
-            glowGrad.addColorStop(0.55, g.palette.aura);
-            glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = glowGrad;
-            ctx.beginPath();
-            ctx.arc(0, 0, s * 0.95, 0, Math.PI * 2);
-            ctx.fill();
-
-            const ghostGrad = ctx.createLinearGradient(0, -s * 0.75, 0, s * 0.75);
-            ghostGrad.addColorStop(0, g.palette.top);
-            ghostGrad.addColorStop(0.45, g.palette.mid);
-            ghostGrad.addColorStop(1, g.palette.deep);
-
-            ctx.fillStyle = ghostGrad;
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.2, s * 0.55, Math.PI, 0, false);
-
-            ctx.lineTo(s * 0.78, s * 0.05 + Math.sin(g.wobble * 1.6) * s * 0.08);
-            ctx.lineTo(s * 0.52, s * 0.22);
-
-            const waves = 4;
-            for (let w = waves; w >= 0; w--) {
-                const wx = -s * 0.52 + (w / waves) * (s * 1.04);
-                const wy = s * 0.68 + Math.sin(g.wobble * 2 + w * 1.7) * s * 0.12;
-                ctx.lineTo(wx, wy);
-            }
-
-            ctx.lineTo(-s * 0.52, s * 0.22);
-            ctx.lineTo(-s * 0.78, s * 0.05 - Math.sin(g.wobble * 1.6) * s * 0.08);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // Spooky Eyes
-            ctx.fillStyle = g.chasing ? '#fef08a' : '#090d16';
-            ctx.shadowColor = g.chasing ? '#ffffff' : g.palette.top;
-            ctx.shadowBlur = g.chasing ? 14 : 6;
-            ctx.beginPath();
-            ctx.ellipse(-s * 0.2, -s * 0.22, s * 0.13, s * 0.18, -0.15, 0, Math.PI * 2);
-            ctx.ellipse(s * 0.2, -s * 0.22, s * 0.13, s * 0.18, 0.15, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            // Spooky Wailing Mouth
-            ctx.fillStyle = '#090d16';
-            ctx.beginPath();
-            ctx.ellipse(0, s * 0.08, s * 0.15, s * 0.21, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (bodyProj.depth < 14) {
-                ctx.font = 'bold 12px Fredoka, sans-serif';
-                ctx.fillStyle = '#ffffff';
-                ctx.strokeStyle = '#050814';
-                ctx.lineWidth = 3;
-                ctx.textAlign = 'center';
-                const tag = g.chasing ? `👻 ${g.label} (SHOOT [SPACE]!)` : `👻 ${g.label}`;
-                ctx.strokeText(tag, 0, -s * 0.9);
-                ctx.fillText(tag, 0, -s * 0.9);
-            }
-
-            ctx.restore();
-        }
-
-        // DRAW LEVEL 11 FINAL BOSS (MEGA FROST GOOBER KING)
-        function drawBossGoober3D(b, cam) {
-            const bodyProj = projectPoint3D(b.x, b.y, b.z + 1.4, cam);
-            if (!bodyProj) return;
-            const s = bodyProj.scale * 2.15;
-
-            ctx.save();
-            ctx.translate(bodyProj.x, bodyProj.y);
-
-            // Giant Boss Aura
-            const grad = ctx.createRadialGradient(0, 0, s * 0.15, 0, 0, s * 1.15);
-            grad.addColorStop(0, '#bbf7d0');
-            grad.addColorStop(0.5, 'rgba(34, 197, 94, 0.85)');
-            grad.addColorStop(0.85, 'rgba(239, 68, 68, 0.45)');
-            grad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(0, 0, s * 1.15, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Giant Ghost Body
-            ctx.fillStyle = '#16a34a';
-            ctx.strokeStyle = '#fde047';
-            ctx.lineWidth = 3.5;
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.2, s * 0.65, Math.PI, 0, false);
-            ctx.lineTo(s * 0.85, s * 0.55);
-            ctx.lineTo(-s * 0.85, s * 0.55);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // Golden Crown on Boss Head
-            ctx.fillStyle = '#fde047';
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.35, -s * 0.78);
-            ctx.lineTo(-s * 0.2, -s * 1.12);
-            ctx.lineTo(0, -s * 0.85);
-            ctx.lineTo(s * 0.2, -s * 1.12);
-            ctx.lineTo(s * 0.35, -s * 0.78);
-            ctx.closePath();
-            ctx.fill();
-
-            // 3 Glowing Boss Eyes
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.arc(-s * 0.25, -s * 0.25, s * 0.13, 0, Math.PI * 2);
-            ctx.arc(0, -s * 0.34, s * 0.12, 0, Math.PI * 2);
-            ctx.arc(s * 0.25, -s * 0.25, s * 0.13, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Boss Health Bar above head
-            const barW = Math.max(90, s * 1.4);
-            const barH = 12;
-            const hpPct = Math.max(0, b.hp / b.maxHp);
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(-barW / 2, -s * 1.38, barW, barH);
-            ctx.fillStyle = '#ef4444';
-            ctx.fillRect(-barW / 2 + 2, -s * 1.38 + 2, (barW - 4) * hpPct, barH - 4);
-
-            ctx.font = 'bold 14px Fredoka, sans-serif';
-            ctx.fillStyle = '#fde047';
-            ctx.textAlign = 'center';
-            ctx.fillText(`👑 MEGA FROST GOOBER KING (${b.hp}/${b.maxHp})`, 0, -s * 1.48);
-
-            ctx.restore();
-        }
-
-        function drawSnowball3D(sb, cam) {
-            const proj = projectPoint3D(sb.x, sb.y, sb.z, cam);
-            if (!proj) return;
-            const r = Math.max(6, proj.scale * 0.26);
-            ctx.save();
-            ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 2.5;
-            ctx.shadowColor = '#7dd3fc';
-            ctx.shadowBlur = 16;
-            ctx.beginPath();
-            ctx.arc(proj.x, proj.y, r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function drawParticle3D(p, cam) {
-            const proj = projectPoint3D(p.x, p.y, p.z, cam);
-            if (!proj) return;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(proj.x, proj.y, Math.max(2, proj.scale * p.size), 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-        }
-
-        // =========================================================================
-        // RENDER COZY HOUSE INTERIOR (CANDY CANE TREASURE ROOM!)
-        // =========================================================================
-        function drawHouseInteriorScene(cam) {
-            const hY = Math.max(0, Math.min(canvas.height, cam.horizonY));
-            ctx.fillStyle = '#29150c';
-            ctx.fillRect(0, 0, canvas.width, hY);
-            ctx.fillStyle = '#451a03';
-            ctx.fillRect(0, hY, canvas.width, canvas.height - hY);
-
-            const rx0 = -6.5, rx1 = 6.5, ry0 = 0.0, ry1 = 10.6, rz = 3.6;
-
-            drawQuad3D([[rx0, ry0, 0], [rx1, ry0, 0], [rx1, ry1, 0], [rx0, ry1, 0]], cam, '#78350f', '#451a03', 1.5);
-            drawQuad3D([[-3.8, 2.2, 0.01], [3.8, 2.2, 0.01], [3.8, 8.6, 0.01], [-3.8, 8.6, 0.01]], cam, '#991b1b', '#22c55e', 4);
-            drawQuad3D([[rx0, ry0, rz], [rx1, ry0, rz], [rx1, ry1, rz], [rx0, ry1, rz]], cam, '#3b1d0e', '#1c0d06', 1.5);
-
-            drawQuad3D([[rx0, ry1, 0], [rx1, ry1, 0], [rx1, ry1, rz], [rx0, ry1, rz]], cam, '#5c2b14', '#29150c', 2);
-            drawQuad3D([[rx0, ry0, 0], [rx0, ry1, 0], [rx0, ry1, rz], [rx0, ry0, rz]], cam, '#4a2210', '#29150c', 2);
-            drawQuad3D([[rx1, ry0, 0], [rx1, ry1, 0], [rx1, ry1, rz], [rx1, ry0, rz]], cam, '#4a2210', '#29150c', 2);
-            drawQuad3D([[rx0, ry0, 0], [rx1, ry0, 0], [rx1, ry0, rz], [rx0, ry0, rz]], cam, '#3d1c0d', '#29150c', 2);
-
-            drawQuad3D([[-1.6, 10.56, 0], [1.6, 10.56, 0], [1.6, 10.56, 2.5], [-1.6, 10.56, 2.5]], cam, '#334155', '#0f172a', 2);
-            const flicker = 0.88 + Math.sin(worldTime * 14) * 0.12;
-            drawQuad3D([[-0.9, 10.52, 0.05], [0.9, 10.52, 0.05], [0.9, 10.52, 1.2 * flicker], [-0.9, 10.52, 1.2 * flicker]], cam, '#f97316', '#fde047', 2);
-
-            const items = [];
-            for (const cc of indoorCandyCanes) {
-                if (!cc.collected) {
-                    items.push({ kind: 'candycane', data: cc, depth: Math.hypot(cc.x - cam.x, cc.y - cam.y) });
-                }
-            }
-            for (const p of particles3D) {
-                items.push({ kind: 'particle', data: p, depth: Math.hypot(p.x - cam.x, p.y - cam.y) });
-            }
-            items.sort((a, b) => b.depth - a.depth);
-
-            for (const item of items) {
-                if (item.kind === 'particle') {
-                    drawParticle3D(item.data, cam);
-                } else {
-                    const cc = item.data;
-                    const hoverZ = 0.85 + Math.sin(worldTime * 3.5 + cc.phase) * 0.16;
-                    const caneP = projectPoint3D(cc.x, cc.y, hoverZ, cam);
-                    if (!caneP) continue;
-                    const s = caneP.scale;
-
-                    ctx.save();
-                    ctx.translate(caneP.x, caneP.y);
-                    ctx.rotate(Math.sin(worldTime * 2 + cc.phase) * 0.18);
-                    ctx.shadowColor = '#ffffff';
-                    ctx.shadowBlur = 12;
-
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = Math.max(5, s * 0.22);
-                    ctx.lineCap = 'round';
-                    ctx.beginPath();
-                    ctx.moveTo(-s * 0.1, s * 0.48);
-                    ctx.lineTo(-s * 0.1, -s * 0.32);
-                    ctx.arc(s * 0.12, -s * 0.32, s * 0.22, Math.PI, 0);
-                    ctx.stroke();
-
-                    ctx.strokeStyle = '#ef4444';
-                    ctx.setLineDash([Math.max(4, s * 0.16), Math.max(4, s * 0.16)]);
-                    ctx.beginPath();
-                    ctx.moveTo(-s * 0.1, s * 0.48);
-                    ctx.lineTo(-s * 0.1, -s * 0.32);
-                    ctx.arc(s * 0.12, -s * 0.32, s * 0.22, Math.PI, 0);
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                    ctx.restore();
-                }
-            }
-        }
-
-        // =========================================================================
-        // FALLING SNOW, FLASHLIGHT OVERLAY & FIRST-PERSON VIEWMODEL (SNOWBALL + MITTEN)
-        // =========================================================================
-        function drawFallingSnowAndOverlays(cam) {
-            if (scene === 'outside' || scene === 'boss') {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                for (const s of snowParticles) {
-                    const proj = projectPoint3D(s.x, s.y, s.z, cam);
-                    if (proj && proj.depth < 22) {
-                        ctx.beginPath();
-                        ctx.arc(proj.x, proj.y, Math.max(1.2, proj.scale * 0.03), 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-            }
-
-            const cx = canvas.width * 0.5;
-            const cy = canvas.height * 0.52;
-            const maxR = Math.max(canvas.width, canvas.height) * 0.72;
-
-            if (player.flashlightOn) {
-                const beamGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, maxR * 0.65);
-                beamGrad.addColorStop(0, 'rgba(254, 249, 195, 0.24)');
-                beamGrad.addColorStop(0.45, 'rgba(224, 242, 254, 0.12)');
-                beamGrad.addColorStop(0.78, 'rgba(4, 9, 26, 0.08)');
-                beamGrad.addColorStop(1, 'rgba(4, 9, 26, 0.45)');
-                ctx.fillStyle = beamGrad;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            } else if (scene === 'outside' || scene === 'boss') {
-                const darkGrad = ctx.createRadialGradient(cx, cy, maxR * 0.22, cx, cy, maxR);
-                darkGrad.addColorStop(0, 'rgba(3, 7, 20, 0.12)');
-                darkGrad.addColorStop(1, 'rgba(3, 7, 20, 0.48)');
-                ctx.fillStyle = darkGrad;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
-
-            // Left-Hand Viewmodel: Packed Snowball ready to throw with [SPACE]!
-            if (snowballPower.cooldown <= 0 && (scene === 'outside' || scene === 'boss')) {
-                const sbBobX = -Math.cos(player.bobPhase * 0.5) * 6;
-                const sbBobY = Math.abs(Math.sin(player.bobPhase * 0.5)) * 7;
-                ctx.save();
-                ctx.translate(125 + sbBobX, canvas.height - 46 + sbBobY);
                 ctx.fillStyle = '#ffffff';
                 ctx.strokeStyle = '#38bdf8';
                 ctx.lineWidth = 2.5;
                 ctx.shadowColor = '#7dd3fc';
-                ctx.shadowBlur = 14;
+                ctx.shadowBlur = 12;
                 ctx.beginPath();
-                ctx.arc(0, 0, 19, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-                ctx.shadowBlur = 0;
-
-                // Red Mitten holding the snowball
-                ctx.fillStyle = '#ef4444';
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(-8, 12, 13, 0, Math.PI * 2);
+                ctx.arc(sb.x, sb.y, 9, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
                 ctx.restore();
             }
 
-            // Right-Hand Viewmodel: Flashlight
-            const handBobX = Math.cos(player.bobPhase * 0.5) * 6;
-            const handBobY = Math.abs(Math.sin(player.bobPhase * 0.5)) * 7;
-            ctx.save();
-            ctx.translate(canvas.width - 135 + handBobX, canvas.height - 52 + handBobY);
-            ctx.rotate(-0.28);
-
-            ctx.strokeStyle = '#08142c';
-            ctx.lineWidth = 10;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(45, 65);
-            ctx.lineTo(0, 0);
-            ctx.stroke();
-
-            ctx.fillStyle = '#334155';
-            ctx.strokeStyle = '#94a3b8';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(-26, -14, 42, 16, 4);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = player.flashlightOn ? '#fef08a' : '#475569';
-            if (player.flashlightOn) {
-                ctx.shadowColor = '#fde047';
+            for (const beam of zapBeams) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, beam.life);
+                ctx.strokeStyle = beam.color;
+                ctx.shadowColor = beam.color;
                 ctx.shadowBlur = 16;
+                ctx.lineWidth = 6 * beam.life;
+                ctx.beginPath();
+                ctx.moveTo(beam.x1, beam.y1);
+                ctx.lineTo(beam.x2, beam.y2);
+                ctx.stroke();
+                ctx.restore();
             }
+
+            for (const p of particles) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (const ft of floatingTexts) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, ft.life);
+                ctx.font = 'bold 14px Fredoka, sans-serif';
+                ctx.fillStyle = ft.color;
+                ctx.strokeStyle = '#050814';
+                ctx.lineWidth = 3;
+                ctx.textAlign = 'center';
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
+
+            // 12. Falling Snowflakes
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            for (const s of fallingSnow) {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+
+            // Top-Down Mini Radar in bottom-right corner
+            drawTopDownMiniMap(cfg);
+        }
+
+        function drawTopDownHouse(h, cfg) {
+            ctx.save();
+            // Ground shadow
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
             ctx.beginPath();
-            ctx.ellipse(-28, -6, 5, 9, 0, 0, Math.PI * 2);
+            ctx.roundRect(h.cx - h.halfW + 8, h.cy - h.halfD + 12, h.halfW * 2, h.halfD * 2, 12);
             ctx.fill();
+
+            // Roof top-down view
+            ctx.fillStyle = cfg.houseRoof;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(h.cx - h.halfW, h.cy - h.halfD, h.halfW * 2, h.halfD * 2, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            // Roof ridge line
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(h.cx - h.halfW + 14, h.cy);
+            ctx.lineTo(h.cx + h.halfW - 14, h.cy);
+            ctx.stroke();
+
+            // Twinkling Christmas Lights around the roof eaves
+            const perimeterPts = [];
+            for (let x = -h.halfW + 12; x <= h.halfW - 12; x += 26) {
+                perimeterPts.push([h.cx + x, h.cy - h.halfD]);
+                perimeterPts.push([h.cx + x, h.cy + h.halfD]);
+            }
+            perimeterPts.forEach((pt, idx) => {
+                const col = cfg.lightColors[(idx + Math.floor(worldTime * 4)) % cfg.lightColors.length];
+                ctx.fillStyle = col;
+                ctx.shadowColor = col;
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
             ctx.shadowBlur = 0;
 
+            // Welcome Door Mat on South Side
+            const allDone = taskStations.every(t => t.completed);
+            ctx.fillStyle = h.isHome ? (allDone ? '#22c55e' : '#991b1b') : '#7f1d1d';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.fillRect(h.cx - 24, h.cy + h.halfD - 4, 48, 16);
+            ctx.strokeRect(h.cx - 24, h.cy + h.halfD - 4, 48, 16);
+
+            if (h.isHome) {
+                const label = allDone
+                    ? "🏠 HOUSE UNLOCKED! [E] Enter & Santa's Shop"
+                    : `🔒 LEVEL ${currentLevel} HOME (Finish 3 Tasks)`;
+                ctx.font = 'bold 13px Fredoka, sans-serif';
+                const tw = ctx.measureText(label).width + 18;
+                ctx.fillStyle = allDone ? '#15803d' : '#071126';
+                ctx.strokeStyle = allDone ? '#ffffff' : '#7dd3fc';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(h.cx - tw / 2, h.cy - h.halfD - 34, tw, 24, 8);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.fillText(label, h.cx, h.cy - h.halfD - 18);
+            }
+
+            ctx.restore();
+        }
+
+        function drawTopDownProp(prop) {
+            ctx.save();
+            ctx.translate(prop.x, prop.y);
+            if (prop.type === 'tree') {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
+                ctx.beginPath();
+                ctx.arc(5, 6, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#15803d';
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 25, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath();
+                ctx.arc(0, 0, 15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(0, 0, 5, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (prop.type === 'snowman') {
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.moveTo(14, -3);
+                ctx.lineTo(24, 0);
+                ctx.lineTo(14, 3);
+                ctx.fill();
+            } else if (prop.type === 'candycane') {
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(0, 14);
+                ctx.lineTo(0, -10);
+                ctx.arc(7, -10, 7, Math.PI, 0);
+                ctx.stroke();
+            } else if (prop.type === 'presents') {
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(-16, -12, 16, 16);
+                ctx.fillStyle = '#22c55e';
+                ctx.fillRect(3, -8, 16, 16);
+            } else if (prop.type === 'lamp') {
+                ctx.fillStyle = '#fef08a';
+                ctx.shadowColor = '#fde047';
+                ctx.shadowBlur = 14;
+                ctx.beginPath();
+                ctx.arc(0, 0, 7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawTopDownTask(task) {
+            ctx.save();
+            ctx.translate(task.x, task.y);
+
+            const pulse = 36 + Math.sin(worldTime * 4) * 4;
+            ctx.fillStyle = task.completed ? 'rgba(34, 197, 94, 0.22)' : 'rgba(56, 189, 248, 0.18)';
+            ctx.strokeStyle = task.completed ? '#22c55e' : task.color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Center icon
+            ctx.fillStyle = task.completed ? '#22c55e' : task.color;
+            ctx.beginPath();
+            ctx.arc(0, 0, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Label
+            const label = task.completed ? `✅ ${task.name}` : `[E] ${task.name}`;
+            ctx.font = 'bold 12px Outfit, sans-serif';
+            const tw = ctx.measureText(label).width + 14;
+            ctx.fillStyle = task.completed ? '#14532d' : '#071126';
+            ctx.strokeStyle = task.completed ? '#4ade80' : '#7dd3fc';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(-tw / 2, -56, tw, 20, 7);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, 0, -42);
+
+            ctx.restore();
+        }
+
+        // DRAW TOP-DOWN GREEN GOOBER (GREEN GHOST + 3 HEARTS DISPLAY)
+        function drawTopDownGoober(g) {
+            ctx.save();
+            ctx.translate(g.x, g.y);
+
+            // Spooky green aura
+            ctx.fillStyle = g.palette.aura;
+            ctx.beginPath();
+            ctx.arc(0, 0, g.radius + 11 + Math.sin(g.wobble) * 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ghost Body (Top-down ghost dome + trailing ghost tail)
+            ctx.fillStyle = g.hitFlash > 0 ? '#ffffff' : g.palette.body;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, -3, g.radius, Math.PI, 0, false);
+            ctx.lineTo(g.radius, g.radius * 0.65);
+            ctx.lineTo(g.radius * 0.4, g.radius * 0.35 + Math.sin(g.wobble * 1.8) * 4);
+            ctx.lineTo(0, g.radius * 0.72);
+            ctx.lineTo(-g.radius * 0.4, g.radius * 0.35 - Math.sin(g.wobble * 1.8) * 4);
+            ctx.lineTo(-g.radius, g.radius * 0.65);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing Spooky Eyes
+            ctx.fillStyle = g.chasing ? '#fef08a' : '#050814';
+            ctx.beginPath();
+            ctx.arc(-7, -5, 4.2, 0, Math.PI * 2);
+            ctx.arc(7, -5, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ghost O-Mouth
+            ctx.fillStyle = '#050814';
+            ctx.beginPath();
+            ctx.arc(0, 5, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3 Hearts above Green Goober!
+            const heartsStr = '❤️'.repeat(g.hearts) + '🖤'.repeat(Math.max(0, g.maxHearts - g.hearts));
+            ctx.font = 'bold 11px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(heartsStr, 0, -g.radius - 12);
+
+            ctx.restore();
+        }
+
+        function drawTopDownBoss(b) {
+            ctx.save();
+            ctx.translate(b.x, b.y);
+
+            ctx.fillStyle = 'rgba(34, 197, 94, 0.28)';
+            ctx.beginPath();
+            ctx.arc(0, 0, b.radius + 18, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#16a34a';
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(0, 0, b.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3 Red Boss Eyes
             ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(-16, -8, 7, 0, Math.PI * 2);
+            ctx.arc(0, -14, 6, 0, Math.PI * 2);
+            ctx.arc(16, -8, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Boss Health Bar
+            const barW = 110;
+            const pct = Math.max(0, b.hp / b.maxHp);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-barW / 2, -b.radius - 22, barW, 12);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(-barW / 2 + 2, -b.radius - 20, (barW - 4) * pct, 8);
+
+            ctx.font = 'bold 12px Fredoka, sans-serif';
+            ctx.fillStyle = '#fde047';
+            ctx.textAlign = 'center';
+            ctx.fillText(`👑 BOSS (${b.hp}/${b.maxHp})`, 0, -b.radius - 28);
+
+            ctx.restore();
+        }
+
+        // DRAW TOP-DOWN BLOND STICKMAN WITH SANTA HAT & 0.9s PARRY SHIELD
+        function drawTopDownStickman() {
+            ctx.save();
+            ctx.translate(player.x, player.y);
+
+            if (player.immunity > 0 && Math.floor(worldTime * 16) % 2 === 0) {
+                ctx.globalAlpha = 0.55;
+            }
+
+            // 0.9-Second Active Shield Parry Ring ([F] Key)
+            if (shieldPower.activeTimer > 0) {
+                const ratio = shieldPower.activeTimer / shieldPower.maxActive;
+                ctx.save();
+                ctx.strokeStyle = '#818cf8';
+                ctx.fillStyle = 'rgba(129, 140, 248, 0.25)';
+                ctx.shadowColor = '#818cf8';
+                ctx.shadowBlur = 18;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(0, 0, player.radius + 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Countdown arc showing exact 0.9s parry window
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, 0, player.radius + 21, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Stickman Shoulders / Arms
+            ctx.save();
+            ctx.rotate(player.facingAngle);
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            const armSwing = Math.sin(player.walkCycle) * 5;
+            ctx.beginPath();
+            ctx.moveTo(0, -14);
+            ctx.lineTo(armSwing, -18);
+            ctx.moveTo(0, 14);
+            ctx.lineTo(-armSwing, 18);
+            ctx.stroke();
+
+            // Red Winter Coat Shoulders
+            ctx.fillStyle = '#dc2626';
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.arc(2, -4, 13, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, 9, 14, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             ctx.restore();
 
-            // Center Crosshair
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            // Stickman Head
+            ctx.fillStyle = '#fde68a';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.2;
             ctx.beginPath();
-            ctx.arc(canvas.width * 0.5, canvas.height * 0.5, 3, 0, Math.PI * 2);
+            ctx.arc(0, 0, 10, 0, Math.PI * 2);
             ctx.fill();
+            ctx.stroke();
+
+            // Blond Hair Tufts peeking out
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(-6, -6, 4.5, 0, Math.PI * 2);
+            ctx.arc(6, -6, 4.5, 0, Math.PI * 2);
+            ctx.arc(0, -8, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Red & White Santa Hat on top!
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(0, 1, 8.5, 0, Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-8, -1, 16, 4);
+            ctx.beginPath();
+            ctx.arc(0, 10, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawTopDownMiniMap(cfg) {
+            const mw = 136;
+            const mh = 104;
+            const mx = canvas.width - mw - 14;
+            const my = canvas.height - mh - 14;
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(7, 17, 38, 0.85)';
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(mx, my, mw, mh, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            const scaleX = (mw - 16) / (mapHalfW * 2);
+            const scaleY = (mh - 16) / (mapHalfH * 2);
+            const cx = mx + mw * 0.5;
+            const cy = my + mh * 0.5;
+
+            // Houses
+            ctx.fillStyle = cfg.houseRoof;
+            for (const h of houses) {
+                ctx.fillRect(cx + h.cx * scaleX - 5, cy + h.cy * scaleY - 4, 10, 8);
+            }
+
+            // Tasks
+            for (const t of taskStations) {
+                ctx.fillStyle = t.completed ? '#22c55e' : '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(cx + t.x * scaleX, cy + t.y * scaleY, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Green Goobers
+            ctx.fillStyle = '#22c55e';
+            for (const g of goobers) {
+                if (!g.active) continue;
+                ctx.beginPath();
+                ctx.arc(cx + g.x * scaleX, cy + g.y * scaleY, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Stickman dot
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(cx + player.x * scaleX, cy + player.y * scaleY, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // RENDER CHRISTMAS HOUSE INTERIOR (CHRISTMAS TREE, COUCH & PRESENTS!)
+        // =========================================================================
+        function drawTopDownHouseInterior() {
+            ctx.fillStyle = '#1c0d06';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.translate(canvas.width * 0.5 - camera.x, canvas.height * 0.5 - camera.y);
+
+            // Warm Wooden Cabin Floor
+            ctx.fillStyle = '#78350f';
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.roundRect(-240, -180, 480, 390, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            // Festive Red & Green Holiday Rug
+            ctx.fillStyle = '#991b1b';
+            ctx.strokeStyle = '#22c55e';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.roundRect(-135, -75, 270, 180, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            // 1. Cozy Christmas Couch (Top-Down)
+            ctx.fillStyle = '#b91c1c';
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(-85, 55, 170, 52, 10);
+            ctx.fill();
+            ctx.stroke();
+            // Couch backrest & cushions
+            ctx.fillStyle = '#7f1d1d';
+            ctx.fillRect(-85, 92, 170, 15);
+            ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+            ctx.beginPath();
+            ctx.moveTo(-28, 55);
+            ctx.lineTo(-28, 92);
+            ctx.moveTo(28, 55);
+            ctx.lineTo(28, 92);
+            ctx.stroke();
+
+            // 2. Decorated Indoor Christmas Tree (Top-Left Corner of Living Room)
+            const tx = -165;
+            const ty = -110;
+            ctx.fillStyle = '#15803d';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(tx, ty, 42, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath();
+            ctx.arc(tx, ty, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Twinkling Ornaments on the Tree
+            const ornColors = ['#ef4444', '#fde047', '#38bdf8', '#ffffff'];
+            for (let o = 0; o < 8; o++) {
+                const oa = (o / 8) * Math.PI * 2 + worldTime * 0.5;
+                ctx.fillStyle = ornColors[o % ornColors.length];
+                ctx.beginPath();
+                ctx.arc(tx + Math.cos(oa) * 24, ty + Math.sin(oa) * 24, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            // Golden Tree Topper Star
+            ctx.fillStyle = '#fde047';
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // 3. Wrapped Presents under the Tree & around the room!
+            const presents = [
+                { x: -115, y: -125, w: 24, h: 24, box: '#ef4444', ribbon: '#fde047' },
+                { x: -120, y: -85, w: 22, h: 20, box: '#22c55e', ribbon: '#ffffff' },
+                { x: -185, y: -55, w: 26, h: 22, box: '#38bdf8', ribbon: '#ef4444' },
+                { x: 145, y: -125, w: 26, h: 24, box: '#eab308', ribbon: '#dc2626' },
+                { x: 170, y: -90, w: 22, h: 22, box: '#a855f7', ribbon: '#ffffff' }
+            ];
+            for (const pr of presents) {
+                ctx.fillStyle = pr.box;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+                ctx.fillRect(pr.x, pr.y, pr.w, pr.h);
+                ctx.strokeRect(pr.x, pr.y, pr.w, pr.h);
+                ctx.fillStyle = pr.ribbon;
+                ctx.fillRect(pr.x + pr.w * 0.4, pr.y, pr.w * 0.2, pr.h);
+                ctx.fillRect(pr.x, pr.y + pr.h * 0.4, pr.w, pr.h * 0.2);
+            }
+
+            // 4. Collectible Candy Canes
+            for (const cc of indoorCandyCanes) {
+                if (cc.collected) continue;
+                const bob = Math.sin(worldTime * 4 + cc.phase) * 4;
+                ctx.save();
+                ctx.translate(cc.x, cc.y + bob);
+                ctx.shadowColor = '#ffffff';
+                ctx.shadowBlur = 10;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-4, 12);
+                ctx.lineTo(-4, -8);
+                ctx.arc(3, -8, 7, Math.PI, 0);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#ef4444';
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(-4, 12);
+                ctx.lineTo(-4, -8);
+                ctx.arc(3, -8, 7, Math.PI, 0);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.restore();
+            }
+
+            // 5. Stickman & Particles
+            drawTopDownStickman();
+
+            for (const p of particles) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (const ft of floatingTexts) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, ft.life);
+                ctx.font = 'bold 14px Fredoka, sans-serif';
+                ctx.fillStyle = ft.color;
+                ctx.textAlign = 'center';
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function draw() {
+            if (scene === 'outside' || scene === 'boss') {
+                drawTopDownOutdoorOrBoss();
+            } else {
+                drawTopDownHouseInterior();
+            }
 
             if (screenFlash.alpha > 0) {
                 ctx.fillStyle = screenFlash.color;
@@ -2619,16 +2452,6 @@
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.globalAlpha = 1;
             }
-        }
-
-        function draw() {
-            const cam = getCameraState();
-            if (scene === 'outside' || scene === 'boss') {
-                drawOutdoorOrBossScene(cam);
-            } else {
-                drawHouseInteriorScene(cam);
-            }
-            drawFallingSnowAndOverlays(cam);
         }
 
         let lastTimestamp = performance.now();
