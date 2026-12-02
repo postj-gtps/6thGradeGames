@@ -88,6 +88,15 @@
                 </div>
             </div>
 
+            <!-- Bubble Gun Power Status (Level 3 Only, Shift Key, 10s Cooldown) -->
+            <div id="bubbleBadge" class="flex items-center gap-2 px-3 py-1 rounded-xl bg-cyan-950/85 border border-cyan-400/50">
+                <span class="text-sm">🫧</span>
+                <div class="leading-none">
+                    <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">Bubble Gun [SHIFT]</div>
+                    <div id="bubbleStatusLabel" class="text-xs md:text-sm font-extrabold text-cyan-200">Lv.3 Only</div>
+                </div>
+            </div>
+
             <!-- Sugar Coins -->
             <div id="coinBadge" class="flex items-center gap-2 px-3 py-1 rounded-xl bg-yellow-950/85 border border-yellow-400/50">
                 <span class="text-sm">🪙</span>
@@ -133,8 +142,11 @@
             <span class="px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 font-bold">SPACE</span>
             <span>Slide</span>
             <span class="text-white/30">|</span>
-            <span class="px-1.5 py-0.5 rounded bg-pink-400/20 text-pink-200 font-bold">SHIFT / E</span>
+            <span class="px-1.5 py-0.5 rounded bg-pink-400/20 text-pink-200 font-bold">E / ↑</span>
             <span>Jump</span>
+            <span class="text-white/30">|</span>
+            <span class="px-1.5 py-0.5 rounded bg-sky-400/25 text-sky-200 font-bold">SHIFT</span>
+            <span>Bubble Gun (Lv.3)</span>
             <span class="text-white/30">→</span>
             <span class="text-yellow-300 font-bold">🗝️ Use Key on Tiny Door!</span>
         </div>
@@ -280,6 +292,8 @@
         const objectiveSubtextEl = document.getElementById('objectiveSubtext');
         const candyCanesLabelEl = document.getElementById('candyCanesLabel');
         const weaponLabelEl = document.getElementById('weaponLabel');
+        const bubbleBadgeEl = document.getElementById('bubbleBadge');
+        const bubbleStatusLabelEl = document.getElementById('bubbleStatusLabel');
         const coinsLabelEl = document.getElementById('coinsLabel');
         const bossStatusLabelEl = document.getElementById('bossStatusLabel');
         const livesBadgeEl = document.getElementById('livesBadge');
@@ -382,6 +396,11 @@
             swingTimer: 0,
             swingCooldown: 0,
 
+            // Bubble Gun Power (Shift Key, Level 3 Only, 10s Cooldown)
+            bubbleGunCooldown: 0,
+            maxBubbleGunCooldown: 10.0,
+            bubbleGunShowTimer: 0,
+
             invulnTimer: 0,
             jailGraceTimer: 3.5,
             shockCooldown: 0,
@@ -408,6 +427,7 @@
         let bosses = [];
         let enemies = [];
         let coinDrops = [];
+        let bubbleProjectiles = [];
 
         // CANDY PRISON WALLS (Bottom-right corner kept completely open for the Tiny Door!)
         const candyWalls = [
@@ -557,18 +577,95 @@
             }
         }
 
+        // FIND NEAREST CANDY WALL POINT FOR BUBBLE GUN WALL-STICKING
+        function findNearestWallSpot(x, y, radius) {
+            let bestX = x;
+            let bestY = y;
+            let bestDist = Infinity;
+
+            for (const w of candyWalls) {
+                const candidates = [
+                    { cx: w.x - radius - 2, cy: Math.max(w.y + radius, Math.min(w.y + w.h - radius, y)) },
+                    { cx: w.x + w.w + radius + 2, cy: Math.max(w.y + radius, Math.min(w.y + w.h - radius, y)) },
+                    { cx: Math.max(w.x + radius, Math.min(w.x + w.w - radius, x)), cy: w.y - radius - 2 },
+                    { cx: Math.max(w.x + radius, Math.min(w.x + w.w - radius, x)), cy: w.y + w.h + radius + 2 }
+                ];
+
+                for (const c of candidates) {
+                    if (c.cx < 26 + radius || c.cx > WORLD_W - 26 - radius ||
+                        c.cy < 26 + radius || c.cy > WORLD_H - 26 - radius) {
+                        continue;
+                    }
+                    // Keep enemies out of the starter jail cell
+                    if (c.cx < JAIL_ZONE.x + JAIL_ZONE.w + radius + 8 &&
+                        c.cy < JAIL_ZONE.y + JAIL_ZONE.h + radius + 8) {
+                        continue;
+                    }
+
+                    let blocked = false;
+                    for (const ow of candyWalls) {
+                        if (resolveCircleWall(c.cx, c.cy, radius - 1, ow).collided) {
+                            blocked = true;
+                            break;
+                        }
+                    }
+                    if (blocked) continue;
+
+                    const d = Math.hypot(c.cx - x, c.cy - y);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestX = c.cx;
+                        bestY = c.cy;
+                    }
+                }
+            }
+
+            return { x: bestX, y: bestY };
+        }
+
+        // BUBBLE GUN POWER (Shift Key — Level 3 Exclusive, 10s Cooldown, Sticks Enemies to Walls!)
+        function fireBubbleGun() {
+            if (gameState !== 'PLAYING' && gameState !== 'BACKYARD') return;
+
+            if (currentLevel !== 3) {
+                spawnFloatingText(player.x, player.y - 28, 'BUBBLE GUN UNLOCKS ON LEVEL 3!', '#38bdf8');
+                return;
+            }
+
+            if (player.bubbleGunCooldown > 0) {
+                spawnFloatingText(player.x, player.y - 28, `BUBBLE GUN COOLING DOWN (${player.bubbleGunCooldown.toFixed(1)}s)`, '#7dd3fc');
+                return;
+            }
+
+            player.bubbleGunCooldown = player.maxBubbleGunCooldown;
+            player.bubbleGunShowTimer = 0.55;
+
+            const startX = player.x + player.facing * 20;
+            const startY = player.y - player.z - 6;
+
+            bubbleProjectiles.push({
+                x: startX,
+                y: startY,
+                vx: player.facing * 9.5,
+                vy: 0,
+                radius: 15,
+                life: 2.2,
+                pulsePhase: 0
+            });
+
+            spawnParticles(startX, startY, ['#38bdf8', '#bae6fd', '#f472b6', '#ffffff'], 14, 3.6);
+            spawnFloatingText(player.x, player.y - 30, '🫧 BUBBLE SHOT!', '#38bdf8');
+            updateHUD();
+        }
+
         // PROGRESSIVE ROUND-BY-ROUND LEVEL SETUP (Levels 1 to 5+)
-        // Level 1: Only slower Green Knight Guards
-        // Level 2: Guards + Red Gummy Men (10ft Red Gummy Bears)
-        // Level 3: More Guards + Red Gummy Men
-        // Level 4: Guards + Red Gummy Men + Gummy Fish
-        // Level 5+: Guards + Red Gummy Men + Gummy Fish + Stationary Big Bad Gingerbread Boss!
         function setupLevel(levelNum) {
             currentLevel = levelNum;
             gameState = 'PLAYING';
             coinDrops = [];
             enemies = [];
             bosses = [];
+            bubbleProjectiles = [];
 
             // Reset player at Candy Jail Cell with Door Key + Stick in hands
             player.x = JAIL_SPAWN.x;
@@ -582,10 +679,12 @@
             player.jailGraceTimer = 3.5;
             player.shockCooldown = 0;
             player.stickyTimer = 0;
-            player.vxKnock = 0;
-            player.vyKnock = 0;
             player.swingTimer = 0;
             player.swingCooldown = 0;
+            player.bubbleGunCooldown = 0;
+            player.bubbleGunShowTimer = 0;
+            player.vxKnock = 0;
+            player.vyKnock = 0;
             player.isSliding = false;
             player.slideHoldTime = 0;
             player.slideLimit = 100;
@@ -617,14 +716,15 @@
                 const g = guardSpawns[i];
                 enemies.push({
                     type: 'sour_guard',
-                    colorVariant: 'green', // Slow Green Knight Guards!
+                    colorVariant: 'green',
                     x: g.x,
                     y: g.y,
                     radius: 17,
                     hp: 2,
                     maxHp: 2,
                     hitFlash: 0,
-                    speed: 1.05, // Made slower per student request!
+                    stuckToWallTimer: 0,
+                    speed: 1.05,
                     facing: 1,
                     walkFrame: i * 1.1,
                     patrolPoints: g.patrol,
@@ -632,7 +732,7 @@
                 });
             }
 
-            // --- WAVE 2 (LEVEL 2+): Add Red Gummy Men (No green gummy bears!) ---
+            // --- WAVE 2 (LEVEL 2+): Add Red Gummy Men ---
             if (levelNum >= 2) {
                 enemies.push({
                     type: 'gummy_bear',
@@ -643,6 +743,7 @@
                     hp: 3,
                     maxHp: 3,
                     hitFlash: 0,
+                    stuckToWallTimer: 0,
                     speed: 1.35,
                     facing: -1,
                     walkFrame: 0.4,
@@ -661,6 +762,7 @@
                     hp: 3,
                     maxHp: 3,
                     hitFlash: 0,
+                    stuckToWallTimer: 0,
                     speed: 1.35,
                     facing: -1,
                     walkFrame: 1.8,
@@ -669,7 +771,7 @@
                 });
             }
 
-            // --- WAVE 3 (LEVEL 4+): Add Gummy Fish (Sharks completely removed!) ---
+            // --- WAVE 3 (LEVEL 4+): Add Gummy Fish ---
             if (levelNum >= 4) {
                 enemies.push({
                     type: 'gummy_fish',
@@ -680,6 +782,7 @@
                     hp: 2,
                     maxHp: 2,
                     hitFlash: 0,
+                    stuckToWallTimer: 0,
                     speed: 1.55,
                     facing: -1,
                     walkFrame: 0.7,
@@ -695,6 +798,7 @@
                     hp: 2,
                     maxHp: 2,
                     hitFlash: 0,
+                    stuckToWallTimer: 0,
                     speed: 1.55,
                     facing: 1,
                     walkFrame: 2.1,
@@ -704,7 +808,6 @@
             }
 
             // --- WAVE 4 (LEVEL 5+): Stationary Big Bad Gingerbread Boss! ---
-            // Does NOT move or chase Stickman per student request!
             if (levelNum >= 5) {
                 const bossMaxHp = 6 + (levelNum - 5) * 2;
                 bosses.push({
@@ -726,7 +829,7 @@
             const roundAnnouncements = {
                 1: 'LEVEL 1: GREEN KNIGHTS ONLY! KEY & STICK IN HANDS!',
                 2: 'LEVEL 2: RED GUMMY MEN ADDED!',
-                3: 'LEVEL 3: EXTRA GUARDS & RED GUMMY MEN!',
+                3: 'LEVEL 3: BUBBLE GUN UNLOCKED! PRESS [SHIFT] TO STICK ENEMIES TO WALLS!',
                 4: 'LEVEL 4: GUMMY FISH ADDED!',
                 5: 'LEVEL 5: BIG GINGERBREAD BOSS AT THE EXIT!'
             };
@@ -742,6 +845,7 @@
         function enterBackyardStage() {
             gameState = 'BACKYARD';
             clearKeys();
+            bubbleProjectiles = [];
             player.x = 120;
             player.y = WORLD_H / 2;
             player.z = 0;
@@ -954,13 +1058,30 @@
             weaponLabelEl.textContent = `🗝️ Key + ${w.name} Lv.${w.level} (${w.damage} DMG)`;
             coinsLabelEl.textContent = player.coins;
 
+            // Update Bubble Gun HUD Badge (Level 3 Exclusive, 10s Cooldown)
+            if (currentLevel === 3) {
+                if (player.bubbleGunCooldown > 0) {
+                    bubbleStatusLabelEl.textContent = `${player.bubbleGunCooldown.toFixed(1)}s Cooldown`;
+                    bubbleStatusLabelEl.className = 'text-xs md:text-sm font-extrabold text-amber-300';
+                } else {
+                    bubbleStatusLabelEl.textContent = 'READY! [SHIFT]';
+                    bubbleStatusLabelEl.className = 'text-xs md:text-sm font-extrabold text-emerald-300';
+                }
+            } else {
+                bubbleStatusLabelEl.textContent = 'Lv.3 Only';
+                bubbleStatusLabelEl.className = 'text-xs md:text-sm font-extrabold text-cyan-200/70';
+            }
+
             const remainingThreats = enemies.length + bosses.length;
             if (gameState === 'BACKYARD') {
                 bossStatusLabelEl.textContent = 'CROSS RIVER → VILLAGE!';
-                objectiveSubtextEl.innerHTML = 'Jump across the floating marshmallows over the <b>Chocolate River</b> to reach your <b>Village</b>!';
+                objectiveSubtextEl.innerHTML = 'Jump <b>[E / ↑]</b> across the floating marshmallows over the <b>Chocolate River</b> to reach your <b>Village</b>!';
             } else if (remainingThreats === 0) {
                 bossStatusLabelEl.textContent = 'USE KEY ON TINY DOOR!';
                 objectiveSubtextEl.innerHTML = '<b>Area Clear!</b> Run to the <b>Tiny Door</b> in the bottom-right corner and unlock it with your <b>Golden Key</b>!';
+            } else if (currentLevel === 3) {
+                bossStatusLabelEl.textContent = `Enemies Left: ${enemies.length}`;
+                objectiveSubtextEl.innerHTML = 'Press <b>[SHIFT]</b> to fire your <b>Bubble Gun</b> (sticks enemies to walls, 10s cooldown) &amp; swing your <b>Stick [F]</b>!';
             } else if (bosses.length > 0) {
                 bossStatusLabelEl.textContent = `Boss: ${bosses[0].hp}/${bosses[0].maxHp} HP + ${enemies.length} Left`;
                 objectiveSubtextEl.innerHTML = 'Swing your <b>Stick [F / Click]</b> to clear enemies &amp; the stationary <b>Gingerbread Boss</b>, then unlock the <b>Tiny Door</b>!';
@@ -996,16 +1117,18 @@
 
             if (gameState !== 'PLAYING') return;
 
-            // Hit regular enemies (Slow Green Knights, Red Gummy Bears, Gummy Fish)
+            // Hit regular enemies
             for (let i = enemies.length - 1; i >= 0; i--) {
                 const en = enemies[i];
                 const d = Math.hypot(en.x - hitX, en.y - hitY);
                 if (d <= en.radius + reach * 0.65) {
                     en.hp -= weapon.damage;
                     en.hitFlash = 0.25;
-                    const pushAng = Math.atan2(en.y - player.y, en.x - player.x);
-                    en.x += Math.cos(pushAng) * 26;
-                    en.y += Math.sin(pushAng) * 26;
+                    if (en.stuckToWallTimer <= 0) {
+                        const pushAng = Math.atan2(en.y - player.y, en.x - player.x);
+                        en.x += Math.cos(pushAng) * 26;
+                        en.y += Math.sin(pushAng) * 26;
+                    }
 
                     spawnParticles(en.x, en.y, ['#fde047', '#ffffff', '#f472b6'], 12, 3.5);
                     if (en.hp <= 0) {
@@ -1084,7 +1207,13 @@
                 startSlide();
             }
 
-            if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE' || e.code === 'ArrowUp') && !e.repeat) {
+            // Shift triggers the Bubble Gun (Level 3 Only, 10s Cooldown)!
+            if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) {
+                fireBubbleGun();
+            }
+
+            // Jump remains on E and Up Arrow
+            if ((e.code === 'KeyE' || e.code === 'ArrowUp') && !e.repeat) {
                 triggerJump();
             }
         });
@@ -1166,7 +1295,6 @@
         function loseCandyCane(attackerName, sendToJail = true) {
             if (player.invulnTimer > 0 || player.jailGraceTimer > 0) return;
 
-            // Peppermint Shield absorbs hit first!
             if (player.shieldCharges > 0) {
                 player.shieldCharges -= 1;
                 player.invulnTimer = 1.4;
@@ -1256,8 +1384,63 @@
             if (player.stickyTimer > 0) player.stickyTimer -= dt;
             if (player.swingTimer > 0) player.swingTimer -= dt;
             if (player.swingCooldown > 0) player.swingCooldown -= dt;
+            if (player.bubbleGunShowTimer > 0) player.bubbleGunShowTimer -= dt;
+            if (player.bubbleGunCooldown > 0) {
+                player.bubbleGunCooldown = Math.max(0, player.bubbleGunCooldown - dt);
+                updateHUD();
+            }
             if (screenShake > 0) screenShake *= 0.86;
             if (screenShake < 0.2) screenShake = 0;
+
+            // UPDATE BUBBLE GUN PROJECTILES
+            for (let i = bubbleProjectiles.length - 1; i >= 0; i--) {
+                const b = bubbleProjectiles[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.life -= dt;
+                b.pulsePhase += 0.22;
+
+                if (b.life <= 0 || b.x < 18 || b.x > WORLD_W - 18) {
+                    spawnParticles(b.x, b.y, ['#38bdf8', '#ffffff'], 8, 2.2);
+                    bubbleProjectiles.splice(i, 1);
+                    continue;
+                }
+
+                // Pop if hitting a wall
+                let hitWall = false;
+                for (const w of candyWalls) {
+                    if (resolveCircleWall(b.x, b.y, b.radius * 0.65, w).collided) {
+                        hitWall = true;
+                        break;
+                    }
+                }
+                if (hitWall) {
+                    spawnParticles(b.x, b.y, ['#38bdf8', '#bae6fd', '#ffffff'], 10, 2.5);
+                    bubbleProjectiles.splice(i, 1);
+                    continue;
+                }
+
+                // Stick enemy to the nearest wall on contact!
+                if (gameState === 'PLAYING') {
+                    let hitEnemy = false;
+                    for (const en of enemies) {
+                        if (Math.hypot(b.x - en.x, b.y - en.y) < b.radius + en.radius) {
+                            const wallSpot = findNearestWallSpot(en.x, en.y, en.radius);
+                            en.x = wallSpot.x;
+                            en.y = wallSpot.y;
+                            en.stuckToWallTimer = 5.0;
+                            en.hitFlash = 0.25;
+                            spawnParticles(en.x, en.y, ['#38bdf8', '#f472b6', '#ffffff'], 20, 4.0);
+                            spawnFloatingText(en.x, en.y - 28, '🫧 STUCK TO WALL!', '#38bdf8');
+                            hitEnemy = true;
+                            break;
+                        }
+                    }
+                    if (hitEnemy) {
+                        bubbleProjectiles.splice(i, 1);
+                    }
+                }
+            }
 
             // SLIDE POWER TIMER & COOLDOWN
             if (player.isSliding) {
@@ -1409,7 +1592,7 @@
                 }
             }
 
-            // CHECK TINY ESCAPE DOOR IN BOTTOM-RIGHT CORNER (Unlocked using the Key in Stickman's hands!)
+            // CHECK TINY ESCAPE DOOR IN BOTTOM-RIGHT CORNER
             const doorCenterX = TINY_DOOR.x + TINY_DOOR.w / 2;
             const doorCenterY = TINY_DOOR.y + TINY_DOOR.h / 2;
             if (Math.hypot(player.x - doorCenterX, player.y - doorCenterY) < 36) {
@@ -1423,8 +1606,18 @@
 
             // UPDATE ENEMIES (Slower Green Knights, Red Gummy Bears, Gummy Fish)
             for (const en of enemies) {
-                en.walkFrame += 0.12;
                 if (en.hitFlash > 0) en.hitFlash -= dt;
+
+                // Enemy stuck to a wall by the Bubble Gun cannot move or attack
+                if (en.stuckToWallTimer > 0) {
+                    en.stuckToWallTimer = Math.max(0, en.stuckToWallTimer - dt);
+                    if (en.stuckToWallTimer === 0) {
+                        spawnParticles(en.x, en.y, ['#38bdf8', '#ffffff'], 10, 2.4);
+                    }
+                    continue;
+                }
+
+                en.walkFrame += 0.12;
 
                 const distToPlayer = Math.hypot(player.x - en.x, player.y - en.y);
                 const canSeePlayer = !isInsideJail(player.x, player.y) &&
@@ -1483,7 +1676,6 @@
             }
 
             // UPDATE STATIONARY BIG BAD GINGERBREAD BOSS (Level 5+)
-            // Gingerbread man NEVER moves or chases Stickman!
             for (let i = bosses.length - 1; i >= 0; i--) {
                 const b = bosses[i];
                 if (b.hitFlash > 0) b.hitFlash -= dt;
@@ -1589,7 +1781,6 @@
             }
             ctx.restore();
 
-            // TINY ESCAPE DOOR IN BOTTOM-RIGHT CORNER
             drawTinyEscapeDoor();
         }
 
@@ -1605,7 +1796,6 @@
                 ctx.fill();
             }
 
-            // Tiny Wooden & Candy Door Frame
             ctx.fillStyle = isReady ? '#10b981' : '#78350f';
             ctx.strokeStyle = isReady ? '#fef08a' : '#451a03';
             ctx.lineWidth = 3;
@@ -1614,19 +1804,16 @@
             ctx.fill();
             ctx.stroke();
 
-            // Inner Doorway
             ctx.fillStyle = isReady ? '#ecfdf5' : '#92400e';
             ctx.beginPath();
             ctx.roundRect(TINY_DOOR.x + 6, TINY_DOOR.y + 6, TINY_DOOR.w - 12, TINY_DOOR.h - 8, [14, 14, 2, 2]);
             ctx.fill();
 
-            // Golden Keyhole
             ctx.fillStyle = '#fbbf24';
             ctx.beginPath();
             ctx.arc(TINY_DOOR.x + TINY_DOOR.w - 12, TINY_DOOR.y + TINY_DOOR.h * 0.54, 3.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Label above Tiny Door
             ctx.font = '800 12px "Fredoka", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillStyle = isReady ? '#059669' : '#be123c';
@@ -1649,7 +1836,7 @@
                 }
             }
 
-            // Flowing Chocolate River (x = 370 to 870)
+            // Flowing Chocolate River
             ctx.fillStyle = '#451a03';
             ctx.fillRect(RIVER_BOUNDS.x - 10, 0, RIVER_BOUNDS.w + 20, WORLD_H);
 
@@ -1675,10 +1862,9 @@
             ctx.font = '800 18px "Fredoka", sans-serif';
             ctx.fillStyle = 'rgba(254, 243, 199, 0.75)';
             ctx.textAlign = 'center';
-            ctx.fillText('🍫 CHOCOLATE RIVER — JUMP ACROSS THE FLOATING CANDIES! 🍫', RIVER_BOUNDS.x + RIVER_BOUNDS.w / 2, 34);
+            ctx.fillText('🍫 CHOCOLATE RIVER — JUMP [E / ↑] ACROSS THE FLOATING CANDIES! 🍫', RIVER_BOUNDS.x + RIVER_BOUNDS.w / 2, 34);
             ctx.restore();
 
-            // Floating Marshmallow & Wafer Rafts
             for (const st of riverSteppingStones) {
                 ctx.save();
                 ctx.translate(st.x, st.y);
@@ -1704,7 +1890,7 @@
                 ctx.restore();
             }
 
-            // Your Candy Village on the Right Side
+            // Your Candy Village
             ctx.save();
             ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
             ctx.strokeStyle = '#eab308';
@@ -1875,6 +2061,56 @@
             }
         }
 
+        // DRAW BUBBLE GUN PROJECTILES & WALL-STUCK ENEMY BUBBLE TRAPS
+        function drawBubbleProjectiles() {
+            for (const b of bubbleProjectiles) {
+                ctx.save();
+                const r = b.radius + Math.sin(b.pulsePhase) * 2;
+                const grad = ctx.createRadialGradient(b.x - 4, b.y - 4, 2, b.x, b.y, r);
+                grad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+                grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.45)');
+                grad.addColorStop(1, 'rgba(244, 114, 182, 0.85)');
+
+                ctx.fillStyle = grad;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.beginPath();
+                ctx.arc(b.x - r * 0.35, b.y - r * 0.35, r * 0.24, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawStuckBubbleTrap(en) {
+            if (en.stuckToWallTimer <= 0) return;
+            ctx.save();
+            const r = en.radius + 11 + Math.sin(globalTime * 7) * 1.5;
+            const grad = ctx.createRadialGradient(en.x - 6, en.y - 8, 3, en.x, en.y - 4, r);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
+            grad.addColorStop(0.65, 'rgba(56, 189, 248, 0.35)');
+            grad.addColorStop(1, 'rgba(244, 114, 182, 0.72)');
+
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = '#e0f2fe';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(en.x, en.y - 4, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.font = '800 10px "Fredoka", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0284c7';
+            ctx.fillText(`STUCK ${en.stuckToWallTimer.toFixed(1)}s`, en.x, en.y - r - 5);
+            ctx.restore();
+        }
+
         // 1. SLOWER GREEN KNIGHT GUARD (Level 1+)
         function drawSourPatchGuard(en) {
             ctx.save();
@@ -1908,7 +2144,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Shiny Knight Chestplate & Helmet
             ctx.fillStyle = '#cbd5e1';
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = 1.8;
@@ -1930,6 +2165,7 @@
             ctx.fillRect(-5, -15, 10, 2.5);
 
             ctx.restore();
+            drawStuckBubbleTrap(en);
         }
 
         // 2. GUMMY FISH (Added in Level 4+)
@@ -1947,7 +2183,6 @@
             const fishColor = en.hitFlash > 0 ? '#ffffff' : (en.colorVariant === 'pink' ? '#f43f5e' : '#f97316');
             const finColor = en.colorVariant === 'pink' ? '#fb7185' : '#fb923c';
 
-            // Gummy Fish Tail Fin
             ctx.fillStyle = finColor;
             ctx.beginPath();
             ctx.moveTo(-13, 0);
@@ -1957,7 +2192,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Top Dorsal Fin
             ctx.beginPath();
             ctx.moveTo(-4, -8);
             ctx.lineTo(2, -16);
@@ -1965,7 +2199,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Glossy Swedish-Fish Style Gummy Body
             ctx.fillStyle = fishColor;
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 1.8;
@@ -1974,7 +2207,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Cute Gummy Eye & Smile
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(9, -3, 3.2, 0, Math.PI * 2);
@@ -1985,6 +2217,7 @@
             ctx.fill();
 
             ctx.restore();
+            drawStuckBubbleTrap(en);
         }
 
         // 3. RED 10FT TALL GUMMY BEAR (Added in Level 2+)
@@ -2021,7 +2254,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Big Googly Eyes
             const wobbleX = Math.sin(globalTime * 9 + en.x) * 2.2;
             const wobbleY = Math.cos(globalTime * 8 + en.y) * 2.2;
             ctx.fillStyle = '#ffffff';
@@ -2039,7 +2271,6 @@
             ctx.arc(6.5 - wobbleX, -25 + wobbleY, 2.8, 0, Math.PI * 2);
             ctx.fill();
 
-            // Razor Sharp Teeth
             ctx.fillStyle = '#450a0a';
             ctx.beginPath();
             ctx.roundRect(-10, -16, 20, 8, 3);
@@ -2055,7 +2286,6 @@
                 ctx.fill();
             }
 
-            // Giant Necklace with Mini Donut
             ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -2077,6 +2307,7 @@
             ctx.fill();
 
             ctx.restore();
+            drawStuckBubbleTrap(en);
         }
 
         // 4. STATIONARY BIG BAD GINGERBREAD BOSS (Level 5+)
@@ -2119,7 +2350,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Gumdrop Buttons
             const gumdrops = [
                 { y: -11, c: '#ef4444' },
                 { y: 1, c: '#22c55e' },
@@ -2135,7 +2365,6 @@
                 ctx.stroke();
             }
 
-            // Skittle Eyes
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.arc(-8, -44, 5, 0, Math.PI * 2);
@@ -2145,14 +2374,12 @@
             ctx.arc(8, -44, 5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Twizzler Mouth
             ctx.strokeStyle = '#dc2626';
             ctx.lineWidth = 4.2;
             ctx.beginPath();
             ctx.arc(0, -35, 11, 0.2, Math.PI - 0.2);
             ctx.stroke();
 
-            // Burger King Crown
             ctx.save();
             ctx.translate(0, -61);
             ctx.fillStyle = '#f59e0b';
@@ -2171,7 +2398,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Boss Overhead Health Bar
             const barW = 74;
             const barH = 8;
             const bx = -barW / 2;
@@ -2194,7 +2420,7 @@
             ctx.restore();
         }
 
-        // STICKMAN PLAYER + GOLDEN DOOR KEY IN ONE HAND + UPGRADABLE STICK WEAPON IN THE OTHER HAND
+        // STICKMAN PLAYER + GOLDEN DOOR KEY + UPGRADABLE STICK + BUBBLE GUN (LEVEL 3)
         function drawStickman() {
             ctx.save();
 
@@ -2204,7 +2430,6 @@
             ctx.ellipse(player.x, player.y + 12, 11 * shadowScale, 4.5 * shadowScale, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Peppermint Shield Aura when active
             if (player.shieldCharges > 0) {
                 ctx.strokeStyle = 'rgba(192, 132, 252, 0.85)';
                 ctx.lineWidth = 2.5;
@@ -2286,7 +2511,7 @@
                 ctx.lineTo(drawX, drawY);
                 ctx.stroke();
 
-                // Legs (with Sugar Rocket Boots highlight when upgraded)
+                // Legs
                 const legSwing = player.z > 0 ? 5.5 : Math.sin(player.walkFrame) * 6.5;
                 ctx.beginPath();
                 ctx.moveTo(drawX, drawY);
@@ -2303,7 +2528,7 @@
                     ctx.fill();
                 }
 
-                // Front Hand (holds Stick Weapon) & Back Hand (holds Golden Door Key!)
+                // Front & Back Hands
                 const frontHandX = drawX + player.facing * 7;
                 const frontHandY = shoulderY + 3;
                 const backHandX = drawX - player.facing * 7;
@@ -2321,7 +2546,6 @@
                     ctx.save();
                     ctx.translate(backHandX, backHandY);
                     ctx.rotate(-player.facing * 0.45);
-                    // Key Ring Bow
                     ctx.strokeStyle = '#f59e0b';
                     ctx.fillStyle = '#fde047';
                     ctx.lineWidth = 2;
@@ -2329,7 +2553,6 @@
                     ctx.arc(0, 0, 4, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
-                    // Key Shaft & Teeth
                     ctx.beginPath();
                     ctx.moveTo(-player.facing * 4, 0);
                     ctx.lineTo(-player.facing * 13, 0);
@@ -2341,38 +2564,57 @@
                     ctx.restore();
                 }
 
-                // 2. UPGRADABLE STICK WEAPON IN FRONT HAND
-                ctx.save();
-                ctx.translate(frontHandX, frontHandY);
-                const baseAngle = player.facing === 1 ? -0.55 : Math.PI + 0.55;
-                const swingOffset = player.swingTimer > 0
-                    ? player.facing * (1.35 * (1 - player.swingTimer / 0.24))
-                    : 0;
-                ctx.rotate(baseAngle + swingOffset);
-
-                const stickLen = 22 + weapon.level * 4;
-                ctx.strokeStyle = weapon.color;
-                ctx.lineWidth = 3.5 + weapon.level * 0.4;
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(stickLen, 0);
-                ctx.stroke();
-
-                if (weapon.level >= 2) {
-                    ctx.fillStyle = weapon.tipColor;
+                // 2. BUBBLE GUN BLASTER (Shown on Level 3 when firing or ready!)
+                if (currentLevel === 3 && player.bubbleGunShowTimer > 0) {
+                    ctx.save();
+                    ctx.translate(frontHandX, frontHandY);
+                    ctx.scale(player.facing, 1);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.strokeStyle = '#0369a1';
+                    ctx.lineWidth = 2;
                     ctx.beginPath();
-                    ctx.arc(stickLen, 0, 3 + weapon.level * 0.7, 0, Math.PI * 2);
+                    ctx.roundRect(0, -4, 15, 7, 3);
                     ctx.fill();
-                }
-
-                if (player.swingTimer > 0) {
-                    ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, stickLen + 6, -0.5, 0.5);
                     ctx.stroke();
+                    ctx.fillStyle = '#f472b6';
+                    ctx.beginPath();
+                    ctx.arc(6, -6, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                } else {
+                    // 3. UPGRADABLE STICK WEAPON IN FRONT HAND
+                    ctx.save();
+                    ctx.translate(frontHandX, frontHandY);
+                    const baseAngle = player.facing === 1 ? -0.55 : Math.PI + 0.55;
+                    const swingOffset = player.swingTimer > 0
+                        ? player.facing * (1.35 * (1 - player.swingTimer / 0.24))
+                        : 0;
+                    ctx.rotate(baseAngle + swingOffset);
+
+                    const stickLen = 22 + weapon.level * 4;
+                    ctx.strokeStyle = weapon.color;
+                    ctx.lineWidth = 3.5 + weapon.level * 0.4;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(stickLen, 0);
+                    ctx.stroke();
+
+                    if (weapon.level >= 2) {
+                        ctx.fillStyle = weapon.tipColor;
+                        ctx.beginPath();
+                        ctx.arc(stickLen, 0, 3 + weapon.level * 0.7, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    if (player.swingTimer > 0) {
+                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, stickLen + 6, -0.5, 0.5);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
                 }
-                ctx.restore();
             }
 
             ctx.restore();
@@ -2434,6 +2676,31 @@
             ctx.fillStyle = '#bae6fd';
             ctx.fillText(`LIMIT ${Math.ceil(player.slideLimit)}/100`, bx + barW - 10, by + 14);
 
+            // On-canvas Level 3 Bubble Gun Pill right above the Slide Bar
+            if (currentLevel === 3 && gameState === 'PLAYING') {
+                const pillW = 290;
+                const pillH = 24;
+                const py = by - pillH - 6;
+                ctx.fillStyle = 'rgba(8, 47, 73, 0.9)';
+                ctx.strokeStyle = player.bubbleGunCooldown > 0 ? '#f59e0b' : '#38bdf8';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.roundRect(bx, py, pillW, pillH, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = '800 11px "Fredoka", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = player.bubbleGunCooldown > 0 ? '#fde047' : '#7dd3fc';
+                ctx.fillText(
+                    player.bubbleGunCooldown > 0
+                        ? `🫧 BUBBLE GUN [SHIFT] COOLDOWN: ${player.bubbleGunCooldown.toFixed(1)}s / 10.0s`
+                        : '🫧 LEVEL 3 BUBBLE GUN READY! PRESS [SHIFT] TO STICK ENEMIES TO WALLS!',
+                    bx + pillW / 2,
+                    py + 16
+                );
+            }
+
             ctx.restore();
         }
 
@@ -2451,7 +2718,7 @@
             ctx.fillStyle = '#f472b6';
             const waveDescriptions = {
                 2: 'NEW WAVE: RED GUMMY MEN ADDED TO THE PRISON!',
-                3: 'NEW WAVE: MORE GREEN KNIGHTS & RED GUMMY MEN!',
+                3: 'LEVEL 3 SPECIAL: BUBBLE GUN [SHIFT] UNLOCKED (10s COOLDOWN)!',
                 4: 'NEW WAVE: GUMMY FISH ADDED TO THE HALLS!',
                 5: 'FINAL BOSS ROUND: THE BIG BAD GINGERBREAD BOSS AWAITS!'
             };
@@ -2519,6 +2786,7 @@
                     else drawGiantGummyBear(en);
                 }
 
+                drawBubbleProjectiles();
                 drawStickman();
 
                 for (const b of bosses) {
