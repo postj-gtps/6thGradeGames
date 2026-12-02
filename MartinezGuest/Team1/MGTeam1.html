@@ -172,7 +172,7 @@
             border: 2px solid #475569;
             border-radius: 20px;
             padding: 18px 24px;
-            max-width: 820px;
+            max-width: 840px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
@@ -182,14 +182,14 @@
 
         .modal-card h2 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 25px;
+            font-size: 24px;
             margin-bottom: 6px;
             color: #ffffff;
         }
 
         .modal-card p {
             color: #cbd5e1;
-            font-size: 13.5px;
+            font-size: 13px;
             line-height: 1.45;
             margin-bottom: 10px;
         }
@@ -198,15 +198,15 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 10px;
             flex-wrap: wrap;
         }
 
         .diff-badge {
-            padding: 4px 12px;
+            padding: 4px 11px;
             border-radius: 999px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             letter-spacing: 0.4px;
             background: rgba(34, 197, 94, 0.2);
@@ -350,12 +350,12 @@
             border: 1.5px dashed #64748b;
             border-radius: 12px;
             padding: 8px 14px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: #fde047;
         }
@@ -370,14 +370,21 @@
             color: #cbd5e1;
         }
 
+        .action-btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, #22c55e, #15803d);
             color: #ffffff;
             border: none;
             border-radius: 14px;
-            padding: 10px 26px;
+            padding: 10px 24px;
             font-family: 'Fredoka', sans-serif;
-            font-size: 17px;
+            font-size: 16.5px;
             cursor: pointer;
             box-shadow: 0 4px 0 #14532d;
             transition: transform 0.1s ease, filter 0.15s ease;
@@ -391,6 +398,24 @@
         .btn-primary:disabled {
             opacity: 0.65;
             cursor: wait;
+        }
+
+        .btn-boss-rush {
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 10px 20px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #7f1d1d;
+            transition: transform 0.1s ease, filter 0.15s ease;
+        }
+
+        .btn-boss-rush:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
         }
 
         /* Bottom Footer Bar */
@@ -426,11 +451,11 @@
         </div>
 
         <div class="hud-stats">
-            <div class="stat-pill" title="Current Level & World">
+            <div class="stat-pill" title="Current Level & Unique Non-Repeating World">
                 <span>🗺️</span>
                 <span id="levelMapDisplay" style="color: #38bdf8;">Lv 1 • Festive City</span>
             </div>
-            <div class="stat-pill" title="Player Health (Half-Heart Precision)">
+            <div class="stat-pill" title="Player Health (Win Boss Rush every 5 levels for +1 Heart!)">
                 <span>HP:</span>
                 <div class="hearts-row" id="heartsDisplay"></div>
             </div>
@@ -482,34 +507,40 @@
             </div>
         </div>
 
-        <!-- Pre-Level Monster Select & World Roll Overlay -->
+        <!-- Pre-Level Monster Select & Unique World Overlay -->
         <div id="selectOverlay" class="overlay">
             <div class="modal-card">
                 <h2 id="selectTitle">🎄 Level 1: Dark City with Green &amp; Red Lights 👾</h2>
                 <div class="level-pill-row">
                     <span class="diff-badge" id="difficultyBadge">Level 1 • Dark Festive City</span>
-                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #7dd3fc;" id="enemyPreviewBadge">Enemies: Dragon, Aliens, Mech &amp; Golem</span>
+                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #7dd3fc;" id="enemyPreviewBadge">Enemies: Dragon, Aliens &amp; Golem</span>
+                    <span class="diff-badge" style="background: rgba(244, 63, 94, 0.18); border-color: #fb7185; color: #fda4af;" id="evolutionBadge">Monster HP: 100% Base</span>
                 </div>
                 <p id="selectSubtitle">
-                    Choose your playable character below! <strong>Level 1</strong> takes place in a <strong>dark city lit with green and red lights</strong>, and <strong>every level after rolls a random new world!</strong>
+                    Choose your playable character below! <strong>Every level changes to a completely new theme that NEVER repeats</strong>, <strong>Evolved Bosses</strong> appear every 3 levels, and <strong>Boss Rush</strong> triggers every 5 levels for a <strong>+1 Extra Heart</strong> reward!
                 </p>
 
                 <div class="monster-select-grid" id="monsterSelectGrid"></div>
 
                 <div class="map-roll-box" id="mapRollBox">
-                    <span>🗺️ World:</span>
-                    <span id="mapRollText">Level 1: Dark City (Green &amp; Red Lights)</span>
+                    <span>🗺️ Next World:</span>
+                    <span id="mapRollText">Level 1: Dark Festive City (Green &amp; Red Lights)</span>
                 </div>
 
                 <div class="controls-strip">
                     <span><span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">←</span><span class="keycap">→</span> Move</span>
-                    <span><span class="keycap">SPACE</span> Attack / Use Weapon</span>
-                    <span><span class="keycap">E</span> Throw Fire Bomb (if held) / Lightning Beam (10s)</span>
+                    <span><span class="keycap">SPACE</span> Attack (Shows Damage!)</span>
+                    <span><span class="keycap">E</span> Fire Bomb / Lightning Beam (10s)</span>
                 </div>
 
-                <button class="btn-primary" id="btnStartLevel" onclick="confirmMonsterAndRollMap()">
-                    START LEVEL 1 IN DARK FESTIVE CITY
-                </button>
+                <div class="action-btn-row">
+                    <button class="btn-primary" id="btnStartLevel" onclick="confirmMonsterAndRollMap()">
+                        START LEVEL 1 IN DARK FESTIVE CITY
+                    </button>
+                    <button class="btn-boss-rush" id="btnBossRushMode" onclick="startInstantBossRush()">
+                        ⚔️ PLAY BOSS RUSH MODE
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -518,7 +549,7 @@
             <div class="modal-card" style="max-width: 520px; border-color: #ef4444;">
                 <h2 style="color: #f87171;">💥 Knocked Out!</h2>
                 <p id="gameOverText">
-                    The monsters defeated you! Watch out for exploding Blue Aliens (-2 hearts) and use [E] for Fire Bombs and Lightning Beams!
+                    The monsters defeated you! Watch out for exploding Blue Aliens (-2 hearts) and win Boss Rush every 5 levels for extra hearts!
                 </p>
                 <button class="btn-primary" onclick="resetToLevelOne()">Back to Level 1</button>
             </div>
@@ -529,10 +560,10 @@
     <div id="footer-bar">
         <div>
             Controls: <span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">←</span><span class="keycap">→</span> Move &nbsp;|&nbsp;
-            <span class="keycap">SPACE</span> Attack / Weapon &nbsp;|&nbsp;
+            <span class="keycap">SPACE</span> Attack &nbsp;|&nbsp;
             <span class="keycap">E</span> Fire Bomb (1/6 House, 1/10 Kill) &amp; Lightning Beam (10s)
         </div>
-        <div>Shop Every 3 Levels • Random Worlds After Level 1</div>
+        <div>Never-Repeating Worlds • Evolved Boss Every 3 Levels • Boss Rush Every 5 Levels (+1 ❤️)</div>
     </div>
 </div>
 
@@ -558,10 +589,12 @@
     const selectTitle = document.getElementById('selectTitle');
     const difficultyBadge = document.getElementById('difficultyBadge');
     const enemyPreviewBadge = document.getElementById('enemyPreviewBadge');
+    const evolutionBadge = document.getElementById('evolutionBadge');
     const selectSubtitle = document.getElementById('selectSubtitle');
     const monsterSelectGrid = document.getElementById('monsterSelectGrid');
     const mapRollText = document.getElementById('mapRollText');
     const btnStartLevel = document.getElementById('btnStartLevel');
+    const btnBossRushMode = document.getElementById('btnBossRushMode');
 
     const gameOverOverlay = document.getElementById('gameOverOverlay');
     const gameOverText = document.getElementById('gameOverText');
@@ -623,8 +656,8 @@
         }
     ];
 
-    // Worlds: Level 1 is ALWAYS Dark City with Green & Red Lights; Level 2+ picks Random Worlds!
-    const CITY_MAPS = [
+    // Non-Repeating Worlds Deck: Every level transitions to a completely distinct theme and NEVER loops!
+    const WORLD_THEMES = [
         {
             id: 'DARK_FESTIVE_CITY',
             name: 'Dark Festive City',
@@ -633,57 +666,117 @@
             groundTop: '#111827',
             groundBottom: '#080c16',
             accent: '#22c55e',
-            themeLights: 'RED_GREEN'
+            themeLights: 'RED_GREEN',
+            weather: 'SNOW',
+            propStyle: 'FESTIVE'
         },
         {
-            id: 'FROZEN_HARBOR',
-            name: 'Frozen Harbor World',
-            skyTop: '#030b17',
-            skyBottom: '#0c2742',
-            groundTop: '#152b3c',
-            groundBottom: '#0b1926',
+            id: 'NEW_YORK_TIMES_SQUARE',
+            name: 'New York Times Square',
+            skyTop: '#070b1e',
+            skyBottom: '#172554',
+            groundTop: '#1e293b',
+            groundBottom: '#0f172a',
+            accent: '#facc15',
+            themeLights: 'NYC_NEON',
+            weather: 'NONE',
+            propStyle: 'NYC'
+        },
+        {
+            id: 'DEEP_SPACE_STATION',
+            name: 'Outer Space Galaxy',
+            skyTop: '#02010a',
+            skyBottom: '#13092b',
+            groundTop: '#1e1b4b',
+            groundBottom: '#09071c',
             accent: '#38bdf8',
-            themeLights: 'CYAN_BLUE'
+            themeLights: 'SPACE_COSMIC',
+            weather: 'STARDUST',
+            propStyle: 'SPACE'
         },
         {
-            id: 'NEON_ALLEY',
-            name: 'Cyber Neon World',
-            skyTop: '#090416',
-            skyBottom: '#1e1038',
-            groundTop: '#1b162e',
-            groundBottom: '#0f0c1d',
-            accent: '#a855f7',
-            themeLights: 'PURPLE_PINK'
+            id: 'VOLCANIC_LAVA_FOUNDRY',
+            name: 'Volcanic Lava Cavern',
+            skyTop: '#1c0505',
+            skyBottom: '#450a0a',
+            groundTop: '#291515',
+            groundBottom: '#140808',
+            accent: '#f97316',
+            themeLights: 'LAVA_EMBER',
+            weather: 'EMBERS',
+            propStyle: 'VOLCANO'
         },
         {
-            id: 'CANDY_CANE_LAND',
-            name: 'Candy Cane Wonderland',
-            skyTop: '#180510',
-            skyBottom: '#310d20',
-            groundTop: '#291522',
-            groundBottom: '#160b12',
-            accent: '#f43f5e',
-            themeLights: 'RED_GREEN'
+            id: 'FROZEN_GLACIER_HARBOR',
+            name: 'Frozen Glacier Harbor',
+            skyTop: '#031324',
+            skyBottom: '#0c3559',
+            groundTop: '#163852',
+            groundBottom: '#0b1f30',
+            accent: '#7dd3fc',
+            themeLights: 'CYAN_BLUE',
+            weather: 'SNOW',
+            propStyle: 'ICE'
         },
         {
-            id: 'EMERALD_FOREST_TOWN',
-            name: 'Emerald Forest Outpost',
-            skyTop: '#02120a',
-            skyBottom: '#092b1b',
-            groundTop: '#102e20',
-            groundBottom: '#081a12',
+            id: 'CYBER_NEON_METROPOLIS',
+            name: 'Cyber Neon Metropolis',
+            skyTop: '#0b031a',
+            skyBottom: '#260d4a',
+            groundTop: '#1d1436',
+            groundBottom: '#0e091c',
+            accent: '#d946ef',
+            themeLights: 'PURPLE_PINK',
+            weather: 'NONE',
+            propStyle: 'CYBER'
+        },
+        {
+            id: 'ANCIENT_DESERT_PYRAMIDS',
+            name: 'Golden Desert Pyramids',
+            skyTop: '#1c1004',
+            skyBottom: '#452709',
+            groundTop: '#78350f',
+            groundBottom: '#451a03',
+            accent: '#fbbf24',
+            themeLights: 'GOLD_BLUE',
+            weather: 'SAND',
+            propStyle: 'DESERT'
+        },
+        {
+            id: 'EMERALD_JUNGLE_RUINS',
+            name: 'Emerald Jungle Ruins',
+            skyTop: '#021409',
+            skyBottom: '#08331a',
+            groundTop: '#113821',
+            groundBottom: '#071c10',
             accent: '#4ade80',
-            themeLights: 'GREEN_GOLD'
+            themeLights: 'GREEN_GOLD',
+            weather: 'FIREFLIES',
+            propStyle: 'JUNGLE'
         },
         {
-            id: 'STARLIGHT_OBSERVATORY',
-            name: 'Starlight Moon World',
-            skyTop: '#060818',
-            skyBottom: '#172047',
-            groundTop: '#1c2541',
-            groundBottom: '#0b132b',
-            accent: '#fde047',
-            themeLights: 'GOLD_BLUE'
+            id: 'CANDY_CANE_KINGDOM',
+            name: 'Candy Cane Kingdom',
+            skyTop: '#210615',
+            skyBottom: '#4a1030',
+            groundTop: '#3b152b',
+            groundBottom: '#1f0916',
+            accent: '#fb7185',
+            themeLights: 'RED_GREEN',
+            weather: 'SNOW',
+            propStyle: 'CANDY'
+        },
+        {
+            id: 'DEEP_OCEAN_ATLANTIS',
+            name: 'Sunken Ocean Atlantis',
+            skyTop: '#021824',
+            skyBottom: '#063b52',
+            groundTop: '#0d4a5e',
+            groundBottom: '#062530',
+            accent: '#2dd4bf',
+            themeLights: 'CYAN_BLUE',
+            weather: 'BUBBLES',
+            propStyle: 'OCEAN'
         }
     ];
 
@@ -751,9 +844,11 @@
     // Game State
     let gameState = 'SELECT'; // SELECT | ROLLING | PLAYING | SHOP | GAMEOVER
     let currentLevel = 1;
+    let isBossRushActive = false;
+    let standaloneBossRush = false;
     let selectedMonsterId = 'STICKMAN';
-    let currentMap = CITY_MAPS[0];
-    let lastMapId = null;
+    let currentMap = WORLD_THEMES[0];
+    let usedMapIds = new Set(); // Guarantees worlds NEVER repeat!
     let frameCount = 0;
     let screenShake = 0;
     let initialized = false;
@@ -793,13 +888,13 @@
 
     // World Collections
     let stars = [];
-    let snowflakes = [];
-    let snowPatches = [];
+    let weatherParticles = [];
+    let groundPatches = [];
     let bgBuildings = [];
     let streetLamps = [];
     let smallBuildings = [];
     let monsters = [];
-    let enemyProjectiles = []; // Alien Lasers
+    let enemyProjectiles = []; // Alien & Boss Projectiles
     let fireBombs = [];        // Thrown Fire Bombs
     let fireZones = [];        // Burning ground patches
     let lightningBolts = [];   // Lightning beam visuals
@@ -808,6 +903,48 @@
     let pickups = [];
     let totalBuildingsCount = 0;
     let totalMonstersCount = 0;
+
+    // Monster HP increases by +10% every 5 levels!
+    function getFiveLevelHpMultiplier(level) {
+        const tiers = Math.floor((level - 1) / 5);
+        return 1 + tiers * 0.10;
+    }
+
+    function getUniqueWorldForLevel(level) {
+        if (level === 1 && !usedMapIds.has(WORLD_THEMES[0].id)) {
+            usedMapIds.add(WORLD_THEMES[0].id);
+            return WORLD_THEMES[0];
+        }
+
+        const unused = WORLD_THEMES.filter(m => !usedMapIds.has(m.id));
+        if (unused.length > 0) {
+            const pick = unused[Math.floor(Math.random() * unused.length)];
+            usedMapIds.add(pick.id);
+            return pick;
+        }
+
+        // If all 10 handcrafted worlds have been visited, generate a completely unique procedural sector that never repeats!
+        const hue = (level * 137.5) % 360;
+        const compHue = (hue + 155) % 360;
+        const sectorNames = ['Nebula', 'Crystal', 'Quantum', 'Solaris', 'Obsidian', 'Aurora', 'Titan', 'Chrono', 'Vortex', 'Aether'];
+        const domainNames = ['Citadel', 'Outpost', 'Sanctum', 'Dimension', 'Colony', 'Horizon', 'Spire', 'Realm'];
+        const name = `${sectorNames[level % sectorNames.length]} ${domainNames[(level * 3) % domainNames.length]} #${level}`;
+        const uniqueId = `PROC_WORLD_${level}`;
+        usedMapIds.add(uniqueId);
+
+        return {
+            id: uniqueId,
+            name,
+            skyTop: `hsl(${hue}, 65%, 6%)`,
+            skyBottom: `hsl(${hue}, 60%, 16%)`,
+            groundTop: `hsl(${compHue}, 45%, 16%)`,
+            groundBottom: `hsl(${compHue}, 50%, 8%)`,
+            accent: `hsl(${compHue}, 85%, 60%)`,
+            themeLights: level % 2 === 0 ? 'SPACE_COSMIC' : 'NYC_NEON',
+            weather: level % 3 === 0 ? 'STARDUST' : (level % 3 === 1 ? 'EMBERS' : 'FIREFLIES'),
+            propStyle: level % 2 === 0 ? 'SPACE' : 'CYBER'
+        };
+    }
 
     function getEquippedWeaponObj() {
         if (equippedWeaponId === 'FISTS') {
@@ -1128,29 +1265,38 @@
     }
 
     function getLevelDifficultyInfo(level) {
-        if (level === 1) {
+        const hpMult = getFiveLevelHpMultiplier(level);
+        const hpPct = Math.round(hpMult * 100);
+        const isBossRush = (level % 5 === 0) || standaloneBossRush;
+        const isEvolvedBoss = !isBossRush && (level % 3 === 0);
+
+        if (isBossRush) {
+            return {
+                label: `Level ${level} • ⚔️ BOSS RUSH STAGE!`,
+                color: '#f97316',
+                enemiesText: 'APEX BOSSES ONLY • Win for +1 Extra Heart!',
+                hpText: `Monster HP: ${hpPct}% (+10% every 5 levels)`
+            };
+        } else if (isEvolvedBoss) {
+            return {
+                label: `Level ${level} • 👑 EVOLVED BOSS LEVEL!`,
+                color: '#eab308',
+                enemiesText: 'Evolved Enemy Boss + Shop Opens Upon Clear!',
+                hpText: `Monster HP: ${hpPct}% (+10% every 5 levels)`
+            };
+        } else if (level === 1) {
             return {
                 label: 'Level 1 • Dark City (Green & Red Lights)',
                 color: '#4ade80',
-                enemiesText: 'Enemies: Googly-Eye Dragon, Green Laser Alien & Blue Exploding Alien'
-            };
-        } else if (level === 2) {
-            return {
-                label: 'Level 2 • Random World Mode',
-                color: '#facc15',
-                enemiesText: 'Enemies: Dragon, Laser & Bomb Aliens, Mech & Golem'
-            };
-        } else if (level === 3) {
-            return {
-                label: 'Level 3 • Random World (Shop Opens After!)',
-                color: '#fb923c',
-                enemiesText: 'Enemies: Full Horde + Upgrade Shop Unlocked Upon Clear!'
+                enemiesText: 'Enemies: Googly-Eye Dragon, Green Laser Alien & Blue Bomb Alien',
+                hpText: 'Monster HP: 100% Base (+10% every 5 levels)'
             };
         } else {
             return {
-                label: `Level ${level} • Random World (+${(level - 3) * 18}% Power)`,
-                color: '#f87171',
-                enemiesText: `Enemies: Powered-Up Horde (Shop Every 3 Levels!)`
+                label: `Level ${level} • Brand-New Never-Seen World`,
+                color: '#38bdf8',
+                enemiesText: 'Enemies: Detailed Dragons, Aliens, Mechs & Golems',
+                hpText: `Monster HP: ${hpPct}% (+10% every 5 levels)`
             };
         }
     }
@@ -1160,23 +1306,41 @@
         gameState = 'SELECT';
         btnStartLevel.disabled = false;
 
+        const isBossRush = (level % 5 === 0) || standaloneBossRush;
+        const isEvolvedBoss = !isBossRush && (level % 3 === 0);
         const diff = getLevelDifficultyInfo(level);
-        selectTitle.textContent = level === 1
-            ? '🎄 Level 1: Dark City with Green & Red Lights 👾'
-            : `🏆 Level ${level - 1} Cleared! Choose Character for Level ${level}`;
+
+        if (isBossRush) {
+            selectTitle.textContent = `⚔️ BOSS RUSH (Level ${level}) — Defeat the Strongest Boss! ❤️`;
+        } else if (isEvolvedBoss) {
+            selectTitle.textContent = `👑 Level ${level}: EVOLVED BOSS ENCOUNTER!`;
+        } else if (level === 1) {
+            selectTitle.textContent = '🎄 Level 1: Dark City with Green & Red Lights 👾';
+        } else {
+            selectTitle.textContent = `🏆 Level ${level - 1} Cleared! Choose Character for Level ${level}`;
+        }
+
         difficultyBadge.textContent = diff.label;
         difficultyBadge.style.color = diff.color;
         difficultyBadge.style.borderColor = diff.color;
         enemyPreviewBadge.textContent = diff.enemiesText;
+        evolutionBadge.textContent = diff.hpText;
 
-        if (level === 1) {
-            selectSubtitle.innerHTML = 'Level 1 is set in a <strong>dark city glowing with green and red lights</strong>! Smash houses (<strong>1/6 chance</strong> for a Fire Bomb) and defeat enemies (<strong>1/10 chance</strong> for a Fire Bomb).';
-            mapRollText.textContent = 'Level 1 Fixed World: Dark Festive City (Green & Red Lights)';
+        if (isBossRush) {
+            selectSubtitle.innerHTML = '<strong>BOSS RUSH!</strong> Face the <strong>strongest Apex Bosses</strong> in a brand-new arena. Defeat them to earn <strong>+1 EXTRA HEART (+1 Max HP)</strong> for the next level!';
+            mapRollText.textContent = 'New Non-Repeating Arena Ready for Boss Rush!';
+            btnStartLevel.textContent = `⚔️ START BOSS RUSH (LEVEL ${level})`;
+            btnBossRushMode.style.display = 'none';
+        } else if (level === 1) {
+            selectSubtitle.innerHTML = 'Every level changes to a <strong>brand-new world that NEVER loops</strong>! Every <strong>3 levels</strong> spawns an <strong>Evolved Boss</strong>, and every <strong>5 levels</strong> triggers <strong>Boss Rush (+1 ❤️ reward)</strong>!';
+            mapRollText.textContent = 'Level 1 World: Dark Festive City (Green & Red Lights)';
             btnStartLevel.textContent = 'START LEVEL 1 IN DARK FESTIVE CITY';
+            btnBossRushMode.style.display = 'inline-block';
         } else {
-            selectSubtitle.innerHTML = 'Starting at Level 2, <strong>every level rolls a brand-new random world</strong>! Clear every 3 levels to visit the <strong>Upgrade Shop</strong>.';
-            mapRollText.textContent = 'Ready to roll a random world...';
-            btnStartLevel.textContent = 'SELECT CHARACTER & ROLL RANDOM WORLD';
+            selectSubtitle.innerHTML = 'Ready to warp to a <strong>brand-new never-before-seen world</strong>! Every hit displays exact <strong>damage numbers</strong>, and monster HP grows <strong>+10% every 5 levels</strong>.';
+            mapRollText.textContent = 'Ready to warp to a brand-new non-repeating world...';
+            btnStartLevel.textContent = `WARP TO NEW WORLD (LEVEL ${level})`;
+            btnBossRushMode.style.display = 'inline-block';
         }
 
         selectOverlay.classList.remove('hidden');
@@ -1184,45 +1348,49 @@
         gameOverOverlay.classList.add('hidden');
     }
 
+    function startInstantBossRush() {
+        if (gameState !== 'SELECT') return;
+        standaloneBossRush = true;
+        const rushLevel = Math.max(5, Math.ceil(currentLevel / 5) * 5);
+        openLevelSelectScreen(rushLevel);
+    }
+
     function confirmMonsterAndRollMap() {
         if (gameState !== 'SELECT') return;
 
-        // Level 1 is ALWAYS the Dark City with Green & Red Lights!
-        if (currentLevel === 1) {
-            currentMap = CITY_MAPS[0];
-            lastMapId = currentMap.id;
+        // Level 1 starts in Dark Festive City (and marks it used so it NEVER loops!)
+        if (currentLevel === 1 && !standaloneBossRush) {
+            currentMap = getUniqueWorldForLevel(1);
             selectOverlay.classList.add('hidden');
             startLevel(1);
             return;
         }
 
-        // Level 2+ rolls a random world each level!
+        // Every level after picks a brand-new, never-before-visited world!
         gameState = 'ROLLING';
         btnStartLevel.disabled = true;
-        btnStartLevel.textContent = '🎲 ROLLING RANDOM WORLD...';
+        btnStartLevel.textContent = '🚀 WARPING TO NEW WORLD...';
 
-        const pool = CITY_MAPS.filter(m => m.id !== lastMapId);
-        const chosenMap = pool[Math.floor(Math.random() * pool.length)];
-        lastMapId = chosenMap.id;
+        const chosenMap = getUniqueWorldForLevel(currentLevel);
 
         let ticks = 0;
         const maxTicks = 10;
         const interval = setInterval(() => {
-            const tempMap = CITY_MAPS[ticks % CITY_MAPS.length];
-            mapRollText.textContent = `🎲 ${tempMap.name}...`;
+            const previewMap = WORLD_THEMES[ticks % WORLD_THEMES.length];
+            mapRollText.textContent = `🌌 Scanning: ${previewMap.name}...`;
             ticks++;
 
             if (ticks >= maxTicks) {
                 clearInterval(interval);
                 currentMap = chosenMap;
-                mapRollText.textContent = `✅ World Selected: ${chosenMap.name}!`;
+                mapRollText.textContent = `✅ New World Locked: ${chosenMap.name}!`;
 
                 setTimeout(() => {
                     selectOverlay.classList.add('hidden');
                     startLevel(currentLevel);
-                }, 420);
+                }, 400);
             }
-        }, 65);
+        }, 60);
     }
 
     function resetToLevelOne() {
@@ -1233,16 +1401,19 @@
         extraSpeedBonus = 0;
         hasFireBomb = false;
         lightningCooldown = 0;
+        standaloneBossRush = false;
+        usedMapIds.clear();
         openLevelSelectScreen(1);
     }
 
     function startLevel(level) {
         currentLevel = level;
+        isBossRushActive = (level % 5 === 0) || standaloneBossRush;
         player.form = PLAYABLE_MONSTERS.find(m => m.id === selectedMonsterId) || PLAYABLE_MONSTERS[0];
         buildScenery();
         spawnCityEntities(level);
         updateHUD();
-        levelBannerTimer = 115;
+        levelBannerTimer = 135;
         gameState = 'PLAYING';
     }
 
@@ -1254,33 +1425,40 @@
         const horizonY = Math.max(125, h * 0.24);
 
         stars = [];
-        for (let i = 0; i < 65; i++) {
+        const starCount = currentMap.propStyle === 'SPACE' ? 120 : 65;
+        for (let i = 0; i < starCount; i++) {
             stars.push({
                 x: Math.random() * w,
-                y: Math.random() * (horizonY - 12),
-                r: 0.8 + Math.random() * 1.7,
+                y: Math.random() * (horizonY - 8),
+                r: 0.8 + Math.random() * 1.9,
                 phase: Math.random() * Math.PI * 2
             });
         }
 
-        snowflakes = [];
-        for (let i = 0; i < 85; i++) {
-            snowflakes.push({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                r: 1.4 + Math.random() * 2.2,
-                vy: 0.65 + Math.random() * 1.2,
-                vx: -0.35 + Math.random() * 0.7,
-                wobble: Math.random() * Math.PI * 2
-            });
+        weatherParticles = [];
+        if (currentMap.weather !== 'NONE') {
+            for (let i = 0; i < 85; i++) {
+                weatherParticles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: 1.4 + Math.random() * 2.4,
+                    vy: currentMap.weather === 'EMBERS' || currentMap.weather === 'BUBBLES'
+                        ? -(0.7 + Math.random() * 1.2)
+                        : (0.65 + Math.random() * 1.2),
+                    vx: currentMap.weather === 'SAND' ? 2.4 : (-0.35 + Math.random() * 0.7),
+                    wobble: Math.random() * Math.PI * 2
+                });
+            }
         }
 
         bgBuildings = [];
         let bx = -10;
         let idx = 0;
         while (bx < w + 40) {
-            const bw = 68 + ((idx * 29 + currentLevel * 7) % 48);
-            const bh = 70 + (((idx * 47 + currentLevel * 11) % 62));
+            const bw = 66 + ((idx * 29 + currentLevel * 7) % 52);
+            const bh = currentMap.propStyle === 'NYC'
+                ? 85 + (((idx * 53 + currentLevel * 13) % 75))
+                : 68 + (((idx * 47 + currentLevel * 11) % 62));
             const by = horizonY - bh;
             const cols = Math.max(2, Math.floor((bw - 16) / 16));
             const rows = Math.max(2, Math.floor((bh - 18) / 18));
@@ -1290,7 +1468,10 @@
                     const lit = ((idx + r * 3 + c * 5) % 3 !== 0);
                     const isEven = (r + c + idx) % 2 === 0;
                     let winCol = isEven ? '#ef4444' : '#22c55e';
-                    if (currentMap.themeLights === 'CYAN_BLUE') winCol = isEven ? '#38bdf8' : '#818cf8';
+                    if (currentMap.themeLights === 'NYC_NEON') winCol = isEven ? '#facc15' : '#38bdf8';
+                    else if (currentMap.themeLights === 'SPACE_COSMIC') winCol = isEven ? '#38bdf8' : '#c084fc';
+                    else if (currentMap.themeLights === 'LAVA_EMBER') winCol = isEven ? '#f97316' : '#fde047';
+                    else if (currentMap.themeLights === 'CYAN_BLUE') winCol = isEven ? '#38bdf8' : '#818cf8';
                     else if (currentMap.themeLights === 'PURPLE_PINK') winCol = isEven ? '#c084fc' : '#f472b6';
                     else if (currentMap.themeLights === 'GOLD_BLUE') winCol = isEven ? '#fde047' : '#60a5fa';
                     else if (currentMap.themeLights === 'GREEN_GOLD') winCol = isEven ? '#4ade80' : '#facc15';
@@ -1310,30 +1491,36 @@
                 h: bh,
                 shade: idx % 2 === 0 ? '#0b1120' : '#111827',
                 windows,
-                lightStyle: idx % 3
+                lightStyle: idx % 3,
+                hasSpire: currentMap.propStyle === 'NYC' && idx % 3 === 1
             });
             bx += bw - 4;
             idx++;
         }
 
-        snowPatches = [];
+        groundPatches = [];
         const patchCoords = [
-            [0.10, 0.35, 85, 24],
-            [0.25, 0.88, 100, 26],
-            [0.50, 0.90, 115, 28],
-            [0.77, 0.87, 95, 25],
-            [0.90, 0.36, 80, 22]
+            [0.12, 0.36, 85, 24],
+            [0.26, 0.87, 100, 26],
+            [0.50, 0.89, 115, 28],
+            [0.76, 0.86, 95, 25],
+            [0.89, 0.37, 80, 22]
         ];
         patchCoords.forEach(([px, py, rx, ry]) => {
-            snowPatches.push({ x: w * px, y: h * py, rx, ry });
+            groundPatches.push({ x: w * px, y: h * py, rx, ry });
         });
 
-        // Street lamps with strong Green and Red lights on Level 1!
-        const c1 = currentMap.themeLights === 'CYAN_BLUE' ? '#38bdf8'
+        const c1 = currentMap.themeLights === 'NYC_NEON' ? '#facc15'
+            : currentMap.themeLights === 'SPACE_COSMIC' ? '#38bdf8'
+            : currentMap.themeLights === 'LAVA_EMBER' ? '#f97316'
+            : currentMap.themeLights === 'CYAN_BLUE' ? '#38bdf8'
             : currentMap.themeLights === 'PURPLE_PINK' ? '#c084fc'
             : currentMap.themeLights === 'GOLD_BLUE' ? '#fde047'
             : '#ef4444';
-        const c2 = currentMap.themeLights === 'CYAN_BLUE' ? '#818cf8'
+        const c2 = currentMap.themeLights === 'NYC_NEON' ? '#38bdf8'
+            : currentMap.themeLights === 'SPACE_COSMIC' ? '#c084fc'
+            : currentMap.themeLights === 'LAVA_EMBER' ? '#fde047'
+            : currentMap.themeLights === 'CYAN_BLUE' ? '#818cf8'
             : currentMap.themeLights === 'PURPLE_PINK' ? '#f472b6'
             : currentMap.themeLights === 'GOLD_BLUE' ? '#60a5fa'
             : '#22c55e';
@@ -1372,16 +1559,24 @@
         const bw = Math.max(54, Math.min(68, w * 0.052));
         const bh = Math.max(46, Math.min(60, playH * 0.12));
 
-        const layout = [
-            { nx: 0.25, ny: 0.25, roof: '#991b1b', body: '#1e293b' },
-            { nx: 0.29, ny: 0.50, roof: '#166534', body: '#27272a' },
-            { nx: 0.22, ny: 0.70, roof: '#991b1b', body: '#1e293b' },
-            { nx: 0.43, ny: 0.56, roof: '#166534', body: '#1e293b' },
-            { nx: 0.57, ny: 0.56, roof: '#991b1b', body: '#27272a' },
-            { nx: 0.75, ny: 0.25, roof: '#166534', body: '#1e293b' },
-            { nx: 0.71, ny: 0.50, roof: '#991b1b', body: '#27272a' },
-            { nx: 0.78, ny: 0.70, roof: '#166534', body: '#1e293b' }
-        ];
+        // During Boss Rush, keep arena open with 4 corner supply structures
+        const layout = isBossRushActive
+            ? [
+                { nx: 0.16, ny: 0.26, roof: '#f97316', body: '#1e293b' },
+                { nx: 0.84, ny: 0.26, roof: '#dc2626', body: '#27272a' },
+                { nx: 0.16, ny: 0.74, roof: '#dc2626', body: '#1e293b' },
+                { nx: 0.84, ny: 0.74, roof: '#f97316', body: '#27272a' }
+            ]
+            : [
+                { nx: 0.25, ny: 0.25, roof: '#991b1b', body: '#1e293b' },
+                { nx: 0.29, ny: 0.50, roof: '#166534', body: '#27272a' },
+                { nx: 0.22, ny: 0.70, roof: '#991b1b', body: '#1e293b' },
+                { nx: 0.43, ny: 0.56, roof: '#166534', body: '#1e293b' },
+                { nx: 0.57, ny: 0.56, roof: '#991b1b', body: '#27272a' },
+                { nx: 0.75, ny: 0.25, roof: '#166534', body: '#1e293b' },
+                { nx: 0.71, ny: 0.50, roof: '#991b1b', body: '#27272a' },
+                { nx: 0.78, ny: 0.70, roof: '#166534', body: '#1e293b' }
+            ];
 
         const buildingHp = level === 1 ? 2 : 3;
         smallBuildings = layout.map((item, i) => ({
@@ -1399,121 +1594,178 @@
 
         totalBuildingsCount = smallBuildings.length;
 
-        const hpScale = level === 1 ? 0.7 : (1 + (level - 2) * 0.2);
-        const speedScale = level === 1 ? 0.85 : Math.min(1.4, 0.95 + (level - 2) * 0.1);
+        // Every 5 levels, monster HP increases by 10%!
+        const fiveLevelHpMult = getFiveLevelHpMultiplier(level);
+        const speedScale = level === 1 ? 0.88 : Math.min(1.38, 0.96 + (level - 2) * 0.06);
 
         monsters = [];
 
-        // NEW ENEMY 1: Dragon (Green & yellow scales, medium tail, googly eyes, chase nearby at medium pace, -0.5 heart on touch)
-        const createDragon = (nx, ny) => ({
-            type: 'DRAGON',
-            name: 'Dragon',
-            x: w * nx,
-            y: playTop + playH * ny,
-            homeX: w * nx,
-            homeY: playTop + playH * ny,
-            radius: 26,
-            hp: Math.max(6, Math.round(9 * hpScale)),
-            maxHp: Math.max(6, Math.round(9 * hpScale)),
-            speed: 2.05 * speedScale, // Medium pace
-            touchDamage: 0.5,          // Half a heart on touch!
-            detectRange: 390,
-            facing: nx < 0.5 ? 1 : -1,
-            animPhase: Math.random() * 4,
-            hitFlash: 0,
-            burnTimer: 0,
-            burnTickTimer: 0,
-            googlyOffset: { lx: 0, ly: 0, rx: 0, ry: 0 }
-        });
+        // 1. DRAGON (Detailed scales, wings, horns, medium tail, googly eyes)
+        const createDragon = (nx, ny, isEvolved = false, isApex = false) => {
+            const baseHp = isApex ? 28 : (isEvolved ? 18 : 8);
+            const scaledHp = Math.max(6, Math.round(baseHp * fiveLevelHpMult));
+            return {
+                type: 'DRAGON',
+                isEvolved,
+                isApex,
+                scale: isApex ? 1.55 : (isEvolved ? 1.35 : 1.0),
+                name: isApex ? 'APEX EMPEROR DRAGON' : (isEvolved ? 'EVOLVED ELDER DRAGON' : 'Dragon'),
+                x: w * nx,
+                y: playTop + playH * ny,
+                homeX: w * nx,
+                homeY: playTop + playH * ny,
+                radius: isApex ? 40 : (isEvolved ? 34 : 26),
+                hp: scaledHp,
+                maxHp: scaledHp,
+                speed: (isApex ? 2.25 : 2.0) * speedScale,
+                touchDamage: isApex ? 1.0 : (isEvolved ? 1.0 : 0.5),
+                detectRange: isApex || isEvolved ? 650 : 390,
+                facing: nx < 0.5 ? 1 : -1,
+                animPhase: Math.random() * 4,
+                hitFlash: 0,
+                burnTimer: 0,
+                burnTickTimer: 0,
+                shootTimer: 110,
+                googlyOffset: { lx: 0, ly: 0, rx: 0, ry: 0 }
+            };
+        };
 
-        // NEW ENEMY 2: Alien (Green-to-blue skin, Patrol Left/Right at Slow speed; Green shoots lasers, Blue self-destructs for 2 hearts)
-        const createAlien = (nx, ny, variant) => ({
-            type: 'ALIEN',
-            variant: variant, // 'GREEN_LASER' | 'BLUE_BOMB'
-            name: variant === 'GREEN_LASER' ? 'Green Laser Alien' : 'Blue Bomb Alien',
-            x: w * nx,
-            y: playTop + playH * ny,
-            homeX: w * nx,
-            homeY: playTop + playH * ny,
-            radius: 24,
-            hp: Math.max(5, Math.round(8 * hpScale)),
-            maxHp: Math.max(5, Math.round(8 * hpScale)),
-            speed: 1.15 * speedScale, // Slow (Easy to dodge)
-            patrolDir: nx < 0.5 ? 1 : -1,
-            patrolSpan: 135,
-            touchDamage: variant === 'BLUE_BOMB' ? 2.0 : 0.5, // 2 hearts when explode!
-            facing: nx < 0.5 ? 1 : -1,
-            animPhase: Math.random() * 4,
-            hitFlash: 0,
-            burnTimer: 0,
-            burnTickTimer: 0,
-            shootTimer: 120 + Math.floor(Math.random() * 60),
-            fuseTimer: 0 // Used by Blue Alien when self-destructing
-        });
+        // 2. ALIEN (Detailed green-to-blue skin, antennae, chest armor; Green shoots lasers, Blue self-destructs)
+        const createAlien = (nx, ny, variant, isEvolved = false, isApex = false) => {
+            const baseHp = isApex ? 26 : (isEvolved ? 17 : 7);
+            const scaledHp = Math.max(5, Math.round(baseHp * fiveLevelHpMult));
+            return {
+                type: 'ALIEN',
+                variant,
+                isEvolved,
+                isApex,
+                scale: isApex ? 1.5 : (isEvolved ? 1.32 : 1.0),
+                name: isApex
+                    ? 'APEX GALACTIC OVERLORD'
+                    : (isEvolved
+                        ? 'EVOLVED CYBER ALIEN'
+                        : (variant === 'GREEN_LASER' ? 'Green Laser Alien' : 'Blue Bomb Alien')),
+                x: w * nx,
+                y: playTop + playH * ny,
+                homeX: w * nx,
+                homeY: playTop + playH * ny,
+                radius: isApex ? 36 : (isEvolved ? 31 : 24),
+                hp: scaledHp,
+                maxHp: scaledHp,
+                speed: (isEvolved || isApex ? 1.45 : 1.15) * speedScale,
+                patrolDir: nx < 0.5 ? 1 : -1,
+                patrolSpan: 145,
+                touchDamage: variant === 'BLUE_BOMB' ? 2.0 : (isEvolved || isApex ? 1.0 : 0.5),
+                facing: nx < 0.5 ? 1 : -1,
+                animPhase: Math.random() * 4,
+                hitFlash: 0,
+                burnTimer: 0,
+                burnTickTimer: 0,
+                shootTimer: isEvolved || isApex ? 85 : 125,
+                fuseTimer: 0
+            };
+        };
 
-        const createMech = (nx, ny) => ({
-            type: 'MECH',
-            name: 'Purple-Black Mech',
-            x: w * nx,
-            y: playTop + playH * ny,
-            homeX: w * nx,
-            homeY: playTop + playH * ny,
-            radius: 26,
-            hp: Math.max(6, Math.round(9 * hpScale)),
-            maxHp: Math.max(6, Math.round(9 * hpScale)),
-            speed: 1.65 * speedScale,
-            touchDamage: 0.5,
-            detectRange: 380,
-            facing: nx < 0.5 ? 1 : -1,
-            animPhase: Math.random() * 3,
-            hitFlash: 0,
-            burnTimer: 0,
-            burnTickTimer: 0,
-            attackTimer: 180,
-            telegraphTimer: 0,
-            pulseTimer: 0
-        });
+        // 3. PURPLE-BLACK MECH (Detailed armor plates, shoulder cannons, glowing core)
+        const createMech = (nx, ny, isEvolved = false, isApex = false) => {
+            const baseHp = isApex ? 30 : (isEvolved ? 20 : 9);
+            const scaledHp = Math.max(6, Math.round(baseHp * fiveLevelHpMult));
+            return {
+                type: 'MECH',
+                isEvolved,
+                isApex,
+                scale: isApex ? 1.5 : (isEvolved ? 1.32 : 1.0),
+                name: isApex ? 'APEX OMEGA WAR MECH' : (isEvolved ? 'EVOLVED DREADNOUGHT MECH' : 'Purple-Black Mech'),
+                x: w * nx,
+                y: playTop + playH * ny,
+                homeX: w * nx,
+                homeY: playTop + playH * ny,
+                radius: isApex ? 38 : (isEvolved ? 33 : 26),
+                hp: scaledHp,
+                maxHp: scaledHp,
+                speed: 1.65 * speedScale,
+                touchDamage: isEvolved || isApex ? 1.0 : 0.5,
+                detectRange: isEvolved || isApex ? 650 : 380,
+                facing: nx < 0.5 ? 1 : -1,
+                animPhase: Math.random() * 3,
+                hitFlash: 0,
+                burnTimer: 0,
+                burnTickTimer: 0,
+                attackTimer: 150,
+                telegraphTimer: 0,
+                pulseTimer: 0
+            };
+        };
 
-        const createSkeletonGolem = (nx, ny) => ({
-            type: 'SKELETON_GOLEM',
-            name: 'Skeleton Golem Mutant',
-            x: w * nx,
-            y: playTop + playH * ny,
-            homeX: w * nx,
-            homeY: playTop + playH * ny,
-            radius: 28,
-            hp: Math.max(6, Math.round(10 * hpScale)),
-            maxHp: Math.max(6, Math.round(10 * hpScale)),
-            speed: 1.55 * speedScale,
-            touchDamage: 0.5,
-            detectRange: 380,
-            facing: nx < 0.5 ? 1 : -1,
-            animPhase: Math.random() * 3,
-            hitFlash: 0,
-            burnTimer: 0,
-            burnTickTimer: 0,
-            attackTimer: 190,
-            telegraphTimer: 0,
-            slamTimer: 0
-        });
+        // 4. SKELETON GOLEM MUTANT (Detailed ribcage, horned skull, glowing blue eyes, stone gauntlets)
+        const createSkeletonGolem = (nx, ny, isEvolved = false, isApex = false) => {
+            const baseHp = isApex ? 32 : (isEvolved ? 21 : 10);
+            const scaledHp = Math.max(6, Math.round(baseHp * fiveLevelHpMult));
+            return {
+                type: 'SKELETON_GOLEM',
+                isEvolved,
+                isApex,
+                scale: isApex ? 1.55 : (isEvolved ? 1.35 : 1.0),
+                name: isApex ? 'APEX TITAN SKELETON KING' : (isEvolved ? 'EVOLVED COLOSSUS GOLEM' : 'Skeleton Golem Mutant'),
+                x: w * nx,
+                y: playTop + playH * ny,
+                homeX: w * nx,
+                homeY: playTop + playH * ny,
+                radius: isApex ? 42 : (isEvolved ? 36 : 28),
+                hp: scaledHp,
+                maxHp: scaledHp,
+                speed: 1.55 * speedScale,
+                touchDamage: isEvolved || isApex ? 1.0 : 0.5,
+                detectRange: isEvolved || isApex ? 650 : 380,
+                facing: nx < 0.5 ? 1 : -1,
+                animPhase: Math.random() * 3,
+                hitFlash: 0,
+                burnTimer: 0,
+                burnTickTimer: 0,
+                attackTimer: 160,
+                telegraphTimer: 0,
+                slamTimer: 0
+            };
+        };
 
-        // Spawn Enemies
-        if (level === 1) {
-            monsters.push(createDragon(0.50, 0.16));
-            monsters.push(createAlien(0.22, 0.14, 'GREEN_LASER'));
-            monsters.push(createAlien(0.78, 0.14, 'BLUE_BOMB'));
+        // Spawn Logic:
+        // - Every 5 levels (or Boss Rush Mode): BOSS RUSH against the strongest Apex Bosses!
+        // - Every 3 levels: EVOLVED BOSS version of a normal enemy + guards!
+        // - Normal levels: Progressive squads!
+        if (isBossRushActive) {
+            const rushTier = Math.max(1, Math.floor(level / 5));
+            monsters.push(createDragon(0.50, 0.22, true, true));
+            if (rushTier >= 2) {
+                monsters.push(createSkeletonGolem(0.24, 0.34, true, true));
+            }
+            if (rushTier >= 3) {
+                monsters.push(createMech(0.76, 0.34, true, true));
+            }
+        } else if (level % 3 === 0) {
+            const bossCycle = (level / 3) % 4;
+            if (bossCycle === 1) monsters.push(createDragon(0.50, 0.20, true, false));
+            else if (bossCycle === 2) monsters.push(createAlien(0.50, 0.18, 'GREEN_LASER', true, false));
+            else if (bossCycle === 3) monsters.push(createMech(0.50, 0.22, true, false));
+            else monsters.push(createSkeletonGolem(0.50, 0.22, true, false));
+
+            monsters.push(createAlien(0.22, 0.16, 'GREEN_LASER', false, false));
+            monsters.push(createAlien(0.78, 0.16, 'BLUE_BOMB', false, false));
+        } else if (level === 1) {
+            monsters.push(createDragon(0.50, 0.16, false, false));
+            monsters.push(createAlien(0.22, 0.14, 'GREEN_LASER', false, false));
+            monsters.push(createAlien(0.78, 0.14, 'BLUE_BOMB', false, false));
         } else if (level === 2) {
-            monsters.push(createDragon(0.20, 0.18));
-            monsters.push(createAlien(0.50, 0.14, 'GREEN_LASER'));
-            monsters.push(createAlien(0.80, 0.24, 'BLUE_BOMB'));
-            monsters.push(createMech(0.16, 0.72));
+            monsters.push(createDragon(0.20, 0.18, false, false));
+            monsters.push(createAlien(0.50, 0.14, 'GREEN_LASER', false, false));
+            monsters.push(createAlien(0.80, 0.24, 'BLUE_BOMB', false, false));
+            monsters.push(createMech(0.16, 0.72, false, false));
         } else {
-            monsters.push(createDragon(0.18, 0.18));
-            monsters.push(createDragon(0.82, 0.18));
-            monsters.push(createAlien(0.38, 0.14, 'GREEN_LASER'));
-            monsters.push(createAlien(0.62, 0.34, 'BLUE_BOMB'));
-            monsters.push(createMech(0.15, 0.74));
-            monsters.push(createSkeletonGolem(0.85, 0.74));
+            monsters.push(createDragon(0.18, 0.18, false, false));
+            monsters.push(createDragon(0.82, 0.18, false, false));
+            monsters.push(createAlien(0.38, 0.14, 'GREEN_LASER', false, false));
+            monsters.push(createAlien(0.62, 0.34, 'BLUE_BOMB', false, false));
+            monsters.push(createMech(0.15, 0.74, false, false));
+            monsters.push(createSkeletonGolem(0.85, 0.74, false, false));
         }
 
         totalMonstersCount = monsters.length;
@@ -1527,7 +1779,8 @@
     }
 
     function updateHUD() {
-        levelMapDisplay.textContent = `Lv ${currentLevel} • ${currentMap.name}`;
+        const modeTag = isBossRushActive ? '⚔️ BOSS RUSH' : `Lv ${currentLevel}`;
+        levelMapDisplay.textContent = `${modeTag} • ${currentMap.name}`;
         coinsDisplay.textContent = `${coins}`;
 
         const wpn = getEquippedWeaponObj();
@@ -1631,7 +1884,7 @@
         for (let i = monsters.length - 1; i >= 0; i--) {
             const m = monsters[i];
             if (pointToSegmentDist(m.x, m.y - 12, startX, startY, endX, endY) <= m.radius + 26) {
-                damageMonster(m, 5, '#38bdf8', '⚡ ZAPPED!');
+                damageMonster(m, 5, '#38bdf8', '⚡ -5 DMG!');
             }
         }
 
@@ -1643,7 +1896,6 @@
         addFloatingText(bx, by - 25, '💥 FIRE BOMB EXPLOSION!', '#f97316');
         spawnDebris(bx, by, ['#ef4444', '#f97316', '#fde047', '#ffffff'], 34);
 
-        // Create burning patch at chosen spot for 5 seconds (300 frames)
         fireZones.push({
             x: bx,
             y: by,
@@ -1651,14 +1903,13 @@
             life: 300
         });
 
-        // Small explosion damage to the WHOLE map & set enemies on fire for 5s (3-10% max HP/sec)
         for (let i = monsters.length - 1; i >= 0; i--) {
             const m = monsters[i];
             const dist = Math.hypot(m.x - bx, m.y - by);
-            const mapSplashDmg = dist < 130 ? 3 : 1; // Small explosion damage across the whole map!
-            m.burnTimer = 300; // 5 seconds
+            const mapSplashDmg = dist < 130 ? 3 : 1;
+            m.burnTimer = 300;
             m.burnTickTimer = 60;
-            damageMonster(m, mapSplashDmg, '#fb923c', `🔥 BURNING!`);
+            damageMonster(m, mapSplashDmg, '#fb923c', `🔥 -${mapSplashDmg} DMG!`);
         }
     }
 
@@ -1711,21 +1962,19 @@
 
                 if (b.hp > 0) {
                     spawnDebris(cx, cy, ['#cbd5e1', '#94a3b8', '#ef4444', '#22c55e'], 10);
-                    addFloatingText(cx, b.y - 6, `CRACK! (${b.hp} left)`, '#fde047');
+                    addFloatingText(cx, b.y - 6, `-${damage} DMG (${b.hp} HP)`, '#fde047');
                 } else {
                     spawnDebris(cx, cy, ['#ef4444', '#22c55e', '#f8fafc', '#fbbf24'], 22);
                     const coinGain = 3 + currentLevel;
                     coins += coinGain;
-                    addFloatingText(cx, cy - 10, `SMASHED! +${coinGain} 🪙`, '#4ade80');
+                    addFloatingText(cx, cy - 10, `-${damage} DMG • SMASHED! +${coinGain} 🪙`, '#4ade80');
                     screenShake = 7;
 
-                    // 1/6 chance of getting a Fire Bomb from destroying a house (max hold 1)!
                     if (!hasFireBomb && Math.random() < (1 / 6)) {
                         hasFireBomb = true;
                         addFloatingText(cx, cy - 28, '💣 FOUND FIRE BOMB! [E]', '#fb923c');
                     }
 
-                    // Chance for heart drop
                     if (player.hp < player.maxHp && Math.random() < 0.6) {
                         pickups.push({ x: cx, y: cy, bob: 0 });
                     }
@@ -1736,7 +1985,7 @@
             }
         }
 
-        // 2. Attack Monsters
+        // 2. Attack Monsters (Always show clear damage dealt!)
         for (let i = monsters.length - 1; i >= 0; i--) {
             const m = monsters[i];
             const distFront = Math.hypot(hitX - m.x, hitY - m.y);
@@ -1744,12 +1993,15 @@
 
             if (distFront <= hitRadius + m.radius || distBody <= player.radius + m.radius + 24) {
                 hitSomething = true;
-                const label = wpn.id === 'CHRISTMAS_TREE' ? `🎄 -${damage} WHACK!` : `-${damage} HIT!`;
+                const label = wpn.id === 'CHRISTMAS_TREE'
+                    ? `🎄 -${damage} DMG!`
+                    : `💥 -${damage} DMG!`;
                 damageMonster(m, damage, '#fde047', label);
 
                 const pushAng = Math.atan2(m.y - player.y, m.x - player.x);
-                m.x += Math.cos(pushAng) * 16;
-                m.y += Math.sin(pushAng) * 16;
+                const knockScale = m.isApex || m.isEvolved ? 6 : 16;
+                m.x += Math.cos(pushAng) * knockScale;
+                m.y += Math.sin(pushAng) * knockScale;
             }
         }
 
@@ -1763,23 +2015,23 @@
         const idx = monsters.indexOf(m);
         if (idx === -1) return;
 
-        m.hp -= amount;
+        const cleanAmount = Math.round(amount * 10) / 10;
+        m.hp = Math.max(0, Math.round((m.hp - cleanAmount) * 10) / 10);
         m.hitFlash = 10;
 
         spawnDebris(m.x, m.y - 12, ['#4ade80', '#fde047', '#38bdf8', '#ef4444'], 12);
-        addFloatingText(m.x, m.y - m.radius - 26, customText || `-${amount}`, textColor);
+        addFloatingText(m.x, m.y - m.radius - 26, customText || `-${cleanAmount} DMG`, textColor);
 
         if (m.hp <= 0) {
-            spawnDebris(m.x, m.y - 10, ['#ef4444', '#22c55e', '#fde047', '#38bdf8'], 30);
-            const coinReward = 5 + currentLevel * 2;
+            spawnDebris(m.x, m.y - 10, ['#ef4444', '#22c55e', '#fde047', '#38bdf8'], 32);
+            const coinReward = (m.isApex ? 25 : (m.isEvolved ? 15 : 5)) + currentLevel * 2;
             coins += coinReward;
-            addFloatingText(m.x, m.y - 32, `${m.name.toUpperCase()} DEFEATED! +${coinReward} 🪙`, '#4ade80');
-            screenShake = 11;
+            addFloatingText(m.x, m.y - 34, `${m.name} DEFEATED! +${coinReward} 🪙`, '#4ade80');
+            screenShake = 12;
 
-            // 1/10 chance to get a Fire Bomb from an enemy kill (max hold 1)!
             if (!hasFireBomb && Math.random() < (1 / 10)) {
                 hasFireBomb = true;
-                addFloatingText(m.x, m.y - 50, '💣 FIRE BOMB DROP! [E]', '#fb923c');
+                addFloatingText(m.x, m.y - 52, '💣 FIRE BOMB DROP! [E]', '#fb923c');
             }
 
             if (player.hp < player.maxHp) {
@@ -1790,14 +2042,23 @@
             updateHUD();
 
             if (monsters.length === 0) {
+                // Winning Boss Rush grants +1 Extra Heart (+1 Max HP & heal) for the next level!
+                if (isBossRushActive) {
+                    extraMaxHearts += 1;
+                    player.maxHp = 5 + player.form.bonusHp + extraMaxHearts;
+                    player.hp = Math.min(player.maxHp, player.hp + 1);
+                    standaloneBossRush = false;
+                    addFloatingText(player.x, player.y - 46, '💖 BOSS RUSH WON! +1 EXTRA HEART!', '#f43f5e');
+                    updateHUD();
+                }
+
                 setTimeout(() => {
-                    // Every 3 levels, open the Upgrade Shop!
                     if (currentLevel % 3 === 0) {
                         openUpgradeShop();
                     } else {
                         openLevelSelectScreen(currentLevel + 1);
                     }
-                }, 650);
+                }, 850);
             }
         }
     }
@@ -1819,7 +2080,7 @@
         updateHUD();
 
         if (player.hp <= 0) {
-            gameOverText.textContent = `You were knocked out on Level ${currentLevel} (${currentMap.name})! Smash houses for Fire Bombs (1/6 chance) and earn coins for the Shop every 3 levels!`;
+            gameOverText.textContent = `You were knocked out on Level ${currentLevel} (${currentMap.name})! Win Boss Rush every 5 levels for +1 Extra Heart and earn coins for the Shop every 3 levels!`;
             gameState = 'GAMEOVER';
             gameOverOverlay.classList.remove('hidden');
         }
@@ -1843,7 +2104,7 @@
     }
 
     function addFloatingText(x, y, text, color) {
-        floatingTexts.push({ x, y, text, color, life: 52 });
+        floatingTexts.push({ x, y, text, color, life: 56 });
     }
 
     function resolveCircleRectCollision(cx, cy, r, rect) {
@@ -1867,13 +2128,16 @@
     function updatePhysics() {
         frameCount++;
 
-        // Ambient falling snow
-        snowflakes.forEach(s => {
+        // Ambient weather particles (snow, stardust, embers, fireflies, sand, bubbles)
+        weatherParticles.forEach(s => {
             s.wobble += 0.04;
             s.x += s.vx + Math.sin(s.wobble) * 0.35;
             s.y += s.vy;
             if (s.y > canvas.height) {
                 s.y = -4;
+                s.x = Math.random() * canvas.width;
+            } else if (s.y < -6) {
+                s.y = canvas.height + 4;
                 s.x = Math.random() * canvas.width;
             }
             if (s.x < 0) s.x = canvas.width;
@@ -1971,7 +2235,7 @@
             }
         }
 
-        // Update Burning Ground Patches (5 seconds)
+        // Update Burning Ground Patches
         for (let i = fireZones.length - 1; i >= 0; i--) {
             const fz = fireZones[i];
             fz.life--;
@@ -1998,7 +2262,7 @@
             if (lightningBolts[i].life <= 0) lightningBolts.splice(i, 1);
         }
 
-        // Update Alien Lasers
+        // Update Enemy Projectiles
         for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
             const ep = enemyProjectiles[i];
             ep.x += ep.vx;
@@ -2006,7 +2270,7 @@
             ep.life--;
 
             if (Math.hypot(player.x - ep.x, (player.y - 10) - ep.y) < player.radius + 7) {
-                damagePlayer(0.5, ep.x, ep.y);
+                damagePlayer(ep.dmg || 0.5, ep.x, ep.y);
                 enemyProjectiles.splice(i, 1);
                 continue;
             }
@@ -2016,13 +2280,12 @@
             }
         }
 
-        // Update Monsters & Burn DoT (3–10% of enemy max health every second for 5s)
+        // Update Monsters & Burn DoT
         for (let i = monsters.length - 1; i >= 0; i--) {
             const m = monsters[i];
             m.animPhase += 0.08;
             if (m.hitFlash > 0) m.hitFlash--;
 
-            // Fire Bomb Burn Damage Over Time (3% to 10% of enemy health per second)
             if (m.burnTimer > 0) {
                 m.burnTimer--;
                 m.burnTickTimer--;
@@ -2031,9 +2294,9 @@
                 }
                 if (m.burnTickTimer <= 0) {
                     m.burnTickTimer = 60;
-                    const pct = 0.03 + Math.random() * 0.07; // 3% - 10%
+                    const pct = 0.03 + Math.random() * 0.07;
                     const burnDmg = Math.max(0.3, Math.round(m.maxHp * pct * 10) / 10);
-                    damageMonster(m, burnDmg, '#fb923c', `🔥 -${burnDmg}`);
+                    damageMonster(m, burnDmg, '#fb923c', `🔥 -${burnDmg} DMG`);
                     if (!monsters.includes(m)) continue;
                 }
             }
@@ -2043,11 +2306,10 @@
 
             if (m.type === 'DRAGON') {
                 m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
-                // Googly eyes wobble dynamically!
-                m.googlyOffset.lx = Math.cos(frameCount * 0.25) * 2.2;
-                m.googlyOffset.ly = Math.sin(frameCount * 0.31) * 2.2;
-                m.googlyOffset.rx = Math.sin(frameCount * 0.28) * 2.2;
-                m.googlyOffset.ry = Math.cos(frameCount * 0.22) * 2.2;
+                m.googlyOffset.lx = Math.cos(frameCount * 0.25) * 2.4;
+                m.googlyOffset.ly = Math.sin(frameCount * 0.31) * 2.4;
+                m.googlyOffset.rx = Math.sin(frameCount * 0.28) * 2.4;
+                m.googlyOffset.ry = Math.cos(frameCount * 0.22) * 2.4;
 
                 if (distToPlayer < m.detectRange) {
                     m.x += Math.cos(angToPlayer) * m.speed;
@@ -2055,8 +2317,24 @@
                 } else {
                     m.x = m.homeX + Math.sin(m.animPhase * 0.45) * 45;
                 }
+
+                // Evolved & Apex Dragons also breathe golden fireballs!
+                if (m.isEvolved || m.isApex) {
+                    m.shootTimer--;
+                    if (m.shootTimer <= 0 && distToPlayer < 480) {
+                        m.shootTimer = m.isApex ? 85 : 115;
+                        enemyProjectiles.push({
+                            x: m.x + m.facing * 20,
+                            y: m.y - 34,
+                            vx: Math.cos(angToPlayer) * 4.8,
+                            vy: Math.sin(angToPlayer) * 4.8,
+                            life: 105,
+                            color: '#facc15',
+                            dmg: 0.5
+                        });
+                    }
+                }
             } else if (m.type === 'ALIEN') {
-                // Patrol back and forth (Left / Right) at Slow speed!
                 m.x += m.patrolDir * m.speed;
                 m.facing = m.patrolDir;
                 if (m.x > m.homeX + m.patrolSpan || m.x > canvas.width - 40) {
@@ -2066,22 +2344,33 @@
                 }
 
                 if (m.variant === 'GREEN_LASER') {
-                    // Green Aliens shoot lasers!
                     m.shootTimer--;
-                    if (m.shootTimer <= 0 && distToPlayer < 460) {
-                        m.shootTimer = 145;
+                    if (m.shootTimer <= 0 && distToPlayer < 480) {
+                        m.shootTimer = m.isEvolved || m.isApex ? 95 : 145;
                         enemyProjectiles.push({
                             x: m.x,
                             y: m.y - 20,
-                            vx: Math.cos(angToPlayer) * 4.5,
-                            vy: Math.sin(angToPlayer) * 4.5,
-                            life: 110
+                            vx: Math.cos(angToPlayer) * 4.6,
+                            vy: Math.sin(angToPlayer) * 4.6,
+                            life: 110,
+                            color: '#4ade80',
+                            dmg: 0.5
                         });
+                        if (m.isEvolved || m.isApex) {
+                            enemyProjectiles.push({
+                                x: m.x,
+                                y: m.y - 20,
+                                vx: Math.cos(angToPlayer + 0.22) * 4.6,
+                                vy: Math.sin(angToPlayer + 0.22) * 4.6,
+                                life: 110,
+                                color: '#38bdf8',
+                                dmg: 0.5
+                            });
+                        }
                     }
                 } else if (m.variant === 'BLUE_BOMB') {
-                    // Blue Aliens self-destruct when Stickman touches or gets right next to them (2 hearts!)
                     if (distToPlayer < 65 && m.fuseTimer === 0) {
-                        m.fuseTimer = 42; // Short warning pulse before self-destructing!
+                        m.fuseTimer = 42;
                         addFloatingText(m.x, m.y - 44, '⚠️ SELF-DESTRUCT!', '#38bdf8');
                     }
                     if (m.fuseTimer > 0) {
@@ -2090,7 +2379,7 @@
                             spawnDebris(m.x, m.y - 12, ['#38bdf8', '#22c55e', '#fde047', '#ffffff'], 32);
                             screenShake = 13;
                             if (Math.hypot(player.x - m.x, player.y - m.y) < 92) {
-                                damagePlayer(2.0, m.x, m.y); // Takes 2 hearts when explode!
+                                damagePlayer(2.0, m.x, m.y);
                             }
                             monsters.splice(i, 1);
                             updateHUD();
@@ -2108,7 +2397,7 @@
                 m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
                 if (m.pulseTimer > 0) {
                     m.pulseTimer--;
-                    if (distToPlayer < 62) damagePlayer(0.5, m.x, m.y);
+                    if (distToPlayer < 68 * m.scale) damagePlayer(0.5, m.x, m.y);
                 } else if (m.telegraphTimer > 0) {
                     m.telegraphTimer--;
                     if (m.telegraphTimer === 0) {
@@ -2119,16 +2408,16 @@
                     m.x += Math.cos(angToPlayer) * m.speed;
                     m.y += Math.sin(angToPlayer) * m.speed;
                     m.attackTimer--;
-                    if (m.attackTimer <= 0 && distToPlayer < 130) {
+                    if (m.attackTimer <= 0 && distToPlayer < 140) {
                         m.telegraphTimer = 34;
-                        m.attackTimer = 190;
+                        m.attackTimer = 180;
                     }
                 }
             } else if (m.type === 'SKELETON_GOLEM') {
                 m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
                 if (m.slamTimer > 0) {
                     m.slamTimer--;
-                    if (distToPlayer < 64) damagePlayer(0.5, m.x, m.y);
+                    if (distToPlayer < 70 * m.scale) damagePlayer(0.5, m.x, m.y);
                 } else if (m.telegraphTimer > 0) {
                     m.telegraphTimer--;
                     if (m.telegraphTimer === 0) {
@@ -2139,9 +2428,9 @@
                     m.x += Math.cos(angToPlayer) * m.speed;
                     m.y += Math.sin(angToPlayer) * m.speed;
                     m.attackTimer--;
-                    if (m.attackTimer <= 0 && distToPlayer < 135) {
+                    if (m.attackTimer <= 0 && distToPlayer < 145) {
                         m.telegraphTimer = 36;
-                        m.attackTimer = 195;
+                        m.attackTimer = 185;
                     }
                 }
             }
@@ -2158,7 +2447,6 @@
             // Touch Damage Check
             if (Math.hypot(player.x - m.x, player.y - m.y) < player.radius + m.radius - 4) {
                 if (m.type === 'ALIEN' && m.variant === 'BLUE_BOMB') {
-                    // Instant self-destruct on direct touch for 2 hearts!
                     spawnDebris(m.x, m.y - 12, ['#38bdf8', '#22c55e', '#fde047', '#ffffff'], 32);
                     damagePlayer(2.0, m.x, m.y);
                     monsters.splice(i, 1);
@@ -2189,7 +2477,7 @@
         // Update Floating Texts
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
             const ft = floatingTexts[i];
-            ft.y -= 0.7;
+            ft.y -= 0.72;
             ft.life--;
             if (ft.life <= 0) floatingTexts.splice(i, 1);
         }
@@ -2224,39 +2512,94 @@
             ctx.fill();
         });
 
-        const moonX = w * 0.88;
+        // Theme-specific Sky Landmark (Moon, Ringed Space Planet, Volcanic Sun, or NYC Billboard Glow)
+        const moonX = w * 0.87;
         const moonY = 44;
-        const moonGlow = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 44);
-        moonGlow.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
-        moonGlow.addColorStop(0.4, 'rgba(254, 240, 138, 0.28)');
-        moonGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
-        ctx.fillStyle = moonGlow;
-        ctx.beginPath();
-        ctx.arc(moonX, moonY, 44, 0, Math.PI * 2);
-        ctx.fill();
+        if (currentMap.propStyle === 'SPACE') {
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#c084fc';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.ellipse(moonX, moonY, 38, 9, -0.25, 0, Math.PI * 2);
+            ctx.stroke();
+        } else if (currentMap.propStyle === 'VOLCANO') {
+            const lavaSun = ctx.createRadialGradient(moonX, moonY, 5, moonX, moonY, 48);
+            lavaSun.addColorStop(0, '#fde047');
+            lavaSun.addColorStop(0.5, 'rgba(249, 115, 22, 0.5)');
+            lavaSun.addColorStop(1, 'rgba(220, 38, 38, 0)');
+            ctx.fillStyle = lavaSun;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 48, 0, Math.PI * 2);
+            ctx.fill();
+        } else {
+            const moonGlow = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 44);
+            moonGlow.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
+            moonGlow.addColorStop(0.4, 'rgba(254, 240, 138, 0.28)');
+            moonGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = moonGlow;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 44, 0, Math.PI * 2);
+            ctx.fill();
 
-        ctx.fillStyle = '#fef9c3';
-        ctx.beginPath();
-        ctx.arc(moonX, moonY, 18, 0, Math.PI * 2);
-        ctx.fill();
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 18, 0, Math.PI * 2);
+            ctx.fill();
+        }
 
+        // Skyline Structures (Skyscrapers, Space Domes, Pyramids, Volcano Peaks)
         bgBuildings.forEach((b, bIdx) => {
+            if (currentMap.propStyle === 'DESERT') {
+                ctx.fillStyle = bIdx % 2 === 0 ? '#b45309' : '#92400e';
+                ctx.beginPath();
+                ctx.moveTo(b.x - 10, horizonY);
+                ctx.lineTo(b.x + b.w / 2, b.y);
+                ctx.lineTo(b.x + b.w + 10, horizonY);
+                ctx.closePath();
+                ctx.fill();
+                return;
+            }
+            if (currentMap.propStyle === 'VOLCANO') {
+                ctx.fillStyle = bIdx % 2 === 0 ? '#291515' : '#1c0d0d';
+                ctx.beginPath();
+                ctx.moveTo(b.x - 12, horizonY);
+                ctx.lineTo(b.x + b.w * 0.35, b.y + 8);
+                ctx.lineTo(b.x + b.w * 0.65, b.y + 8);
+                ctx.lineTo(b.x + b.w + 12, horizonY);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#f97316';
+                ctx.fillRect(b.x + b.w * 0.38, b.y + 8, b.w * 0.24, 5);
+                return;
+            }
+
             ctx.fillStyle = b.shade;
             ctx.fillRect(b.x, b.y, b.w, b.h);
             ctx.strokeStyle = '#1e293b';
             ctx.lineWidth = 1.5;
             ctx.strokeRect(b.x, b.y, b.w, b.h);
 
+            if (b.hasSpire) {
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(b.x + b.w / 2, b.y);
+                ctx.lineTo(b.x + b.w / 2, b.y - 24);
+                ctx.stroke();
+            }
+
             b.windows.forEach(win => {
                 ctx.fillStyle = win.lit ? win.color : '#090d1a';
-                if (win.lit) ctx.globalAlpha = 0.82;
+                if (win.lit) ctx.globalAlpha = 0.85;
                 ctx.fillRect(b.x + win.rx, b.y + win.ry, 8, 10);
                 ctx.globalAlpha = 1;
             });
 
-            drawDecoratedGarland(b.x + 3, b.y + 4, b.x + b.w - 3, b.y + 4, 6, bIdx);
-            if (b.lightStyle === 1) {
-                drawDecoratedGarland(b.x + 4, b.y + 10, b.x + b.w - 4, b.y + b.h * 0.55, 8, bIdx + 1);
+            if (currentMap.propStyle === 'FESTIVE' || currentMap.propStyle === 'CANDY') {
+                drawDecoratedGarland(b.x + 3, b.y + 4, b.x + b.w - 3, b.y + 4, 6, bIdx);
             }
         });
 
@@ -2266,11 +2609,36 @@
         ctx.fillStyle = groundGrad;
         ctx.fillRect(0, horizonY, w, h - horizonY);
 
-        ctx.fillStyle = '#dbeafe';
-        ctx.fillRect(0, horizonY, w, 8);
+        ctx.fillStyle = currentMap.accent;
+        ctx.globalAlpha = 0.45;
+        ctx.fillRect(0, horizonY, w, 6);
+        ctx.globalAlpha = 1;
 
-        snowPatches.forEach(sp => {
-            ctx.fillStyle = 'rgba(241, 245, 249, 0.22)';
+        // NYC Road Markings or Space Grid Lines
+        if (currentMap.propStyle === 'NYC') {
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+            ctx.setLineDash([22, 18]);
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, horizonY + (h - horizonY) * 0.5);
+            ctx.lineTo(w, horizonY + (h - horizonY) * 0.5);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        } else if (currentMap.propStyle === 'SPACE') {
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < w; gx += 75) {
+                ctx.beginPath();
+                ctx.moveTo(gx, horizonY);
+                ctx.lineTo(gx, h);
+                ctx.stroke();
+            }
+        }
+
+        groundPatches.forEach(sp => {
+            ctx.fillStyle = currentMap.propStyle === 'VOLCANO'
+                ? 'rgba(249, 115, 22, 0.25)'
+                : 'rgba(241, 245, 249, 0.16)';
             ctx.beginPath();
             ctx.ellipse(sp.x, sp.y, sp.rx, sp.ry, 0, 0, Math.PI * 2);
             ctx.fill();
@@ -2279,7 +2647,7 @@
         streetLamps.forEach((lamp, idx) => {
             const pulse = 0.85 + 0.15 * Math.sin(frameCount * 0.08 + idx);
             const pool = ctx.createRadialGradient(lamp.x, lamp.y + 12, 4, lamp.x, lamp.y + 12, 74);
-            pool.addColorStop(0, lamp.color === '#ef4444' ? `rgba(239, 68, 68, ${0.36 * pulse})` : `rgba(34, 197, 94, ${0.36 * pulse})`);
+            pool.addColorStop(0, lamp.color === '#ef4444' ? `rgba(239, 68, 68, ${0.36 * pulse})` : `rgba(34, 197, 94, ${0.32 * pulse})`);
             pool.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = pool;
             ctx.beginPath();
@@ -2353,6 +2721,44 @@
         ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
         ctx.fillRect(x - 3, y + b.h - 4, b.w + 6, 9);
 
+        // Theme-adaptive destructible prop (NYC Taxi, Space Pod, or House)
+        if (currentMap.propStyle === 'NYC') {
+            // Yellow NYC Taxi Cab!
+            ctx.fillStyle = '#facc15';
+            ctx.strokeStyle = '#854d0e';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(x, y + 14, b.w, b.h - 18, 7);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(x + 10, y + 6, b.w - 20, 10);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(x + 13, y + 8, 12, 7);
+            ctx.fillRect(x + b.w - 25, y + 8, 12, 7);
+            ctx.beginPath();
+            ctx.arc(x + 12, y + b.h - 3, 6, 0, Math.PI * 2);
+            ctx.arc(x + b.w - 12, y + b.h - 3, 6, 0, Math.PI * 2);
+            ctx.fill();
+            return;
+        }
+
+        if (currentMap.propStyle === 'SPACE') {
+            // Space Supply Pod!
+            ctx.fillStyle = '#334155';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(x + 4, y + 6, b.w - 8, b.h - 6, 14);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(x + b.w / 2, y + b.h / 2, 10, 0, Math.PI * 2);
+            ctx.fill();
+            return;
+        }
+
         ctx.fillStyle = b.wallColor;
         ctx.fillRect(x, y + 10, b.w, b.h - 10);
         ctx.strokeStyle = '#94a3b8';
@@ -2374,85 +2780,187 @@
         drawDecoratedGarland(x - 2, y + 13, x + b.w + 2, y + 13, 3, b.id);
     }
 
-    // ==================== CUSTOM ENEMY RENDERERS ====================
+    // ==================== HIGH-DETAIL CUSTOM ENEMY RENDERERS ====================
 
-    // 1. DRAGON: Green and yellow scales, medium tail, and googly eyes!
+    // 1. DRAGON: Detailed green & yellow scales, membrane wings, horns, fangs, medium tail, googly eyes!
     function drawDragonEnemy(m) {
         ctx.save();
         ctx.translate(m.x, m.y);
 
+        // Boss Aura if Evolved or Apex
+        if (m.isApex || m.isEvolved) {
+            const aura = ctx.createRadialGradient(0, -14, 8, 0, -14, 54 * m.scale);
+            aura.addColorStop(0, m.isApex ? 'rgba(249, 115, 22, 0.45)' : 'rgba(250, 204, 21, 0.35)');
+            aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(0, -14, 54 * m.scale, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.scale(m.scale, m.scale);
+
         ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.beginPath();
-        ctx.ellipse(0, 14, 28, 10, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 14, 30, 10, 0, 0, Math.PI * 2);
         ctx.fill();
 
         const f = m.facing;
         const stomp = Math.sin(m.animPhase * 1.3) * 4;
         const hit = m.hitFlash > 0;
-        const greenScale = hit ? '#ffffff' : '#16a34a';
-        const darkGreen = hit ? '#ffffff' : '#15803d';
+        const greenScale = hit ? '#ffffff' : (m.isApex ? '#dc2626' : (m.isEvolved ? '#059669' : '#16a34a'));
+        const darkGreen = hit ? '#ffffff' : (m.isApex ? '#7f1d1d' : '#14532d');
         const yellowScale = hit ? '#ffffff' : '#facc15';
 
-        // Medium-length green & yellow tail
-        ctx.strokeStyle = greenScale;
-        ctx.lineWidth = 10;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-f * 14, 4);
-        ctx.quadraticCurveTo(-f * 34, -4 + Math.sin(m.animPhase) * 7, -f * 44, -12);
-        ctx.stroke();
-
-        // Yellow tail tip & stripes
-        ctx.fillStyle = yellowScale;
-        ctx.beginPath();
-        ctx.arc(-f * 44, -12, 5, 0, Math.PI * 2);
-        ctx.arc(-f * 28, -2, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Dragon wings
+        // Back Wing (depth layer)
         ctx.fillStyle = darkGreen;
         ctx.beginPath();
-        ctx.moveTo(-f * 4, -22);
-        ctx.lineTo(-f * 24, -44 + Math.sin(m.animPhase * 1.8) * 6);
-        ctx.lineTo(-f * 10, -10);
+        ctx.moveTo(-f * 2, -24);
+        ctx.lineTo(-f * 20, -48 + Math.sin(m.animPhase * 1.8) * 5);
+        ctx.lineTo(-f * 6, -12);
         ctx.closePath();
         ctx.fill();
 
-        // Legs
-        ctx.fillStyle = darkGreen;
-        ctx.fillRect(-13, 2 + stomp, 9, 14);
-        ctx.fillRect(4, 2 - stomp, 9, 14);
-
-        // Main Green Body
-        ctx.fillStyle = greenScale;
+        // Medium-length green & yellow segmented tail with spikes
+        ctx.strokeStyle = greenScale;
+        ctx.lineWidth = 11;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.ellipse(0, -10, 20, 22, f * 0.12, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(-f * 14, 4);
+        ctx.quadraticCurveTo(-f * 34, -4 + Math.sin(m.animPhase) * 7, -f * 45, -13);
+        ctx.stroke();
 
-        // Yellow Belly Scales
+        // Yellow tail ridges & spade tip
         ctx.fillStyle = yellowScale;
         ctx.beginPath();
-        ctx.ellipse(f * 6, -9, 10, 15, f * 0.12, 0, Math.PI * 2);
+        ctx.moveTo(-f * 45, -13);
+        ctx.lineTo(-f * 53, -19);
+        ctx.lineTo(-f * 50, -7);
+        ctx.closePath();
         ctx.fill();
 
-        // Yellow & Green Dorsal Scales
-        for (let s = 0; s < 3; s++) {
-            ctx.fillStyle = s % 2 === 0 ? yellowScale : darkGreen;
+        for (let t = 0; t < 3; t++) {
             ctx.beginPath();
-            ctx.arc(-f * 15, -24 + s * 9, 4, 0, Math.PI * 2);
+            ctx.arc(-f * (24 + t * 7), -1 - t * 3, 3.2, 0, Math.PI * 2);
             ctx.fill();
         }
 
-        // Dragon Head
+        // Muscular Legs with White Claws
+        ctx.fillStyle = darkGreen;
+        ctx.beginPath();
+        ctx.roundRect(-14, 1 + stomp, 10, 14, 4);
+        ctx.roundRect(4, 1 - stomp, 10, 14, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(-14 + (f > 0 ? 6 : 0), 13 + stomp, 4, 3);
+        ctx.fillRect(4 + (f > 0 ? 6 : 0), 13 - stomp, 4, 3);
+
+        // Main Scaled Body
+        ctx.fillStyle = greenScale;
+        ctx.strokeStyle = darkGreen;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 21, 23, f * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Segmented Yellow Belly Plates
+        ctx.fillStyle = yellowScale;
+        ctx.beginPath();
+        ctx.ellipse(f * 6, -9, 10.5, 16, f * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ca8a04';
+        ctx.lineWidth = 1.2;
+        for (let b = -18; b <= 0; b += 6) {
+            ctx.beginPath();
+            ctx.moveTo(f * 1, b);
+            ctx.lineTo(f * 13, b);
+            ctx.stroke();
+        }
+
+        // Individual Scale Crescents on Side
+        ctx.strokeStyle = yellowScale;
+        ctx.lineWidth = 1.4;
+        [[-6, -15], [-9, -7], [-4, 0]].forEach(([sx, sy]) => {
+            ctx.beginPath();
+            ctx.arc(f * sx, sy, 3.5, 0, Math.PI);
+            ctx.stroke();
+        });
+
+        // Front Webbed Dragon Wing with Claw Tip
+        ctx.fillStyle = darkGreen;
+        ctx.strokeStyle = yellowScale;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-f * 4, -22);
+        ctx.lineTo(-f * 27, -45 + Math.sin(m.animPhase * 1.8) * 7);
+        ctx.lineTo(-f * 22, -26);
+        ctx.lineTo(-f * 15, -22);
+        ctx.lineTo(-f * 10, -10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Dorsal Spikes
+        for (let s = 0; s < 3; s++) {
+            ctx.fillStyle = s % 2 === 0 ? yellowScale : darkGreen;
+            ctx.beginPath();
+            ctx.moveTo(-f * 15, -26 + s * 9);
+            ctx.lineTo(-f * 22, -23 + s * 9);
+            ctx.lineTo(-f * 15, -19 + s * 9);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Dragon Head & Snout
         const hx = f * 12;
         const hy = -30;
         ctx.fillStyle = greenScale;
+        ctx.strokeStyle = darkGreen;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.ellipse(hx, hy, 15, 11, 0, 0, Math.PI * 2);
+        ctx.ellipse(hx, hy, 16, 11.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Horns (and Golden Crown if Boss!)
+        ctx.fillStyle = yellowScale;
+        ctx.beginPath();
+        ctx.moveTo(hx - f * 6, hy - 9);
+        ctx.lineTo(hx - f * 13, hy - 19);
+        ctx.lineTo(hx - f * 1, hy - 10);
+        ctx.closePath();
+        ctx.fill();
+
+        if (m.isEvolved || m.isApex) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.moveTo(hx - 6, hy - 11);
+            ctx.lineTo(hx - 4, hy - 20);
+            ctx.lineTo(hx, hy - 14);
+            ctx.lineTo(hx + 4, hy - 20);
+            ctx.lineTo(hx + 6, hy - 11);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Nostril & Tiny Fang
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(hx + f * 12, hy - 2, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(hx + f * 9, hy + 5);
+        ctx.lineTo(hx + f * 11, hy + 10);
+        ctx.lineTo(hx + f * 13, hy + 5);
+        ctx.closePath();
         ctx.fill();
 
         // Googly Eyes! (Big white eyeballs with loose bouncing pupils)
-        const eye1X = hx + f * 3;
+        const eye1X = hx + f * 2;
         const eye1Y = hy - 5;
         const eye2X = hx + f * 10;
         const eye2Y = hy - 3;
@@ -2461,16 +2969,15 @@
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(eye1X, eye1Y, 5.5, 0, Math.PI * 2);
+        ctx.arc(eye1X, eye1Y, 5.6, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(eye2X, eye2Y, 5.0, 0, Math.PI * 2);
+        ctx.arc(eye2X, eye2Y, 5.1, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        // Googly pupils
         ctx.fillStyle = '#090d16';
         ctx.beginPath();
         ctx.arc(eye1X + m.googlyOffset.lx, eye1Y + m.googlyOffset.ly, 2.3, 0, Math.PI * 2);
@@ -2478,15 +2985,15 @@
         ctx.fill();
 
         ctx.restore();
-        drawMonsterHPBar(m.x, m.y - 54, `DRAGON (½ ❤️)${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#facc15');
+        const tag = m.isApex ? '👑 APEX DRAGON' : (m.isEvolved ? '👑 EVOLVED DRAGON' : 'DRAGON (½ ❤️)');
+        drawMonsterHPBar(m.x, m.y - 54 * m.scale, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#facc15');
     }
 
-    // 2. ALIEN: Green-to-blue skin (Green shoots lasers, Blue self-destructs for 2 hearts)
+    // 2. ALIEN: Detailed green-to-blue gradient skin, cranium ridges, dual antennae, chest plating & blaster/core
     function drawAlienEnemy(m) {
         ctx.save();
         ctx.translate(m.x, m.y);
 
-        // Warning blast radius if Blue Alien is about to self-destruct!
         if (m.variant === 'BLUE_BOMB' && m.fuseTimer > 0) {
             ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
             ctx.beginPath();
@@ -2494,16 +3001,28 @@
             ctx.fill();
         }
 
+        if (m.isApex || m.isEvolved) {
+            const aura = ctx.createRadialGradient(0, -24, 8, 0, -24, 54 * m.scale);
+            aura.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
+            aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(0, -24, 54 * m.scale, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.scale(m.scale, m.scale);
+
         ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
         ctx.beginPath();
-        ctx.ellipse(0, 14, 20, 8, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 14, 21, 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
         const hit = m.hitFlash > 0 || (m.fuseTimer > 0 && Math.floor(m.fuseTimer / 4) % 2 === 0);
         const walk = Math.sin(m.animPhase * 1.4) * 4;
 
-        // Green-to-Blue gradient skin!
-        const skinGrad = ctx.createLinearGradient(0, -44, 0, 12);
+        // Green-to-Blue gradient skin
+        const skinGrad = ctx.createLinearGradient(0, -48, 0, 14);
         if (hit) {
             skinGrad.addColorStop(0, '#ffffff');
             skinGrad.addColorStop(1, '#ffffff');
@@ -2512,69 +3031,119 @@
             skinGrad.addColorStop(1, '#0284c7');
         } else {
             skinGrad.addColorStop(0, '#10b981');
-            skinGrad.addColorStop(1, '#2563eb');
+            skinGrad.addColorStop(1, '#1d4ed8');
         }
 
-        // Legs
+        // Articulated Alien Legs & Boots
         ctx.strokeStyle = hit ? '#ffffff' : '#0284c7';
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 5.5;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(-7, -2);
-        ctx.lineTo(-9 + walk, 14);
+        ctx.lineTo(-9 + walk, 13);
         ctx.moveTo(7, -2);
-        ctx.lineTo(9 - walk, 14);
+        ctx.lineTo(9 - walk, 13);
         ctx.stroke();
 
-        // Torso
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.ellipse(-9 + walk, 14, 5, 2.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(9 - walk, 14, 5, 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Torso with Cosmic Armor Harness
         ctx.fillStyle = skinGrad;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.roundRect(-13, -24, 26, 24, 10);
+        ctx.roundRect(-14, -25, 28, 25, 10);
         ctx.fill();
-
-        // Alien Bulbous Head
-        ctx.beginPath();
-        ctx.ellipse(0, -35, 16, 13, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Antenna
-        ctx.strokeStyle = hit ? '#ffffff' : '#4ade80';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(0, -47);
-        ctx.lineTo(0, -56);
         ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-11, -22);
+        ctx.lineTo(0, -10);
+        ctx.lineTo(11, -22);
+        ctx.stroke();
+
+        // Alien Bulbous Head with Cranium Spots
+        ctx.fillStyle = skinGrad;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(0, -36, 17, 13.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.beginPath();
+        ctx.arc(-8, -43, 2.2, 0, Math.PI * 2);
+        ctx.arc(8, -43, 2.2, 0, Math.PI * 2);
+        ctx.arc(0, -45, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dual Glowing Antennae
+        ctx.strokeStyle = hit ? '#ffffff' : '#4ade80';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(-5, -48);
+        ctx.lineTo(-9, -58);
+        ctx.moveTo(5, -48);
+        ctx.lineTo(9, -58);
+        ctx.stroke();
+
         ctx.fillStyle = m.variant === 'GREEN_LASER' ? '#4ade80' : '#38bdf8';
         ctx.beginPath();
-        ctx.arc(0, -58, 3.5, 0, Math.PI * 2);
+        ctx.arc(-9, -59, 3.2, 0, Math.PI * 2);
+        ctx.arc(9, -59, 3.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Big Black Alien Eyes
-        ctx.fillStyle = '#090d16';
+        // Big Glossy Black Alien Eyes with White Specular Shine
+        ctx.fillStyle = '#050811';
         ctx.beginPath();
-        ctx.ellipse(-6, -35, 4, 6, -0.25, 0, Math.PI * 2);
-        ctx.ellipse(6, -35, 4, 6, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(-6.5, -35, 4.4, 6.4, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(6.5, -35, 4.4, 6.4, 0.25, 0, Math.PI * 2);
         ctx.fill();
 
-        // Laser Blaster or Bomb Core indicator
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-7.5, -37.5, 1.4, 0, Math.PI * 2);
+        ctx.arc(5.5, -37.5, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Laser Blaster or Pulsing Bomb Core
         if (m.variant === 'GREEN_LASER') {
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(m.facing * 9, -18, 14, 7);
             ctx.fillStyle = '#4ade80';
-            ctx.fillRect(m.facing * 10, -16, 12, 5);
+            ctx.fillRect(m.facing * 12, -16, 11, 3);
         } else {
+            const pulse = 5.5 + Math.sin(frameCount * 0.25) * 1.4;
             ctx.fillStyle = '#38bdf8';
             ctx.beginPath();
-            ctx.arc(0, -12, 5.5, 0, Math.PI * 2);
+            ctx.arc(0, -12, pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, -12, 2.3, 0, Math.PI * 2);
             ctx.fill();
         }
 
         ctx.restore();
-        const tag = m.variant === 'GREEN_LASER' ? 'ALIEN (LASER)' : 'ALIEN (BOMB -2 ❤️)';
-        drawMonsterHPBar(m.x, m.y - 68, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#22c55e');
+        const tag = m.isApex
+            ? '👑 APEX ALIEN'
+            : (m.isEvolved ? '👑 EVOLVED ALIEN' : (m.variant === 'GREEN_LASER' ? 'ALIEN (LASER)' : 'ALIEN (BOMB -2 ❤️)'));
+        drawMonsterHPBar(m.x, m.y - 68 * m.scale, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#22c55e');
     }
 
+    // 3. PURPLE-BLACK MECH: Detailed armored pauldrons, glowing purple conduits, core reactor & visor
     function drawPurpleBlackMech(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
+        const sc = m.scale || 1;
+        ctx.scale(sc, sc);
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.beginPath();
@@ -2587,23 +3156,42 @@
         const trimPurple = hit ? '#ffffff' : '#9333ea';
         const glowPurple = hit ? '#ffffff' : '#c084fc';
 
-        ctx.fillStyle = armorBlack;
-        ctx.fillRect(-13, 0 + stride, 9, 15);
-        ctx.fillRect(4, 0 - stride, 9, 15);
-
+        // Heavy Mech Legs with Knee Guards
         ctx.fillStyle = armorBlack;
         ctx.strokeStyle = trimPurple;
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(-13, 0 + stride, 9, 15);
+        ctx.strokeRect(-13, 0 + stride, 9, 15);
+        ctx.fillRect(4, 0 - stride, 9, 15);
+        ctx.strokeRect(4, 0 - stride, 9, 15);
+
+        // Shoulder Pauldrons
+        ctx.fillStyle = '#27272a';
+        ctx.beginPath();
+        ctx.roundRect(-24, -31, 8, 14, 3);
+        ctx.roundRect(16, -31, 8, 14, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Main Torso Chassis
+        ctx.fillStyle = armorBlack;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.roundRect(-18, -32, 36, 33, 6);
         ctx.fill();
         ctx.stroke();
 
+        // Glowing Reactor Core & Vent Lines
         ctx.fillStyle = glowPurple;
         ctx.beginPath();
-        ctx.arc(0, -16, 6, 0, Math.PI * 2);
+        ctx.arc(0, -16, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, -16, 2.5, 0, Math.PI * 2);
         ctx.fill();
 
+        // Helmet & Visor
         ctx.fillStyle = armorBlack;
         ctx.fillRect(-11, -46, 22, 14);
         ctx.strokeRect(-11, -46, 22, 14);
@@ -2613,13 +3201,17 @@
 
         ctx.restore();
         if (!isPlayer) {
-            drawMonsterHPBar(m.x, m.y - 62, `MECH (½ ❤️)${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#a855f7');
+            const tag = m.isApex ? '👑 APEX MECH' : (m.isEvolved ? '👑 EVOLVED MECH' : 'MECH (½ ❤️)');
+            drawMonsterHPBar(m.x, m.y - 62 * sc, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#a855f7');
         }
     }
 
+    // 4. SKELETON GOLEM MUTANT: Detailed ribcage, stone shoulder plates, horns, glowing blue eyes
     function drawSkeletonGolemMutant(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
+        const sc = m.scale || 1;
+        ctx.scale(sc, sc);
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
         ctx.beginPath();
@@ -2631,10 +3223,12 @@
         const boneMain = hit ? '#ffffff' : '#e2e8f0';
         const stonePlate = hit ? '#ffffff' : '#475569';
 
+        // Stone Pillar Legs
         ctx.fillStyle = stonePlate;
         ctx.fillRect(-15, 0 + stomp, 11, 16);
         ctx.fillRect(4, 0 - stomp, 11, 16);
 
+        // Hulking Stone & Bone Torso
         ctx.fillStyle = stonePlate;
         ctx.strokeStyle = boneMain;
         ctx.lineWidth = 2.4;
@@ -2643,20 +3237,47 @@
         ctx.fill();
         ctx.stroke();
 
+        // Exposed Ribcage & Glowing Blue Heart Core
+        ctx.strokeStyle = boneMain;
+        ctx.lineWidth = 2.2;
+        for (let r = -27; r <= -13; r += 7) {
+            ctx.beginPath();
+            ctx.moveTo(-13, r);
+            ctx.lineTo(13, r);
+            ctx.stroke();
+        }
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(0, -20, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Horned Skull
         ctx.fillStyle = boneMain;
         ctx.beginPath();
         ctx.arc(0, -45, 13, 0, Math.PI * 2);
         ctx.fill();
 
+        // Curved Horns
+        ctx.beginPath();
+        ctx.moveTo(-11, -48);
+        ctx.lineTo(-19, -58);
+        ctx.lineTo(-7, -54);
+        ctx.moveTo(11, -48);
+        ctx.lineTo(19, -58);
+        ctx.lineTo(7, -54);
+        ctx.fill();
+
+        // Glowing Blue Eyes
         ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
-        ctx.arc(-5 + m.facing * 1.5, -46, 3.2, 0, Math.PI * 2);
-        ctx.arc(5 + m.facing * 1.5, -46, 3.2, 0, Math.PI * 2);
+        ctx.arc(-5 + m.facing * 1.5, -46, 3.3, 0, Math.PI * 2);
+        ctx.arc(5 + m.facing * 1.5, -46, 3.3, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.restore();
         if (!isPlayer) {
-            drawMonsterHPBar(m.x, m.y - 72, `SKELETON GOLEM (½ ❤️)${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#38bdf8');
+            const tag = m.isApex ? '👑 APEX GOLEM' : (m.isEvolved ? '👑 EVOLVED GOLEM' : 'SKELETON GOLEM (½ ❤️)');
+            drawMonsterHPBar(m.x, m.y - 72 * sc, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#38bdf8');
         }
     }
 
@@ -2695,7 +3316,7 @@
     }
 
     function drawMonsterHPBar(x, y, label, hp, maxHp, barColor) {
-        const w = 136;
+        const w = 148;
         const h = 8;
         ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
         ctx.beginPath();
@@ -2705,7 +3326,7 @@
         ctx.fillStyle = '#f8fafc';
         ctx.font = 'bold 9px Outfit, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(label, x, y - 4);
+        ctx.fillText(`${label} (${Math.ceil(hp)}/${maxHp})`, x, y - 4);
 
         ctx.fillStyle = '#334155';
         ctx.fillRect(x - w / 2, y, w, h);
@@ -2724,7 +3345,6 @@
             return;
         }
 
-        // Attack Shockwave Arc
         if (player.attackAnimTimer > 0) {
             const prog = 1 - player.attackAnimTimer / 14;
             ctx.save();
@@ -2753,7 +3373,6 @@
             drawStickmanBody();
         }
 
-        // Render Equipped Shop Weapon (e.g., Christmas Tree Club!)
         if (equippedWeaponId !== 'FISTS') {
             const wpn = getEquippedWeaponObj();
             ctx.save();
@@ -2871,10 +3490,10 @@
             ctx.fillText('💣', fb.x, fb.y);
         });
 
-        // Draw Alien Lasers
+        // Draw Enemy Lasers & Fireballs
         enemyProjectiles.forEach(ep => {
-            ctx.strokeStyle = '#4ade80';
-            ctx.lineWidth = 4;
+            ctx.strokeStyle = ep.color || '#4ade80';
+            ctx.lineWidth = 4.5;
             ctx.beginPath();
             ctx.moveTo(ep.x - ep.vx * 2.5, ep.y - ep.vy * 2.5);
             ctx.lineTo(ep.x, ep.y);
@@ -2909,35 +3528,50 @@
         });
         ctx.globalAlpha = 1;
 
-        // Floating Texts
+        // Floating Damage & Reward Texts
         floatingTexts.forEach(ft => {
             ctx.globalAlpha = Math.min(1, ft.life / 20);
-            ctx.font = 'bold 13px Fredoka, sans-serif';
+            ctx.font = 'bold 14px Fredoka, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillStyle = '#090d16';
-            ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+            ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
             ctx.fillStyle = ft.color;
             ctx.fillText(ft.text, ft.x, ft.y);
         });
         ctx.globalAlpha = 1;
 
-        // Falling Snowflakes
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-        snowflakes.forEach(s => {
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
-        });
+        // Ambient Weather Particles
+        if (currentMap.weather !== 'NONE') {
+            ctx.fillStyle = currentMap.weather === 'EMBERS'
+                ? 'rgba(251, 146, 60, 0.85)'
+                : currentMap.weather === 'FIREFLIES'
+                ? 'rgba(163, 230, 53, 0.85)'
+                : currentMap.weather === 'SAND'
+                ? 'rgba(251, 191, 36, 0.55)'
+                : currentMap.weather === 'BUBBLES'
+                ? 'rgba(125, 211, 252, 0.65)'
+                : 'rgba(255, 255, 255, 0.78)';
+            weatherParticles.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
 
         // Level Start Banner
         if (levelBannerTimer > 0 && gameState === 'PLAYING') {
             const alpha = Math.min(1, levelBannerTimer / 25);
+            const hpPct = Math.round(getFiveLevelHpMultiplier(currentLevel) * 100);
+            const bannerText = isBossRushActive
+                ? `⚔️ BOSS RUSH (LV ${currentLevel}) • ${currentMap.name.toUpperCase()} • WIN FOR +1 ❤️!`
+                : `LEVEL ${currentLevel} • ${currentMap.name.toUpperCase()} (MONSTER HP: ${hpPct}%)`;
+
             ctx.save();
             ctx.globalAlpha = alpha;
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-            ctx.strokeStyle = currentMap.accent;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+            ctx.strokeStyle = isBossRushActive ? '#f97316' : currentMap.accent;
             ctx.lineWidth = 2;
-            const bw = 420;
+            const bw = 540;
             const bh = 44;
             ctx.beginPath();
             ctx.roundRect(canvas.width / 2 - bw / 2, 18, bw, bh, 12);
@@ -2945,9 +3579,9 @@
             ctx.stroke();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 16px Fredoka, sans-serif';
+            ctx.font = 'bold 14.5px Fredoka, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`LEVEL ${currentLevel} • ${currentMap.name.toUpperCase()}`, canvas.width / 2, 45);
+            ctx.fillText(bannerText, canvas.width / 2, 45);
             ctx.restore();
         }
 
