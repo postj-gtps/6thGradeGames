@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6th Grade Arcade Showcase</title>
+  <script>
+    window.tailwind = {
+      config: {
+        corePlugins: {
+          preflight: false
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0f1026;
+      --card-bg: #1c1d3a;
+      --accent-neon: #00f0ff;
+      --accent-yellow: #ffcc00;
+      --accent-red: #ff3366;
+      --text-color: #ffffff;
+      --meta-green: #00ce7a;
+      --meta-yellow: #ffbd3f;
+      --meta-red: #ff6874;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      color: var(--accent-neon);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 0 0 6px 0;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    header p {
+      color: #a0a5c0;
+      font-size: 1.1rem;
+      margin: 6px 0;
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      color: #7c82a8;
+      margin-top: 6px;
+    }
+
+    .teacher-section {
+      background: var(--card-bg);
+      border: 2px solid #2d2f5a;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .teacher-header {
+      width: 100%;
+      background: #25274d;
+      color: var(--accent-yellow);
+      padding: 18px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: left;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .teacher-header:hover {
+      background: #2e3160;
+    }
+
+    .teacher-header::after {
+      content: '▼';
+      font-size: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .teacher-section.open .teacher-header::after {
+      transform: rotate(180deg);
+    }
+
+    .cabinet-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 30px;
+      padding: 30px 20px;
+      align-items: start;
+    }
+
+    .teacher-section.open .cabinet-grid {
+      display: grid;
+    }
+
+    .arcade-cabinet {
+      background: #111;
+      border: 4px solid #333;
+      border-radius: 16px 16px 8px 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.8), inset 0 0 10px rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .marquee {
+      width: 100%;
+      background: linear-gradient(180deg, #333 0%, #111 100%);
+      border: 2px solid var(--accent-neon);
+      border-radius: 8px;
+      padding: 10px 5px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 0 8px var(--accent-neon);
+    }
+
+    .marquee h3 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .screen-frame {
+      width: 100%;
+      height: 180px;
+      background: #000;
+      border: 3px solid #444;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .screen-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #1a1a2e;
+    }
+
+    .control-deck {
+      width: 100%;
+      height: 45px;
+      background: linear-gradient(180deg, #222 0%, #111 100%);
+      border-top: 2px solid #555;
+      border-bottom: 2px solid #555;
+      transform: perspective(200px) rotateX(15deg);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 20px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+    }
+
+    .joystick {
+      width: 14px;
+      height: 14px;
+      background: #e74c3c;
+      border-radius: 50%;
+      box-shadow: 0 4px 0 #962d22;
+      position: relative;
+    }
+
+    .joystick::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 5px;
+      width: 4px;
+      height: 10px;
+      background: #888;
+    }
+
+    .buttons-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .deck-button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-yellow);
+      box-shadow: 0 2px 0 #b38f00;
+    }
+
+    .coin-door {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      padding-top: 5px;
+    }
+
+    .coin-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 5px;
+      background: #222;
+      border: 2px solid #444;
+      border-radius: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+    }
+
+    .coin-btn.play-btn {
+      border-color: #2ecc71;
+      color: #2ecc71;
+    }
+
+    .coin-btn.play-btn:hover {
+      background: #2ecc71;
+      color: #111;
+      box-shadow: 0 0 10px #2ecc71;
+    }
+
+    .coin-btn.eval-btn {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .coin-btn.eval-btn:hover {
+      background: var(--accent-yellow);
+      color: #111;
+      box-shadow: 0 0 10px var(--accent-yellow);
+    }
+
+    /* Metacritic-Style Interactive Review Card */
+    .metacritic-card {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 12px;
+      padding: 12px 14px 11px;
+      background: #f7f7f8;
+      border-radius: 10px;
+      border: 2px solid #e2e4e9;
+      color: #14151a;
+      display: block;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .metacritic-card:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .meta-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .meta-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .meta-kicker {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .meta-rating-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-review-count {
+      font-size: 0.72rem;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .meta-score-badge {
+      flex-shrink: 0;
+      min-width: 52px;
+      height: 52px;
+      padding: 0 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .meta-score-badge.score-positive {
+      background-color: var(--meta-green);
+      color: #052e1c;
+    }
+
+    .meta-score-badge.score-mixed {
+      background-color: var(--meta-yellow);
+      color: #2e1f00;
+    }
+
+    .meta-score-badge.score-negative {
+      background-color: var(--meta-red);
+      color: #ffffff;
+    }
+
+    .meta-score-badge.score-none {
+      background-color: #d1d5db;
+      color: #374151;
+    }
+
+    .meta-sentiment-bar {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-pos {
+      background-color: var(--meta-green);
+    }
+
+    .bar-mix {
+      background-color: var(--meta-yellow);
+    }
+
+    .bar-neg {
+      background-color: var(--meta-red);
+    }
+
+    .meta-toggle-hint {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+
+    .meta-chevron {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-size: 0.75rem;
+    }
+
+    .metacritic-card.expanded .meta-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Expandable Category Percentage Bars Drawer */
+    .meta-breakdown-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .metacritic-card.expanded .meta-breakdown-drawer {
+      display: flex;
+    }
+
+    .cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .cat-pct-val {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #111827;
+    }
+
+    .cat-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cat-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .cat-fill.fill-green {
+      background-color: var(--meta-green);
+    }
+
+    .cat-fill.fill-yellow {
+      background-color: var(--meta-yellow);
+    }
+
+    .cat-fill.fill-red {
+      background-color: var(--meta-red);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🕹️ 6th Grade Arcade Showcase 🕹️</h1>
+    <p>Click any classroom header to collapse or expand its games — click any review card for category scores!</p>
+    <div id="sync-status" class="sync-status">Awaiting 6th grade review sync...</div>
+  </header>
+
+  <main id="arcade-container"></main>
+
+  <script>
+    // =========================================================================
+    // 6TH GRADE FEEDBACK FORM & LIVE SCORE SHEET CONFIGURATION
+    // Paste your new 6th Grade Google Form pre-fill URL, Game Title entry ID,
+    // and anonymized Google Sheet ID below once created.
+    // =========================================================================
+    const BASE_FORM_URL = "YOUR_6TH_GRADE_GOOGLE_FORM_VIEWFORM_URL_HERE?usp=pp_url";
+    const GAME_TITLE_ENTRY_ID = "entry.000000000";
+
+    // Public anonymized go-between sheet ("Review Anonymizer")
+    const SHEET_ID = "";
+    const SHEET_GID = "0";
+
+    // =========================================================================
+    // 6TH GRADE DIRECTORY STRUCTURE
+    // Maps directly to:
+    //   Arsenis/Team1..5
+    //   MartinezGuest/Team1..5
+    //   MellotBlock/Team1..5
+    //   Scull/Team1..5
+    // =========================================================================
+    const arcadeData = [
+      {
+        teacher: "Arsenis",
+        games: [
+          { title: "Arsenis Team 1", image: "images/Arsenis Team 1.png", playUrl: "Arsenis/Team1/ATeam1.html" },
+          { title: "Arsenis Team 2", image: "images/Arsenis Team 2.png", playUrl: "Arsenis/Team2/ATeam2.html" },
+          { title: "Arsenis Team 3", image: "images/Arsenis Team 3.png", playUrl: "Arsenis/Team3/ATeam3.html" },
+          { title: "Arsenis Team 4", image: "images/Arsenis Team 4.png", playUrl: "Arsenis/Team4/ATeam4.html" },
+          { title: "Mr. Post Examples", image: "images/Mr Post Examples.png", playUrl: "Arsenis/Team5/MrPostExamples.html" }
+        ]
+      },
+      {
+        teacher: "Martinez / Guest",
+        games: [
+          { title: "Martinez/Guest Team 1", image: "images/MartinezGuest Team 1.png", playUrl: "MartinezGuest/Team1/MGTeam1.html" },
+          { title: "Martinez/Guest Team 1 (Alt)", image: "images/MartinezGuest Team 1 Alt.png", playUrl: "MartinezGuest/Team1/Altversion.html" },
+          { title: "Martinez/Guest Team 2", image: "images/MartinezGuest Team 2.png", playUrl: "MartinezGuest/Team2/MGTeam2.html" },
+          { title: "Martinez/Guest Team 3", image: "images/MartinezGuest Team 3.png", playUrl: "MartinezGuest/Team3/MGTeam3.html" },
+          { title: "Martinez/Guest Team 4", image: "images/MartinezGuest Team 4.png", playUrl: "MartinezGuest/Team4/MGTeam4.html" },
+          { title: "Martinez/Guest Team 5", image: "images/MartinezGuest Team 5.png", playUrl: "MartinezGuest/Team5/MGTeam5.html" }
+        ]
+      },
+      {
+        teacher: "Mellot / Block",
+        games: [
+          { title: "Mellot/Block Team 1", image: "images/MellotBlock Team 1.png", playUrl: "MellotBlock/Team1/MBTeam1.html" },
+          { title: "Mellot/Block Team 2", image: "images/MellotBlock Team 2.png", playUrl: "MellotBlock/Team2/MBTeam2.html" },
+          { title: "Mellot/Block Team 3", image: "images/MellotBlock Team 3.png", playUrl: "MellotBlock/Team3/MBTeam3.html" },
+          { title: "Mellot/Block Team 4", image: "images/MellotBlock Team 4.png", playUrl: "MellotBlock/Team4/MBTeam4.html" },
+          { title: "Mellot/Block Team 5", image: "images/MellotBlock Team 5.png", playUrl: "MellotBlock/Team5/MBTeam5.html" }
+        ]
+      },
+      {
+        teacher: "Scull",
+        games: [
+          { title: "Scull Team 1", image: "images/Scull Team 1.png", playUrl: "Scull/Team1/STeam1.html" },
+          { title: "Scull Team 2", image: "images/Scull Team 2.png", playUrl: "Scull/Team2/STeam2.html" },
+          { title: "Scull Team 3", image: "images/Scull Team 3.png", playUrl: "Scull/Team3/STeam3.html" },
+          { title: "Scull Team 4", image: "images/Scull Team 4.png", playUrl: "Scull/Team4/STeam4.html" },
+          { title: "Scull Team 5", image: "images/Scull Team 5.png", playUrl: "Scull/Team5/STeam5.html" }
+        ]
+      }
+    ];
+
+    // Normalized 0–100% lookup tables for all 6 evaluation categories
+    const CATEGORY_MAPS = {
+      graphics: {
+        "makes my eyes bleed": 20,
+        "bad": 40,
+        "good": 60,
+        "gorgeous": 80,
+        "you forget what reality is": 100
+      },
+      story: {
+        "sort of?": 25,
+        "confusing": 50,
+        "i like this theme": 75,
+        "i want to leave galloway and move to this place": 100
+      },
+      mechanics: {
+        "i don't understand what's going on": 25,
+        "some things just happen, and i don't know why": 50,
+        "i know what i'm supposed to do.": 75,
+        "everything is super clear. i understand what the goal is, what the enemies do, and what i can do to reach the goal.": 100
+      },
+      playtime: {
+        "a cup of coffee lasts longer": 25,
+        "short": 50,
+        "average": 75,
+        "it could take your whole life over": 100
+      },
+      buy: {
+        "they'd have to pay me": 25,
+        "$1. no more than that": 50,
+        "if it was on a cheap sale": 75,
+        "take my money now!": 100
+      },
+      bugs: {
+        "the game itself is a bug": 20,
+        "anthills have fewer bugs/ has bugs that break the game": 40,
+        "can get annoying": 60,
+        "very minor": 80,
+        "bugs? never heard of 'em": 100
+      }
+    };
+
+    const CATEGORY_META = [
+      { key: "graphics", label: "🎨 Graphics" },
+      { key: "story", label: "📖 Story / Theme" },
+      { key: "mechanics", label: "🎮 Gameplay" },
+      { key: "playtime", label: "⏱️ Playtime" },
+      { key: "buy", label: "💰 Buyability" },
+      { key: "bugs", label: "🛡️ Bug-Free" }
+    ];
+
+    // Empty cached stats object so 6th grade games start fresh until reviews come in
+    const fallbackStats = {};
+
+    // Track which game cards currently have their category drawer expanded
+    const expandedCards = new Set();
+
+    // Helper function to shuffle an array in place
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function randomizeArcadeOrder() {
+      shuffle(arcadeData);
+      arcadeData.forEach(section => {
+        shuffle(section.games);
+      });
+    }
+
+    // Aligned with Leaderboard Steam Score Tag cutoffs
+    function getRatingMeta(exactPct, count) {
+      if (!count || count === 0) {
+        return { label: "No Reviews Yet", badgeClass: "score-none" };
+      }
+      if (exactPct >= 80) {
+        return { label: "Very Positive", badgeClass: "score-positive" };
+      }
+      if (exactPct >= 70) {
+        return { label: "Mostly Positive", badgeClass: "score-positive" };
+      }
+      if (exactPct >= 50) {
+        return { label: "Mixed", badgeClass: "score-mixed" };
+      }
+      if (exactPct >= 35) {
+        return { label: "Mostly Negative", badgeClass: "score-negative" };
+      }
+      return { label: "Negative", badgeClass: "score-negative" };
+    }
+
+    function getBarColorClass(pct) {
+      if (pct >= 70) return "fill-green";
+      if (pct >= 50) return "fill-yellow";
+      return "fill-red";
+    }
+
+    function buildCategoryDrawerHTML(cats) {
+      if (!cats) {
+        return `<div class="meta-breakdown-drawer"><div class="cat-header">No category breakdown available yet.</div></div>`;
+      }
+
+      const rows = CATEGORY_META.map(cat => {
+        const rawVal = typeof cats[cat.key] === "number" ? cats[cat.key] : 0;
+        const roundedVal = Math.round(rawVal);
+        const fillClass = getBarColorClass(rawVal);
+
+        return `
+          <div class="cat-row" title="${cat.label}: ${rawVal.toFixed(1)}%">
+            <div class="cat-header">
+              <span>${cat.label}</span>
+              <span class="cat-pct-val">${roundedVal}%</span>
+            </div>
+            <div class="cat-track">
+              <div class="cat-fill ${fillClass}" style="width: ${Math.max(0, Math.min(100, rawVal)).toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `<div class="meta-breakdown-drawer">${rows}</div>`;
+    }
+
+    function buildMetacriticHTML(gameKey, stats) {
+      const hasReviews = stats && stats.count > 0;
+      const exactPct = hasReviews ? stats.pct : 0;
+      const displayPct = hasReviews ? Math.round(exactPct) : 0;
+      const count = hasReviews ? stats.count : 0;
+      const meta = getRatingMeta(exactPct, count);
+      const isExpanded = expandedCards.has(gameKey);
+
+      const totalBars = hasReviews ? (stats.pos + stats.mix + stats.neg) : 0;
+      const posWidth = totalBars > 0 ? (stats.pos / totalBars) * 100 : 0;
+      const mixWidth = totalBars > 0 ? (stats.mix / totalBars) * 100 : 0;
+      const negWidth = totalBars > 0 ? (stats.neg / totalBars) * 100 : 0;
+
+      const breakdownTitle = hasReviews
+        ? `Mean: ${exactPct.toFixed(2)}% | Positive: ${stats.pos} | Mixed: ${stats.mix} | Negative: ${stats.neg} — Click for category breakdown`
+        : "Awaiting student evaluations";
+
+      return `
+        <div class="metacritic-card ${isExpanded ? "expanded" : ""}" data-game-key="${gameKey}" role="button" tabindex="0" aria-expanded="${isExpanded}" title="${breakdownTitle}">
+          <div class="meta-top-row">
+            <div class="meta-info">
+              <span class="meta-kicker">STUDENT SCORE</span>
+              <span class="meta-rating-label">${meta.label}</span>
+              <span class="meta-review-count">
+                ${hasReviews ? `Based on ${count} Student Review${count === 1 ? "" : "s"}` : "Be the first to evaluate!"}
+              </span>
+            </div>
+            <div class="meta-score-badge ${meta.badgeClass}">
+              ${hasReviews ? `${displayPct}%` : "--"}
+            </div>
+          </div>
+          <div class="meta-sentiment-bar">
+            ${posWidth > 0 ? `<div class="bar-seg bar-pos" style="width: ${posWidth.toFixed(1)}%"></div>` : ""}
+            ${mixWidth > 0 ? `<div class="bar-seg bar-mix" style="width: ${mixWidth.toFixed(1)}%"></div>` : ""}
+            ${negWidth > 0 ? `<div class="bar-seg bar-neg" style="width: ${negWidth.toFixed(1)}%"></div>` : ""}
+          </div>
+          <div class="meta-toggle-hint">
+            <span>${isExpanded ? "Hide Category Scores" : "View Category Scores"}</span>
+            <span class="meta-chevron">▼</span>
+          </div>
+          ${buildCategoryDrawerHTML(stats ? stats.cats : null)}
+        </div>
+      `;
+    }
+
+    function toggleCardDrawer(cardEl) {
+      const gameKey = cardEl.getAttribute("data-game-key");
+      const nowExpanded = cardEl.classList.toggle("expanded");
+      cardEl.setAttribute("aria-expanded", String(nowExpanded));
+
+      const hintLabel = cardEl.querySelector(".meta-toggle-hint span:first-child");
+      if (hintLabel) {
+        hintLabel.textContent = nowExpanded ? "Hide Category Scores" : "View Category Scores";
+      }
+
+      if (nowExpanded) {
+        expandedCards.add(gameKey);
+      } else {
+        expandedCards.delete(gameKey);
+      }
+    }
+
+    function renderArcade(statsMap) {
+      const container = document.getElementById("arcade-container");
+      container.innerHTML = "";
+
+      arcadeData.forEach((section) => {
+        const sectionDiv = document.createElement("div");
+        sectionDiv.className = "teacher-section open";
+
+        const headerBtn = document.createElement("button");
+        headerBtn.className = "teacher-header";
+        headerBtn.textContent = `Classroom: ${section.teacher}`;
+        headerBtn.addEventListener("click", () => {
+          sectionDiv.classList.toggle("open");
+        });
+
+        const gridDiv = document.createElement("div");
+        gridDiv.className = "cabinet-grid";
+
+        section.games.forEach(game => {
+          const gameKey = game.title.trim().toLowerCase();
+          const evalUrl = `${BASE_FORM_URL}&${GAME_TITLE_ENTRY_ID}=${encodeURIComponent(game.title)}`;
+          const stats = statsMap[gameKey];
+
+          const cabinet = document.createElement("div");
+          cabinet.className = "arcade-cabinet";
+
+          cabinet.innerHTML = `
+            <div class="marquee">
+              <h3>${game.title}</h3>
+            </div>
+            <div class="screen-frame">
+              <img src="${encodeURI(game.image)}" alt="${game.title} Logo" onerror="this.src='https://via.placeholder.com/280x180?text=${encodeURIComponent(game.title)}'">
+            </div>
+            <div class="control-deck">
+              <div class="joystick"></div>
+              <div class="buttons-group">
+                <div class="deck-button"></div>
+                <div class="deck-button"></div>
+                <div class="deck-button"></div>
+              </div>
+            </div>
+            <div class="coin-door">
+              <a href="${encodeURI(game.playUrl)}" target="_blank" class="coin-btn play-btn">▶ PLAY</a>
+              <a href="${evalUrl}" target="_blank" class="coin-btn eval-btn">📝 EVALUATE</a>
+            </div>
+            ${buildMetacriticHTML(gameKey, stats)}
+          `;
+
+          const reviewCard = cabinet.querySelector(".metacritic-card");
+          if (reviewCard) {
+            reviewCard.addEventListener("click", () => toggleCardDrawer(reviewCard));
+            reviewCard.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleCardDrawer(reviewCard);
+              }
+            });
+          }
+
+          gridDiv.appendChild(cabinet);
+        });
+
+        sectionDiv.appendChild(headerBtn);
+        sectionDiv.appendChild(gridDiv);
+        container.appendChild(sectionDiv);
+      });
+    }
+
+    function normalizeResponseText(val) {
+      return String(val).replace(/\s+/g, " ").trim().toLowerCase();
+    }
+
+    async function fetchGoogleSheetTable(gid) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${gid}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch scores");
+      const text = await res.text();
+      const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+      if (!jsonMatch) throw new Error("Unexpected response format");
+      return JSON.parse(jsonMatch[1]).table;
+    }
+
+    async function loadLiveScores() {
+      const statusEl = document.getElementById("sync-status");
+      if (!SHEET_ID) {
+        statusEl.textContent = "Awaiting 6th grade feedback sheet connection";
+        return;
+      }
+
+      statusEl.textContent = "Syncing live student review scores...";
+      try {
+        const responsesTable = await fetchGoogleSheetTable(SHEET_GID);
+        const cols = responsesTable.cols || [];
+        const rows = responsesTable.rows || [];
+
+        const findCol = (keywords, fallbackIdx) => {
+          const idx = cols.findIndex(c => {
+            if (!c || !c.label) return false;
+            const lbl = c.label.toLowerCase();
+            return keywords.some(kw => lbl.includes(kw));
+          });
+          return idx !== -1 ? idx : fallbackIdx;
+        };
+
+        const titleIdx = findCol(["title", "team", "game"], 0);
+        const scoreIdx = findCol(["score"], 1);
+        const catColIndices = {
+          graphics: findCol(["graphic"], -1),
+          story: findCol(["story", "theme"], -1),
+          mechanics: findCol(["mechanic", "gameplay"], -1),
+          playtime: findCol(["long", "play"], -1),
+          buy: findCol(["buy"], -1),
+          bugs: findCol(["bug", "glitch"], -1)
+        };
+
+        const aggregated = {};
+
+        rows.forEach(row => {
+          const cells = row.c || [];
+          const titleCell = cells[titleIdx];
+          const scoreCell = cells[scoreIdx];
+          if (!titleCell || !titleCell.v || !scoreCell || typeof scoreCell.v !== "number") return;
+
+          const key = String(titleCell.v).trim().toLowerCase();
+          const score = scoreCell.v <= 1 ? scoreCell.v : scoreCell.v / 100;
+
+          if (!aggregated[key]) {
+            aggregated[key] = {
+              sum: 0, count: 0, pos: 0, mix: 0, neg: 0,
+              catSums: { graphics: 0, story: 0, mechanics: 0, playtime: 0, buy: 0, bugs: 0 },
+              catCounts: { graphics: 0, story: 0, mechanics: 0, playtime: 0, buy: 0, bugs: 0 }
+            };
+          }
+
+          const entry = aggregated[key];
+          entry.sum += score;
+          entry.count += 1;
+
+          if (score >= 0.70) entry.pos += 1;
+          else if (score >= 0.50) entry.mix += 1;
+          else entry.neg += 1;
+
+          // Aggregate category scores if present in Review Anonymizer
+          Object.keys(catColIndices).forEach(catKey => {
+            const cIdx = catColIndices[catKey];
+            if (cIdx !== -1 && cells[cIdx] && cells[cIdx].v != null) {
+              const normText = normalizeResponseText(cells[cIdx].v);
+              const mappedPct = CATEGORY_MAPS[catKey][normText];
+              if (typeof mappedPct === "number") {
+                entry.catSums[catKey] += mappedPct;
+                entry.catCounts[catKey] += 1;
+              }
+            }
+          });
+        });
+
+        const liveStats = JSON.parse(JSON.stringify(fallbackStats));
+        let totalReviews = 0;
+
+        Object.keys(aggregated).forEach(key => {
+          const item = aggregated[key];
+          if (item.count > 0) {
+            const existingCats = liveStats[key] && liveStats[key].cats ? { ...liveStats[key].cats } : {};
+            Object.keys(catColIndices).forEach(catKey => {
+              if (item.catCounts[catKey] > 0) {
+                existingCats[catKey] = item.catSums[catKey] / item.catCounts[catKey];
+              }
+            });
+
+            liveStats[key] = {
+              pct: (item.sum / item.count) * 100,
+              pos: item.pos,
+              mix: item.mix,
+              neg: item.neg,
+              count: item.count,
+              cats: existingCats
+            };
+            totalReviews += item.count;
+          }
+        });
+
+        if (totalReviews > 0) {
+          const openTeachers = new Set();
+          document.querySelectorAll(".teacher-section.open .teacher-header").forEach(btn => {
+            openTeachers.add(btn.textContent);
+          });
+
+          renderArcade(liveStats);
+
+          document.querySelectorAll(".teacher-section").forEach(sec => {
+            const title = sec.querySelector(".teacher-header").textContent;
+            if (openTeachers.has(title)) sec.classList.add("open");
+            else sec.classList.remove("open");
+          });
+
+          statusEl.textContent = `● Live Scores Synced (${totalReviews} student reviews)`;
+        } else {
+          statusEl.textContent = "Connected — awaiting first student reviews";
+        }
+      } catch (err) {
+        statusEl.textContent = "Awaiting live student scores";
+      }
+    }
+
+    // Randomize order once on page load, then render and sync scores
+    randomizeArcadeOrder();
+    renderArcade(fallbackStats);
+    loadLiveScores();
+  </script>
+</body>
+</html>
