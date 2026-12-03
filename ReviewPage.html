@@ -491,13 +491,11 @@
   <script>
     // =========================================================================
     // 6TH GRADE FEEDBACK FORM & LIVE SCORE SHEET CONFIGURATION
-    // Paste your new 6th Grade Google Form pre-fill URL, Game Title entry ID,
-    // and anonymized Google Sheet ID below once created.
     // =========================================================================
-    const BASE_FORM_URL = "YOUR_6TH_GRADE_GOOGLE_FORM_VIEWFORM_URL_HERE?usp=pp_url";
-    const GAME_TITLE_ENTRY_ID = "entry.000000000";
+    const BASE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeaSMk-csjsvuL5KL3tjE5S7qYS1knIt8Sw1crrmRNUcLl1hQ/viewform?usp=pp_url";
+    const GAME_TITLE_ENTRY_ID = "entry.1441248669";
 
-    // Public anonymized go-between sheet ("Review Anonymizer")
+    // Public anonymized go-between sheet ("Review Anonymizer") — paste Sheet ID once created
     const SHEET_ID = "";
     const SHEET_GID = "0";
 
@@ -547,48 +545,6 @@
       }
     ];
 
-    // Normalized 0–100% lookup tables for all 6 evaluation categories
-    const CATEGORY_MAPS = {
-      graphics: {
-        "makes my eyes bleed": 20,
-        "bad": 40,
-        "good": 60,
-        "gorgeous": 80,
-        "you forget what reality is": 100
-      },
-      story: {
-        "sort of?": 25,
-        "confusing": 50,
-        "i like this theme": 75,
-        "i want to leave galloway and move to this place": 100
-      },
-      mechanics: {
-        "i don't understand what's going on": 25,
-        "some things just happen, and i don't know why": 50,
-        "i know what i'm supposed to do.": 75,
-        "everything is super clear. i understand what the goal is, what the enemies do, and what i can do to reach the goal.": 100
-      },
-      playtime: {
-        "a cup of coffee lasts longer": 25,
-        "short": 50,
-        "average": 75,
-        "it could take your whole life over": 100
-      },
-      buy: {
-        "they'd have to pay me": 25,
-        "$1. no more than that": 50,
-        "if it was on a cheap sale": 75,
-        "take my money now!": 100
-      },
-      bugs: {
-        "the game itself is a bug": 20,
-        "anthills have fewer bugs/ has bugs that break the game": 40,
-        "can get annoying": 60,
-        "very minor": 80,
-        "bugs? never heard of 'em": 100
-      }
-    };
-
     const CATEGORY_META = [
       { key: "graphics", label: "🎨 Graphics" },
       { key: "story", label: "📖 Story / Theme" },
@@ -598,13 +554,9 @@
       { key: "bugs", label: "🛡️ Bug-Free" }
     ];
 
-    // Empty cached stats object so 6th grade games start fresh until reviews come in
     const fallbackStats = {};
-
-    // Track which game cards currently have their category drawer expanded
     const expandedCards = new Set();
 
-    // Helper function to shuffle an array in place
     function shuffle(array) {
       for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -620,7 +572,6 @@
       });
     }
 
-    // Aligned with Leaderboard Steam Score Tag cutoffs
     function getRatingMeta(exactPct, count) {
       if (!count || count === 0) {
         return { label: "No Reviews Yet", badgeClass: "score-none" };
@@ -802,8 +753,13 @@
       });
     }
 
-    function normalizeResponseText(val) {
-      return String(val).replace(/\s+/g, " ").trim().toLowerCase();
+    // Converts a 1–5 rating (or 0–100 percentage) into a clean 0–100% score
+    function parseCategoryRatingToPct(val) {
+      const num = typeof val === "number" ? val : parseFloat(String(val).trim());
+      if (isNaN(num) || num <= 0) return null;
+      if (num <= 5) return (num / 5) * 100;
+      if (num <= 100) return num;
+      return null;
     }
 
     async function fetchGoogleSheetTable(gid) {
@@ -876,12 +832,10 @@
           else if (score >= 0.50) entry.mix += 1;
           else entry.neg += 1;
 
-          // Aggregate category scores if present in Review Anonymizer
           Object.keys(catColIndices).forEach(catKey => {
             const cIdx = catColIndices[catKey];
             if (cIdx !== -1 && cells[cIdx] && cells[cIdx].v != null) {
-              const normText = normalizeResponseText(cells[cIdx].v);
-              const mappedPct = CATEGORY_MAPS[catKey][normText];
+              const mappedPct = parseCategoryRatingToPct(cells[cIdx].v);
               if (typeof mappedPct === "number") {
                 entry.catSums[catKey] += mappedPct;
                 entry.catCounts[catKey] += 1;
