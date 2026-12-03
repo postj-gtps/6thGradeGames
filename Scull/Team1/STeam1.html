@@ -171,12 +171,12 @@
         const keys = {};
         const mouse = { x: 0, y: 0, active: false };
 
-        // 15 DISTINCT PLANETS & SCENERY THEMES (Levels max out at 15 with the Mothership Boss!)
+        // 15 DISTINCT PLANETS & SCENERY THEMES (6 enemies per standard level, 7 = 6 enemies + 1 boss every 3rd level!)
         const PLANETS = [
             {
                 level: 1,
                 name: 'PLANET 1: CRATERON-7 (ROCKY CRATERS)',
-                objective: 'Capture all 4 aliens on Crateron-7, then board the Alien Ship to claim the Crown!',
+                objective: 'Capture all 6 aliens on Crateron-7 (watch out for Gom\'s death explosion!), then board the Ship!',
                 spaceTop: '#03040a',
                 spaceBottom: '#0c1022',
                 groundFill: '#242734',
@@ -194,7 +194,7 @@
             {
                 level: 2,
                 name: 'PLANET 2: PYROSIA (MAGMA CRATERS)',
-                objective: 'Planet Swapped! Watch out for meow & faster lava craters while capturing all 4 aliens!',
+                objective: 'Watch out for lightning lilly\'s zaps & caseoh while capturing all 6 aliens!',
                 spaceTop: '#090306',
                 spaceBottom: '#1f080e',
                 groundFill: '#2f191d',
@@ -211,8 +211,8 @@
             },
             {
                 level: 3,
-                name: 'PLANET 3: DIAMONDIA (DIAMOND WORLD)',
-                objective: 'Planet Swapped to Diamondia! Dodge Chocolate & Jon while capturing all 4 aliens!',
+                name: 'PLANET 3: DIAMONDIA (3RD LEVEL BOSS WAVE)',
+                objective: '3RD LEVEL WAVE! Defeat 6 aliens + BOSS X (debuffed) to claim the Alien Crown!',
                 spaceTop: '#020814',
                 spaceBottom: '#071b36',
                 groundFill: '#122947',
@@ -230,7 +230,7 @@
             {
                 level: 4,
                 name: 'PLANET 4: AURUM-9 (SHINY GOLD WORLD)',
-                objective: 'Planet Swapped to Aurum-9! Watch out for Dicer\'s 1-6 rolls and capture all 4 aliens!',
+                objective: 'Beware The Jolly Christmas (spawns yellow key monsters on touch!) & capture all 6 aliens!',
                 spaceTop: '#0a0702',
                 spaceBottom: '#211705',
                 groundFill: '#38290b',
@@ -248,7 +248,7 @@
             {
                 level: 5,
                 name: 'PLANET 5: ENEMY RUSH — ASTEROID BELT!',
-                objective: 'ENEMY RUSH! Defeat all 4 aliens within 30 SECONDS before time runs out!',
+                objective: 'ENEMY RUSH! Defeat all 6 aliens within 30 SECONDS before time runs out!',
                 spaceTop: '#120208',
                 spaceBottom: '#290612',
                 groundFill: '#2b1620',
@@ -265,8 +265,8 @@
             },
             {
                 level: 6,
-                name: 'PLANET 6: EMERALD NEBULA',
-                objective: 'Planet Swapped to Emerald Nebula! Watch out for JOE NET MONSTER (one-hit touch)!',
+                name: 'PLANET 6: EMERALD NEBULA (3RD LEVEL BOSS WAVE)',
+                objective: '3RD LEVEL WAVE! Defeat 6 aliens (including JOE NET MONSTER) + BOSS X-2!',
                 spaceTop: '#020b07',
                 spaceBottom: '#072417',
                 groundFill: '#123323',
@@ -284,7 +284,7 @@
             {
                 level: 7,
                 name: 'PLANET 7: OBSIDIAN RIFT',
-                objective: 'Planet Swapped to Obsidian Rift! Avoid Firey phill\'s burn and capture all 4 aliens!',
+                objective: 'Watch out for Z (200 HP tank) & Firey phill while capturing all 6 aliens!',
                 spaceTop: '#06020d',
                 spaceBottom: '#15072b',
                 groundFill: '#1a1229',
@@ -302,7 +302,7 @@
             {
                 level: 8,
                 name: 'PLANET 8: DIAMOND-GOLD DUALITY',
-                objective: 'Planet Swapped! Use [F] Jet Pack & [SHIFT] Math Ray to defeat all 4 aliens!',
+                objective: 'Use [F] Jet Pack & [SHIFT] Math Ray to defeat all 6 aliens!',
                 spaceTop: '#040814',
                 spaceBottom: '#1a1508',
                 groundFill: '#1b2838',
@@ -319,8 +319,8 @@
             },
             {
                 level: 9,
-                name: 'PLANET 9: SOLAR INFERNO',
-                objective: 'Planet Swapped to Solar Inferno! Watch your O2 Tank and capture all 4 aliens!',
+                name: 'PLANET 9: SOLAR INFERNO (3RD LEVEL BOSS WAVE)',
+                objective: '3RD LEVEL WAVE! Defeat 6 aliens + BOSS X in the Solar Inferno!',
                 spaceTop: '#0f0401',
                 spaceBottom: '#2b0d03',
                 groundFill: '#3b1708',
@@ -338,7 +338,7 @@
             {
                 level: 10,
                 name: 'PLANET 10: ENEMY RUSH — XENO OUTPOST!',
-                objective: 'ENEMY RUSH! Defeat all 4 aliens in 30 SECONDS to advance toward Planet 15!',
+                objective: 'ENEMY RUSH! Defeat all 6 aliens in 30 SECONDS to advance toward Planet 15!',
                 spaceTop: '#090314',
                 spaceBottom: '#241804',
                 groundFill: '#292012',
@@ -356,7 +356,7 @@
             {
                 level: 11,
                 name: 'PLANET 11: CRYOSTASIS PRIME (ICE WORLD)',
-                objective: 'Planet Swapped to Cryostasis Prime! Fly over craters with [F] Jet Pack!',
+                objective: 'Fly over craters with [F] Jet Pack and defeat all 6 aliens!',
                 spaceTop: '#020c18',
                 spaceBottom: '#092642',
                 groundFill: '#14385c',
@@ -373,8 +373,8 @@
             },
             {
                 level: 12,
-                name: 'PLANET 12: NEON ARENA (JOE NET ZONE)',
-                objective: 'Careful! JOE NET MONSTER patrols Neon Arena—never let him touch you!',
+                name: 'PLANET 12: NEON ARENA (3RD LEVEL BOSS WAVE)',
+                objective: '3RD LEVEL WAVE! Defeat 6 aliens + BOSS X-2 in Neon Arena!',
                 spaceTop: '#0e0214',
                 spaceBottom: '#260636',
                 groundFill: '#2d0f3d',
@@ -392,7 +392,7 @@
             {
                 level: 13,
                 name: 'PLANET 13: JADE SANCTUARY',
-                objective: 'Planet Swapped to Jade Sanctuary! Use [SHIFT] Math Ray to blast high-damage numbers!',
+                objective: 'Use [SHIFT] Math Ray & [E] FOR SCIENCE to defeat all 6 aliens!',
                 spaceTop: '#02120a',
                 spaceBottom: '#07301b',
                 groundFill: '#114229',
@@ -410,7 +410,7 @@
             {
                 level: 14,
                 name: 'PLANET 14: ECLIPSE CITADEL',
-                objective: 'Final staging planet before Level 15! Clear all 4 aliens to face the Mothership Boss!',
+                objective: 'Final staging planet before Level 15! Clear all 6 aliens to face the Mothership Boss!',
                 spaceTop: '#080510',
                 spaceBottom: '#1c122e',
                 groundFill: '#241a38',
@@ -427,8 +427,8 @@
             },
             {
                 level: 15,
-                name: 'LEVEL 15: MOTHERSHIP CORE — FINAL BOSS!',
-                objective: 'MAX LEVEL 15! Defeat the giant MOTHERSHIP BOSS to beat the entire game!',
+                name: 'LEVEL 15: MOTHERSHIP CORE — FINAL BOSS WAVE!',
+                objective: 'MAX LEVEL 15 (3RD LEVEL WAVE)! Defeat 6 elite aliens + the MOTHERSHIP BOSS to beat the game!',
                 spaceTop: '#0c0208',
                 spaceBottom: '#290818',
                 groundFill: '#241326',
@@ -472,14 +472,14 @@
             {
                 level: 4,
                 name: 'BOSS RUSH 4/6: BOSS X (OBSIDIAN VOID)',
-                objective: 'BOSS RUSH! Defeat BOSS X! Never touch him directly or it is instant defeat!',
+                objective: 'BOSS RUSH! Defeat BOSS X (slightly debuffed)!',
                 planetIndex: 6,
                 bossTypes: ['boss_x']
             },
             {
                 level: 5,
                 name: 'BOSS RUSH 5/6: BOSS X-2 (XENO THRONE)',
-                objective: 'BOSS RUSH! Defeat BOSS X-2 & his mini-X clones!',
+                objective: 'BOSS RUSH! Defeat BOSS X-2 (slightly debuffed) & his mini-X clones!',
                 planetIndex: 9,
                 bossTypes: ['boss_x2']
             },
@@ -560,8 +560,9 @@
             }
         ];
 
-        // GAME STATE (Max enemies per level capped at 4!)
-        const MAX_ALIENS_PER_LEVEL = 4;
+        // GAME STATE (6 enemies per standard level, 7 = 6 enemies + 1 boss every 3rd level!)
+        const BASE_ENEMIES_PER_LEVEL = 6;
+        const BOSS_LEVEL_TOTAL_ENEMIES = 7;
 
         const game = {
             mode: 'REGULAR', // 'REGULAR' or 'BOSS_RUSH'
@@ -1026,52 +1027,63 @@
                 });
             }
 
-            // Build Enemy Roster (Strictly capped at 4 enemies per level!)
+            // Build Enemy Roster:
+            // - Standard levels: 6 enemies per level
+            // - Every 3rd level (3, 6, 9, 12, 15): 7 total (6 enemies + 1 boss, bringing back Boss X & Boss X-2 + Level 15 Mothership!)
             game.enemies = [];
             let spawnList = [];
+            const isThirdLevelBossWave = (game.mode === 'REGULAR' && levelNum % 3 === 0);
 
             if (game.mode === 'BOSS_RUSH') {
                 spawnList = [...(theme.bossTypes || ['boss_k9'])];
             } else {
                 if (levelNum === 1) {
-                    spawnList = ['k9', 'space_guard', 'meow', 'zappers'];
+                    spawnList = ['caseoh', 'gom', 'k9', 'space_guard', 'meow', 'zappers'];
                 } else if (levelNum === 2) {
-                    spawnList = ['k9', 'meow', 'firey_phill', 'zappers'];
+                    spawnList = ['lightning_lilly', 'caseoh', 'gom', 'firey_phill', 'meow', 'zappers'];
                 } else if (levelNum === 3) {
-                    spawnList = ['chocolate', 'Jon', 'meow', 'zappers'];
+                    // 3rd Level: 6 enemies + 1 boss (Boss X) = 7!
+                    spawnList = ['jolly_christmas', 'caseoh', 'chocolate', 'Jon', 'gom', 'zappers', 'boss_x'];
                 } else if (levelNum === 4) {
-                    spawnList = ['dicer', 'k9', 'space_guard', 'meow'];
+                    spawnList = ['jolly_christmas', 'lightning_lilly', 'dicer', 'k9', 'space_guard', 'meow'];
                 } else if (levelNum === 5) {
-                    spawnList = ['k9', 'space_guard', 'firey_phill', 'zappers'];
+                    spawnList = ['caseoh', 'gom', 'lightning_lilly', 'k9', 'firey_phill', 'zappers'];
                 } else if (levelNum === 6) {
-                    spawnList = ['joe_net_monster', 'meow', 'chocolate', 'zappers'];
+                    // 3rd Level: 6 enemies + 1 boss (Boss X-2) = 7!
+                    spawnList = ['joe_net_monster', 'lightning_lilly', 'gom', 'meow', 'chocolate', 'zappers', 'boss_x2'];
                 } else if (levelNum === 7) {
-                    spawnList = ['firey_phill', 'space_guard', 'Jon', 'meow'];
+                    spawnList = ['z_enemy', 'jolly_christmas', 'firey_phill', 'space_guard', 'Jon', 'meow'];
                 } else if (levelNum === 8) {
-                    spawnList = ['joe_net_monster', 'dicer', 'k9', 'zappers'];
+                    spawnList = ['joe_net_monster', 'caseoh', 'lightning_lilly', 'dicer', 'k9', 'zappers'];
                 } else if (levelNum === 9) {
-                    spawnList = ['firey_phill', 'chocolate', 'space_guard', 'meow'];
+                    // 3rd Level: 6 enemies + 1 boss (Boss X) = 7!
+                    spawnList = ['z_enemy', 'jolly_christmas', 'firey_phill', 'gom', 'space_guard', 'meow', 'boss_x'];
                 } else if (levelNum === 10) {
-                    spawnList = ['joe_net_monster', 'k9', 'firey_phill', 'dicer'];
+                    spawnList = ['joe_net_monster', 'z_enemy', 'caseoh', 'k9', 'firey_phill', 'dicer'];
                 } else if (levelNum === 11) {
-                    spawnList = ['space_guard', 'meow', 'Jon', 'zappers'];
+                    spawnList = ['lightning_lilly', 'jolly_christmas', 'gom', 'space_guard', 'Jon', 'zappers'];
                 } else if (levelNum === 12) {
-                    spawnList = ['joe_net_monster', 'chocolate', 'meow', 'k9'];
+                    // 3rd Level: 6 enemies + 1 boss (Boss X-2) = 7!
+                    spawnList = ['joe_net_monster', 'z_enemy', 'caseoh', 'chocolate', 'meow', 'k9', 'boss_x2'];
                 } else if (levelNum === 13) {
-                    spawnList = ['dicer', 'firey_phill', 'Jon', 'space_guard'];
+                    spawnList = ['z_enemy', 'jolly_christmas', 'lightning_lilly', 'dicer', 'firey_phill', 'space_guard'];
                 } else if (levelNum === 14) {
-                    spawnList = ['joe_net_monster', 'firey_phill', 'chocolate', 'meow'];
+                    spawnList = ['joe_net_monster', 'z_enemy', 'caseoh', 'gom', 'jolly_christmas', 'firey_phill'];
                 } else {
-                    // Level 15: Max Level Mothership Boss!
-                    spawnList = ['mothership_boss'];
+                    // Level 15 (3rd Level + Max Level): 6 elite enemies + 1 Mothership Boss = 7!
+                    spawnList = ['joe_net_monster', 'z_enemy', 'jolly_christmas', 'lightning_lilly', 'caseoh', 'gom', 'mothership_boss'];
                 }
             }
 
             if (!spawnList || spawnList.length === 0) {
-                spawnList = ['k9', 'space_guard', 'meow', 'zappers'];
+                spawnList = ['caseoh', 'gom', 'k9', 'space_guard', 'meow', 'zappers'];
             }
 
-            const cappedList = spawnList.slice(0, MAX_ALIENS_PER_LEVEL);
+            const levelCap = game.mode === 'BOSS_RUSH'
+                ? spawnList.length
+                : (isThirdLevelBossWave ? BOSS_LEVEL_TOTAL_ENEMIES : BASE_ENEMIES_PER_LEVEL);
+
+            const cappedList = spawnList.slice(0, levelCap);
 
             cappedList.forEach((type, idx) => {
                 let ex = canvas.width * 0.65;
@@ -1099,6 +1111,8 @@
             game.totalAliens = game.enemies.length;
             if (theme.isRush) {
                 showBanner(`⚠ ENEMY RUSH! CAPTURE ALL ${game.totalAliens} ALIENS IN 30 SECONDS! ⚠`, 190);
+            } else if (isThirdLevelBossWave) {
+                showBanner(`★ 3RD LEVEL BOSS WAVE! DEFEAT 6 ALIENS + 1 BOSS (${game.totalAliens} TOTAL)! ★`, 190);
             } else {
                 showBanner(`${theme.name} — CAPTURE ALL ${game.totalAliens} TARGETS!`, 150);
             }
@@ -1106,6 +1120,152 @@
 
         function createEnemy(type, x, y, idx) {
             const levelScale = 1 + (game.level - 1) * 0.025;
+
+            // --- NEW ENEMY: caseoh ---
+            // Yellow like cheese | Float or bounce up and down | Medium speed | Touch: takes 20% of your hp and then is one tap to kill
+            if (type === 'caseoh') {
+                return {
+                    type: 'caseoh',
+                    name: 'caseoh',
+                    x,
+                    y,
+                    radius: 22,
+                    speed: 2.25,
+                    hp: 4,
+                    maxHp: 4,
+                    vx: (idx % 2 === 0 ? 1 : -1) * 0.65,
+                    vy: 2.25,
+                    bouncePhase: idx * 0.9,
+                    weakened: false,
+                    hitFlash: 0
+                };
+            }
+
+            // --- NEW ENEMY: lightning lilly ---
+            // Firey Phills sister, blue lightning bolt with 6 rock legs and no torso or hands or arms
+            // Stationary trap / turret | Slow | Touch: zaps you then becomes 1 shot and does not attack anymore
+            if (type === 'lightning_lilly') {
+                return {
+                    type: 'lightning_lilly',
+                    name: 'lightning lilly',
+                    x,
+                    y,
+                    radius: 19,
+                    speed: 0,
+                    hp: 3,
+                    maxHp: 3,
+                    zapTimer: 90 + (idx * 21) % 45,
+                    disabled: false,
+                    sparkPhase: idx * 1.1,
+                    hitFlash: 0
+                };
+            }
+
+            // --- NEW ENEMY: Gom ---
+            // Blue ball with white eyes and two legs | Wander randomly | Slow | Touch: no damage until you kill him, then explodes doing 15-20 damage
+            if (type === 'gom') {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 1.35;
+                return {
+                    type: 'gom',
+                    name: 'Gom',
+                    x,
+                    y,
+                    radius: 17,
+                    speed: spd,
+                    hp: 3,
+                    maxHp: 3,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    wanderTimer: 55 + Math.floor(Math.random() * 50),
+                    stepPhase: idx * 1.2,
+                    hitFlash: 0
+                };
+            }
+
+            // --- NEW ENEMY: The Jolly Christmas ---
+            // Looks like a Santa Claus that looks like a zombie | Wander randomly | Medium | Touch: summons "the keys" (little yellow key monsters)
+            if (type === 'jolly_christmas') {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 2.2;
+                return {
+                    type: 'jolly_christmas',
+                    name: 'The Jolly Christmas',
+                    x,
+                    y,
+                    radius: 21,
+                    speed: spd,
+                    hp: 4,
+                    maxHp: 4,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    wanderTimer: 48 + Math.floor(Math.random() * 45),
+                    stepPhase: idx * 0.85,
+                    keySpawnCooldown: 0,
+                    hitFlash: 0
+                };
+            }
+
+            // --- MINION FOR THE JOLLY CHRISTMAS: Yellow Key Monster ---
+            if (type === 'yellow_key') {
+                return {
+                    type: 'yellow_key',
+                    name: 'Yellow Key',
+                    x,
+                    y,
+                    radius: 13,
+                    speed: 2.65,
+                    hp: 2,
+                    maxHp: 2,
+                    vx: 0,
+                    vy: 0,
+                    jinglePhase: idx * 1.3,
+                    hitFlash: 0
+                };
+            }
+
+            // --- NEW ENEMY: Z ---
+            // Tall pitch black figure with 2 claw hands, 200 health (scaled to 16 hits so weapons can defeat him) | Chase Stickman when nearby | Medium | Touch: deals 30 health
+            if (type === 'z_enemy') {
+                return {
+                    type: 'z_enemy',
+                    name: 'Z (200 HP)',
+                    x,
+                    y,
+                    radius: 23,
+                    speed: 2.35,
+                    hp: 16,
+                    maxHp: 16,
+                    displayHp: 200,
+                    displayMaxHp: 200,
+                    vx: 0,
+                    vy: 0,
+                    facing: -1,
+                    wanderAngle: Math.random() * Math.PI * 2,
+                    clawPhase: idx * 1.0,
+                    hitFlash: 0
+                };
+            }
+
+            // --- UPDATED ENEMY: JOE NET MONSTER ---
+            // Has a big horn and blue | Chase Stickman when nearby | Fast | Touch: die
+            if (type === 'joe_net_monster') {
+                return {
+                    type: 'joe_net_monster',
+                    name: 'JOE NET MONSTER',
+                    x,
+                    y,
+                    radius: 23,
+                    speed: 3.75,
+                    hp: 5,
+                    maxHp: 5,
+                    vx: 0,
+                    vy: 0,
+                    wanderAngle: Math.random() * Math.PI * 2,
+                    stepPhase: idx * 0.9,
+                    hitFlash: 0
+                };
+            }
 
             // --- LEVEL 15 FINAL BOSS: MOTHERSHIP BOSS ---
             if (type === 'mothership_boss') {
@@ -1117,18 +1277,75 @@
                     y: canvas.height * 0.52,
                     radius: 44,
                     speed: 2.1,
-                    hp: 32,
-                    maxHp: 32,
+                    hp: 28,
+                    maxHp: 28,
                     vx: 0,
                     vy: 2.1,
                     floatPhase: 0,
-                    shootTimer: 75,
-                    spawnTimer: 220,
+                    shootTimer: 80,
+                    spawnTimer: 240,
                     hitFlash: 0
                 };
             }
 
-            // --- BOSS RUSH BOSSES ---
+            // --- BOSSES (X & X-2 SLIGHTLY DEBUFFED AS REQUESTED) ---
+            if (type === 'boss_x') {
+                return {
+                    type: 'boss_x',
+                    isBoss: true,
+                    name: 'BOSS: X',
+                    x,
+                    y,
+                    radius: 29,
+                    speed: 2.35, // Slightly debuffed speed
+                    hp: 14,      // Slightly debuffed HP (down from 18)
+                    maxHp: 14,
+                    vx: -1.9,
+                    vy: 2.1,
+                    floatPhase: 0,
+                    shootTimer: 95, // Slightly slower fire rate
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'boss_x2') {
+                return {
+                    type: 'boss_x2',
+                    isBoss: true,
+                    name: 'BOSS: X-2',
+                    x,
+                    y,
+                    radius: 32,
+                    speed: 2.55, // Slightly debuffed speed
+                    hp: 18,      // Slightly debuffed HP (down from 22)
+                    maxHp: 18,
+                    vx: -2.1,
+                    vy: 2.3,
+                    floatPhase: 0,
+                    shootTimer: 82, // Slightly slower fire rate
+                    spawnTimer: 250,
+                    hitFlash: 0
+                };
+            }
+
+            if (type === 'mini_x') {
+                return {
+                    type: 'mini_x',
+                    isBoss: false,
+                    name: 'Mini X',
+                    x,
+                    y,
+                    radius: 14,
+                    speed: 2.5,
+                    hp: 2,
+                    maxHp: 2,
+                    vx: 0,
+                    vy: 0,
+                    floatPhase: idx * 1.2,
+                    hitFlash: 0
+                };
+            }
+
             if (type === 'boss_k9') {
                 return {
                     type: 'k9',
@@ -1188,88 +1405,7 @@
                 };
             }
 
-            if (type === 'boss_x') {
-                return {
-                    type: 'boss_x',
-                    isBoss: true,
-                    name: 'BOSS: X',
-                    x,
-                    y,
-                    radius: 30,
-                    speed: 2.7,
-                    hp: 18,
-                    maxHp: 18,
-                    vx: -2.2,
-                    vy: 2.4,
-                    floatPhase: 0,
-                    shootTimer: 75,
-                    hitFlash: 0
-                };
-            }
-
-            if (type === 'boss_x2') {
-                return {
-                    type: 'boss_x2',
-                    isBoss: true,
-                    name: 'FINAL BOSS: X-2',
-                    x,
-                    y,
-                    radius: 34,
-                    speed: 2.9,
-                    hp: 22,
-                    maxHp: 22,
-                    vx: -2.4,
-                    vy: 2.6,
-                    floatPhase: 0,
-                    shootTimer: 65,
-                    spawnTimer: 210,
-                    hitFlash: 0
-                };
-            }
-
-            if (type === 'mini_x') {
-                return {
-                    type: 'mini_x',
-                    isBoss: false,
-                    name: 'Mini X',
-                    x,
-                    y,
-                    radius: 14,
-                    speed: 2.8,
-                    hp: 2,
-                    maxHp: 2,
-                    vx: 0,
-                    vy: 0,
-                    floatPhase: idx * 1.2,
-                    hitFlash: 0
-                };
-            }
-
-            // --- NEW ENEMY: JOE NET MONSTER ---
-            // Tall strong and powerful pink monster with black skin, big horn on top of head, blue headband, yellow jumpsuit
-            // Movement: Wander randomly around the screen | Speed: Fast | Touch: One hit
-            if (type === 'joe_net_monster') {
-                const ang = Math.random() * Math.PI * 2;
-                const spd = 3.85;
-                return {
-                    type: 'joe_net_monster',
-                    name: 'JOE NET MONSTER',
-                    x,
-                    y,
-                    radius: 23,
-                    speed: spd,
-                    hp: 5,
-                    maxHp: 5,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd,
-                    wanderTimer: 40 + Math.floor(Math.random() * 45),
-                    stepPhase: idx * 0.9,
-                    hitFlash: 0
-                };
-            }
-
-            // --- NEW ENEMY: meow ---
-            // Angry cat that jumps | Float or bounce up and down | Slow | Touch: 6 hp down
+            // --- PREVIOUS REGULAR ENEMIES ---
             if (type === 'meow') {
                 return {
                     type: 'meow',
@@ -1287,7 +1423,6 @@
                 };
             }
 
-            // --- EXISTING REGULAR ENEMIES ---
             if (type === 'k9') {
                 return {
                     type: 'k9',
@@ -1586,7 +1721,6 @@
                 return;
             }
 
-            // 3 to 5 second cooldown
             player.mathRayCooldown = 3.0 + Math.random() * 2.0;
 
             let baseAngle = player.facing === 1 ? 0 : Math.PI;
@@ -1599,7 +1733,7 @@
             const nums = [];
             spreads.forEach((offset, idx) => {
                 const ang = baseAngle + offset;
-                const numberVal = Math.floor(Math.random() * 9) + 1; // 1 to 9 damage!
+                const numberVal = Math.floor(Math.random() * 9) + 1;
                 nums.push(numberVal);
                 const spd = 8.4 + idx * 0.4;
                 game.projectiles.push({
@@ -1790,6 +1924,31 @@
             spawnParticles(en.x, en.y, color, 10, 1.1);
 
             if (en.hp <= 0) {
+                // Gom: does not do damage until you kill him, then explodes doing 15-20 damage!
+                if (en.type === 'gom') {
+                    const boomDmg = 15 + Math.floor(Math.random() * 6); // 15-20 damage
+                    const boomRadius = 92;
+                    spawnParticles(en.x, en.y, '#38bdf8', 32, 1.8);
+                    spawnParticles(en.x, en.y, '#ff6b00', 22, 1.5);
+                    game.shakeTimer = 16;
+                    game.shakeIntensity = 7;
+
+                    if (dist(en.x, en.y, player.x, player.y - 8) <= boomRadius) {
+                        const pushAng = Math.atan2((player.y - 8) - en.y, player.x - en.x);
+                        addPopup(en.x, en.y - 34, `GOM EXPLODED! (${boomDmg} DMG)`, '#ff6b00');
+                        damagePlayer(
+                            boomDmg,
+                            'Blown up by Gom\'s death explosion!',
+                            Math.cos(pushAng) * 20,
+                            Math.sin(pushAng) * 20,
+                            true,
+                            false
+                        );
+                    } else {
+                        addPopup(en.x, en.y - 34, 'GOM EXPLODED! (DODGED!)', '#38bdf8');
+                    }
+                }
+
                 game.capturedAliens++;
                 const reward = en.isBoss ? 25 : 10;
                 player.coins += reward;
@@ -1803,7 +1962,10 @@
                     spawnParticles(game.ship.x, game.ship.y, '#ffd700', 32, 1.8);
                 }
             } else {
-                addPopup(en.x, en.y - 20, `${label} (${en.hp}/${en.maxHp})`, color);
+                const hpDisp = en.displayMaxHp
+                    ? `${Math.max(1, Math.ceil((en.hp / en.maxHp) * en.displayMaxHp))}/${en.displayMaxHp}`
+                    : `${en.hp}/${en.maxHp}`;
+                addPopup(en.x, en.y - 20, `${label} (${hpDisp})`, color);
             }
         }
 
@@ -1943,7 +2105,6 @@
                 player.x = Math.max(22, Math.min(canvas.width - 22, player.x));
                 player.y = Math.max(85, Math.min(canvas.height - 22, player.y));
 
-                // When flying with Jet Pack, soar right over rocks!
                 if (!isFlying) {
                     resolveCircleObstacle(player, 12, false);
                 }
@@ -1955,7 +2116,7 @@
                 }
             }
 
-            // 2. CRATERS & RISING LAVA ERUPTIONS (Jet Pack flies safely over lava!)
+            // 2. CRATERS & RISING LAVA ERUPTIONS
             const lavaDamage = 8 + Math.floor(game.level * 0.9);
             for (const crater of game.craters) {
                 crater.timer--;
@@ -2098,12 +2259,79 @@
                 const dPlayer = dist(en.x, en.y, player.x, player.y - 8);
                 const angToPlayer = Math.atan2((player.y - 8) - en.y, player.x - en.x);
 
-                if (en.type === 'joe_net_monster') {
-                    // JOE NET MONSTER: Fast random wander, one-hit touch!
-                    en.stepPhase += 0.25;
+                if (en.type === 'caseoh') {
+                    // caseoh: Yellow like cheese | Float or bounce up and down | Medium | Touch: takes 20% of your hp and then is one tap to kill
+                    en.bouncePhase += 0.14;
+                    en.x += en.vx;
+                    en.y += en.vy + Math.sin(en.bouncePhase) * 0.9;
+                    resolveCircleObstacle(en, en.radius, true);
+
+                    if (en.x < 38) { en.x = 38; en.vx = Math.abs(en.vx); }
+                    if (en.x > canvas.width - 38) { en.x = canvas.width - 38; en.vx = -Math.abs(en.vx); }
+                    if (en.y < 98) { en.y = 98; en.vy = Math.abs(en.vy); }
+                    if (en.y > canvas.height - 38) { en.y = canvas.height - 38; en.vy = -Math.abs(en.vy); }
+
+                    if (dPlayer < en.radius + 11 && player.invulnTimer <= 0 && player.phaseActiveTimer <= 0) {
+                        const twentyPctDmg = Math.max(1, Math.ceil(player.hp * 0.2));
+                        en.hp = 1;
+                        en.weakened = true;
+                        addPopup(en.x, en.y - 32, 'CASEOH WEAKENED! 1-TAP LEFT!', '#fef08a');
+                        damagePlayer(
+                            twentyPctDmg,
+                            'Squashed by caseoh (-20% HP)!',
+                            Math.cos(angToPlayer) * 18,
+                            Math.sin(angToPlayer) * 18,
+                            false,
+                            false
+                        );
+                    }
+                } else if (en.type === 'lightning_lilly') {
+                    // lightning lilly: Blue lightning bolt with 6 rock legs, stationary trap/turret, slow
+                    // Touch: zaps you then becomes 1 shot and does not attack anymore
+                    en.sparkPhase += 0.16;
+
+                    if (!en.disabled) {
+                        en.zapTimer--;
+                        if (en.zapTimer <= 0) {
+                            en.zapTimer = 115; // Slow fire rate
+                            if (!playerIsInvisible && dPlayer < 440) {
+                                const boltSpeed = 4.2;
+                                game.enemyProjectiles.push({
+                                    x: en.x + Math.cos(angToPlayer) * 16,
+                                    y: en.y - 6 + Math.sin(angToPlayer) * 16,
+                                    vx: Math.cos(angToPlayer) * boltSpeed,
+                                    vy: Math.sin(angToPlayer) * boltSpeed,
+                                    radius: 5.5,
+                                    damage: 6,
+                                    color: '#38f2ff',
+                                    kind: 'zap_bolt',
+                                    reason: 'Zapped by lightning lilly!',
+                                    life: 115
+                                });
+                            }
+                        }
+                    }
+
+                    if (dPlayer < en.radius + 11 && player.invulnTimer <= 0 && player.phaseActiveTimer <= 0) {
+                        if (!en.disabled) {
+                            en.disabled = true;
+                            en.hp = 1;
+                            spawnParticles(en.x, en.y, '#38f2ff', 18, 1.3);
+                            addPopup(en.x, en.y - 34, 'LILLY SHORT-CIRCUITED! 1-SHOT!', '#38f2ff');
+                        }
+                        damagePlayer(
+                            8,
+                            'Zapped by lightning lilly!',
+                            Math.cos(angToPlayer) * 16,
+                            Math.sin(angToPlayer) * 16
+                        );
+                    }
+                } else if (en.type === 'gom') {
+                    // Gom: Blue ball with white eyes and two legs | Wander randomly | Slow | Touch: no damage until killed
+                    en.stepPhase += 0.14;
                     en.wanderTimer--;
                     if (en.wanderTimer <= 0) {
-                        en.wanderTimer = 32 + Math.floor(Math.random() * 45);
+                        en.wanderTimer = 55 + Math.floor(Math.random() * 55);
                         const randAng = Math.random() * Math.PI * 2;
                         en.vx = Math.cos(randAng) * en.speed;
                         en.vy = Math.sin(randAng) * en.speed;
@@ -2112,15 +2340,127 @@
                     en.y += en.vy;
                     resolveCircleObstacle(en, en.radius, true);
 
-                    if (en.x < 40) { en.x = 40; en.vx = Math.abs(en.vx); }
-                    if (en.x > canvas.width - 40) { en.x = canvas.width - 40; en.vx = -Math.abs(en.vx); }
-                    if (en.y < 102) { en.y = 102; en.vy = Math.abs(en.vy); }
-                    if (en.y > canvas.height - 40) { en.y = canvas.height - 40; en.vy = -Math.abs(en.vy); }
+                    if (en.x < 35) { en.x = 35; en.vx = Math.abs(en.vx); }
+                    if (en.x > canvas.width - 35) { en.x = canvas.width - 35; en.vx = -Math.abs(en.vx); }
+                    if (en.y < 95) { en.y = 95; en.vy = Math.abs(en.vy); }
+                    if (en.y > canvas.height - 35) { en.y = canvas.height - 35; en.vy = -Math.abs(en.vy); }
+                    // Intentionally deals 0 touch damage; explodes on kill in damageEnemy()!
+                } else if (en.type === 'jolly_christmas') {
+                    // The Jolly Christmas: Santa Claus zombie | Wander randomly | Medium | Touch: spawns yellow key monsters
+                    en.stepPhase += 0.2;
+                    if (en.keySpawnCooldown > 0) en.keySpawnCooldown--;
+                    en.wanderTimer--;
+                    if (en.wanderTimer <= 0) {
+                        en.wanderTimer = 45 + Math.floor(Math.random() * 45);
+                        const randAng = Math.random() * Math.PI * 2;
+                        en.vx = Math.cos(randAng) * en.speed;
+                        en.vy = Math.sin(randAng) * en.speed;
+                    }
+                    en.x += en.vx;
+                    en.y += en.vy;
+                    resolveCircleObstacle(en, en.radius, true);
+
+                    if (en.x < 38) { en.x = 38; en.vx = Math.abs(en.vx); }
+                    if (en.x > canvas.width - 38) { en.x = canvas.width - 38; en.vx = -Math.abs(en.vx); }
+                    if (en.y < 98) { en.y = 98; en.vy = Math.abs(en.vy); }
+                    if (en.y > canvas.height - 38) { en.y = canvas.height - 38; en.vy = -Math.abs(en.vy); }
+
+                    if (dPlayer < en.radius + 11 && player.invulnTimer <= 0 && player.phaseActiveTimer <= 0) {
+                        if (en.keySpawnCooldown <= 0 && game.enemies.length < 11) {
+                            en.keySpawnCooldown = 90;
+                            const keyCount = 2;
+                            for (let k = 0; k < keyCount; k++) {
+                                const offsetAng = (k === 0 ? -0.8 : 0.8) + angToPlayer;
+                                const kx = Math.max(40, Math.min(canvas.width - 40, en.x + Math.cos(offsetAng) * 28));
+                                const ky = Math.max(98, Math.min(canvas.height - 40, en.y + Math.sin(offsetAng) * 28));
+                                game.enemies.push(createEnemy('yellow_key', kx, ky, game.enemies.length));
+                                game.totalAliens++;
+                            }
+                            addPopup(en.x, en.y - 34, 'JOLLY CHRISTMAS SUMMONED THE KEYS!', '#facc15');
+                            spawnParticles(en.x, en.y, '#facc15', 18, 1.3);
+                        }
+                        damagePlayer(
+                            8,
+                            'Caught by The Jolly Christmas and his Yellow Keys!',
+                            Math.cos(angToPlayer) * 16,
+                            Math.sin(angToPlayer) * 16
+                        );
+                    }
+                } else if (en.type === 'yellow_key') {
+                    // Little yellow key monsters summoned by The Jolly Christmas
+                    en.jinglePhase += 0.25;
+                    if (!playerIsInvisible) {
+                        en.vx = Math.cos(angToPlayer) * en.speed;
+                        en.vy = Math.sin(angToPlayer) * en.speed;
+                    }
+                    en.x += en.vx;
+                    en.y += en.vy;
+                    resolveCircleObstacle(en, en.radius, false);
+
+                    if (dPlayer < en.radius + 10) {
+                        damagePlayer(
+                            5,
+                            'Locked down by a Yellow Key monster!',
+                            Math.cos(angToPlayer) * 14,
+                            Math.sin(angToPlayer) * 14
+                        );
+                    }
+                } else if (en.type === 'z_enemy') {
+                    // Z: Tall pitch black figure with 2 claw hands, 200 health | Chase Stickman when nearby | Medium | Touch: deals 30 health
+                    en.clawPhase += 0.18;
+                    const chaseRange = 360;
+                    if (!playerIsInvisible && dPlayer < chaseRange) {
+                        en.vx = Math.cos(angToPlayer) * en.speed;
+                        en.vy = Math.sin(angToPlayer) * en.speed;
+                    } else {
+                        en.wanderAngle += (Math.random() - 0.5) * 0.08;
+                        en.vx = Math.cos(en.wanderAngle) * (en.speed * 0.5);
+                        en.vy = Math.sin(en.wanderAngle) * (en.speed * 0.5);
+                    }
+                    if (Math.abs(en.vx) > 0.1) en.facing = en.vx >= 0 ? 1 : -1;
+
+                    en.x += en.vx;
+                    en.y += en.vy;
+                    resolveCircleObstacle(en, en.radius, false);
+
+                    if (en.x < 38) { en.x = 38; en.wanderAngle = 0; }
+                    if (en.x > canvas.width - 38) { en.x = canvas.width - 38; en.wanderAngle = Math.PI; }
+                    if (en.y < 102) { en.y = 102; en.wanderAngle = Math.PI / 2; }
+                    if (en.y > canvas.height - 38) { en.y = canvas.height - 38; en.wanderAngle = -Math.PI / 2; }
+
+                    if (dPlayer < en.radius + 11) {
+                        damagePlayer(
+                            30,
+                            'Slashed by Z\'s pitch-black claws (-30 HP)!',
+                            Math.cos(angToPlayer) * 20,
+                            Math.sin(angToPlayer) * 20
+                        );
+                    }
+                } else if (en.type === 'joe_net_monster') {
+                    // JOE NET MONSTER: Has a big horn and blue | Chase Stickman when nearby | Fast | Touch: die
+                    en.stepPhase += 0.25;
+                    const chaseRange = 380;
+                    if (!playerIsInvisible && dPlayer < chaseRange) {
+                        en.vx = Math.cos(angToPlayer) * en.speed;
+                        en.vy = Math.sin(angToPlayer) * en.speed;
+                    } else {
+                        en.wanderAngle += (Math.random() - 0.5) * 0.12;
+                        en.vx = Math.cos(en.wanderAngle) * (en.speed * 0.55);
+                        en.vy = Math.sin(en.wanderAngle) * (en.speed * 0.55);
+                    }
+                    en.x += en.vx;
+                    en.y += en.vy;
+                    resolveCircleObstacle(en, en.radius, false);
+
+                    if (en.x < 40) { en.x = 40; en.wanderAngle = 0; }
+                    if (en.x > canvas.width - 40) { en.x = canvas.width - 40; en.wanderAngle = Math.PI; }
+                    if (en.y < 102) { en.y = 102; en.wanderAngle = Math.PI / 2; }
+                    if (en.y > canvas.height - 40) { en.y = canvas.height - 40; en.wanderAngle = -Math.PI / 2; }
 
                     if (dPlayer < en.radius + 11) {
                         damagePlayer(
                             999,
-                            'Defeated in one hit by JOE NET MONSTER!',
+                            'Defeated on touch by JOE NET MONSTER!',
                             0,
                             0,
                             true,
@@ -2128,7 +2468,7 @@
                         );
                     }
                 } else if (en.type === 'meow') {
-                    // meow: Slow angry cat that bounces up and down, 6 HP down on touch
+                    // meow: Slow angry cat that jumps, 6 HP down on touch
                     en.bouncePhase += 0.14;
                     en.x += en.vx;
                     en.y += en.vy;
@@ -2159,16 +2499,16 @@
 
                     en.shootTimer--;
                     if (en.shootTimer <= 0) {
-                        en.shootTimer = 70;
+                        en.shootTimer = 75;
                         if (!playerIsInvisible) {
-                            const spread = [-0.28, -0.1, 0.1, 0.28];
+                            const spread = [-0.26, -0.09, 0.09, 0.26];
                             for (const off of spread) {
                                 const a = angToPlayer + off;
                                 game.enemyProjectiles.push({
                                     x: en.x - 28,
                                     y: en.y + Math.sin(a) * 18,
-                                    vx: Math.cos(a) * 5.0,
-                                    vy: Math.sin(a) * 5.0,
+                                    vx: Math.cos(a) * 4.8,
+                                    vy: Math.sin(a) * 4.8,
                                     radius: 7,
                                     damage: 12,
                                     color: '#ffd700',
@@ -2180,9 +2520,8 @@
                         }
                     }
 
-                    // Summon escort drones up to the 4-enemy cap
                     en.spawnTimer--;
-                    if (en.spawnTimer <= 0 && game.enemies.length < MAX_ALIENS_PER_LEVEL) {
+                    if (en.spawnTimer <= 0 && game.enemies.length < BOSS_LEVEL_TOTAL_ENEMIES) {
                         en.spawnTimer = 240;
                         game.enemies.push(createEnemy('mini_x', en.x - 42, en.y + 24, game.enemies.length));
                         game.totalAliens++;
@@ -2431,9 +2770,10 @@
                         );
                     }
                 } else if (en.type === 'boss_x' || en.type === 'boss_x2') {
-                    en.floatPhase += 0.09;
+                    // Slightly debuffed Boss X & Boss X-2: manageable projectiles & heavy (non-instakill) contact damage
+                    en.floatPhase += 0.08;
                     en.x += en.vx;
-                    en.y += en.vy + Math.sin(en.floatPhase) * 1.4;
+                    en.y += en.vy + Math.sin(en.floatPhase) * 1.2;
 
                     if (en.x < 60) { en.x = 60; en.vx = Math.abs(en.vx); }
                     if (en.x > canvas.width - 60) { en.x = canvas.width - 60; en.vx = -Math.abs(en.vx); }
@@ -2442,22 +2782,22 @@
 
                     en.shootTimer--;
                     if (en.shootTimer <= 0) {
-                        en.shootTimer = en.type === 'boss_x2' ? 68 : 85;
+                        en.shootTimer = en.type === 'boss_x2' ? 84 : 98;
                         if (!playerIsInvisible) {
-                            const spread = en.type === 'boss_x2' ? [-0.24, 0, 0.24] : [-0.15, 0.15];
+                            const spread = en.type === 'boss_x2' ? [-0.22, 0, 0.22] : [-0.14, 0.14];
                             for (const off of spread) {
                                 const a = angToPlayer + off;
                                 game.enemyProjectiles.push({
                                     x: en.x + Math.cos(a) * 24,
                                     y: en.y + Math.sin(a) * 24,
-                                    vx: Math.cos(a) * 4.8,
-                                    vy: Math.sin(a) * 4.8,
-                                    radius: 6.5,
-                                    damage: 12,
+                                    vx: Math.cos(a) * 4.2,
+                                    vy: Math.sin(a) * 4.2,
+                                    radius: 6,
+                                    damage: 9,
                                     color: '#ff2438',
                                     kind: 'zap_bolt',
                                     reason: `Blasted by ${en.name}!`,
-                                    life: 130
+                                    life: 125
                                 });
                             }
                         }
@@ -2465,8 +2805,8 @@
 
                     if (en.type === 'boss_x2' && en.spawnTimer !== undefined) {
                         en.spawnTimer--;
-                        if (en.spawnTimer <= 0 && game.enemies.length < MAX_ALIENS_PER_LEVEL) {
-                            en.spawnTimer = 240;
+                        if (en.spawnTimer <= 0 && game.enemies.length < BOSS_LEVEL_TOTAL_ENEMIES) {
+                            en.spawnTimer = 260;
                             game.enemies.push(createEnemy('mini_x', en.x - 28, en.y + 18, game.enemies.length));
                             game.totalAliens++;
                             addPopup(en.x, en.y - 36, 'X-2 SPAWNED MINI X!', '#ff2438');
@@ -2474,13 +2814,12 @@
                     }
 
                     if (dPlayer < en.radius + 10) {
+                        const contactDmg = en.type === 'boss_x2' ? 50 : 40;
                         damagePlayer(
-                            999,
-                            `Touched ${en.name} — instant defeat!`,
-                            0,
-                            0,
-                            true,
-                            false
+                            contactDmg,
+                            `Crushed by ${en.name}!`,
+                            Math.cos(angToPlayer) * 24,
+                            Math.sin(angToPlayer) * 24
                         );
                     }
                 } else if (en.type === 'mini_x') {
@@ -2494,7 +2833,7 @@
 
                     if (dPlayer < en.radius + 10) {
                         damagePlayer(
-                            14,
+                            10,
                             'Hit by Mini X!',
                             Math.cos(angToPlayer) * 16,
                             Math.sin(angToPlayer) * 16
@@ -2550,7 +2889,6 @@
 
         // ==================== RENDERING ====================
 
-        // THE OVERSEER: Giant watching eye in space background (does nothing, just watches you!)
         function drawOverseer() {
             const eyeX = canvas.width * 0.5;
             const eyeY = 98;
@@ -2560,7 +2898,6 @@
             ctx.save();
             ctx.translate(eyeX, eyeY);
 
-            // Soft cosmic aura around the Overseer
             const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 72);
             aura.addColorStop(0, 'rgba(168, 85, 247, 0.25)');
             aura.addColorStop(1, 'rgba(168, 85, 247, 0)');
@@ -2569,7 +2906,6 @@
             ctx.arc(0, 0, 72, 0, Math.PI * 2);
             ctx.fill();
 
-            // Sclera (almond eye outline)
             ctx.fillStyle = '#f8fafc';
             ctx.strokeStyle = '#c084fc';
             ctx.lineWidth = 2.2;
@@ -2581,14 +2917,12 @@
             ctx.fill();
             ctx.stroke();
 
-            // Clip inside eye so iris/pupil smoothly tracks the astronaut
             ctx.clip();
             const lookAngle = Math.atan2(player.y - eyeY, player.x - eyeX);
             const lookDist = Math.min(16, dist(player.x, player.y, eyeX, eyeY) * 0.035);
             const px = Math.cos(lookAngle) * lookDist;
             const py = Math.sin(lookAngle) * (lookDist * 0.45);
 
-            // Glowing Iris
             ctx.fillStyle = '#7e22ce';
             ctx.beginPath();
             ctx.arc(px, py, 14, 0, Math.PI * 2);
@@ -2599,13 +2933,11 @@
             ctx.arc(px, py, 10, 0, Math.PI * 2);
             ctx.fill();
 
-            // Dark Pupil
             ctx.fillStyle = '#05050a';
             ctx.beginPath();
             ctx.arc(px, py, 5.2, 0, Math.PI * 2);
             ctx.fill();
 
-            // Eye Glint
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(px - 3, py - 3, 2.2, 0, Math.PI * 2);
@@ -2633,10 +2965,8 @@
             }
             ctx.globalAlpha = 1;
 
-            // Giant Overseer Eye in Space watching you!
             drawOverseer();
 
-            // Distant Ringed Planet in Infinite Space
             const dpX = canvas.width * 0.22;
             const dpY = 104;
             ctx.save();
@@ -2652,7 +2982,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Planet Horizon & Ground
             const horizonY = 122;
             ctx.fillStyle = theme.groundFill;
             ctx.beginPath();
@@ -2670,7 +2999,6 @@
             ctx.quadraticCurveTo(canvas.width * 0.5, horizonY - 10, canvas.width, horizonY + 12);
             ctx.stroke();
 
-            // Planet-Specific Scenery Props
             for (const prop of game.sceneryProps) {
                 const shimmer = 0.65 + 0.35 * Math.sin(game.frame * 0.08 + prop.shimmerPhase);
                 ctx.save();
@@ -2731,7 +3059,6 @@
                 ctx.restore();
             }
 
-            // Rocky Craters & Rising Lava
             for (const crater of game.craters) {
                 ctx.fillStyle = theme.craterRim;
                 ctx.beginPath();
@@ -2763,7 +3090,6 @@
                 }
             }
 
-            // Rocky Boulders
             for (const rock of game.rocks) {
                 ctx.fillStyle = theme.rockColor;
                 ctx.strokeStyle = theme.rockHighlight;
@@ -2836,7 +3162,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // THE ALIEN CROWN
             ctx.fillStyle = '#ffd700';
             ctx.strokeStyle = '#fff5a8';
             ctx.lineWidth = 1.4;
@@ -2915,11 +3240,269 @@
 
                 const bossScale = en.isBoss ? 1.45 : 1.0;
 
-                if (en.type === 'joe_net_monster') {
-                    // JOE NET MONSTER: Tall strong powerful pink monster, black skin, big horn on top of head, blue headband, yellow jumpsuit
+                if (en.type === 'caseoh') {
+                    // caseoh: Yellow like cheese, floats/bounces up and down
+                    const bob = -Math.abs(Math.sin(en.bouncePhase)) * 8;
+                    ctx.save();
+                    ctx.translate(0, bob);
+
+                    // Cheese wedge/chunk body
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : (en.weakened ? '#fef08a' : '#facc15');
+                    ctx.strokeStyle = '#ca8a04';
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(-19, 12);
+                    ctx.lineTo(19, 12);
+                    ctx.lineTo(14, -14);
+                    ctx.lineTo(-14, -14);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Swiss cheese holes
+                    ctx.fillStyle = '#eab308';
+                    ctx.beginPath();
+                    ctx.arc(-8, 4, 3.2, 0, Math.PI * 2);
+                    ctx.arc(8, 5, 2.8, 0, Math.PI * 2);
+                    ctx.arc(0, -8, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Expressive Eyes & Mouth
+                    ctx.fillStyle = '#18181b';
+                    ctx.beginPath();
+                    ctx.arc(-5.5, -3, 2.4, 0, Math.PI * 2);
+                    ctx.arc(5.5, -3, 2.4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#18181b';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.arc(0, 3, 4.5, 0, Math.PI);
+                    ctx.stroke();
+
+                    ctx.restore();
+                } else if (en.type === 'lightning_lilly') {
+                    // lightning lilly: Blue lightning bolt with 6 rock legs and NO torso or hands or arms
+                    const jitter = en.disabled ? 0 : Math.sin(en.sparkPhase * 2) * 1.5;
+
+                    // 6 Rock Legs (3 on left, 3 on right, attached directly to bolt base)
+                    const legPositions = [-11, -6, -2, 2, 6, 11];
+                    legPositions.forEach((lx, i) => {
+                        const side = i < 3 ? -1 : 1;
+                        ctx.fillStyle = '#78716c';
+                        ctx.strokeStyle = '#d6d3d1';
+                        ctx.lineWidth = 1.3;
+                        ctx.beginPath();
+                        ctx.roundRect(lx - 2.5, 8, 5, 11, 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    });
+
+                    // Blue Lightning Bolt Shape (no torso, no arms, no hands)
+                    ctx.save();
+                    ctx.translate(jitter, 0);
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : (en.disabled ? '#64748b' : '#38bdf8');
+                    ctx.strokeStyle = en.disabled ? '#94a3b8' : '#e0f2fe';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(3, -24);
+                    ctx.lineTo(-10, -4);
+                    ctx.lineTo(-1, -4);
+                    ctx.lineTo(-6, 12);
+                    ctx.lineTo(11, -7);
+                    ctx.lineTo(2, -7);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Eyes on the lightning bolt
+                    ctx.fillStyle = en.disabled ? '#1e293b' : '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(-2, -9, 2, 0, Math.PI * 2);
+                    ctx.arc(3.5, -9, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                } else if (en.type === 'gom') {
+                    // Gom: Blue ball with white eyes and two legs
+                    const legSwing = Math.sin(en.stepPhase) * 3.5;
+
+                    // Two Legs
+                    ctx.strokeStyle = '#1d4ed8';
+                    ctx.lineWidth = 3.2;
+                    ctx.beginPath();
+                    ctx.moveTo(-5, 11);
+                    ctx.lineTo(-6 - legSwing, 19);
+                    ctx.moveTo(5, 11);
+                    ctx.lineTo(6 + legSwing, 19);
+                    ctx.stroke();
+
+                    // Blue Ball Body
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#2563eb';
+                    ctx.strokeStyle = '#93c5fd';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 14, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // White Eyes
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(-4.5, -2, 3.6, 0, Math.PI * 2);
+                    ctx.arc(4.5, -2, 3.6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath();
+                    ctx.arc(-4, -2, 1.5, 0, Math.PI * 2);
+                    ctx.arc(5, -2, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (en.type === 'jolly_christmas') {
+                    // The Jolly Christmas: Santa Claus that looks like a zombie
+                    const step = Math.sin(en.stepPhase) * 3;
+
+                    // Zombie Santa Boots
+                    ctx.fillStyle = '#18181b';
+                    ctx.fillRect(-9, 12 + step * 0.4, 7, 9);
+                    ctx.fillRect(2, 12 - step * 0.4, 7, 9);
+
+                    // Tattered Red Santa Coat
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#b91c1c';
+                    ctx.strokeStyle = '#450a0a';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.roundRect(-12, -5, 24, 19, 4);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // White/Dirty Fur Trim & Black Belt
+                    ctx.fillStyle = '#d1d5db';
+                    ctx.fillRect(-12, 10, 24, 4);
+                    ctx.fillStyle = '#18181b';
+                    ctx.fillRect(-12, 3, 24, 4);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(-3, 2.5, 6, 5);
+
+                    // Zombie-Green Santa Head
+                    ctx.fillStyle = en.hitFlash > 0 ? '#dcfce7' : '#65a30d';
+                    ctx.strokeStyle = '#365314';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.arc(0, -13, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Ragged Zombie Beard
+                    ctx.fillStyle = '#e5e7eb';
+                    ctx.beginPath();
+                    ctx.moveTo(-8, -11);
+                    ctx.lineTo(-5, -2);
+                    ctx.lineTo(0, -5);
+                    ctx.lineTo(5, -2);
+                    ctx.lineTo(8, -11);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Santa Hat with Pom-Pom
+                    ctx.fillStyle = '#dc2626';
+                    ctx.beginPath();
+                    ctx.moveTo(-9, -18);
+                    ctx.lineTo(3, -30);
+                    ctx.lineTo(9, -18);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f3f4f6';
+                    ctx.fillRect(-10, -20, 20, 3.5);
+                    ctx.beginPath();
+                    ctx.arc(4, -30, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Glowing Zombie Eyes
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(-3.5, -14, 2, 0, Math.PI * 2);
+                    ctx.arc(3.5, -14, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (en.type === 'yellow_key') {
+                    // Little Yellow Key Monster (The Jolly Christmas's friend)
+                    const wiggle = Math.sin(en.jinglePhase) * 0.18;
+                    ctx.save();
+                    ctx.rotate(wiggle);
+
+                    ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#facc15';
+                    ctx.strokeStyle = '#854d0e';
+                    ctx.lineWidth = 1.8;
+
+                    // Key Bow (Round Head)
+                    ctx.beginPath();
+                    ctx.arc(0, -6, 7.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Keyhole Eyes
+                    ctx.fillStyle = '#18181b';
+                    ctx.beginPath();
+                    ctx.arc(-2.5, -6.5, 1.5, 0, Math.PI * 2);
+                    ctx.arc(2.5, -6.5, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Key Shaft & Teeth
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(-2.5, 1, 5, 12);
+                    ctx.strokeRect(-2.5, 1, 5, 12);
+                    ctx.fillRect(2.5, 5, 4.5, 3);
+                    ctx.fillRect(2.5, 10, 4.5, 3);
+
+                    ctx.restore();
+                } else if (en.type === 'z_enemy') {
+                    // Z: Tall pitch black figure with 2 claw hands
+                    const clawSwing = Math.sin(en.clawPhase) * 4;
+
+                    // Tall Pitch-Black Shadow Body
+                    ctx.fillStyle = en.hitFlash > 0 ? '#52525b' : '#050507';
+                    ctx.strokeStyle = '#a855f7';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(-11, 20);
+                    ctx.lineTo(-9, -24);
+                    ctx.quadraticCurveTo(0, -33, 9, -24);
+                    ctx.lineTo(11, 20);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // 2 Sharp Claw Hands
+                    ctx.strokeStyle = '#e4e4e7';
+                    ctx.lineWidth = 2.2;
+                    // Left Claw Hand
+                    ctx.beginPath();
+                    ctx.moveTo(-10, -4);
+                    ctx.lineTo(-21, 2 + clawSwing);
+                    ctx.moveTo(-21, 2 + clawSwing); ctx.lineTo(-27, -2 + clawSwing);
+                    ctx.moveTo(-21, 2 + clawSwing); ctx.lineTo(-28, 3 + clawSwing);
+                    ctx.moveTo(-21, 2 + clawSwing); ctx.lineTo(-26, 8 + clawSwing);
+                    ctx.stroke();
+
+                    // Right Claw Hand
+                    ctx.beginPath();
+                    ctx.moveTo(10, -4);
+                    ctx.lineTo(21, 2 - clawSwing);
+                    ctx.moveTo(21, 2 - clawSwing); ctx.lineTo(27, -2 - clawSwing);
+                    ctx.moveTo(21, 2 - clawSwing); ctx.lineTo(28, 3 - clawSwing);
+                    ctx.moveTo(21, 2 - clawSwing); ctx.lineTo(26, 8 - clawSwing);
+                    ctx.stroke();
+
+                    // Glowing Slit Eyes
+                    ctx.fillStyle = '#ff2438';
+                    ctx.beginPath();
+                    ctx.ellipse(-4, -18, 2.5, 1.4, -0.2, 0, Math.PI * 2);
+                    ctx.ellipse(4, -18, 2.5, 1.4, 0.2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (en.type === 'joe_net_monster') {
+                    // JOE NET MONSTER: Tall strong powerful blue & pink monster with big horn on top of head
                     const step = Math.sin(en.stepPhase) * 3.5;
 
-                    // Yellow jumpsuit boots & legs
                     ctx.fillStyle = '#eab308';
                     ctx.strokeStyle = '#854d0e';
                     ctx.lineWidth = 1.6;
@@ -2928,26 +3511,16 @@
                     ctx.fillRect(2, 10 - step * 0.4, 8, 12);
                     ctx.strokeRect(2, 10 - step * 0.4, 8, 12);
 
-                    // Strong Yellow Jumpsuit Torso
-                    ctx.fillStyle = en.hitFlash > 0 ? '#fef08a' : '#facc15';
-                    ctx.strokeStyle = '#ca8a04';
+                    ctx.fillStyle = en.hitFlash > 0 ? '#bae6fd' : '#2563eb';
+                    ctx.strokeStyle = '#1d4ed8';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     ctx.roundRect(-14, -10, 28, 22, 4);
                     ctx.fill();
                     ctx.stroke();
 
-                    // Jumpsuit zipper line
-                    ctx.strokeStyle = '#713f12';
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.moveTo(0, -10);
-                    ctx.lineTo(0, 12);
-                    ctx.stroke();
-
-                    // Muscular Black-Skinned Arms
                     ctx.fillStyle = '#18181b';
-                    ctx.strokeStyle = '#ec4899';
+                    ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.arc(-17, -1, 6, 0, Math.PI * 2);
@@ -2955,8 +3528,7 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Tall Pink Monster Head with Black Skin Accent
-                    ctx.fillStyle = en.hitFlash > 0 ? '#fbcfe8' : '#ec4899';
+                    ctx.fillStyle = en.hitFlash > 0 ? '#dbeafe' : '#3b82f6';
                     ctx.strokeStyle = '#18181b';
                     ctx.lineWidth = 2.2;
                     ctx.beginPath();
@@ -2964,14 +3536,8 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Black skin face patch
-                    ctx.fillStyle = '#18181b';
-                    ctx.beginPath();
-                    ctx.ellipse(0, -16, 9, 6, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
                     // Blue Headband
-                    ctx.fillStyle = '#2563eb';
+                    ctx.fillStyle = '#0284c7';
                     ctx.strokeStyle = '#93c5fd';
                     ctx.lineWidth = 1.2;
                     ctx.fillRect(-13, -24, 26, 4.5);
@@ -2982,26 +3548,23 @@
                     ctx.strokeStyle = '#d97706';
                     ctx.lineWidth = 1.6;
                     ctx.beginPath();
-                    ctx.moveTo(-4, -28);
-                    ctx.lineTo(0, -42);
-                    ctx.lineTo(4, -28);
+                    ctx.moveTo(-5, -28);
+                    ctx.lineTo(0, -44);
+                    ctx.lineTo(5, -28);
                     ctx.closePath();
                     ctx.fill();
                     ctx.stroke();
 
-                    // Fierce Glowing Eyes
                     ctx.fillStyle = '#fef08a';
                     ctx.beginPath();
                     ctx.arc(-4.5, -17, 2.3, 0, Math.PI * 2);
                     ctx.arc(4.5, -17, 2.3, 0, Math.PI * 2);
                     ctx.fill();
                 } else if (en.type === 'meow') {
-                    // meow: Angry jumping cat
                     const jumpY = -Math.abs(Math.sin(en.bouncePhase)) * 10;
                     ctx.save();
                     ctx.translate(0, jumpY);
 
-                    // Swishing cat tail
                     ctx.strokeStyle = '#f97316';
                     ctx.lineWidth = 3;
                     ctx.beginPath();
@@ -3009,7 +3572,6 @@
                     ctx.quadraticCurveTo(18, -4 + Math.sin(en.bouncePhase * 2) * 4, 16, -12);
                     ctx.stroke();
 
-                    // Pointed Cat Ears
                     ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#ea580c';
                     ctx.beginPath();
                     ctx.moveTo(-12, -6); ctx.lineTo(-10, -18); ctx.lineTo(-3, -10);
@@ -3021,7 +3583,6 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    // Cat Head & Body
                     ctx.fillStyle = en.hitFlash > 0 ? '#fed7aa' : '#f97316';
                     ctx.strokeStyle = '#7c2d12';
                     ctx.lineWidth = 1.8;
@@ -3030,14 +3591,12 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Angry Slanted Eyes
                     ctx.fillStyle = '#fef08a';
                     ctx.beginPath();
                     ctx.arc(-4.5, -2, 2.7, 0, Math.PI * 2);
                     ctx.arc(4.5, -2, 2.7, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Angry V-Eyebrows
                     ctx.strokeStyle = '#18181b';
                     ctx.lineWidth = 1.8;
                     ctx.beginPath();
@@ -3045,7 +3604,6 @@
                     ctx.moveTo(8, -6); ctx.lineTo(2, -3);
                     ctx.stroke();
 
-                    // Whiskers
                     ctx.lineWidth = 1.1;
                     ctx.beginPath();
                     ctx.moveTo(-15, 1); ctx.lineTo(-9, 2);
@@ -3054,12 +3612,10 @@
 
                     ctx.restore();
                 } else if (en.type === 'mothership_boss') {
-                    // LEVEL 15 FINAL BOSS: MOTHERSHIP BOSS
                     const hover = Math.sin(en.floatPhase) * 5;
                     ctx.save();
                     ctx.translate(0, hover);
 
-                    // Tractor Beam Glow
                     ctx.fillStyle = 'rgba(255, 215, 0, 0.14)';
                     ctx.beginPath();
                     ctx.moveTo(-24, 14);
@@ -3069,7 +3625,6 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    // Massive Armored Saucer Hull
                     ctx.fillStyle = en.hitFlash > 0 ? '#ffffff' : '#311042';
                     ctx.strokeStyle = '#ffd700';
                     ctx.lineWidth = 3;
@@ -3078,7 +3633,6 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Glowing Core Lights
                     for (let i = -3; i <= 3; i++) {
                         ctx.fillStyle = i % 2 === 0 ? '#ff2438' : '#38f2ff';
                         ctx.beginPath();
@@ -3086,7 +3640,6 @@
                         ctx.fill();
                     }
 
-                    // Command Dome
                     ctx.fillStyle = 'rgba(255, 36, 56, 0.35)';
                     ctx.strokeStyle = '#ff2438';
                     ctx.lineWidth = 2.5;
@@ -3096,7 +3649,6 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Crown emblem on Mothership
                     ctx.fillStyle = '#ffd700';
                     ctx.beginPath();
                     ctx.moveTo(-10, -10);
@@ -3403,7 +3955,7 @@
 
                 // Enemy / Boss Name & HP Bar
                 const barW = en.isBoss ? 76 : 34;
-                const topOffset = en.type === 'joe_net_monster' ? -46 : (en.isBoss ? -52 : -32);
+                const topOffset = en.type === 'joe_net_monster' ? -46 : (en.isBoss ? -52 : -34);
 
                 ctx.font = en.isBoss ? 'bold 12px Courier New' : 'bold 10px Courier New';
                 ctx.textAlign = 'center';
@@ -3443,7 +3995,6 @@
             const hoverOffset = isFlying ? -9 + Math.sin(game.frame * 0.3) * 3 : 0;
 
             if (isFlying) {
-                // Ground shadow when flying with Jet Pack
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
                 ctx.beginPath();
                 ctx.ellipse(x, y + 11, 10, 4, 0, 0, Math.PI * 2);
@@ -3468,7 +4019,6 @@
             const headY = neckY - headRadius;
             const shoulderY = neckY + 4;
 
-            // Astronaut Oxygen Backpack + Jet Pack Thruster Nozzles
             ctx.fillStyle = isFlying ? '#fb923c' : (player.o2 > 30 ? '#38bdf8' : '#ef4444');
             ctx.fillRect(x - facing * 8, neckY + 1, 5, 11);
 
@@ -3482,12 +4032,10 @@
                 ctx.fill();
             }
 
-            // Stickman Head
             ctx.beginPath();
             ctx.arc(x, headY, headRadius, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Astronaut Glass Helmet Bubble
             ctx.strokeStyle = '#7ef9ff';
             ctx.fillStyle = 'rgba(126, 249, 255, 0.16)';
             ctx.lineWidth = 1.4;
@@ -3496,13 +4044,11 @@
             ctx.fill();
             ctx.stroke();
 
-            // Visor Eye
             ctx.fillStyle = '#38f2ff';
             ctx.beginPath();
             ctx.arc(x + facing * 2.3, headY - 0.5, 1.4, 0, Math.PI * 2);
             ctx.fill();
 
-            // Torso
             ctx.strokeStyle = isInvis ? '#a5f3fc' : (isPhasing ? '#38f2ff' : '#ffffff');
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -3510,7 +4056,6 @@
             ctx.lineTo(x, y);
             ctx.stroke();
 
-            // Legs
             const legSwing = isFlying ? 2 : Math.sin(walkFrame) * 6;
             ctx.beginPath();
             ctx.moveTo(x, y);
@@ -3519,14 +4064,12 @@
             ctx.lineTo(x + legSwing, y + legLength);
             ctx.stroke();
 
-            // Back Arm
             const armSwing = Math.sin(walkFrame + Math.PI) * 4;
             ctx.beginPath();
             ctx.moveTo(x, shoulderY);
             ctx.lineTo(x - facing * 4 - armSwing, shoulderY + 6);
             ctx.stroke();
 
-            // Front Arm + Space Capture Blaster
             const gunX = x + facing * 7;
             const gunY = shoulderY + 2;
             ctx.beginPath();
@@ -3581,7 +4124,6 @@
 
             for (const p of game.projectiles) {
                 if (p.isMathNumber) {
-                    // Math Ray projectile: glowing flying number showing its exact damage!
                     ctx.save();
                     ctx.fillStyle = '#3b0764';
                     ctx.strokeStyle = '#e879f9';
@@ -3679,7 +4221,6 @@
             ctx.strokeStyle = '#ffffff';
             ctx.strokeRect(14, 19, barW, 9);
 
-            // O2 OXYGEN BAR
             const dmgMult = getO2DamageMultiplier().toFixed(1);
             ctx.fillStyle = player.o2 > 25 ? '#38bdf8' : '#ff2a55';
             ctx.fillText(`O2 TANK: ${Math.ceil(player.o2)}% (${dmgMult}x DMG)`, 14, 41);
@@ -3716,7 +4257,6 @@
             // Powers Status Line
             ctx.font = 'bold 10px Courier New';
 
-            // [F] Jet Pack
             let jetLabel = `[F] JET:RDY`;
             ctx.fillStyle = '#fb923c';
             if (player.jetpackTimer > 0) {
@@ -3728,11 +4268,9 @@
             }
             ctx.fillText(jetLabel, canvas.width / 2 - 210, 55);
 
-            // [SHIFT] Math Ray
             ctx.fillStyle = player.mathRayCooldown <= 0 ? '#e879f9' : '#94a3b8';
             ctx.fillText(`[SHIFT] MATH:${player.mathRayCooldown <= 0 ? 'RDY' : player.mathRayCooldown.toFixed(1) + 's'}`, canvas.width / 2 - 105, 55);
 
-            // [SPACE] Invisibility
             let invisLabel = `[SPC] INVIS:RDY`;
             ctx.fillStyle = '#a5f3fc';
             if (player.invisibleTimer > 0) {
@@ -3744,11 +4282,9 @@
             }
             ctx.fillText(invisLabel, canvas.width / 2 + 12, 55);
 
-            // [Q] Phase
             ctx.fillStyle = player.phaseCooldown <= 0 ? '#38f2ff' : '#ffae00';
             ctx.fillText(`[Q] PHASE:${player.phaseCooldown <= 0 ? 'RDY' : player.phaseCooldown.toFixed(1) + 's'}`, canvas.width / 2 + 122, 55);
 
-            // [E] FOR SCIENCE & [G] Big Beam
             ctx.fillStyle = !player.forScienceUsed ? '#4dff88' : '#777777';
             ctx.fillText(`[E] SCI:${!player.forScienceUsed ? '50%' : 'USED'}`, canvas.width / 2 + 215, 55);
 
@@ -3789,7 +4325,6 @@
             }
         }
 
-        // LARGE PER-LEVEL TUTORIAL & MISSION POP-UP MODAL
         function drawTutorialModal() {
             if (!game.tutorialOpen || game.state !== 'PLAYING' || game.shopOpen) return;
 
@@ -3821,7 +4356,6 @@
             ctx.font = 'bold 13px Courier New';
             ctx.fillText(theme.name, canvas.width / 2, by + 50);
 
-            // Game Mode Switcher Buttons
             const modeBtnW = 210;
             const modeBtnH = 34;
             const modeY = by + 76;
@@ -3845,7 +4379,6 @@
             ctx.fillStyle = game.mode === 'BOSS_RUSH' ? '#ffd700' : '#cbd5e1';
             ctx.fillText('[2] BOSS RUSH MODE', bossBtnX + modeBtnW / 2, modeY + 21);
 
-            // What To Do Box
             const objY = by + 124;
             ctx.fillStyle = 'rgba(255, 215, 0, 0.12)';
             ctx.strokeStyle = '#ffd700';
@@ -3861,7 +4394,6 @@
             ctx.font = 'bold 13px Courier New';
             ctx.fillText(theme.objective, canvas.width / 2, objY + 42);
 
-            // Careful Button Controls Breakdown (2 Columns)
             const ctrlY = by + 196;
             ctx.textAlign = 'left';
             ctx.fillStyle = '#38f2ff';
@@ -3905,7 +4437,6 @@
                 ctx.fillText(item.desc, col2X, rowY + 15);
             });
 
-            // BIG LETTERS CALLOUT AT BOTTOM
             const startBtnW = Math.min(540, boxW - 48);
             const startBtnH = 50;
             const startBtnX = (canvas.width - startBtnW) / 2;

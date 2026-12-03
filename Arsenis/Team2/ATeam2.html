@@ -39,92 +39,77 @@
         }
     </style>
 </head>
-<body class="h-screen w-screen flex flex-col items-center overflow-hidden bg-black p-2 md:p-3">
+<body class="h-screen w-screen flex flex-col items-center overflow-hidden bg-black p-1 md:p-1.5">
 
-    <!-- Top DOM HUD Bar -->
-    <header class="w-full max-w-[1340px] flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-slate-700/80 backdrop-blur-md rounded-xl px-3.5 py-2 mb-2 shadow-lg z-10">
-        <div class="flex items-center gap-2.5">
-            <span class="text-2xl">🚀</span>
-            <div>
-                <h1 class="text-base md:text-lg font-bold tracking-wide text-amber-300 leading-tight">
-                    MISSION: GET HOME
-                </h1>
-                <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
-                    Space Force • Arsenis Team 2
-                </p>
-            </div>
+    <!-- Compact Top DOM HUD / Name Bar (Smaller for bigger playing space) -->
+    <header class="w-full flex flex-wrap items-center justify-between gap-1.5 bg-slate-950/90 border border-slate-700/80 backdrop-blur-md rounded-lg px-2.5 py-1 mb-1 shadow-lg z-10">
+        <div class="flex items-center gap-1.5">
+            <span class="text-base">🚀</span>
+            <h1 class="text-xs md:text-sm font-bold tracking-wide text-amber-300 leading-none">
+                MISSION: GET HOME
+            </h1>
+            <span class="hidden sm:inline-block text-[9px] text-slate-400 font-semibold uppercase tracking-wider border-l border-slate-700 pl-1.5">
+                Arsenis Team 2
+            </span>
         </div>
 
-        <!-- Live Stat Badges -->
-        <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+        <!-- Compact Live Stat Badges -->
+        <div class="flex flex-wrap items-center gap-1 md:gap-1.5">
             <!-- Level / Sector Badge (1 to 10) -->
-            <div id="levelCard" class="flex items-center gap-2 bg-slate-900 border border-purple-400/50 rounded-xl px-2.5 py-1.5 shadow">
-                <span class="text-base">🌌</span>
-                <div>
-                    <div id="sectorLabel" class="text-[9px] uppercase tracking-wider text-purple-300 font-bold">Solar Orbit</div>
-                    <div class="font-fredoka text-sm md:text-base font-bold text-white leading-none">
-                        LVL <span id="levelNum">1</span> <span class="text-slate-400 text-xs">/ 10</span>
-                    </div>
+            <div id="levelCard" class="flex items-center gap-1.5 bg-slate-900 border border-purple-400/50 rounded-lg px-2 py-0.5 shadow">
+                <span class="text-xs">🌌</span>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="font-fredoka text-xs font-bold text-white leading-none">
+                        LVL <span id="levelNum">1</span><span class="text-slate-400 text-[10px]">/10</span>
+                    </span>
+                    <span id="sectorLabel" class="hidden md:inline text-[9px] uppercase tracking-wider text-purple-300 font-bold">Solar Orbit</span>
                 </div>
             </div>
 
-            <!-- Star Counter (Goal: 250) -->
-            <div id="starCard" class="flex items-center gap-2 bg-slate-900 border border-amber-400/50 rounded-xl px-2.5 py-1.5 shadow">
-                <span class="text-base">⭐</span>
-                <div>
-                    <div class="text-[9px] uppercase tracking-wider text-amber-300 font-bold">Stars / Fuel</div>
-                    <div class="font-fredoka text-sm md:text-base font-bold text-white leading-none">
-                        <span id="starCount">0</span> <span class="text-slate-400 text-xs">/ 250</span>
-                    </div>
+            <!-- Star Counter (Level x 10 scaling: 10 in Lvl 1, +20 in Lvl 2, ..., 550 total) -->
+            <div id="starCard" class="flex items-center gap-1.5 bg-slate-900 border border-amber-400/50 rounded-lg px-2 py-0.5 shadow">
+                <span class="text-xs">⭐</span>
+                <div class="font-fredoka text-xs font-bold text-white leading-none">
+                    <span id="starCount">0</span> <span class="text-slate-400 text-[10px]">/ <span id="levelStarTarget">10</span> (Total <span id="goalStarTotal">550</span>)</span>
                 </div>
             </div>
 
             <!-- Frost / Freeze Power Badge -->
-            <div id="freezeCard" class="flex items-center gap-2 bg-slate-900 border border-cyan-400/60 rounded-xl px-2.5 py-1.5 shadow">
-                <span class="text-base">❄️</span>
-                <div>
-                    <div class="text-[9px] uppercase tracking-wider text-cyan-300 font-bold">
-                        Frost LVL <span id="freezeLvl">1</span>
-                    </div>
-                    <div id="freezeStatus" class="font-fredoka text-xs md:text-sm font-bold text-cyan-200 leading-none">
-                        READY [SPACE]
-                    </div>
+            <div id="freezeCard" class="flex items-center gap-1.5 bg-slate-900 border border-cyan-400/60 rounded-lg px-2 py-0.5 shadow">
+                <span class="text-xs">❄️</span>
+                <div class="font-fredoka text-xs font-bold text-cyan-200 leading-none">
+                    L<span id="freezeLvl">1</span>: <span id="freezeStatus">READY [SPACE]</span>
                 </div>
             </div>
 
             <!-- Green Alien Helpers -->
-            <div class="flex items-center gap-2 bg-slate-900 border border-emerald-400/50 rounded-xl px-2.5 py-1.5 shadow">
-                <span class="text-base">👽</span>
-                <div>
-                    <div class="text-[9px] uppercase tracking-wider text-emerald-300 font-bold">Helpers</div>
-                    <div class="font-fredoka text-sm md:text-base font-bold text-emerald-400 leading-none" id="helperCount">0</div>
-                </div>
+            <div class="flex items-center gap-1 bg-slate-900 border border-emerald-400/50 rounded-lg px-2 py-0.5 shadow">
+                <span class="text-xs">👽</span>
+                <span class="font-fredoka text-xs font-bold text-emerald-400 leading-none" id="helperCount">0</span>
             </div>
 
             <!-- Rainbow Star Timer / Booster Status -->
-            <div id="rainbowCard" class="flex items-center gap-2 bg-slate-900 border border-sky-400/50 rounded-xl px-2.5 py-1.5 shadow">
-                <span class="text-base">🌈</span>
-                <div>
-                    <div id="rainbowLabel" class="text-[9px] uppercase tracking-wider text-sky-300 font-bold">Rainbow In</div>
-                    <div id="rainbowTimer" class="font-fredoka text-sm md:text-base font-bold text-white leading-none">2:00</div>
-                </div>
+            <div id="rainbowCard" class="flex items-center gap-1 bg-slate-900 border border-sky-400/50 rounded-lg px-2 py-0.5 shadow">
+                <span class="text-xs">🌈</span>
+                <span id="rainbowLabel" class="text-[9px] uppercase tracking-wider text-sky-300 font-bold">2:00</span>
+                <span id="rainbowTimer" class="font-fredoka text-xs font-bold text-white leading-none hidden">2:00</span>
             </div>
 
             <!-- Mission Objective Pill -->
-            <div id="objectiveBadge" class="hidden xl:flex items-center gap-2 bg-indigo-950/90 border border-indigo-400/50 rounded-xl px-3 py-1.5">
-                <span class="text-sm">🛸</span>
-                <span id="objectiveText" class="text-xs font-bold text-indigo-200">Level 1: Defeat all Red Aliens & collect 25 stars!</span>
+            <div id="objectiveBadge" class="hidden xl:flex items-center gap-1.5 bg-indigo-950/90 border border-indigo-400/50 rounded-lg px-2.5 py-0.5">
+                <span class="text-xs">🛸</span>
+                <span id="objectiveText" class="text-[11px] font-bold text-indigo-200">Level 1: Defeat all Red Aliens & collect 10 stars!</span>
             </div>
 
             <!-- Shop, Controls Hint & Restart -->
-            <div class="flex items-center gap-2">
-                <button onclick="toggleShop()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-fredoka font-bold text-xs md:text-sm px-3 py-1.5 rounded-xl border border-amber-200 shadow transition cursor-pointer">
+            <div class="flex items-center gap-1.5">
+                <button onclick="toggleShop()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-fredoka font-bold text-[11px] px-2.5 py-0.5 rounded-lg border border-amber-200 shadow transition cursor-pointer">
                     🛒 SHOP [B]
                 </button>
-                <span class="hidden lg:inline-block text-[11px] bg-slate-800 border border-slate-600 text-slate-200 px-2 py-1.5 rounded-lg font-semibold">
+                <span class="hidden lg:inline-block text-[10px] bg-slate-800 border border-slate-600 text-slate-200 px-1.5 py-0.5 rounded font-semibold">
                     [WASD] Fly • [SPACE] Freeze
                 </span>
-                <button onclick="resetGame()" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-fredoka font-bold text-xs md:text-sm px-3 py-1.5 rounded-xl border border-rose-300/40 shadow transition cursor-pointer">
+                <button onclick="resetGame()" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-fredoka font-bold text-[11px] px-2.5 py-0.5 rounded-lg border border-rose-300/40 shadow transition cursor-pointer">
                     RESTART
                 </button>
             </div>
@@ -132,12 +117,12 @@
     </header>
 
     <!-- Dynamic Status Banner -->
-    <div id="statusBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-30 bg-slate-900/95 border-2 border-amber-400 text-white px-5 py-2 rounded-full shadow-2xl backdrop-blur-md font-fredoka text-sm md:text-base font-bold tracking-wide transition-all">
+    <div id="statusBanner" class="hidden fixed top-12 left-1/2 -translate-x-1/2 z-30 bg-slate-900/95 border-2 border-amber-400 text-white px-4 py-1.5 rounded-full shadow-2xl backdrop-blur-md font-fredoka text-xs md:text-sm font-bold tracking-wide transition-all">
         Banner Message
     </div>
 
-    <!-- Main Canvas Container -->
-    <main id="canvas-wrapper" class="relative w-full max-w-[1340px] flex-grow rounded-2xl overflow-hidden border-2 border-slate-700/90 shadow-2xl bg-black">
+    <!-- Expanded Full-Width Main Canvas Container -->
+    <main id="canvas-wrapper" class="relative w-full flex-grow rounded-xl overflow-hidden border border-slate-700/90 shadow-2xl bg-black">
         <canvas id="gameCanvas"></canvas>
 
         <!-- Welcome Story & Start Modal -->
@@ -151,13 +136,13 @@
                     </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 text-left text-xs bg-slate-950/90 p-3.5 rounded-xl border border-slate-700 mb-5">
-                    <div class="flex items-center gap-2"><span class="text-base">1️⃣</span><span><b>Level 1 Rules:</b> Defeat all Red Aliens (no helpers & no alien respawns!).</span></div>
-                    <div class="flex items-center gap-2"><span class="text-base">❄️</span><span><b>[SPACE] Freeze (2s):</b> Freezes Red Aliens & upgrades with Blue Stars!</span></div>
-                    <div class="flex items-center gap-2"><span class="text-base">🌕</span><span><b>Wilson the Moon:</b> Patrols Left/Right — touching him shrinks you!</span></div>
-                    <div class="flex items-center gap-2"><span class="text-base">🛒</span><span><b>Upgrade Shop [B]:</b> Spend Stars to power up & make the mission easier!</span></div>
+                    <div class="flex items-center gap-2"><span class="text-base">1️⃣</span><span><b>Level 1 Rules:</b> Defeat all Fast Red Aliens (no helpers & no alien respawns!).</span></div>
+                    <div class="flex items-center gap-2"><span class="text-base">⭐</span><span><b>Level × 10 Stars:</b> Level 1 needs 10 stars, Level 2 needs +20, Level 3 +30, up to Level 10!</span></div>
+                    <div class="flex items-center gap-2"><span class="text-base">❄️</span><span><b>[SPACE] Freeze (2s):</b> Freezes Fast Red Aliens & upgrades with Blue Stars!</span></div>
+                    <div class="flex items-center gap-2"><span class="text-base">🌕</span><span><b>Wilson the Moon:</b> Patrols fast Left/Right — touching him shrinks you!</span></div>
                     <div class="col-span-2 flex items-center gap-2 text-rose-300 pt-1.5 border-t border-slate-800">
                         <span class="text-base">👹</span>
-                        <span>Reach <b>Level 10</b>, defeat the <b>Big Red Alien Boss</b> for fuel, and fly home to win!</span>
+                        <span>Use <b>SHOP [B]</b> to power up, reach <b>Level 10</b>, defeat the <b>Big Red Alien Boss</b>, and fly home!</span>
                     </div>
                 </div>
                 <button onclick="startGame()" class="w-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-fredoka font-bold text-lg py-3 rounded-xl shadow-lg transition transform hover:scale-[1.02] cursor-pointer">
@@ -209,7 +194,7 @@
                                 <h3 class="font-fredoka text-base font-bold text-sky-300">🚀 Jetpack Thrusters</h3>
                                 <span id="shopSpeedBadge" class="text-[11px] bg-sky-950 text-sky-200 px-2 py-0.5 rounded font-bold">LVL 1 / 5</span>
                             </div>
-                            <p class="text-xs text-slate-300 mb-3">Fly faster through space to dodge Red Aliens and grab stars quickly.</p>
+                            <p class="text-xs text-slate-300 mb-3">Fly faster through space to outrun Fast Red Aliens and grab stars.</p>
                         </div>
                         <button id="buySpeedBtn" onclick="buyUpgrade('speed')" class="w-full bg-sky-500 hover:bg-sky-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-fredoka font-bold text-sm py-2 rounded-lg transition cursor-pointer">
                             BUY — 10 ⭐
@@ -237,7 +222,7 @@
                                 <h3 class="font-fredoka text-base font-bold text-purple-300">🛡️ Forcefield Shield</h3>
                                 <span id="shopShieldBadge" class="text-[11px] bg-purple-950 text-purple-200 px-2 py-0.5 rounded font-bold">0 ACTIVE</span>
                             </div>
-                            <p class="text-xs text-slate-300 mb-3">Blocks 1 deadly hit from a Red Alien or the Level 10 Boss!</p>
+                            <p class="text-xs text-slate-300 mb-3">Blocks 1 deadly hit from a Fast Red Alien or the Level 10 Boss!</p>
                         </div>
                         <button id="buyShieldBtn" onclick="buyUpgrade('shield')" class="w-full bg-purple-500 hover:bg-purple-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-fredoka font-bold text-sm py-2 rounded-lg transition cursor-pointer">
                             BUY — 15 ⭐
@@ -278,7 +263,7 @@
                     </div>
                     <div>
                         <div class="text-[11px] text-slate-400 uppercase">Stars Collected</div>
-                        <div id="finalLoseStars" class="font-fredoka text-xl font-bold text-amber-300">0 / 250</div>
+                        <div id="finalLoseStars" class="font-fredoka text-xl font-bold text-amber-300">0 / 550</div>
                     </div>
                     <div>
                         <div class="text-[11px] text-slate-400 uppercase">Frost Level</div>
@@ -302,7 +287,7 @@
                 <div class="bg-slate-950 rounded-xl p-3 border border-slate-800 mb-5 flex justify-around">
                     <div>
                         <div class="text-[11px] text-slate-400 uppercase">Total Stars</div>
-                        <div id="finalWinStars" class="font-fredoka text-xl font-bold text-amber-300">250</div>
+                        <div id="finalWinStars" class="font-fredoka text-xl font-bold text-amber-300">550</div>
                     </div>
                     <div>
                         <div class="text-[11px] text-slate-400 uppercase">Frost Power</div>
@@ -356,11 +341,21 @@
         });
 
         // GAME STATE & CONSTANTS
-        const GOAL_STARS = 250;
+        // Star progression: Level x 10 stars per level (Lvl 1 = 10, Lvl 2 = +20 [30], Lvl 3 = +30 [60], ..., Lvl 10 = +100 [550])
         const MAX_LEVEL = 10;
-        const STARS_PER_LEVEL = 25;
         const RAINBOW_INTERVAL = 120; // Every 2 minutes (120 seconds)
         const RAINBOW_DURATION = 60;  // 1 minute booster (60 seconds)
+
+        function getStarsAddedForLevel(lvl) {
+            return lvl * 10;
+        }
+
+        function getCumulativeStarsForLevel(lvl) {
+            // Sum of 10 + 20 + ... + (lvl * 10) = 10 * lvl * (lvl + 1) / 2
+            return 5 * lvl * (lvl + 1);
+        }
+
+        const GOAL_STARS = getCumulativeStarsForLevel(MAX_LEVEL); // 550 total stars across all 10 levels
 
         const LEVEL_THEMES = [
             { name: 'Solar Orbit',       nebula: 'rgba(14, 116, 144, 0.14)', sunCore: '#fde047', sunGlow: 'rgba(249, 115, 22, 0.35)' },
@@ -384,7 +379,7 @@
         const player = {
             x: 220,
             y: 350,
-            baseSpeed: 4.5,
+            baseSpeed: 4.8,
             speedLevel: 1,
             magnetLevel: 0,
             shields: 0,
@@ -412,7 +407,7 @@
         let planets = [];
         let collectibles = [];   // White stars, green stars (Level 2+), blue stars, rainbow stars
         let shootingStars = [];  // Fast collectible white shooting stars
-        let redAliens = [];      // Red & Purple chasing aliens (Level 1 = no respawn!)
+        let redAliens = [];      // Fast Red & Purple chasing aliens (Level 1 = no respawn!)
         let greenHelpers = [];   // Friendly green alien helpers (Level 2+ only!)
         let lasers = [];         // Helper lasers & boss projectiles
         let frostWaves = [];     // Expanding Freeze / Frost nova rings
@@ -429,20 +424,20 @@
             radius: 56,
             hp: 45,
             maxHp: 45,
-            vx: -1.6,
-            vy: 1.5,
+            vx: -2.2,
+            vy: 2.1,
             freezeTimer: 0,
-            shootTimer: 2.2,
+            shootTimer: 2.0,
             summonTimer: 7.5,
             wobble: 0
         };
 
-        // Enemy: Wilson (Moon that patrols Left/Right slowly and shrinks Stickman on touch)
+        // Enemy: Wilson (Moon that patrols Left/Right and shrinks Stickman on touch)
         const wilsonMoon = {
             x: 500,
             y: 125,
             radius: 36,
-            vx: 1.15, // Slow (Easy to dodge)
+            vx: 2.6,
             craters: [],
             touchCooldown: 0
         };
@@ -461,7 +456,7 @@
         function showBanner(text, borderClass = 'border-amber-400') {
             const banner = document.getElementById('statusBanner');
             banner.textContent = text;
-            banner.className = `fixed top-20 left-1/2 -translate-x-1/2 z-30 bg-slate-900/95 border-2 ${borderClass} text-white px-5 py-2 rounded-full shadow-2xl backdrop-blur-md font-fredoka text-sm md:text-base font-bold tracking-wide transition-all`;
+            banner.className = `fixed top-12 left-1/2 -translate-x-1/2 z-30 bg-slate-900/95 border-2 ${borderClass} text-white px-4 py-1.5 rounded-full shadow-2xl backdrop-blur-md font-fredoka text-xs md:text-sm font-bold tracking-wide transition-all`;
             banner.classList.remove('hidden');
             if (bannerTimeout) clearTimeout(bannerTimeout);
             bannerTimeout = setTimeout(() => {
@@ -480,7 +475,7 @@
 
         function initBackgroundSpace() {
             bgStars = [];
-            for (let i = 0; i < 115; i++) {
+            for (let i = 0; i < 145; i++) {
                 bgStars.push({
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height,
@@ -490,10 +485,10 @@
             }
 
             planets = [
-                { orbitR: 105, angle: 0.4, speed: 0.0045, size: 11, color: '#fb7185', ring: false },
-                { orbitR: 165, angle: 2.3, speed: 0.0032, size: 16, color: '#38bdf8', ring: true },
-                { orbitR: 230, angle: 4.1, speed: 0.0021, size: 20, color: '#c084fc', ring: true },
-                { orbitR: 295, angle: 1.2, speed: 0.0015, size: 13, color: '#34d399', ring: false }
+                { orbitR: 115, angle: 0.4, speed: 0.0045, size: 11, color: '#fb7185', ring: false },
+                { orbitR: 185, angle: 2.3, speed: 0.0032, size: 16, color: '#38bdf8', ring: true },
+                { orbitR: 255, angle: 4.1, speed: 0.0021, size: 20, color: '#c084fc', ring: true },
+                { orbitR: 325, angle: 1.2, speed: 0.0015, size: 13, color: '#34d399', ring: false }
             ];
         }
 
@@ -524,19 +519,20 @@
             shootingStars.push({
                 x: fromLeft ? -20 : canvas.width + 20,
                 y,
-                vx: (fromLeft ? 1 : -1) * (3.6 + Math.random() * 1.6),
+                vx: (fromLeft ? 1 : -1) * (3.8 + Math.random() * 1.8),
                 vy: (Math.random() - 0.3) * 1.1,
                 trail: []
             });
         }
 
+        // Fast (Tricky!) Speed & Chase Settings for Aliens
         function getAlienStatsForLevel(lvl) {
             if (lvl === 1) {
-                // Level 1: 4 Red Aliens that do NOT respawn
-                return { maxHp: 1, speed: 1.4, maxCount: 4 };
+                // Level 1: 4 Fast Red Aliens that do NOT respawn
+                return { maxHp: 1, speed: 2.95, maxCount: 4 };
             }
             const maxHp = 2 + lvl;
-            const speed = Math.min(3.5, 2.0 + (lvl - 2) * 0.16);
+            const speed = Math.min(4.7, 3.25 + (lvl - 2) * 0.18);
             const maxCount = Math.min(8, 4 + Math.floor(lvl / 2));
             return { maxHp, speed, maxCount };
         }
@@ -550,7 +546,7 @@
                 y = 70 + Math.random() * (canvas.height - 140);
                 tries++;
             } while (
-                (Math.hypot(x - player.x, y - player.y) < 220 ||
+                (Math.hypot(x - player.x, y - player.y) < 250 ||
                  Math.hypot(x - homeShip.x, y - homeShip.y) < 180) && tries < 15
             );
 
@@ -561,8 +557,8 @@
                 hp: stats.maxHp,
                 maxHp: stats.maxHp,
                 speed: stats.speed,
-                vx: (Math.random() - 0.5) * 1.4,
-                vy: (Math.random() - 0.5) * 1.4,
+                vx: (Math.random() - 0.5) * 2.4,
+                vy: (Math.random() - 0.5) * 2.4,
                 wobble: Math.random() * Math.PI * 2,
                 chasing: false,
                 freezeTimer: 0
@@ -612,7 +608,7 @@
             const lvl = player.freezeLevel;
             return {
                 cooldown: Math.max(1.0, 2.0 - (lvl - 1) * 0.15),   // Starts at 2.0 seconds!
-                maxRadius: Math.min(360, 165 + (lvl - 1) * 32),
+                maxRadius: Math.min(380, 175 + (lvl - 1) * 32),
                 freezeDuration: Math.min(7.5, 3.2 + (lvl - 1) * 0.65),
                 damage: 1 + Math.floor((lvl - 1) / 2)
             };
@@ -720,7 +716,7 @@
                 if (player.stars >= cost) {
                     player.stars -= cost;
                     player.speedLevel += 1;
-                    player.baseSpeed += 0.55;
+                    player.baseSpeed += 0.6;
                     showBanner(`🚀 Upgraded Jetpack Thrusters to Level ${player.speedLevel}!`, 'border-sky-400');
                 }
             } else if (type === 'magnet' && player.magnetLevel < 4) {
@@ -755,8 +751,8 @@
             finalBoss.y = canvas.height * 0.45;
             finalBoss.maxHp = 45;
             finalBoss.hp = finalBoss.maxHp;
-            finalBoss.vx = -1.5;
-            finalBoss.vy = 1.6;
+            finalBoss.vx = -2.2;
+            finalBoss.vy = 2.1;
             finalBoss.freezeTimer = 0;
             finalBoss.shootTimer = 2.0;
             finalBoss.summonTimer = 7.0;
@@ -764,18 +760,28 @@
         }
 
         function checkLevelProgression() {
-            // Level 1 requires defeating ALL Red Aliens AND collecting at least 25 stars!
+            // Level 1 requires defeating ALL Red Aliens AND collecting at least 10 stars (1 * 10)!
             if (currentLevel === 1) {
-                if (redAliens.length > 0 || player.stars < STARS_PER_LEVEL) {
+                if (redAliens.length > 0 || player.stars < getCumulativeStarsForLevel(1)) {
                     return;
                 }
             }
 
-            const targetLevel = Math.min(MAX_LEVEL, Math.floor(player.stars / STARS_PER_LEVEL) + 1);
+            // Determine level based on cumulative Level x 10 star thresholds (10, 30, 60, 100, 150, 210, 280, 360, 450, 550)
+            let targetLevel = 1;
+            for (let lvl = 1; lvl < MAX_LEVEL; lvl++) {
+                if (player.stars >= getCumulativeStarsForLevel(lvl)) {
+                    targetLevel = lvl + 1;
+                } else {
+                    break;
+                }
+            }
+
             if (targetLevel > currentLevel) {
                 const wasLevel1 = currentLevel === 1;
                 currentLevel = targetLevel;
                 const theme = LEVEL_THEMES[currentLevel - 1];
+                const addedStarsNeeded = getStarsAddedForLevel(currentLevel);
 
                 // Unlock Green Stars starting in Level 2!
                 if (wasLevel1) {
@@ -793,9 +799,9 @@
                 if (currentLevel === MAX_LEVEL) {
                     spawnFinalBoss();
                 } else if (wasLevel1) {
-                    showBanner(`🌌 LEVEL 2: ${theme.name.toUpperCase()} — Green Helpers Unlocked & Aliens Powered Up!`, 'border-purple-400');
+                    showBanner(`🌌 LEVEL 2: ${theme.name.toUpperCase()} (+20 Stars Goal) — Green Helpers Unlocked!`, 'border-purple-400');
                 } else {
-                    showBanner(`⚡ LEVEL ${currentLevel}: ${theme.name.toUpperCase()} — Red Aliens Powered Up!`, 'border-purple-400');
+                    showBanner(`⚡ LEVEL ${currentLevel}: ${theme.name.toUpperCase()} (+${addedStarsNeeded} Stars Goal)!`, 'border-purple-400');
                 }
             }
         }
@@ -810,7 +816,7 @@
 
             player.x = 185;
             player.y = canvas.height - 115;
-            player.baseSpeed = 4.5;
+            player.baseSpeed = 4.8;
             player.speedLevel = 1;
             player.magnetLevel = 0;
             player.shields = 0;
@@ -840,19 +846,19 @@
 
             rainbowSpawnTimer = RAINBOW_INTERVAL;
 
-            // Populate initial space stars (NO Green Stars in Level 1!)
-            for (let i = 0; i < 28; i++) spawnCollectibleStar('white');
-            for (let i = 0; i < 2; i++) spawnCollectibleStar('blue');
+            // Populate initial space stars across the bigger playing space (NO Green Stars in Level 1!)
+            for (let i = 0; i < 36; i++) spawnCollectibleStar('white');
+            for (let i = 0; i < 3; i++) spawnCollectibleStar('blue');
             spawnShootingStar();
 
-            // Populate Level 1 Red Aliens (4 Red Aliens, NO respawns in Level 1!)
+            // Populate Level 1 Fast Red Aliens (4 Red Aliens, NO respawns in Level 1!)
             const initialStats = getAlienStatsForLevel(1);
             for (let i = 0; i < initialStats.maxCount; i++) spawnRedAlien(true);
 
-            // Reset Wilson the Moon
+            // Reset Wilson the Moon (Fast Left/Right patrol)
             wilsonMoon.x = canvas.width * 0.55;
             wilsonMoon.y = 115;
-            wilsonMoon.vx = 1.15;
+            wilsonMoon.vx = 2.6;
             wilsonMoon.touchCooldown = 0;
 
             document.getElementById('startModal').classList.add('hidden');
@@ -866,7 +872,7 @@
 
         function startGame() {
             resetGame();
-            showBanner('🚀 Level 1: Defeat all 4 Red Aliens (no respawns) & gather 25 stars!', 'border-sky-400');
+            showBanner('🚀 Level 1: Defeat all 4 Fast Red Aliens & collect 10 stars!', 'border-sky-400');
         }
 
         function handlePlayerHit(reason) {
@@ -914,9 +920,13 @@
 
         function updateHUD() {
             const theme = LEVEL_THEMES[currentLevel - 1];
+            const currentLvlGoal = getCumulativeStarsForLevel(currentLevel);
+
             document.getElementById('levelNum').textContent = currentLevel;
             document.getElementById('sectorLabel').textContent = theme.name;
             document.getElementById('starCount').textContent = player.stars;
+            document.getElementById('levelStarTarget').textContent = currentLvlGoal;
+            document.getElementById('goalStarTotal').textContent = GOAL_STARS;
             document.getElementById('helperCount').textContent = greenHelpers.length;
             document.getElementById('freezeLvl').textContent = player.freezeLevel;
 
@@ -924,12 +934,12 @@
             const freezeCard = document.getElementById('freezeCard');
             if (player.freezeCooldown > 0) {
                 freezeStatus.textContent = `${player.freezeCooldown.toFixed(1)}s`;
-                freezeStatus.className = 'font-fredoka text-xs md:text-sm font-bold text-slate-400 leading-none';
+                freezeStatus.className = 'font-fredoka text-xs font-bold text-slate-400 leading-none';
                 freezeCard.classList.remove('border-cyan-400');
                 freezeCard.classList.add('border-slate-700');
             } else {
                 freezeStatus.textContent = 'READY [SPACE]';
-                freezeStatus.className = 'font-fredoka text-xs md:text-sm font-bold text-cyan-300 leading-none';
+                freezeStatus.className = 'font-fredoka text-xs font-bold text-cyan-300 leading-none';
                 freezeCard.classList.add('border-cyan-400');
                 freezeCard.classList.remove('border-slate-700');
             }
@@ -939,36 +949,34 @@
             if (homeShip.powered) {
                 starCard.classList.add('border-emerald-400', 'bg-emerald-950/70');
                 objText.textContent = 'BOSS DEFEATED & FUEL READY! Fly to your Spaceship to go home!';
-                objText.className = 'text-xs font-bold text-emerald-300 animate-pulse';
+                objText.className = 'text-[11px] font-bold text-emerald-300 animate-pulse';
             } else if (finalBoss.active && !finalBoss.defeated) {
                 objText.textContent = `LEVEL 10 BOSS: Defeat the Big Red Alien (${finalBoss.hp}/${finalBoss.maxHp} HP) for fuel!`;
-                objText.className = 'text-xs font-bold text-rose-300 animate-pulse';
+                objText.className = 'text-[11px] font-bold text-rose-300 animate-pulse';
             } else if (currentLevel === 1) {
-                const starsLeft = Math.max(0, STARS_PER_LEVEL - player.stars);
-                objText.textContent = `Level 1: Defeat ${redAliens.length} Red Alien(s) & collect ${starsLeft} more stars!`;
-                objText.className = 'text-xs font-bold text-indigo-200';
+                const starsLeft = Math.max(0, currentLvlGoal - player.stars);
+                objText.textContent = `Level 1: Defeat ${redAliens.length} Red Alien(s) & collect ${starsLeft} more star(s) (1×10=10)!`;
+                objText.className = 'text-[11px] font-bold text-indigo-200';
             } else if (currentLevel < MAX_LEVEL) {
-                const nextLvlStars = currentLevel * STARS_PER_LEVEL;
-                objText.textContent = `Level ${currentLevel}/10 • ${nextLvlStars - player.stars} stars to Level ${currentLevel + 1}!`;
-                objText.className = 'text-xs font-bold text-indigo-200';
+                const starsLeft = Math.max(0, currentLvlGoal - player.stars);
+                const nextAdded = getStarsAddedForLevel(currentLevel + 1);
+                objText.textContent = `Level ${currentLevel}/10 (+${getStarsAddedForLevel(currentLevel)}★) • ${starsLeft} stars to Level ${currentLevel + 1} (+${nextAdded}★)!`;
+                objText.className = 'text-[11px] font-bold text-indigo-200';
             } else {
-                objText.textContent = `Collect ${Math.max(0, GOAL_STARS - player.stars)} more stars for ship fuel!`;
-                objText.className = 'text-xs font-bold text-indigo-200';
+                objText.textContent = `Collect ${Math.max(0, GOAL_STARS - player.stars)} more stars (+100★) for ship fuel!`;
+                objText.className = 'text-[11px] font-bold text-indigo-200';
             }
 
             const rainbowCard = document.getElementById('rainbowCard');
             const rainbowLabel = document.getElementById('rainbowLabel');
-            const rainbowTimerEl = document.getElementById('rainbowTimer');
             if (player.rainbowTimer > 0) {
                 rainbowCard.classList.add('rainbow-active');
-                rainbowLabel.textContent = 'MEGA BOOST!';
-                rainbowLabel.className = 'text-[9px] uppercase tracking-wider text-amber-300 font-bold';
-                rainbowTimerEl.textContent = formatTime(player.rainbowTimer);
+                rainbowLabel.textContent = `BOOST ${formatTime(player.rainbowTimer)}`;
+                rainbowLabel.className = 'text-[10px] uppercase tracking-wider text-amber-300 font-bold';
             } else {
                 rainbowCard.classList.remove('rainbow-active');
-                rainbowLabel.textContent = 'Rainbow In';
-                rainbowLabel.className = 'text-[9px] uppercase tracking-wider text-sky-300 font-bold';
-                rainbowTimerEl.textContent = formatTime(rainbowSpawnTimer);
+                rainbowLabel.textContent = formatTime(rainbowSpawnTimer);
+                rainbowLabel.className = 'text-[10px] uppercase tracking-wider text-sky-300 font-bold';
             }
         }
 
@@ -1059,7 +1067,7 @@
             // Check Level Progression
             checkLevelProgression();
 
-            // Ship powers up once Level 10 Boss is defeated AND 250+ stars collected for fuel
+            // Ship powers up once Level 10 Boss is defeated AND full Level 10 stars (550) collected for fuel
             if (player.stars >= GOAL_STARS && finalBoss.defeated && !homeShip.powered) {
                 homeShip.powered = true;
                 showBanner('🚀 ENOUGH FUEL COLLECTED & BOSS DEFEATED! Fly Home to Win!', 'border-emerald-400');
@@ -1202,10 +1210,10 @@
                 h.shootCooldown -= dt;
                 if (h.shootCooldown <= 0) {
                     let target = null;
-                    let bestDist = 320;
+                    let bestDist = 340;
                     if (finalBoss.active && !finalBoss.defeated) {
                         const dBoss = Math.hypot(finalBoss.x - h.x, finalBoss.y - h.y);
-                        if (dBoss < 380) {
+                        if (dBoss < 400) {
                             bestDist = dBoss;
                             target = finalBoss;
                         }
@@ -1218,13 +1226,13 @@
                         }
                     }
                     if (target) {
-                        h.shootCooldown = 1.0;
+                        h.shootCooldown = 0.95;
                         const ang = Math.atan2(target.y - h.y, target.x - h.x);
                         lasers.push({
                             x: h.x,
                             y: h.y,
-                            vx: Math.cos(ang) * 7.8,
-                            vy: Math.sin(ang) * 7.8,
+                            vx: Math.cos(ang) * 8.2,
+                            vy: Math.sin(ang) * 8.2,
                             color: '#4ade80',
                             radius: 4,
                             fromBoss: false
@@ -1277,7 +1285,7 @@
                 if (hit) lasers.splice(i, 1);
             }
 
-            // Update Red & Purple Aliens
+            // Update Red & Purple Aliens (Fast Chase when nearby!)
             // IMPORTANT: In Level 1, Red Aliens do NOT respawn!
             if (currentLevel >= 2) {
                 const lvlStats = getAlienStatsForLevel(currentLevel);
@@ -1294,15 +1302,16 @@
                     continue;
                 }
 
-                a.wobble += 0.12;
+                a.wobble += 0.16;
                 const distToPlayer = Math.hypot(player.x - a.x, player.y - a.y);
 
                 const distToHome = Math.hypot(homeShip.x - a.x, homeShip.y - a.y);
                 if (distToHome < 120) {
                     const pushAng = Math.atan2(a.y - homeShip.y, a.x - homeShip.x);
-                    a.x += Math.cos(pushAng) * 2.5;
-                    a.y += Math.sin(pushAng) * 2.5;
-                } else if (distToPlayer < 275) {
+                    a.x += Math.cos(pushAng) * 2.8;
+                    a.y += Math.sin(pushAng) * 2.8;
+                } else if (distToPlayer < 340) {
+                    // Chase Stickman fast when nearby!
                     a.chasing = true;
                     const ang = Math.atan2(player.y - a.y, player.x - a.x);
                     a.x += Math.cos(ang) * a.speed;
@@ -1320,7 +1329,7 @@
                     if (player.rainbowTimer > 0) {
                         defeatRedAlien(i);
                     } else {
-                        handlePlayerHit(`You were killed by a Level ${currentLevel} Red Alien!`);
+                        handlePlayerHit(`You were caught by a Fast Level ${currentLevel} Red Alien!`);
                         if (gameState === 'LOSE') return;
                     }
                 }
@@ -1333,8 +1342,8 @@
                     finalBoss.freezeTimer -= dt;
                 } else {
                     const angToPlayer = Math.atan2(player.y - finalBoss.y, player.x - finalBoss.x);
-                    finalBoss.x += Math.cos(angToPlayer) * 1.45;
-                    finalBoss.y += Math.sin(angToPlayer) * 1.45;
+                    finalBoss.x += Math.cos(angToPlayer) * 1.85;
+                    finalBoss.y += Math.sin(angToPlayer) * 1.85;
 
                     const distHome = Math.hypot(finalBoss.x - homeShip.x, finalBoss.y - homeShip.y);
                     if (distHome < 165) {
@@ -1345,13 +1354,13 @@
 
                     finalBoss.shootTimer -= dt;
                     if (finalBoss.shootTimer <= 0) {
-                        finalBoss.shootTimer = 2.4;
+                        finalBoss.shootTimer = 2.2;
                         for (const spread of [-0.22, 0, 0.22]) {
                             lasers.push({
                                 x: finalBoss.x,
                                 y: finalBoss.y,
-                                vx: Math.cos(angToPlayer + spread) * 5.2,
-                                vy: Math.sin(angToPlayer + spread) * 5.2,
+                                vx: Math.cos(angToPlayer + spread) * 5.6,
+                                vy: Math.sin(angToPlayer + spread) * 5.6,
                                 color: '#ef4444',
                                 radius: 6,
                                 fromBoss: true
@@ -1373,7 +1382,7 @@
                 }
             }
 
-            // Update Enemy: Wilson (Moon patrolling Left / Right slowly — shrinks Stickman on touch!)
+            // Update Enemy: Wilson (Moon patrolling Left / Right — shrinks Stickman on touch!)
             wilsonMoon.x += wilsonMoon.vx;
             if (wilsonMoon.x < 140) {
                 wilsonMoon.x = 140;
@@ -1423,7 +1432,7 @@
                 spawnExplosion(finalBoss.x, finalBoss.y, '#f43f5e', 45);
                 spawnExplosion(finalBoss.x, finalBoss.y, '#facc15', 35);
                 addFloatingText(finalBoss.x, finalBoss.y, '+30 ⭐ BOSS FUEL ACQUIRED!', '#4ade80');
-                showBanner('🎉 LEVEL 10 BOSS DEFEATED! You got enough fuel to go home!', 'border-emerald-400');
+                showBanner('🎉 LEVEL 10 BOSS DEFEATED! Collect 550 total stars for fuel to go home!', 'border-emerald-400');
             }
         }
 
@@ -1688,7 +1697,7 @@
             ctx.restore();
         }
 
-        // Render Enemy: Wilson (A Moon that patrols Left/Right slowly and shrinks Stickman on touch)
+        // Render Enemy: Wilson (A Moon that patrols Left/Right fast and shrinks Stickman on touch)
         function drawWilsonMoon() {
             const { x, y, radius, craters } = wilsonMoon;
             ctx.save();

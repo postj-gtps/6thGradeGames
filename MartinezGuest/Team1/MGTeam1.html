@@ -50,7 +50,7 @@
             padding: 6px 12px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
             flex-shrink: 0;
-            gap: 8px;
+            gap: 6px;
         }
 
         .title-group {
@@ -74,7 +74,7 @@
 
         h1 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 17px;
+            font-size: 16px;
             letter-spacing: 0.3px;
             color: #ffffff;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
@@ -83,7 +83,7 @@
         .hud-stats {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 5px;
             flex-wrap: wrap;
             justify-content: flex-end;
         }
@@ -91,12 +91,12 @@
         .stat-pill {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             background: #1e293b;
             border: 1px solid #475569;
-            padding: 4px 9px;
+            padding: 4px 8px;
             border-radius: 10px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             white-space: nowrap;
         }
@@ -104,7 +104,7 @@
         .hearts-row {
             display: flex;
             align-items: center;
-            gap: 2px;
+            gap: 1px;
         }
 
         .btn-reset {
@@ -112,7 +112,7 @@
             color: #ffffff;
             border: none;
             border-radius: 10px;
-            padding: 6px 12px;
+            padding: 6px 10px;
             font-family: 'Fredoka', sans-serif;
             font-size: 12px;
             cursor: pointer;
@@ -171,25 +171,25 @@
             background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
             border: 2px solid #475569;
             border-radius: 20px;
-            padding: 18px 24px;
-            max-width: 840px;
+            padding: 16px 22px;
+            max-width: 960px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-            max-height: 94%;
+            max-height: 95%;
             overflow-y: auto;
         }
 
         .modal-card h2 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 24px;
+            font-size: 23px;
             margin-bottom: 6px;
             color: #ffffff;
         }
 
         .modal-card p {
             color: #cbd5e1;
-            font-size: 13px;
+            font-size: 12.5px;
             line-height: 1.45;
             margin-bottom: 10px;
         }
@@ -206,7 +206,7 @@
         .diff-badge {
             padding: 4px 11px;
             border-radius: 999px;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.4px;
             background: rgba(34, 197, 94, 0.2);
@@ -214,11 +214,11 @@
             color: #4ade80;
         }
 
-        /* Monster Select Grid */
+        /* Character Select Grid (7 Characters!) */
         .monster-select-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
             margin: 10px 0 12px;
         }
 
@@ -226,13 +226,13 @@
             background: rgba(15, 23, 42, 0.92);
             border: 2px solid #334155;
             border-radius: 14px;
-            padding: 8px 6px;
+            padding: 7px 5px;
             cursor: pointer;
             transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         .monster-card:hover {
@@ -247,23 +247,30 @@
         }
 
         .monster-card canvas {
-            width: 58px;
-            height: 58px;
+            width: 54px;
+            height: 54px;
             cursor: pointer;
         }
 
         .monster-card-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 12.5px;
+            font-size: 11.5px;
             color: #f8fafc;
             line-height: 1.15;
         }
 
         .monster-card-perk {
-            font-size: 10.5px;
+            font-size: 10px;
             color: #93c5fd;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.15;
+        }
+
+        .monster-card-debuff {
+            font-size: 9.5px;
+            color: #fca5a5;
+            font-weight: 700;
+            line-height: 1.15;
         }
 
         /* Shop Grid */
@@ -363,10 +370,10 @@
         .controls-strip {
             display: flex;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
             margin-bottom: 12px;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #cbd5e1;
         }
 
@@ -384,7 +391,7 @@
             border-radius: 14px;
             padding: 10px 24px;
             font-family: 'Fredoka', sans-serif;
-            font-size: 16.5px;
+            font-size: 16px;
             cursor: pointer;
             box-shadow: 0 4px 0 #14532d;
             transition: transform 0.1s ease, filter 0.15s ease;
@@ -423,7 +430,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11.5px;
+            font-size: 11px;
             color: #94a3b8;
             padding: 0 6px;
             flex-shrink: 0;
@@ -455,7 +462,7 @@
                 <span>🗺️</span>
                 <span id="levelMapDisplay" style="color: #38bdf8;">Lv 1 • Festive City</span>
             </div>
-            <div class="stat-pill" title="Player Health (Win Boss Rush every 5 levels for +1 Heart!)">
+            <div class="stat-pill" title="Player Health (Max 12 Hearts)">
                 <span>HP:</span>
                 <div class="hearts-row" id="heartsDisplay"></div>
             </div>
@@ -463,13 +470,17 @@
                 <span>🪙</span>
                 <span id="coinsDisplay" style="color: #fde047;">0</span>
             </div>
+            <div class="stat-pill" title="Shield Power (Key Q): Blocks 90% DMG for 2 Hits (Hold 3, 10s CD)">
+                <span>🛡️</span>
+                <span id="shieldStatusDisplay" style="color: #38bdf8;">0/3 [Q]</span>
+            </div>
             <div class="stat-pill" title="Equipped Friendly Weapon (2s Refresh)">
                 <span id="weaponIconDisplay">👊</span>
-                <span id="weaponStatusDisplay" style="color: #a5f3fc;">Fists (Ready)</span>
+                <span id="weaponStatusDisplay" style="color: #a5f3fc;">Fists</span>
             </div>
-            <div class="stat-pill" title="Fire Bomb (Max 1 — 1/6 Houses, 1/10 Enemies) & Lightning Beam (10s CD)">
+            <div class="stat-pill" title="Fire Bomb (Max 3, 7.5s CD) & Lightning Beam (10s CD) [Key E]">
                 <span>💣</span>
-                <span id="powerStatusDisplay" style="color: #fb923c;">Bomb: 0/1 | ⚡Ready</span>
+                <span id="powerStatusDisplay" style="color: #fb923c;">0/3 | ⚡Ready</span>
             </div>
             <div class="stat-pill" title="Small Houses Smashed">
                 <span>🏠</span>
@@ -493,10 +504,11 @@
                 <h2 style="color: #fde047;">🎄 Friendly Upgrade Shop! 🪙</h2>
                 <div class="level-pill-row">
                     <span class="diff-badge" style="background: rgba(245, 158, 11, 0.2); border-color: #fbbf24; color: #fde047;" id="shopCoinsBadge">Your Coins: 0 🪙</span>
-                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #7dd3fc;">Friendly Weapons: 2-Second Refresh</span>
+                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #7dd3fc;">Weapons: 6x Shop Rate (2s Refresh)</span>
+                    <span class="diff-badge" style="background: rgba(244, 63, 94, 0.2); border-color: #fb7185; color: #fda4af;" id="shopHeartLimitBadge">Hearts Bought Here: 0/3 (Max 12 ❤️)</span>
                 </div>
                 <p>
-                    Unlocked every 3 levels! Spend your coins on <strong>friendly weapons</strong> (like the <strong>Christmas Tree</strong> to whack monsters!) or stat boosts. All shop weapons have a <strong>2-second refresh</strong> when used.
+                    Unlocked every 3 levels! Buy <strong>friendly weapons</strong> (2-second refresh) or stat boosts. You can buy up to <strong>3 hearts per shop visit</strong> (up to <strong>12 hearts max</strong>, doubling in price each purchase!).
                 </p>
 
                 <div class="shop-grid" id="shopGrid"></div>
@@ -507,17 +519,17 @@
             </div>
         </div>
 
-        <!-- Pre-Level Monster Select & Unique World Overlay -->
+        <!-- Pre-Level Character Select & Unique World Overlay -->
         <div id="selectOverlay" class="overlay">
             <div class="modal-card">
                 <h2 id="selectTitle">🎄 Level 1: Dark City with Green &amp; Red Lights 👾</h2>
                 <div class="level-pill-row">
                     <span class="diff-badge" id="difficultyBadge">Level 1 • Dark Festive City</span>
-                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #7dd3fc;" id="enemyPreviewBadge">Enemies: Dragon, Aliens &amp; Golem</span>
+                    <span class="diff-badge" style="background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #7dd3fc;" id="enemyPreviewBadge">Enemies: Dragon, Aliens &amp; Cursing Witch</span>
                     <span class="diff-badge" style="background: rgba(244, 63, 94, 0.18); border-color: #fb7185; color: #fda4af;" id="evolutionBadge">Monster HP: 100% Base</span>
                 </div>
                 <p id="selectSubtitle">
-                    Choose your playable character below! <strong>Every level changes to a completely new theme that NEVER repeats</strong>, <strong>Evolved Bosses</strong> appear every 3 levels, and <strong>Boss Rush</strong> triggers every 5 levels for a <strong>+1 Extra Heart</strong> reward!
+                    Pick your playable character (including <strong>Alien</strong> &amp; <strong>Dragon</strong>)! <strong>Stickman Hero</strong> is balanced with no debuffs, while every other character trades a small debuff for their special perk!
                 </p>
 
                 <div class="monster-select-grid" id="monsterSelectGrid"></div>
@@ -529,8 +541,9 @@
 
                 <div class="controls-strip">
                     <span><span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">←</span><span class="keycap">→</span> Move</span>
-                    <span><span class="keycap">SPACE</span> Attack (Shows Damage!)</span>
-                    <span><span class="keycap">E</span> Fire Bomb / Lightning Beam (10s)</span>
+                    <span><span class="keycap">SPACE</span> Attack</span>
+                    <span><span class="keycap">Q</span> Shield (90% Block • 2 Hits • 10s CD)</span>
+                    <span><span class="keycap">E</span> Fire Bomb (Max 3, 7.5s CD) / Lightning (10s)</span>
                 </div>
 
                 <div class="action-btn-row">
@@ -549,7 +562,7 @@
             <div class="modal-card" style="max-width: 520px; border-color: #ef4444;">
                 <h2 style="color: #f87171;">💥 Knocked Out!</h2>
                 <p id="gameOverText">
-                    The monsters defeated you! Watch out for exploding Blue Aliens (-2 hearts) and win Boss Rush every 5 levels for extra hearts!
+                    The monsters defeated you! Watch out for exploding Blue Aliens, Cursing Witches, and use your [Q] Shield to block 90% damage!
                 </p>
                 <button class="btn-primary" onclick="resetToLevelOne()">Back to Level 1</button>
             </div>
@@ -561,9 +574,10 @@
         <div>
             Controls: <span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">←</span><span class="keycap">→</span> Move &nbsp;|&nbsp;
             <span class="keycap">SPACE</span> Attack &nbsp;|&nbsp;
-            <span class="keycap">E</span> Fire Bomb (1/6 House, 1/10 Kill) &amp; Lightning Beam (10s)
+            <span class="keycap">Q</span> Shield (15% House, 5% Kill) &nbsp;|&nbsp;
+            <span class="keycap">E</span> Fire Bomb (7.5s CD) &amp; Lightning (10s)
         </div>
-        <div>Never-Repeating Worlds • Evolved Boss Every 3 Levels • Boss Rush Every 5 Levels (+1 ❤️)</div>
+        <div>Unique Worlds Every Level • Cursing Witch • Playable Dragon &amp; Alien • Boss Rush Every 5 Levels</div>
     </div>
 </div>
 
@@ -575,6 +589,7 @@
     const levelMapDisplay = document.getElementById('levelMapDisplay');
     const heartsDisplay = document.getElementById('heartsDisplay');
     const coinsDisplay = document.getElementById('coinsDisplay');
+    const shieldStatusDisplay = document.getElementById('shieldStatusDisplay');
     const weaponIconDisplay = document.getElementById('weaponIconDisplay');
     const weaponStatusDisplay = document.getElementById('weaponStatusDisplay');
     const powerStatusDisplay = document.getElementById('powerStatusDisplay');
@@ -583,6 +598,7 @@
 
     const shopOverlay = document.getElementById('shopOverlay');
     const shopCoinsBadge = document.getElementById('shopCoinsBadge');
+    const shopHeartLimitBadge = document.getElementById('shopHeartLimitBadge');
     const shopGrid = document.getElementById('shopGrid');
 
     const selectOverlay = document.getElementById('selectOverlay');
@@ -602,61 +618,93 @@
     // Input State
     const keys = {};
     const BLOCKED_KEYS = new Set([
-        'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE',
+        'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ',
         'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
         'Space'
     ]);
 
-    // Selectable Playable Characters
+    // 7 Playable Characters (Stickman has NO debuff; every other character has a balanced debuff!)
     const PLAYABLE_MONSTERS = [
         {
             id: 'STICKMAN',
             name: 'Stickman Hero',
-            perk: 'Balanced & Agile',
+            perk: '+5% Agile Speed',
+            debuff: 'No Debuffs (Pure)',
             speedMult: 1.05,
             reachBonus: 0,
             damageBonus: 0,
+            damageMult: 1.0,
             bonusHp: 0
         },
         {
+            id: 'DRAGON',
+            name: 'Scale Dragon',
+            perk: '+1 Fire Smash Dmg',
+            debuff: '-10% Move Speed',
+            speedMult: 0.90,
+            reachBonus: 10,
+            damageBonus: 1,
+            damageMult: 1.0,
+            bonusHp: 0
+        },
+        {
+            id: 'ALIEN',
+            name: 'Cosmic Alien',
+            perk: '+18 Cosmic Reach',
+            debuff: '-1 Max Heart',
+            speedMult: 1.02,
+            reachBonus: 18,
+            damageBonus: 0,
+            damageMult: 1.0,
+            bonusHp: -1
+        },
+        {
             id: 'MECH',
-            name: 'Purple-Black Mech',
+            name: 'Purple Mech',
             perk: '+1 Armor Heart',
-            speedMult: 0.96,
+            debuff: '-12% Move Speed',
+            speedMult: 0.88,
             reachBonus: 4,
             damageBonus: 0,
+            damageMult: 1.0,
             bonusHp: 1
         },
         {
             id: 'SKELETON_GOLEM',
             name: 'Blue-Eye Golem',
-            perk: '+1 Smash Power',
-            speedMult: 0.95,
+            perk: '+1 Stone Power',
+            debuff: '-14% Move Speed',
+            speedMult: 0.86,
             reachBonus: 6,
             damageBonus: 1,
+            damageMult: 1.0,
             bonusHp: 0
         },
         {
             id: 'LIZARD',
             name: 'Giant Lizard',
-            perk: 'Wide Tail Reach',
-            speedMult: 1.0,
+            perk: '+16 Tail Reach',
+            debuff: '-10% Attack Dmg',
+            speedMult: 0.98,
             reachBonus: 16,
             damageBonus: 0,
+            damageMult: 0.90,
             bonusHp: 0
         },
         {
             id: 'EYES_MONSTER',
-            name: 'Red-Eye Monster',
-            perk: '+20% Move Speed',
-            speedMult: 1.2,
+            name: 'Red-Eye Freak',
+            perk: '+16% Sprint Speed',
+            debuff: '-1 Max Heart',
+            speedMult: 1.16,
             reachBonus: 2,
             damageBonus: 0,
-            bonusHp: 0
+            damageMult: 1.0,
+            bonusHp: -1
         }
     ];
 
-    // Non-Repeating Worlds Deck: Every level transitions to a completely distinct theme and NEVER loops!
+    // Distinct Non-Repeating Worlds Deck (Includes Mountain Peaks & Outer Space right near the start!)
     const WORLD_THEMES = [
         {
             id: 'DARK_FESTIVE_CITY',
@@ -671,31 +719,31 @@
             propStyle: 'FESTIVE'
         },
         {
-            id: 'NEW_YORK_TIMES_SQUARE',
-            name: 'New York Times Square',
-            skyTop: '#070b1e',
-            skyBottom: '#172554',
-            groundTop: '#1e293b',
-            groundBottom: '#0f172a',
-            accent: '#facc15',
-            themeLights: 'NYC_NEON',
-            weather: 'NONE',
-            propStyle: 'NYC'
+            id: 'HIGH_MOUNTAIN_PEAKS',
+            name: 'Rocky Mountain Peaks',
+            skyTop: '#071324',
+            skyBottom: '#1e3a5f',
+            groundTop: '#334155',
+            groundBottom: '#1e293b',
+            accent: '#38bdf8',
+            themeLights: 'CYAN_BLUE',
+            weather: 'SNOW',
+            propStyle: 'MOUNTAIN'
         },
         {
-            id: 'DEEP_SPACE_STATION',
+            id: 'DEEP_SPACE_GALAXY',
             name: 'Outer Space Galaxy',
             skyTop: '#02010a',
             skyBottom: '#13092b',
             groundTop: '#1e1b4b',
             groundBottom: '#09071c',
-            accent: '#38bdf8',
+            accent: '#c084fc',
             themeLights: 'SPACE_COSMIC',
             weather: 'STARDUST',
             propStyle: 'SPACE'
         },
         {
-            id: 'VOLCANIC_LAVA_FOUNDRY',
+            id: 'VOLCANIC_LAVA_CAVERN',
             name: 'Volcanic Lava Cavern',
             skyTop: '#1c0505',
             skyBottom: '#450a0a',
@@ -707,28 +755,16 @@
             propStyle: 'VOLCANO'
         },
         {
-            id: 'FROZEN_GLACIER_HARBOR',
-            name: 'Frozen Glacier Harbor',
-            skyTop: '#031324',
-            skyBottom: '#0c3559',
-            groundTop: '#163852',
-            groundBottom: '#0b1f30',
-            accent: '#7dd3fc',
-            themeLights: 'CYAN_BLUE',
-            weather: 'SNOW',
-            propStyle: 'ICE'
-        },
-        {
-            id: 'CYBER_NEON_METROPOLIS',
-            name: 'Cyber Neon Metropolis',
-            skyTop: '#0b031a',
-            skyBottom: '#260d4a',
-            groundTop: '#1d1436',
-            groundBottom: '#0e091c',
-            accent: '#d946ef',
-            themeLights: 'PURPLE_PINK',
+            id: 'NEW_YORK_TIMES_SQUARE',
+            name: 'New York Times Square',
+            skyTop: '#070b1e',
+            skyBottom: '#172554',
+            groundTop: '#1e293b',
+            groundBottom: '#0f172a',
+            accent: '#facc15',
+            themeLights: 'NYC_NEON',
             weather: 'NONE',
-            propStyle: 'CYBER'
+            propStyle: 'NYC'
         },
         {
             id: 'ANCIENT_DESERT_PYRAMIDS',
@@ -755,16 +791,16 @@
             propStyle: 'JUNGLE'
         },
         {
-            id: 'CANDY_CANE_KINGDOM',
-            name: 'Candy Cane Kingdom',
-            skyTop: '#210615',
-            skyBottom: '#4a1030',
-            groundTop: '#3b152b',
-            groundBottom: '#1f0916',
-            accent: '#fb7185',
-            themeLights: 'RED_GREEN',
-            weather: 'SNOW',
-            propStyle: 'CANDY'
+            id: 'CYBER_NEON_METROPOLIS',
+            name: 'Cyber Neon Metropolis',
+            skyTop: '#0b031a',
+            skyBottom: '#260d4a',
+            groundTop: '#1d1436',
+            groundBottom: '#0e091c',
+            accent: '#d946ef',
+            themeLights: 'PURPLE_PINK',
+            weather: 'NONE',
+            propStyle: 'CYBER'
         },
         {
             id: 'DEEP_OCEAN_ATLANTIS',
@@ -777,18 +813,30 @@
             themeLights: 'CYAN_BLUE',
             weather: 'BUBBLES',
             propStyle: 'OCEAN'
+        },
+        {
+            id: 'CANDY_CANE_KINGDOM',
+            name: 'Candy Cane Kingdom',
+            skyTop: '#210615',
+            skyBottom: '#4a1030',
+            groundTop: '#3b152b',
+            groundBottom: '#1f0916',
+            accent: '#fb7185',
+            themeLights: 'RED_GREEN',
+            weather: 'SNOW',
+            propStyle: 'CANDY'
         }
     ];
 
-    // Friendly Weapons & Shop Items (2-second refresh = 120 frames at 60fps!)
+    // Shop Weapons (6x original price) & Regular Items (4.5x original price; Heart starts at 20 and doubles!)
     const SHOP_WEAPONS = [
         {
             id: 'CHRISTMAS_TREE',
             type: 'WEAPON',
             icon: '🎄',
             name: 'Christmas Tree Club',
-            desc: 'Swing a festive decorated Christmas tree to hit monsters! (+3 Dmg, Wide Swing, 2s Refresh)',
-            cost: 15,
+            desc: 'Swing a festive decorated Christmas tree to whack monsters! (+3 Dmg, Wide Swing, 2s Refresh)',
+            cost: 90, // 15 * 6x
             damageBonus: 3,
             reachBonus: 34,
             refreshFrames: 120
@@ -799,7 +847,7 @@
             icon: '🍬',
             name: 'Giant Candy Cane',
             desc: 'Sweet peppermint hook that bonks enemies hard! (+2 Dmg, +24 Reach, 2s Refresh)',
-            cost: 10,
+            cost: 60, // 10 * 6x
             damageBonus: 2,
             reachBonus: 24,
             refreshFrames: 120
@@ -809,8 +857,8 @@
             type: 'WEAPON',
             icon: '⛄',
             name: 'Frosty Snowman Wand',
-            desc: 'Shoots friendly snow bursts at monsters! (+4 Dmg, Ranged Blast, 2s Refresh)',
-            cost: 22,
+            desc: 'Blasts friendly snow bursts at monsters! (+4 Dmg, Ranged Reach, 2s Refresh)',
+            cost: 132, // 22 * 6x
             damageBonus: 4,
             reachBonus: 45,
             refreshFrames: 120
@@ -820,8 +868,8 @@
             type: 'UPGRADE',
             icon: '💖',
             name: '+1 Max Heart & Full Heal',
-            desc: 'Increases your maximum hearts by +1 and restores full health!',
-            cost: 12
+            desc: 'Buy up to 3 per shop (Max 12 ❤️ total). Doubles in price each heart bought!',
+            baseCost: 20
         },
         {
             id: 'SPEED_BOOTS',
@@ -829,15 +877,15 @@
             icon: '👟',
             name: 'Jingle Speed Boots',
             desc: 'Increases movement speed permanently by +12%!',
-            cost: 10
+            cost: 45 // 10 * 4.5x
         },
         {
-            id: 'FIRE_BOMB_PACK',
+            id: 'SHIELD_CHARGES',
             type: 'UPGRADE',
-            icon: '💣',
-            name: 'Ready Fire Bomb (1/1)',
-            desc: 'Fills your Fire Bomb slot right away so [E] is ready to launch!',
-            cost: 8
+            icon: '🛡️',
+            name: '+1 Shield Charge [Q]',
+            desc: 'Adds +1 Shield charge (hold up to 3) that blocks 90% damage for 2 hits!',
+            cost: 36 // 8 * 4.5x
         }
     ];
 
@@ -848,7 +896,7 @@
     let standaloneBossRush = false;
     let selectedMonsterId = 'STICKMAN';
     let currentMap = WORLD_THEMES[0];
-    let usedMapIds = new Set(); // Guarantees worlds NEVER repeat!
+    let usedMapIds = new Set();
     let frameCount = 0;
     let screenShake = 0;
     let initialized = false;
@@ -860,11 +908,27 @@
     let equippedWeaponId = 'FISTS';
     let extraMaxHearts = 0;
     let extraSpeedBonus = 0;
+    let heartsBoughtThisShop = 0;
+    let totalHeartsBought = 0;
+    const MAX_PLAYER_HEARTS = 12;
 
-    // Powers State (Key E: Fire Bomb + Lightning Beam)
-    let hasFireBomb = false; // Max 1! 1/6 from houses, 1/10 from enemy kills
-    let lightningCooldown = 0; // 10 seconds = 600 frames
-    const LIGHTNING_MAX_CD = 600;
+    // Powers State
+    // 1. Fire Bomb (Key E): Hold up to 3, 7.5-second cooldown (450 frames)
+    let fireBombCount = 0;
+    const MAX_FIRE_BOMBS = 3;
+    let fireBombCooldown = 0;
+    const FIRE_BOMB_MAX_CD = 450; // 7.5 seconds
+
+    // 2. Lightning Beam (Key E): 10-second cooldown (600 frames)
+    let lightningCooldown = 0;
+    const LIGHTNING_MAX_CD = 600; // 10 seconds
+
+    // 3. Shield (Key Q): Hold up to 3, 10-second cooldown, blocks 90% damage for 2 hits!
+    let shieldCharges = 0;
+    const MAX_SHIELD_CHARGES = 3;
+    let shieldCooldown = 0;
+    const SHIELD_MAX_CD = 600; // 10 seconds
+    let activeShieldHitsLeft = 0; // 2 hits when active, dies out on 3rd hit
 
     // Player State
     const player = {
@@ -879,10 +943,12 @@
         maxHp: 5,
         invulnTimer: 0,
         attackCooldown: 0,
-        weaponRefreshTimer: 0, // 2-second (120 frames) refresh for shop weapons
+        weaponRefreshTimer: 0,
         attackAnimTimer: 0,
         knockbackX: 0,
         knockbackY: 0,
+        weaknessTimer: 0, // Cursing Witch: 75% damage
+        diseaseTimer: 0,  // Cursing Witch: -25% max HP
         form: PLAYABLE_MONSTERS[0]
     };
 
@@ -894,20 +960,32 @@
     let streetLamps = [];
     let smallBuildings = [];
     let monsters = [];
-    let enemyProjectiles = []; // Alien & Boss Projectiles
-    let fireBombs = [];        // Thrown Fire Bombs
-    let fireZones = [];        // Burning ground patches
-    let lightningBolts = [];   // Lightning beam visuals
+    let enemyProjectiles = [];
+    let fireBombs = [];
+    let fireZones = [];
+    let lightningBolts = [];
     let particles = [];
     let floatingTexts = [];
     let pickups = [];
     let totalBuildingsCount = 0;
     let totalMonstersCount = 0;
 
-    // Monster HP increases by +10% every 5 levels!
     function getFiveLevelHpMultiplier(level) {
         const tiers = Math.floor((level - 1) / 5);
         return 1 + tiers * 0.10;
+    }
+
+    function getEffectiveMaxHp() {
+        const baseMax = Math.min(MAX_PLAYER_HEARTS, Math.max(2, 5 + player.form.bonusHp + extraMaxHearts));
+        if (player.diseaseTimer > 0) {
+            // Disease decreases max HP by 25% (rounded to nearest 0.5 heart)
+            return Math.max(1, Math.round(baseMax * 0.75 * 2) / 2);
+        }
+        return baseMax;
+    }
+
+    function getHeartPurchaseCost() {
+        return 20 * Math.pow(2, totalHeartsBought);
     }
 
     function getUniqueWorldForLevel(level) {
@@ -923,11 +1001,13 @@
             return pick;
         }
 
-        // If all 10 handcrafted worlds have been visited, generate a completely unique procedural sector that never repeats!
+        // Procedural unique worlds once all 10 handcrafted themes are visited
         const hue = (level * 137.5) % 360;
         const compHue = (hue + 155) % 360;
-        const sectorNames = ['Nebula', 'Crystal', 'Quantum', 'Solaris', 'Obsidian', 'Aurora', 'Titan', 'Chrono', 'Vortex', 'Aether'];
-        const domainNames = ['Citadel', 'Outpost', 'Sanctum', 'Dimension', 'Colony', 'Horizon', 'Spire', 'Realm'];
+        const styles = ['MOUNTAIN', 'SPACE', 'VOLCANO', 'DESERT', 'CYBER', 'OCEAN'];
+        const chosenStyle = styles[level % styles.length];
+        const sectorNames = ['Alpine', 'Nebula', 'Crystal', 'Quantum', 'Solaris', 'Obsidian', 'Aurora', 'Titan'];
+        const domainNames = ['Peaks', 'Galaxy', 'Citadel', 'Outpost', 'Dimension', 'Horizon', 'Spire', 'Realm'];
         const name = `${sectorNames[level % sectorNames.length]} ${domainNames[(level * 3) % domainNames.length]} #${level}`;
         const uniqueId = `PROC_WORLD_${level}`;
         usedMapIds.add(uniqueId);
@@ -940,9 +1020,9 @@
             groundTop: `hsl(${compHue}, 45%, 16%)`,
             groundBottom: `hsl(${compHue}, 50%, 8%)`,
             accent: `hsl(${compHue}, 85%, 60%)`,
-            themeLights: level % 2 === 0 ? 'SPACE_COSMIC' : 'NYC_NEON',
-            weather: level % 3 === 0 ? 'STARDUST' : (level % 3 === 1 ? 'EMBERS' : 'FIREFLIES'),
-            propStyle: level % 2 === 0 ? 'SPACE' : 'CYBER'
+            themeLights: level % 2 === 0 ? 'SPACE_COSMIC' : 'CYAN_BLUE',
+            weather: level % 3 === 0 ? 'STARDUST' : (level % 3 === 1 ? 'SNOW' : 'EMBERS'),
+            propStyle: chosenStyle
         };
     }
 
@@ -1020,6 +1100,10 @@
             if (gameState === 'PLAYING') {
                 triggerKeyEPower();
             }
+        } else if (e.code === 'KeyQ') {
+            if (gameState === 'PLAYING') {
+                triggerShieldPower();
+            }
         }
     });
 
@@ -1056,12 +1140,15 @@
 
     function openUpgradeShop() {
         gameState = 'SHOP';
+        heartsBoughtThisShop = 0;
         renderShopItems();
         shopOverlay.classList.remove('hidden');
     }
 
     function renderShopItems() {
         shopCoinsBadge.textContent = `Your Coins: ${coins} 🪙`;
+        const baseMax = Math.min(MAX_PLAYER_HEARTS, Math.max(2, 5 + player.form.bonusHp + extraMaxHearts));
+        shopHeartLimitBadge.textContent = `Hearts Bought Here: ${heartsBoughtThisShop}/3 (Max ${baseMax}/12 ❤️)`;
         shopGrid.innerHTML = '';
 
         SHOP_WEAPONS.forEach(item => {
@@ -1099,8 +1186,31 @@
                     renderShopItems();
                     updateHUD();
                 };
-            } else if (item.id === 'FIRE_BOMB_PACK' && hasFireBomb) {
-                btn.textContent = 'Holding Max (1/1)';
+            } else if (item.id === 'HEART_POTION') {
+                const heartCost = getHeartPurchaseCost();
+                if (baseMax >= MAX_PLAYER_HEARTS) {
+                    btn.textContent = 'Max 12 Hearts Reached';
+                    btn.disabled = true;
+                } else if (heartsBoughtThisShop >= 3) {
+                    btn.textContent = 'Shop Limit (3/3 Bought)';
+                    btn.disabled = true;
+                } else {
+                    btn.textContent = `Buy Heart (${heartsBoughtThisShop}/3) • ${heartCost} 🪙`;
+                    btn.disabled = coins < heartCost;
+                    btn.onclick = () => {
+                        if (coins < heartCost || heartsBoughtThisShop >= 3 || baseMax >= MAX_PLAYER_HEARTS) return;
+                        coins -= heartCost;
+                        heartsBoughtThisShop += 1;
+                        totalHeartsBought += 1;
+                        extraMaxHearts += 1;
+                        player.maxHp = getEffectiveMaxHp();
+                        player.hp = player.maxHp;
+                        renderShopItems();
+                        updateHUD();
+                    };
+                }
+            } else if (item.id === 'SHIELD_CHARGES' && shieldCharges >= MAX_SHIELD_CHARGES) {
+                btn.textContent = 'Shields Full (3/3)';
                 btn.disabled = true;
             } else {
                 btn.textContent = `Buy • ${item.cost} 🪙`;
@@ -1111,14 +1221,10 @@
                     if (isWeapon) {
                         ownedWeapons.push(item.id);
                         equippedWeaponId = item.id;
-                    } else if (item.id === 'HEART_POTION') {
-                        extraMaxHearts += 1;
-                        player.maxHp = 5 + player.form.bonusHp + extraMaxHearts;
-                        player.hp = player.maxHp;
                     } else if (item.id === 'SPEED_BOOTS') {
                         extraSpeedBonus += 0.12;
-                    } else if (item.id === 'FIRE_BOMB_PACK') {
-                        hasFireBomb = true;
+                    } else if (item.id === 'SHIELD_CHARGES') {
+                        shieldCharges = Math.min(MAX_SHIELD_CHARGES, shieldCharges + 1);
                     }
                     renderShopItems();
                     updateHUD();
@@ -1138,7 +1244,7 @@
         openLevelSelectScreen(currentLevel + 1);
     }
 
-    // ==================== MONSTER & WORLD SELECT UI ====================
+    // ==================== CHARACTER & WORLD SELECT UI ====================
 
     function buildMonsterSelectCards() {
         monsterSelectGrid.innerHTML = '';
@@ -1160,9 +1266,15 @@
             perk.className = 'monster-card-perk';
             perk.textContent = mon.perk;
 
+            const debuff = document.createElement('div');
+            debuff.className = 'monster-card-debuff';
+            debuff.style.color = mon.id === 'STICKMAN' ? '#4ade80' : '#fca5a5';
+            debuff.textContent = mon.debuff;
+
             card.appendChild(preview);
             card.appendChild(title);
             card.appendChild(perk);
+            card.appendChild(debuff);
 
             card.addEventListener('click', () => {
                 if (gameState !== 'SELECT') return;
@@ -1195,6 +1307,45 @@
             pctx.moveTo(-9, -11);
             pctx.lineTo(9, -11);
             pctx.stroke();
+        } else if (id === 'DRAGON') {
+            pctx.fillStyle = '#16a34a';
+            pctx.beginPath();
+            pctx.ellipse(0, -10, 13, 16, 0, 0, Math.PI * 2);
+            pctx.fill();
+            pctx.fillStyle = '#facc15';
+            pctx.beginPath();
+            pctx.ellipse(4, -10, 6, 11, 0, 0, Math.PI * 2);
+            pctx.fill();
+            pctx.fillStyle = '#16a34a';
+            pctx.beginPath();
+            pctx.ellipse(6, -27, 11, 8, 0, 0, Math.PI * 2);
+            pctx.fill();
+            pctx.fillStyle = '#ffffff';
+            pctx.beginPath();
+            pctx.arc(4, -29, 3.6, 0, Math.PI * 2);
+            pctx.arc(10, -28, 3.3, 0, Math.PI * 2);
+            pctx.fill();
+            pctx.fillStyle = '#090d16';
+            pctx.beginPath();
+            pctx.arc(5, -29, 1.5, 0, Math.PI * 2);
+            pctx.arc(11, -28, 1.4, 0, Math.PI * 2);
+            pctx.fill();
+        } else if (id === 'ALIEN') {
+            const grad = pctx.createLinearGradient(0, -38, 0, 10);
+            grad.addColorStop(0, '#22c55e');
+            grad.addColorStop(1, '#0284c7');
+            pctx.fillStyle = grad;
+            pctx.beginPath();
+            pctx.roundRect(-10, -20, 20, 18, 7);
+            pctx.fill();
+            pctx.beginPath();
+            pctx.ellipse(0, -30, 13, 10, 0, 0, Math.PI * 2);
+            pctx.fill();
+            pctx.fillStyle = '#050811';
+            pctx.beginPath();
+            pctx.ellipse(-5, -29, 3.2, 4.8, -0.25, 0, Math.PI * 2);
+            pctx.ellipse(5, -29, 3.2, 4.8, 0.25, 0, Math.PI * 2);
+            pctx.fill();
         } else if (id === 'MECH') {
             pctx.fillStyle = '#18181b';
             pctx.strokeStyle = '#a855f7';
@@ -1272,30 +1423,30 @@
 
         if (isBossRush) {
             return {
-                label: `Level ${level} • ⚔️ BOSS RUSH STAGE!`,
+                label: `Level ${level} • ⚔️ BOSS RUSH STAGE (Balanced)!`,
                 color: '#f97316',
-                enemiesText: 'APEX BOSSES ONLY • Win for +1 Extra Heart!',
-                hpText: `Monster HP: ${hpPct}% (+10% every 5 levels)`
+                enemiesText: 'Weaker Apex Bosses • Win for +1 Extra Heart!',
+                hpText: 'Boss Rush Tuned: Easier Bosses!'
             };
         } else if (isEvolvedBoss) {
             return {
                 label: `Level ${level} • 👑 EVOLVED BOSS LEVEL!`,
                 color: '#eab308',
-                enemiesText: 'Evolved Enemy Boss + Shop Opens Upon Clear!',
+                enemiesText: 'Evolved Boss + Cursing Witch + Shop Opens Next!',
                 hpText: `Monster HP: ${hpPct}% (+10% every 5 levels)`
             };
         } else if (level === 1) {
             return {
                 label: 'Level 1 • Dark City (Green & Red Lights)',
                 color: '#4ade80',
-                enemiesText: 'Enemies: Googly-Eye Dragon, Green Laser Alien & Blue Bomb Alien',
+                enemiesText: 'Enemies: Dragon, Aliens & Cursing Witch',
                 hpText: 'Monster HP: 100% Base (+10% every 5 levels)'
             };
         } else {
             return {
-                label: `Level ${level} • Brand-New Never-Seen World`,
+                label: `Level ${level} • Unique Generated World`,
                 color: '#38bdf8',
-                enemiesText: 'Enemies: Detailed Dragons, Aliens, Mechs & Golems',
+                enemiesText: 'Enemies: Cursing Witch, Dragons, Aliens, Mechs & Golems',
                 hpText: `Monster HP: ${hpPct}% (+10% every 5 levels)`
             };
         }
@@ -1311,13 +1462,13 @@
         const diff = getLevelDifficultyInfo(level);
 
         if (isBossRush) {
-            selectTitle.textContent = `⚔️ BOSS RUSH (Level ${level}) — Defeat the Strongest Boss! ❤️`;
+            selectTitle.textContent = `⚔️ BOSS RUSH (Level ${level}) — Defeat the Bosses! ❤️`;
         } else if (isEvolvedBoss) {
             selectTitle.textContent = `👑 Level ${level}: EVOLVED BOSS ENCOUNTER!`;
         } else if (level === 1) {
             selectTitle.textContent = '🎄 Level 1: Dark City with Green & Red Lights 👾';
         } else {
-            selectTitle.textContent = `🏆 Level ${level - 1} Cleared! Choose Character for Level ${level}`;
+            selectTitle.textContent = `🏆 Level ${level - 1} Cleared! Pick Character for Level ${level}`;
         }
 
         difficultyBadge.textContent = diff.label;
@@ -1327,18 +1478,18 @@
         evolutionBadge.textContent = diff.hpText;
 
         if (isBossRush) {
-            selectSubtitle.innerHTML = '<strong>BOSS RUSH!</strong> Face the <strong>strongest Apex Bosses</strong> in a brand-new arena. Defeat them to earn <strong>+1 EXTRA HEART (+1 Max HP)</strong> for the next level!';
+            selectSubtitle.innerHTML = '<strong>BOSS RUSH (Rebalanced)!</strong> Bosses are now a little bit weaker so you have a fairer shot at earning <strong>+1 EXTRA HEART</strong>!';
             mapRollText.textContent = 'New Non-Repeating Arena Ready for Boss Rush!';
             btnStartLevel.textContent = `⚔️ START BOSS RUSH (LEVEL ${level})`;
             btnBossRushMode.style.display = 'none';
         } else if (level === 1) {
-            selectSubtitle.innerHTML = 'Every level changes to a <strong>brand-new world that NEVER loops</strong>! Every <strong>3 levels</strong> spawns an <strong>Evolved Boss</strong>, and every <strong>5 levels</strong> triggers <strong>Boss Rush (+1 ❤️ reward)</strong>!';
+            selectSubtitle.innerHTML = 'Play as <strong>Stickman</strong>, <strong>Dragon</strong>, <strong>Alien</strong>, or monsters! Watch out for the <strong>Cursing Witch</strong> (Weakness 75% DMG or Disease -25% Max HP) and use <strong>[Q] Shield</strong> to block 90% damage!';
             mapRollText.textContent = 'Level 1 World: Dark Festive City (Green & Red Lights)';
             btnStartLevel.textContent = 'START LEVEL 1 IN DARK FESTIVE CITY';
             btnBossRushMode.style.display = 'inline-block';
         } else {
-            selectSubtitle.innerHTML = 'Ready to warp to a <strong>brand-new never-before-seen world</strong>! Every hit displays exact <strong>damage numbers</strong>, and monster HP grows <strong>+10% every 5 levels</strong>.';
-            mapRollText.textContent = 'Ready to warp to a brand-new non-repeating world...';
+            selectSubtitle.innerHTML = 'Warping to a <strong>brand-new generated world</strong> (Mountains, Space, Lava & more) that never repeats any previous level!';
+            mapRollText.textContent = 'Ready to generate a brand-new unique world...';
             btnStartLevel.textContent = `WARP TO NEW WORLD (LEVEL ${level})`;
             btnBossRushMode.style.display = 'inline-block';
         }
@@ -1358,7 +1509,6 @@
     function confirmMonsterAndRollMap() {
         if (gameState !== 'SELECT') return;
 
-        // Level 1 starts in Dark Festive City (and marks it used so it NEVER loops!)
         if (currentLevel === 1 && !standaloneBossRush) {
             currentMap = getUniqueWorldForLevel(1);
             selectOverlay.classList.add('hidden');
@@ -1366,10 +1516,9 @@
             return;
         }
 
-        // Every level after picks a brand-new, never-before-visited world!
         gameState = 'ROLLING';
         btnStartLevel.disabled = true;
-        btnStartLevel.textContent = '🚀 WARPING TO NEW WORLD...';
+        btnStartLevel.textContent = '🚀 GENERATING NEW WORLD...';
 
         const chosenMap = getUniqueWorldForLevel(currentLevel);
 
@@ -1383,7 +1532,7 @@
             if (ticks >= maxTicks) {
                 clearInterval(interval);
                 currentMap = chosenMap;
-                mapRollText.textContent = `✅ New World Locked: ${chosenMap.name}!`;
+                mapRollText.textContent = `✅ New World Generated: ${chosenMap.name}!`;
 
                 setTimeout(() => {
                     selectOverlay.classList.add('hidden');
@@ -1399,8 +1548,14 @@
         equippedWeaponId = 'FISTS';
         extraMaxHearts = 0;
         extraSpeedBonus = 0;
-        hasFireBomb = false;
+        heartsBoughtThisShop = 0;
+        totalHeartsBought = 0;
+        fireBombCount = 0;
+        fireBombCooldown = 0;
         lightningCooldown = 0;
+        shieldCharges = 0;
+        shieldCooldown = 0;
+        activeShieldHitsLeft = 0;
         standaloneBossRush = false;
         usedMapIds.clear();
         openLevelSelectScreen(1);
@@ -1417,7 +1572,7 @@
         gameState = 'PLAYING';
     }
 
-    // ==================== WORLD & PROGRESSIVE DIFFICULTY SETUP ====================
+    // ==================== WORLD & UNIQUE LEVEL GENERATION ====================
 
     function buildScenery() {
         const w = canvas.width;
@@ -1425,7 +1580,7 @@
         const horizonY = Math.max(125, h * 0.24);
 
         stars = [];
-        const starCount = currentMap.propStyle === 'SPACE' ? 120 : 65;
+        const starCount = currentMap.propStyle === 'SPACE' ? 140 : 65;
         for (let i = 0; i < starCount; i++) {
             stars.push({
                 x: Math.random() * w,
@@ -1455,10 +1610,12 @@
         let bx = -10;
         let idx = 0;
         while (bx < w + 40) {
-            const bw = 66 + ((idx * 29 + currentLevel * 7) % 52);
-            const bh = currentMap.propStyle === 'NYC'
-                ? 85 + (((idx * 53 + currentLevel * 13) % 75))
-                : 68 + (((idx * 47 + currentLevel * 11) % 62));
+            const bw = 66 + ((idx * 29 + currentLevel * 17) % 54);
+            const bh = currentMap.propStyle === 'MOUNTAIN'
+                ? 88 + (((idx * 61 + currentLevel * 19) % 72))
+                : (currentMap.propStyle === 'NYC'
+                    ? 85 + (((idx * 53 + currentLevel * 13) % 75))
+                    : 68 + (((idx * 47 + currentLevel * 11) % 62)));
             const by = horizonY - bh;
             const cols = Math.max(2, Math.floor((bw - 16) / 16));
             const rows = Math.max(2, Math.floor((bh - 18) / 18));
@@ -1498,17 +1655,18 @@
             idx++;
         }
 
+        // Unique per-level ground patch positions so every level terrain feels fresh
         groundPatches = [];
-        const patchCoords = [
-            [0.12, 0.36, 85, 24],
-            [0.26, 0.87, 100, 26],
-            [0.50, 0.89, 115, 28],
-            [0.76, 0.86, 95, 25],
-            [0.89, 0.37, 80, 22]
-        ];
-        patchCoords.forEach(([px, py, rx, ry]) => {
-            groundPatches.push({ x: w * px, y: h * py, rx, ry });
-        });
+        for (let p = 0; p < 6; p++) {
+            const px = 0.1 + ((p * 0.16 + (currentLevel * 0.07)) % 0.82);
+            const py = 0.34 + (((p * 0.23 + currentLevel * 0.11) % 0.54));
+            groundPatches.push({
+                x: w * px,
+                y: h * py,
+                rx: 70 + ((p + currentLevel) % 4) * 14,
+                ry: 20 + ((p + currentLevel) % 3) * 4
+            });
+        }
 
         const c1 = currentMap.themeLights === 'NYC_NEON' ? '#facc15'
             : currentMap.themeLights === 'SPACE_COSMIC' ? '#38bdf8'
@@ -1547,7 +1705,9 @@
         player.facing = 1;
         player.aimAngle = -Math.PI / 2;
         player.walkFrame = 0;
-        player.maxHp = 5 + player.form.bonusHp + extraMaxHearts;
+        player.weaknessTimer = 0;
+        player.diseaseTimer = 0;
+        player.maxHp = getEffectiveMaxHp();
         player.hp = player.maxHp;
         player.invulnTimer = 0;
         player.attackCooldown = 0;
@@ -1559,15 +1719,17 @@
         const bw = Math.max(54, Math.min(68, w * 0.052));
         const bh = Math.max(46, Math.min(60, playH * 0.12));
 
-        // During Boss Rush, keep arena open with 4 corner supply structures
-        const layout = isBossRushActive
-            ? [
+        // Unique destructible layout for every level so levels never share the exact same layout!
+        let layout = [];
+        if (isBossRushActive) {
+            layout = [
                 { nx: 0.16, ny: 0.26, roof: '#f97316', body: '#1e293b' },
                 { nx: 0.84, ny: 0.26, roof: '#dc2626', body: '#27272a' },
                 { nx: 0.16, ny: 0.74, roof: '#dc2626', body: '#1e293b' },
                 { nx: 0.84, ny: 0.74, roof: '#f97316', body: '#27272a' }
-            ]
-            : [
+            ];
+        } else if (level === 1) {
+            layout = [
                 { nx: 0.25, ny: 0.25, roof: '#991b1b', body: '#1e293b' },
                 { nx: 0.29, ny: 0.50, roof: '#166534', body: '#27272a' },
                 { nx: 0.22, ny: 0.70, roof: '#991b1b', body: '#1e293b' },
@@ -1577,6 +1739,23 @@
                 { nx: 0.71, ny: 0.50, roof: '#991b1b', body: '#27272a' },
                 { nx: 0.78, ny: 0.70, roof: '#166534', body: '#1e293b' }
             ];
+        } else {
+            const count = 7 + (level % 3);
+            for (let k = 0; k < count; k++) {
+                let nx = 0.14 + Math.random() * 0.72;
+                let ny = 0.22 + Math.random() * 0.48;
+                // Keep clear of player spawn at (0.50, 0.84)
+                if (Math.hypot(nx - 0.50, ny - 0.84) < 0.22) {
+                    ny = 0.35;
+                }
+                layout.push({
+                    nx,
+                    ny,
+                    roof: k % 2 === 0 ? '#991b1b' : '#166534',
+                    body: k % 2 === 0 ? '#1e293b' : '#27272a'
+                });
+            }
+        }
 
         const buildingHp = level === 1 ? 2 : 3;
         smallBuildings = layout.map((item, i) => ({
@@ -1594,52 +1773,52 @@
 
         totalBuildingsCount = smallBuildings.length;
 
-        // Every 5 levels, monster HP increases by 10%!
         const fiveLevelHpMult = getFiveLevelHpMultiplier(level);
-        const speedScale = level === 1 ? 0.88 : Math.min(1.38, 0.96 + (level - 2) * 0.06);
+        const speedScale = level === 1 ? 0.88 : Math.min(1.36, 0.96 + (level - 2) * 0.05);
 
         monsters = [];
 
-        // 1. DRAGON (Detailed scales, wings, horns, medium tail, googly eyes)
+        // 1. DRAGON
         const createDragon = (nx, ny, isEvolved = false, isApex = false) => {
-            const baseHp = isApex ? 28 : (isEvolved ? 18 : 8);
+            // Boss Rush is tuned to be slightly easier (0.75x HP, gentler damage & speed)
+            const baseHp = isApex ? 21 : (isEvolved ? 18 : 8);
             const scaledHp = Math.max(6, Math.round(baseHp * fiveLevelHpMult));
             return {
                 type: 'DRAGON',
                 isEvolved,
                 isApex,
-                scale: isApex ? 1.55 : (isEvolved ? 1.35 : 1.0),
+                scale: isApex ? 1.4 : (isEvolved ? 1.35 : 1.0),
                 name: isApex ? 'APEX EMPEROR DRAGON' : (isEvolved ? 'EVOLVED ELDER DRAGON' : 'Dragon'),
                 x: w * nx,
                 y: playTop + playH * ny,
                 homeX: w * nx,
                 homeY: playTop + playH * ny,
-                radius: isApex ? 40 : (isEvolved ? 34 : 26),
+                radius: isApex ? 36 : (isEvolved ? 34 : 26),
                 hp: scaledHp,
                 maxHp: scaledHp,
-                speed: (isApex ? 2.25 : 2.0) * speedScale,
-                touchDamage: isApex ? 1.0 : (isEvolved ? 1.0 : 0.5),
+                speed: (isApex ? 1.85 : 2.0) * speedScale,
+                touchDamage: isApex ? 0.5 : (isEvolved ? 1.0 : 0.5),
                 detectRange: isApex || isEvolved ? 650 : 390,
                 facing: nx < 0.5 ? 1 : -1,
                 animPhase: Math.random() * 4,
                 hitFlash: 0,
                 burnTimer: 0,
                 burnTickTimer: 0,
-                shootTimer: 110,
+                shootTimer: isApex ? 120 : 110,
                 googlyOffset: { lx: 0, ly: 0, rx: 0, ry: 0 }
             };
         };
 
-        // 2. ALIEN (Detailed green-to-blue skin, antennae, chest armor; Green shoots lasers, Blue self-destructs)
+        // 2. ALIEN
         const createAlien = (nx, ny, variant, isEvolved = false, isApex = false) => {
-            const baseHp = isApex ? 26 : (isEvolved ? 17 : 7);
+            const baseHp = isApex ? 19 : (isEvolved ? 17 : 7);
             const scaledHp = Math.max(5, Math.round(baseHp * fiveLevelHpMult));
             return {
                 type: 'ALIEN',
                 variant,
                 isEvolved,
                 isApex,
-                scale: isApex ? 1.5 : (isEvolved ? 1.32 : 1.0),
+                scale: isApex ? 1.38 : (isEvolved ? 1.32 : 1.0),
                 name: isApex
                     ? 'APEX GALACTIC OVERLORD'
                     : (isEvolved
@@ -1649,42 +1828,71 @@
                 y: playTop + playH * ny,
                 homeX: w * nx,
                 homeY: playTop + playH * ny,
-                radius: isApex ? 36 : (isEvolved ? 31 : 24),
+                radius: isApex ? 33 : (isEvolved ? 31 : 24),
                 hp: scaledHp,
                 maxHp: scaledHp,
-                speed: (isEvolved || isApex ? 1.45 : 1.15) * speedScale,
+                speed: (isEvolved || isApex ? 1.35 : 1.15) * speedScale,
                 patrolDir: nx < 0.5 ? 1 : -1,
                 patrolSpan: 145,
-                touchDamage: variant === 'BLUE_BOMB' ? 2.0 : (isEvolved || isApex ? 1.0 : 0.5),
+                touchDamage: variant === 'BLUE_BOMB' ? 2.0 : (isApex ? 0.5 : (isEvolved ? 1.0 : 0.5)),
                 facing: nx < 0.5 ? 1 : -1,
                 animPhase: Math.random() * 4,
                 hitFlash: 0,
                 burnTimer: 0,
                 burnTickTimer: 0,
-                shootTimer: isEvolved || isApex ? 85 : 125,
+                shootTimer: isEvolved || isApex ? 95 : 125,
                 fuseTimer: 0
             };
         };
 
-        // 3. PURPLE-BLACK MECH (Detailed armor plates, shoulder cannons, glowing core)
+        // 3. CURSING WITCH (Stationary turret in purple robes with broom attack; curses Weakness or Disease!)
+        const createCursingWitch = (nx, ny, isEvolved = false) => {
+            const baseHp = isEvolved ? 15 : 8;
+            const scaledHp = Math.max(5, Math.round(baseHp * fiveLevelHpMult));
+            return {
+                type: 'CURSING_WITCH',
+                isEvolved,
+                isApex: false,
+                scale: isEvolved ? 1.25 : 1.0,
+                name: isEvolved ? 'ARCH CURSING WITCH' : 'Cursing Witch',
+                x: w * nx,
+                y: playTop + playH * ny,
+                homeX: w * nx,
+                homeY: playTop + playH * ny,
+                radius: isEvolved ? 28 : 23,
+                hp: scaledHp,
+                maxHp: scaledHp,
+                speed: 0, // Stationary trap / turret
+                touchDamage: 0.5,
+                facing: nx < 0.5 ? 1 : -1,
+                animPhase: Math.random() * 4,
+                hitFlash: 0,
+                burnTimer: 0,
+                burnTickTimer: 0,
+                shootTimer: isEvolved ? 95 : 125,
+                broomSwingTimer: 0
+            };
+        };
+
+        // 4. PURPLE-BLACK MECH
         const createMech = (nx, ny, isEvolved = false, isApex = false) => {
-            const baseHp = isApex ? 30 : (isEvolved ? 20 : 9);
+            const baseHp = isApex ? 22 : (isEvolved ? 20 : 9);
             const scaledHp = Math.max(6, Math.round(baseHp * fiveLevelHpMult));
             return {
                 type: 'MECH',
                 isEvolved,
                 isApex,
-                scale: isApex ? 1.5 : (isEvolved ? 1.32 : 1.0),
+                scale: isApex ? 1.38 : (isEvolved ? 1.32 : 1.0),
                 name: isApex ? 'APEX OMEGA WAR MECH' : (isEvolved ? 'EVOLVED DREADNOUGHT MECH' : 'Purple-Black Mech'),
                 x: w * nx,
                 y: playTop + playH * ny,
                 homeX: w * nx,
                 homeY: playTop + playH * ny,
-                radius: isApex ? 38 : (isEvolved ? 33 : 26),
+                radius: isApex ? 35 : (isEvolved ? 33 : 26),
                 hp: scaledHp,
                 maxHp: scaledHp,
-                speed: 1.65 * speedScale,
-                touchDamage: isEvolved || isApex ? 1.0 : 0.5,
+                speed: (isApex ? 1.45 : 1.65) * speedScale,
+                touchDamage: isApex ? 0.5 : (isEvolved ? 1.0 : 0.5),
                 detectRange: isEvolved || isApex ? 650 : 380,
                 facing: nx < 0.5 ? 1 : -1,
                 animPhase: Math.random() * 3,
@@ -1697,25 +1905,25 @@
             };
         };
 
-        // 4. SKELETON GOLEM MUTANT (Detailed ribcage, horned skull, glowing blue eyes, stone gauntlets)
+        // 5. SKELETON GOLEM MUTANT
         const createSkeletonGolem = (nx, ny, isEvolved = false, isApex = false) => {
-            const baseHp = isApex ? 32 : (isEvolved ? 21 : 10);
+            const baseHp = isApex ? 24 : (isEvolved ? 21 : 10);
             const scaledHp = Math.max(6, Math.round(baseHp * fiveLevelHpMult));
             return {
                 type: 'SKELETON_GOLEM',
                 isEvolved,
                 isApex,
-                scale: isApex ? 1.55 : (isEvolved ? 1.35 : 1.0),
+                scale: isApex ? 1.4 : (isEvolved ? 1.35 : 1.0),
                 name: isApex ? 'APEX TITAN SKELETON KING' : (isEvolved ? 'EVOLVED COLOSSUS GOLEM' : 'Skeleton Golem Mutant'),
                 x: w * nx,
                 y: playTop + playH * ny,
                 homeX: w * nx,
                 homeY: playTop + playH * ny,
-                radius: isApex ? 42 : (isEvolved ? 36 : 28),
+                radius: isApex ? 38 : (isEvolved ? 36 : 28),
                 hp: scaledHp,
                 maxHp: scaledHp,
-                speed: 1.55 * speedScale,
-                touchDamage: isEvolved || isApex ? 1.0 : 0.5,
+                speed: (isApex ? 1.38 : 1.55) * speedScale,
+                touchDamage: isApex ? 0.5 : (isEvolved ? 1.0 : 0.5),
                 detectRange: isEvolved || isApex ? 650 : 380,
                 facing: nx < 0.5 ? 1 : -1,
                 animPhase: Math.random() * 3,
@@ -1728,18 +1936,15 @@
             };
         };
 
-        // Spawn Logic:
-        // - Every 5 levels (or Boss Rush Mode): BOSS RUSH against the strongest Apex Bosses!
-        // - Every 3 levels: EVOLVED BOSS version of a normal enemy + guards!
-        // - Normal levels: Progressive squads!
+        // Enemy Spawning Logic
         if (isBossRushActive) {
             const rushTier = Math.max(1, Math.floor(level / 5));
-            monsters.push(createDragon(0.50, 0.22, true, true));
+            monsters.push(createDragon(0.50, 0.24, true, true));
             if (rushTier >= 2) {
-                monsters.push(createSkeletonGolem(0.24, 0.34, true, true));
+                monsters.push(createSkeletonGolem(0.26, 0.36, true, true));
             }
             if (rushTier >= 3) {
-                monsters.push(createMech(0.76, 0.34, true, true));
+                monsters.push(createMech(0.74, 0.36, true, true));
             }
         } else if (level % 3 === 0) {
             const bossCycle = (level / 3) % 4;
@@ -1748,22 +1953,25 @@
             else if (bossCycle === 3) monsters.push(createMech(0.50, 0.22, true, false));
             else monsters.push(createSkeletonGolem(0.50, 0.22, true, false));
 
-            monsters.push(createAlien(0.22, 0.16, 'GREEN_LASER', false, false));
-            monsters.push(createAlien(0.78, 0.16, 'BLUE_BOMB', false, false));
+            monsters.push(createCursingWitch(0.18, 0.30, true));
+            monsters.push(createAlien(0.82, 0.18, 'BLUE_BOMB', false, false));
         } else if (level === 1) {
             monsters.push(createDragon(0.50, 0.16, false, false));
             monsters.push(createAlien(0.22, 0.14, 'GREEN_LASER', false, false));
             monsters.push(createAlien(0.78, 0.14, 'BLUE_BOMB', false, false));
+            monsters.push(createCursingWitch(0.14, 0.42, false));
         } else if (level === 2) {
             monsters.push(createDragon(0.20, 0.18, false, false));
             monsters.push(createAlien(0.50, 0.14, 'GREEN_LASER', false, false));
             monsters.push(createAlien(0.80, 0.24, 'BLUE_BOMB', false, false));
+            monsters.push(createCursingWitch(0.86, 0.46, false));
             monsters.push(createMech(0.16, 0.72, false, false));
         } else {
             monsters.push(createDragon(0.18, 0.18, false, false));
             monsters.push(createDragon(0.82, 0.18, false, false));
-            monsters.push(createAlien(0.38, 0.14, 'GREEN_LASER', false, false));
-            monsters.push(createAlien(0.62, 0.34, 'BLUE_BOMB', false, false));
+            monsters.push(createCursingWitch(0.50, 0.28, false));
+            monsters.push(createAlien(0.36, 0.14, 'GREEN_LASER', false, false));
+            monsters.push(createAlien(0.64, 0.34, 'BLUE_BOMB', false, false));
             monsters.push(createMech(0.15, 0.74, false, false));
             monsters.push(createSkeletonGolem(0.85, 0.74, false, false));
         }
@@ -1783,6 +1991,18 @@
         levelMapDisplay.textContent = `${modeTag} • ${currentMap.name}`;
         coinsDisplay.textContent = `${coins}`;
 
+        // Shield HUD (Key Q)
+        if (activeShieldHitsLeft > 0) {
+            shieldStatusDisplay.textContent = `ACTIVE (${activeShieldHitsLeft} Hits)`;
+            shieldStatusDisplay.style.color = '#4ade80';
+        } else if (shieldCooldown > 0) {
+            shieldStatusDisplay.textContent = `${shieldCharges}/3 (${Math.ceil(shieldCooldown / 60)}s)`;
+            shieldStatusDisplay.style.color = '#94a3b8';
+        } else {
+            shieldStatusDisplay.textContent = `${shieldCharges}/3 [Q]`;
+            shieldStatusDisplay.style.color = shieldCharges > 0 ? '#38bdf8' : '#94a3b8';
+        }
+
         const wpn = getEquippedWeaponObj();
         weaponIconDisplay.textContent = wpn.icon;
         if (player.weaponRefreshTimer > 0) {
@@ -1790,25 +2010,27 @@
             weaponStatusDisplay.textContent = `${wpn.name} (${secs}s)`;
             weaponStatusDisplay.style.color = '#f87171';
         } else {
-            weaponStatusDisplay.textContent = `${wpn.name} (Ready)`;
+            weaponStatusDisplay.textContent = `${wpn.name}`;
             weaponStatusDisplay.style.color = '#4ade80';
         }
 
-        const bombStr = hasFireBomb ? 'Bomb: 1/1 [E]' : 'Bomb: 0/1';
+        const bombStr = fireBombCooldown > 0
+            ? `${fireBombCount}/3 (${(fireBombCooldown / 60).toFixed(1)}s)`
+            : `${fireBombCount}/3`;
         const boltStr = lightningCooldown > 0
             ? `⚡${Math.ceil(lightningCooldown / 60)}s`
             : '⚡Ready';
         powerStatusDisplay.textContent = `${bombStr} | ${boltStr}`;
-        powerStatusDisplay.style.color = hasFireBomb ? '#fde047' : '#fb923c';
+        powerStatusDisplay.style.color = fireBombCount > 0 ? '#fde047' : '#fb923c';
 
         let heartsHTML = '';
         for (let i = 0; i < player.maxHp; i++) {
             const rem = player.hp - i;
             if (rem >= 1) {
-                heartsHTML += `<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                heartsHTML += `<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
             } else if (rem >= 0.5) {
                 const gradId = `halfHeart_${i}`;
-                heartsHTML += `<svg width="16" height="16" viewBox="0 0 24 24">
+                heartsHTML += `<svg width="14" height="14" viewBox="0 0 24 24">
                     <defs>
                         <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="50%" stop-color="#ef4444"/>
@@ -1818,7 +2040,7 @@
                     <path fill="url(#${gradId})" stroke="#fde047" stroke-width="1.6" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>`;
             } else {
-                heartsHTML += `<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1e293b" stroke="#475569" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                heartsHTML += `<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#1e293b" stroke="#475569" stroke-width="1.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
             }
         }
         heartsDisplay.innerHTML = heartsHTML;
@@ -1830,12 +2052,42 @@
         monstersDisplay.textContent = `${defeated} / ${totalMonstersCount}`;
     }
 
-    // ==================== KEY E POWERS: FIRE BOMB & LIGHTNING BEAM ====================
+    // ==================== KEY Q SHIELD POWER ====================
+
+    function triggerShieldPower() {
+        if (activeShieldHitsLeft > 0) {
+            addFloatingText(player.x, player.y - 30, `🛡️ SHIELD ALREADY ACTIVE (${activeShieldHitsLeft} HITS)!`, '#38bdf8');
+            return;
+        }
+        if (shieldCooldown > 0) {
+            addFloatingText(player.x, player.y - 30, `🛡️ SHIELD CD (${Math.ceil(shieldCooldown / 60)}s)`, '#94a3b8');
+            return;
+        }
+        if (shieldCharges <= 0) {
+            addFloatingText(player.x, player.y - 30, '🛡️ NO SHIELD CHARGES (15% HOUSE / 5% KILL)', '#f87171');
+            return;
+        }
+
+        shieldCharges -= 1;
+        shieldCooldown = SHIELD_MAX_CD; // 10 seconds
+        activeShieldHitsLeft = 2; // Blocks 90% damage for 2 hits, dies out on >2 hits
+        spawnDebris(player.x, player.y - 10, ['#38bdf8', '#7dd3fc', '#ffffff'], 16);
+        addFloatingText(player.x, player.y - 34, '🛡️ SHIELD ON! (90% BLOCK • 2 HITS)', '#38bdf8');
+        updateHUD();
+    }
+
+    // ==================== KEY E POWERS: FIRE BOMB (MAX 3, 7.5s CD) & LIGHTNING BEAM ====================
 
     function triggerKeyEPower() {
-        // 1. If holding a Fire Bomb (Max 1), throw it to your chosen spot!
-        if (hasFireBomb) {
-            hasFireBomb = false;
+        // 1. If holding Fire Bombs (up to 3) and 7.5s cooldown is ready, throw one!
+        if (fireBombCount > 0) {
+            if (fireBombCooldown > 0) {
+                addFloatingText(player.x, player.y - 30, `💣 BOMB CD (${(fireBombCooldown / 60).toFixed(1)}s)`, '#fb923c');
+                return;
+            }
+            fireBombCount -= 1;
+            fireBombCooldown = FIRE_BOMB_MAX_CD; // 7.5 seconds
+
             const throwDist = 175;
             const targetX = Math.max(40, Math.min(canvas.width - 40, player.x + Math.cos(player.aimAngle) * throwDist));
             const targetY = Math.max(150, Math.min(canvas.height - 30, player.y + Math.sin(player.aimAngle) * throwDist));
@@ -1850,7 +2102,7 @@
                 timer: 26,
                 maxTimer: 26
             });
-            addFloatingText(player.x, player.y - 32, '🔥 FIRE BOMB THROWN!', '#fb923c');
+            addFloatingText(player.x, player.y - 32, `🔥 FIRE BOMB THROWN! (${fireBombCount}/3 LEFT)`, '#fb923c');
             updateHUD();
             return;
         }
@@ -1861,7 +2113,7 @@
             return;
         }
 
-        lightningCooldown = LIGHTNING_MAX_CD; // 10 seconds
+        lightningCooldown = LIGHTNING_MAX_CD;
         screenShake = 11;
 
         const startX = player.x;
@@ -1880,7 +2132,6 @@
         addFloatingText(player.x, player.y - 34, '⚡ LIGHTNING BEAM!', '#38bdf8');
         spawnDebris(startX, startY, ['#38bdf8', '#fde047', '#ffffff'], 16);
 
-        // Damage any monsters hit by the Lightning Beam
         for (let i = monsters.length - 1; i >= 0; i--) {
             const m = monsters[i];
             if (pointToSegmentDist(m.x, m.y - 12, startX, startY, endX, endY) <= m.radius + 26) {
@@ -1913,6 +2164,23 @@
         }
     }
 
+    // ==================== CURSING WITCH CURSES ====================
+
+    function applyWitchCurse() {
+        if (Math.random() < 0.5) {
+            player.weaknessTimer = 480; // 8 seconds of 75% damage
+            addFloatingText(player.x, player.y - 44, '🧙‍♀️ CURSED: WEAKNESS (75% DMG)!', '#c084fc');
+        } else {
+            player.diseaseTimer = 480; // 8 seconds of -25% Max HP
+            player.maxHp = getEffectiveMaxHp();
+            if (player.hp > player.maxHp) {
+                player.hp = player.maxHp;
+            }
+            addFloatingText(player.x, player.y - 44, '🧙‍♀️ CURSED: DISEASE (-25% MAX HP)!', '#a855f7');
+            updateHUD();
+        }
+    }
+
     // ==================== COMBAT & SMASH ([SPACE]) ====================
 
     function triggerAttack() {
@@ -1927,7 +2195,7 @@
         }
 
         if (isShopWeapon) {
-            player.weaponRefreshTimer = wpn.refreshFrames; // 2-second refresh (120 frames)
+            player.weaponRefreshTimer = wpn.refreshFrames;
         } else {
             player.attackCooldown = 16;
         }
@@ -1937,11 +2205,16 @@
         const hitX = player.x + Math.cos(player.aimAngle) * reach;
         const hitY = player.y + Math.sin(player.aimAngle) * reach;
         const hitRadius = 46 + (player.form.reachBonus + wpn.reachBonus) * 0.45;
-        const damage = 1 + player.form.damageBonus + wpn.damageBonus;
+
+        let rawDamage = (1 + player.form.damageBonus + wpn.damageBonus) * (player.form.damageMult || 1.0);
+        if (player.weaknessTimer > 0) {
+            rawDamage *= 0.75; // Weakness curse: only do 75% normal damage!
+        }
+        const damage = Math.max(0.5, Math.round(rawDamage * 10) / 10);
 
         let hitSomething = false;
 
-        // 1. Smash Small Houses / Buildings
+        // 1. Smash Small Houses / Buildings (Coins slightly harder to get; 15% Shield drop!)
         for (let i = smallBuildings.length - 1; i >= 0; i--) {
             const b = smallBuildings[i];
             const closestX = Math.max(b.x, Math.min(hitX, b.x + b.w));
@@ -1962,20 +2235,28 @@
 
                 if (b.hp > 0) {
                     spawnDebris(cx, cy, ['#cbd5e1', '#94a3b8', '#ef4444', '#22c55e'], 10);
-                    addFloatingText(cx, b.y - 6, `-${damage} DMG (${b.hp} HP)`, '#fde047');
+                    addFloatingText(cx, b.y - 6, `-${damage} DMG (${Math.ceil(b.hp)} HP)`, '#fde047');
                 } else {
                     spawnDebris(cx, cy, ['#ef4444', '#22c55e', '#f8fafc', '#fbbf24'], 22);
-                    const coinGain = 3 + currentLevel;
+                    // Coins are slightly harder to get!
+                    const coinGain = Math.max(1, Math.floor((2 + currentLevel) * 0.75));
                     coins += coinGain;
                     addFloatingText(cx, cy - 10, `-${damage} DMG • SMASHED! +${coinGain} 🪙`, '#4ade80');
                     screenShake = 7;
 
-                    if (!hasFireBomb && Math.random() < (1 / 6)) {
-                        hasFireBomb = true;
-                        addFloatingText(cx, cy - 28, '💣 FOUND FIRE BOMB! [E]', '#fb923c');
+                    // 1/6 chance for Fire Bomb (hold up to 3)
+                    if (fireBombCount < MAX_FIRE_BOMBS && Math.random() < (1 / 6)) {
+                        fireBombCount += 1;
+                        addFloatingText(cx, cy - 28, `💣 FIRE BOMB (${fireBombCount}/3)! [E]`, '#fb923c');
                     }
 
-                    if (player.hp < player.maxHp && Math.random() < 0.6) {
+                    // 15% chance for Shield charge (hold up to 3)
+                    if (shieldCharges < MAX_SHIELD_CHARGES && Math.random() < 0.15) {
+                        shieldCharges += 1;
+                        addFloatingText(cx, cy - 44, `🛡️ SHIELD FOUND (${shieldCharges}/3)! [Q]`, '#38bdf8');
+                    }
+
+                    if (player.hp < player.maxHp && Math.random() < 0.5) {
                         pickups.push({ x: cx, y: cy, bob: 0 });
                     }
 
@@ -1985,7 +2266,7 @@
             }
         }
 
-        // 2. Attack Monsters (Always show clear damage dealt!)
+        // 2. Attack Monsters
         for (let i = monsters.length - 1; i >= 0; i--) {
             const m = monsters[i];
             const distFront = Math.hypot(hitX - m.x, hitY - m.y);
@@ -1998,10 +2279,12 @@
                     : `💥 -${damage} DMG!`;
                 damageMonster(m, damage, '#fde047', label);
 
-                const pushAng = Math.atan2(m.y - player.y, m.x - player.x);
-                const knockScale = m.isApex || m.isEvolved ? 6 : 16;
-                m.x += Math.cos(pushAng) * knockScale;
-                m.y += Math.sin(pushAng) * knockScale;
+                if (m.speed > 0) {
+                    const pushAng = Math.atan2(m.y - player.y, m.x - player.x);
+                    const knockScale = m.isApex || m.isEvolved ? 6 : 16;
+                    m.x += Math.cos(pushAng) * knockScale;
+                    m.y += Math.sin(pushAng) * knockScale;
+                }
             }
         }
 
@@ -2024,14 +2307,23 @@
 
         if (m.hp <= 0) {
             spawnDebris(m.x, m.y - 10, ['#ef4444', '#22c55e', '#fde047', '#38bdf8'], 32);
-            const coinReward = (m.isApex ? 25 : (m.isEvolved ? 15 : 5)) + currentLevel * 2;
+            // Slightly harder coins from enemy kills
+            const baseReward = m.isApex ? 18 : (m.isEvolved ? 11 : 4);
+            const coinReward = baseReward + Math.floor(currentLevel * 1.5);
             coins += coinReward;
             addFloatingText(m.x, m.y - 34, `${m.name} DEFEATED! +${coinReward} 🪙`, '#4ade80');
             screenShake = 12;
 
-            if (!hasFireBomb && Math.random() < (1 / 10)) {
-                hasFireBomb = true;
-                addFloatingText(m.x, m.y - 52, '💣 FIRE BOMB DROP! [E]', '#fb923c');
+            // 1/10 chance for Fire Bomb (hold up to 3)
+            if (fireBombCount < MAX_FIRE_BOMBS && Math.random() < (1 / 10)) {
+                fireBombCount += 1;
+                addFloatingText(m.x, m.y - 50, `💣 FIRE BOMB (${fireBombCount}/3)! [E]`, '#fb923c');
+            }
+
+            // 5% chance for Shield charge (hold up to 3)
+            if (shieldCharges < MAX_SHIELD_CHARGES && Math.random() < 0.05) {
+                shieldCharges += 1;
+                addFloatingText(m.x, m.y - 66, `🛡️ SHIELD DROP (${shieldCharges}/3)! [Q]`, '#38bdf8');
             }
 
             if (player.hp < player.maxHp) {
@@ -2042,14 +2334,15 @@
             updateHUD();
 
             if (monsters.length === 0) {
-                // Winning Boss Rush grants +1 Extra Heart (+1 Max HP & heal) for the next level!
-                if (isBossRushActive) {
+                if (isBossRushActive && getEffectiveMaxHp() < MAX_PLAYER_HEARTS) {
                     extraMaxHearts += 1;
-                    player.maxHp = 5 + player.form.bonusHp + extraMaxHearts;
+                    player.maxHp = getEffectiveMaxHp();
                     player.hp = Math.min(player.maxHp, player.hp + 1);
                     standaloneBossRush = false;
                     addFloatingText(player.x, player.y - 46, '💖 BOSS RUSH WON! +1 EXTRA HEART!', '#f43f5e');
                     updateHUD();
+                } else if (isBossRushActive) {
+                    standaloneBossRush = false;
                 }
 
                 setTimeout(() => {
@@ -2063,24 +2356,48 @@
         }
     }
 
-    function damagePlayer(amount, sourceX, sourceY) {
+    function damagePlayer(amount, sourceX, sourceY, isWitchAttack = false) {
         if (player.invulnTimer > 0 || gameState !== 'PLAYING') return;
 
-        player.hp = Math.max(0, Math.round((player.hp - amount) * 2) / 2);
+        let finalAmount = amount;
+        let shieldBlocked = false;
+
+        // Shield blocks 90% of damage for 2 hits, and dies out when hit more than 2 times!
+        if (activeShieldHitsLeft > 0) {
+            activeShieldHitsLeft -= 1;
+            finalAmount = Math.round(amount * 0.10 * 20) / 20; // 90% damage reduction!
+            shieldBlocked = true;
+            spawnDebris(player.x, player.y - 10, ['#38bdf8', '#ffffff'], 14);
+
+            if (activeShieldHitsLeft === 0) {
+                addFloatingText(player.x, player.y - 44, '🛡️ SHIELD ABSORBED 2ND HIT & BROKE!', '#38bdf8');
+            } else {
+                addFloatingText(player.x, player.y - 44, '🛡️ 90% BLOCKED! (1 HIT LEFT)', '#38bdf8');
+            }
+        }
+
+        player.hp = Math.max(0, Math.round((player.hp - finalAmount) * 20) / 20);
         player.invulnTimer = 55;
-        screenShake = 10;
+        screenShake = shieldBlocked ? 4 : 10;
 
         const ang = Math.atan2(player.y - sourceY, player.x - sourceX);
-        player.knockbackX = Math.cos(ang) * 8;
-        player.knockbackY = Math.sin(ang) * 8;
+        player.knockbackX = Math.cos(ang) * 7;
+        player.knockbackY = Math.sin(ang) * 7;
 
-        spawnDebris(player.x, player.y - 10, ['#ef4444', '#ffffff'], 12);
-        const label = amount === 0.5 ? '-½ HEART!' : `-${amount} HEARTS!`;
-        addFloatingText(player.x, player.y - 28, label, '#f87171');
+        if (!shieldBlocked) {
+            spawnDebris(player.x, player.y - 10, ['#ef4444', '#ffffff'], 12);
+            const label = finalAmount === 0.5 ? '-½ HEART!' : `-${finalAmount} HEARTS!`;
+            addFloatingText(player.x, player.y - 28, label, '#f87171');
+        }
+
+        if (isWitchAttack) {
+            applyWitchCurse();
+        }
+
         updateHUD();
 
         if (player.hp <= 0) {
-            gameOverText.textContent = `You were knocked out on Level ${currentLevel} (${currentMap.name})! Win Boss Rush every 5 levels for +1 Extra Heart and earn coins for the Shop every 3 levels!`;
+            gameOverText.textContent = `You were knocked out on Level ${currentLevel} (${currentMap.name})! Use [Q] Shield to block 90% damage and watch out for Cursing Witches!`;
             gameState = 'GAMEOVER';
             gameOverOverlay.classList.remove('hidden');
         }
@@ -2128,7 +2445,6 @@
     function updatePhysics() {
         frameCount++;
 
-        // Ambient weather particles (snow, stardust, embers, fireflies, sand, bubbles)
         weatherParticles.forEach(s => {
             s.wobble += 0.04;
             s.x += s.vx + Math.sin(s.wobble) * 0.35;
@@ -2155,17 +2471,42 @@
         if (player.attackAnimTimer > 0) player.attackAnimTimer--;
 
         let needHudRefresh = false;
+
+        // Cursing Witch Curse Timers
+        if (player.weaknessTimer > 0) {
+            player.weaknessTimer--;
+            if (player.weaknessTimer === 0) {
+                addFloatingText(player.x, player.y - 34, '✨ WEAKNESS CURSE CLEARED!', '#4ade80');
+            }
+        }
+        if (player.diseaseTimer > 0) {
+            player.diseaseTimer--;
+            if (player.diseaseTimer === 0) {
+                player.maxHp = getEffectiveMaxHp();
+                addFloatingText(player.x, player.y - 34, '✨ DISEASE CURSE CLEARED!', '#4ade80');
+                needHudRefresh = true;
+            }
+        }
+
         if (player.weaponRefreshTimer > 0) {
             player.weaponRefreshTimer--;
             if (player.weaponRefreshTimer % 6 === 0) needHudRefresh = true;
+        }
+        if (fireBombCooldown > 0) {
+            fireBombCooldown--;
+            if (fireBombCooldown % 15 === 0 || fireBombCooldown === 0) needHudRefresh = true;
         }
         if (lightningCooldown > 0) {
             lightningCooldown--;
             if (lightningCooldown % 30 === 0 || lightningCooldown === 0) needHudRefresh = true;
         }
+        if (shieldCooldown > 0) {
+            shieldCooldown--;
+            if (shieldCooldown % 30 === 0 || shieldCooldown === 0) needHudRefresh = true;
+        }
         if (needHudRefresh) updateHUD();
 
-        // Arrow Keys Movement (+ WASD supported)
+        // Movement
         let dx = 0;
         let dy = 0;
         if (keys['ArrowUp'] || keys['KeyW']) dy -= 1;
@@ -2262,15 +2603,16 @@
             if (lightningBolts[i].life <= 0) lightningBolts.splice(i, 1);
         }
 
-        // Update Enemy Projectiles
+        // Update Enemy Projectiles (Lasers, Fireballs & Witch Broom Attacks)
         for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
             const ep = enemyProjectiles[i];
             ep.x += ep.vx;
             ep.y += ep.vy;
             ep.life--;
+            if (ep.rot !== undefined) ep.rot += 0.25;
 
-            if (Math.hypot(player.x - ep.x, (player.y - 10) - ep.y) < player.radius + 7) {
-                damagePlayer(ep.dmg || 0.5, ep.x, ep.y);
+            if (Math.hypot(player.x - ep.x, (player.y - 10) - ep.y) < player.radius + 9) {
+                damagePlayer(ep.dmg || 0.5, ep.x, ep.y, ep.isWitchBroom === true);
                 enemyProjectiles.splice(i, 1);
                 continue;
             }
@@ -2304,7 +2646,27 @@
             const distToPlayer = Math.hypot(player.x - m.x, player.y - m.y);
             const angToPlayer = Math.atan2(player.y - m.y, player.x - m.x);
 
-            if (m.type === 'DRAGON') {
+            if (m.type === 'CURSING_WITCH') {
+                // Stationary trap / turret witch with broom attack
+                m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
+                if (m.broomSwingTimer > 0) m.broomSwingTimer--;
+                m.shootTimer--;
+                if (m.shootTimer <= 0 && distToPlayer < 460) {
+                    m.shootTimer = m.isEvolved ? 105 : 135;
+                    m.broomSwingTimer = 18;
+                    enemyProjectiles.push({
+                        x: m.x + m.facing * 14,
+                        y: m.y - 18,
+                        vx: Math.cos(angToPlayer) * 4.4,
+                        vy: Math.sin(angToPlayer) * 4.4,
+                        life: 115,
+                        color: '#c084fc',
+                        dmg: 0.5,
+                        isWitchBroom: true,
+                        rot: 0
+                    });
+                }
+            } else if (m.type === 'DRAGON') {
                 m.facing = Math.cos(angToPlayer) >= 0 ? 1 : -1;
                 m.googlyOffset.lx = Math.cos(frameCount * 0.25) * 2.4;
                 m.googlyOffset.ly = Math.sin(frameCount * 0.31) * 2.4;
@@ -2318,16 +2680,15 @@
                     m.x = m.homeX + Math.sin(m.animPhase * 0.45) * 45;
                 }
 
-                // Evolved & Apex Dragons also breathe golden fireballs!
                 if (m.isEvolved || m.isApex) {
                     m.shootTimer--;
                     if (m.shootTimer <= 0 && distToPlayer < 480) {
-                        m.shootTimer = m.isApex ? 85 : 115;
+                        m.shootTimer = m.isApex ? 115 : 115;
                         enemyProjectiles.push({
                             x: m.x + m.facing * 20,
                             y: m.y - 34,
-                            vx: Math.cos(angToPlayer) * 4.8,
-                            vy: Math.sin(angToPlayer) * 4.8,
+                            vx: Math.cos(angToPlayer) * 4.4,
+                            vy: Math.sin(angToPlayer) * 4.4,
                             life: 105,
                             color: '#facc15',
                             dmg: 0.5
@@ -2346,27 +2707,16 @@
                 if (m.variant === 'GREEN_LASER') {
                     m.shootTimer--;
                     if (m.shootTimer <= 0 && distToPlayer < 480) {
-                        m.shootTimer = m.isEvolved || m.isApex ? 95 : 145;
+                        m.shootTimer = m.isEvolved || m.isApex ? 105 : 145;
                         enemyProjectiles.push({
                             x: m.x,
                             y: m.y - 20,
-                            vx: Math.cos(angToPlayer) * 4.6,
-                            vy: Math.sin(angToPlayer) * 4.6,
+                            vx: Math.cos(angToPlayer) * 4.5,
+                            vy: Math.sin(angToPlayer) * 4.5,
                             life: 110,
                             color: '#4ade80',
                             dmg: 0.5
                         });
-                        if (m.isEvolved || m.isApex) {
-                            enemyProjectiles.push({
-                                x: m.x,
-                                y: m.y - 20,
-                                vx: Math.cos(angToPlayer + 0.22) * 4.6,
-                                vy: Math.sin(angToPlayer + 0.22) * 4.6,
-                                life: 110,
-                                color: '#38bdf8',
-                                dmg: 0.5
-                            });
-                        }
                     }
                 } else if (m.variant === 'BLUE_BOMB') {
                     if (distToPlayer < 65 && m.fuseTimer === 0) {
@@ -2459,12 +2809,11 @@
                     }
                     continue;
                 } else {
-                    damagePlayer(m.touchDamage, m.x, m.y);
+                    damagePlayer(m.touchDamage, m.x, m.y, m.type === 'CURSING_WITCH');
                 }
             }
         }
 
-        // Update Particles
         for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
             p.x += p.vx;
@@ -2474,7 +2823,6 @@
             if (p.life <= 0) particles.splice(i, 1);
         }
 
-        // Update Floating Texts
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
             const ft = floatingTexts[i];
             ft.y -= 0.72;
@@ -2512,7 +2860,6 @@
             ctx.fill();
         });
 
-        // Theme-specific Sky Landmark (Moon, Ringed Space Planet, Volcanic Sun, or NYC Billboard Glow)
         const moonX = w * 0.87;
         const moonY = 44;
         if (currentMap.propStyle === 'SPACE') {
@@ -2550,8 +2897,40 @@
             ctx.fill();
         }
 
-        // Skyline Structures (Skyscrapers, Space Domes, Pyramids, Volcano Peaks)
+        // Skyline Structures (Mountain Peaks, Space Domes, Pyramids, Volcanoes, Skyscrapers)
         bgBuildings.forEach((b, bIdx) => {
+            if (currentMap.propStyle === 'MOUNTAIN') {
+                // Jagged snow-capped mountain peaks!
+                ctx.fillStyle = bIdx % 2 === 0 ? '#1e293b' : '#334155';
+                ctx.beginPath();
+                ctx.moveTo(b.x - 16, horizonY);
+                ctx.lineTo(b.x + b.w * 0.5, b.y - 12);
+                ctx.lineTo(b.x + b.w + 16, horizonY);
+                ctx.closePath();
+                ctx.fill();
+
+                // Snow cap
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.moveTo(b.x + b.w * 0.5, b.y - 12);
+                ctx.lineTo(b.x + b.w * 0.34, b.y + 18);
+                ctx.lineTo(b.x + b.w * 0.5, b.y + 12);
+                ctx.lineTo(b.x + b.w * 0.66, b.y + 18);
+                ctx.closePath();
+                ctx.fill();
+                return;
+            }
+            if (currentMap.propStyle === 'SPACE') {
+                // Cosmic space domes & radar dishes!
+                ctx.fillStyle = '#1e1b4b';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(b.x + b.w / 2, horizonY, b.w * 0.48, Math.PI, 0);
+                ctx.fill();
+                ctx.stroke();
+                return;
+            }
             if (currentMap.propStyle === 'DESERT') {
                 ctx.fillStyle = bIdx % 2 === 0 ? '#b45309' : '#92400e';
                 ctx.beginPath();
@@ -2614,7 +2993,6 @@
         ctx.fillRect(0, horizonY, w, 6);
         ctx.globalAlpha = 1;
 
-        // NYC Road Markings or Space Grid Lines
         if (currentMap.propStyle === 'NYC') {
             ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
             ctx.setLineDash([22, 18]);
@@ -2625,7 +3003,7 @@
             ctx.stroke();
             ctx.setLineDash([]);
         } else if (currentMap.propStyle === 'SPACE') {
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+            ctx.strokeStyle = 'rgba(192, 132, 252, 0.16)';
             ctx.lineWidth = 1;
             for (let gx = 0; gx < w; gx += 75) {
                 ctx.beginPath();
@@ -2638,7 +3016,9 @@
         groundPatches.forEach(sp => {
             ctx.fillStyle = currentMap.propStyle === 'VOLCANO'
                 ? 'rgba(249, 115, 22, 0.25)'
-                : 'rgba(241, 245, 249, 0.16)';
+                : (currentMap.propStyle === 'SPACE'
+                    ? 'rgba(56, 189, 248, 0.14)'
+                    : 'rgba(241, 245, 249, 0.16)');
             ctx.beginPath();
             ctx.ellipse(sp.x, sp.y, sp.rx, sp.ry, 0, 0, Math.PI * 2);
             ctx.fill();
@@ -2667,7 +3047,6 @@
             ctx.fill();
         });
 
-        // Draw Fire Bomb Ground Burn Zones
         fireZones.forEach(fz => {
             const alpha = Math.min(0.45, fz.life / 120);
             const grad = ctx.createRadialGradient(fz.x, fz.y, 10, fz.x, fz.y, fz.radius);
@@ -2721,9 +3100,23 @@
         ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
         ctx.fillRect(x - 3, y + b.h - 4, b.w + 6, 9);
 
-        // Theme-adaptive destructible prop (NYC Taxi, Space Pod, or House)
+        if (currentMap.propStyle === 'MOUNTAIN') {
+            // Alpine Log Cabin!
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(x + 2, y + 12, b.w - 4, b.h - 12);
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.moveTo(x - 4, y + 14);
+            ctx.lineTo(x + b.w / 2, y - 4);
+            ctx.lineTo(x + b.w + 4, y + 14);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(x + b.w / 2 - 6, y + 20, 12, 12);
+            return;
+        }
+
         if (currentMap.propStyle === 'NYC') {
-            // Yellow NYC Taxi Cab!
             ctx.fillStyle = '#facc15';
             ctx.strokeStyle = '#854d0e';
             ctx.lineWidth = 1.5;
@@ -2744,9 +3137,8 @@
         }
 
         if (currentMap.propStyle === 'SPACE') {
-            // Space Supply Pod!
             ctx.fillStyle = '#334155';
-            ctx.strokeStyle = '#38bdf8';
+            ctx.strokeStyle = '#c084fc';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.roundRect(x + 4, y + 6, b.w - 8, b.h - 6, 14);
@@ -2780,15 +3172,96 @@
         drawDecoratedGarland(x - 2, y + 13, x + b.w + 2, y + 13, 3, b.id);
     }
 
-    // ==================== HIGH-DETAIL CUSTOM ENEMY RENDERERS ====================
+    // ==================== CUSTOM ENEMY & PLAYABLE RENDERERS ====================
 
-    // 1. DRAGON: Detailed green & yellow scales, membrane wings, horns, fangs, medium tail, googly eyes!
-    function drawDragonEnemy(m) {
+    // CURSING WITCH: Purple witch with pointed hat & sweeping broom attack!
+    function drawCursingWitch(m) {
+        ctx.save();
+        ctx.translate(m.x, m.y);
+        ctx.scale(m.scale || 1, m.scale || 1);
+
+        // Arcane purple turret circle on ground
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 12, 26, 10, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const f = m.facing;
+        const hit = m.hitFlash > 0;
+        const robePurple = hit ? '#ffffff' : '#6b21a8';
+        const darkPurple = hit ? '#ffffff' : '#3b0764';
+
+        // Flowing Purple Witch Robe
+        ctx.fillStyle = robePurple;
+        ctx.strokeStyle = '#d8b4fe';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -28);
+        ctx.lineTo(-16, 12);
+        ctx.lineTo(16, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Witch Head
+        ctx.fillStyle = hit ? '#ffffff' : '#bbf7d0';
+        ctx.beginPath();
+        ctx.arc(0, -33, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing Purple Eyes
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.arc(-3 + f * 1.5, -34, 2, 0, Math.PI * 2);
+        ctx.arc(3 + f * 1.5, -34, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pointed Purple Witch Hat
+        ctx.fillStyle = darkPurple;
+        ctx.beginPath();
+        ctx.ellipse(0, -39, 15, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-10, -39);
+        ctx.lineTo(2, -58);
+        ctx.lineTo(10, -39);
+        ctx.closePath();
+        ctx.fill();
+
+        // Wooden Broomstick with Golden Bristles!
+        ctx.save();
+        ctx.translate(f * 10, -14);
+        const swingAngle = m.broomSwingTimer > 0 ? f * 0.95 : f * 0.25;
+        ctx.rotate(swingAngle);
+
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-14, 0);
+        ctx.lineTo(18, 0);
+        ctx.stroke();
+
+        // Broom Bristles
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.moveTo(16, -5);
+        ctx.lineTo(28, -8);
+        ctx.lineTo(28, 8);
+        ctx.lineTo(16, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+        drawMonsterHPBar(m.x, m.y - 68 * (m.scale || 1), `🧙‍♀️ CURSING WITCH${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#c084fc');
+    }
+
+    function drawDragonEnemy(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
 
-        // Boss Aura if Evolved or Apex
-        if (m.isApex || m.isEvolved) {
+        if (!isPlayer && (m.isApex || m.isEvolved)) {
             const aura = ctx.createRadialGradient(0, -14, 8, 0, -14, 54 * m.scale);
             aura.addColorStop(0, m.isApex ? 'rgba(249, 115, 22, 0.45)' : 'rgba(250, 204, 21, 0.35)');
             aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -2798,7 +3271,8 @@
             ctx.fill();
         }
 
-        ctx.scale(m.scale, m.scale);
+        const sc = isPlayer ? 0.85 : (m.scale || 1);
+        ctx.scale(sc, sc);
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.beginPath();
@@ -2806,31 +3280,29 @@
         ctx.fill();
 
         const f = m.facing;
-        const stomp = Math.sin(m.animPhase * 1.3) * 4;
-        const hit = m.hitFlash > 0;
+        const phase = isPlayer ? player.walkFrame : m.animPhase;
+        const stomp = Math.sin(phase * 1.3) * 4;
+        const hit = !isPlayer && m.hitFlash > 0;
         const greenScale = hit ? '#ffffff' : (m.isApex ? '#dc2626' : (m.isEvolved ? '#059669' : '#16a34a'));
         const darkGreen = hit ? '#ffffff' : (m.isApex ? '#7f1d1d' : '#14532d');
         const yellowScale = hit ? '#ffffff' : '#facc15';
 
-        // Back Wing (depth layer)
         ctx.fillStyle = darkGreen;
         ctx.beginPath();
         ctx.moveTo(-f * 2, -24);
-        ctx.lineTo(-f * 20, -48 + Math.sin(m.animPhase * 1.8) * 5);
+        ctx.lineTo(-f * 20, -48 + Math.sin(phase * 1.8) * 5);
         ctx.lineTo(-f * 6, -12);
         ctx.closePath();
         ctx.fill();
 
-        // Medium-length green & yellow segmented tail with spikes
         ctx.strokeStyle = greenScale;
         ctx.lineWidth = 11;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(-f * 14, 4);
-        ctx.quadraticCurveTo(-f * 34, -4 + Math.sin(m.animPhase) * 7, -f * 45, -13);
+        ctx.quadraticCurveTo(-f * 34, -4 + Math.sin(phase) * 7, -f * 45, -13);
         ctx.stroke();
 
-        // Yellow tail ridges & spade tip
         ctx.fillStyle = yellowScale;
         ctx.beginPath();
         ctx.moveTo(-f * 45, -13);
@@ -2839,24 +3311,12 @@
         ctx.closePath();
         ctx.fill();
 
-        for (let t = 0; t < 3; t++) {
-            ctx.beginPath();
-            ctx.arc(-f * (24 + t * 7), -1 - t * 3, 3.2, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // Muscular Legs with White Claws
         ctx.fillStyle = darkGreen;
         ctx.beginPath();
         ctx.roundRect(-14, 1 + stomp, 10, 14, 4);
         ctx.roundRect(4, 1 - stomp, 10, 14, 4);
         ctx.fill();
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(-14 + (f > 0 ? 6 : 0), 13 + stomp, 4, 3);
-        ctx.fillRect(4 + (f > 0 ? 6 : 0), 13 - stomp, 4, 3);
-
-        // Main Scaled Body
         ctx.fillStyle = greenScale;
         ctx.strokeStyle = darkGreen;
         ctx.lineWidth = 1.8;
@@ -2865,36 +3325,17 @@
         ctx.fill();
         ctx.stroke();
 
-        // Segmented Yellow Belly Plates
         ctx.fillStyle = yellowScale;
         ctx.beginPath();
         ctx.ellipse(f * 6, -9, 10.5, 16, f * 0.12, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#ca8a04';
-        ctx.lineWidth = 1.2;
-        for (let b = -18; b <= 0; b += 6) {
-            ctx.beginPath();
-            ctx.moveTo(f * 1, b);
-            ctx.lineTo(f * 13, b);
-            ctx.stroke();
-        }
 
-        // Individual Scale Crescents on Side
-        ctx.strokeStyle = yellowScale;
-        ctx.lineWidth = 1.4;
-        [[-6, -15], [-9, -7], [-4, 0]].forEach(([sx, sy]) => {
-            ctx.beginPath();
-            ctx.arc(f * sx, sy, 3.5, 0, Math.PI);
-            ctx.stroke();
-        });
-
-        // Front Webbed Dragon Wing with Claw Tip
         ctx.fillStyle = darkGreen;
         ctx.strokeStyle = yellowScale;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(-f * 4, -22);
-        ctx.lineTo(-f * 27, -45 + Math.sin(m.animPhase * 1.8) * 7);
+        ctx.lineTo(-f * 27, -45 + Math.sin(phase * 1.8) * 7);
         ctx.lineTo(-f * 22, -26);
         ctx.lineTo(-f * 15, -22);
         ctx.lineTo(-f * 10, -10);
@@ -2902,18 +3343,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Dorsal Spikes
-        for (let s = 0; s < 3; s++) {
-            ctx.fillStyle = s % 2 === 0 ? yellowScale : darkGreen;
-            ctx.beginPath();
-            ctx.moveTo(-f * 15, -26 + s * 9);
-            ctx.lineTo(-f * 22, -23 + s * 9);
-            ctx.lineTo(-f * 15, -19 + s * 9);
-            ctx.closePath();
-            ctx.fill();
-        }
-
-        // Dragon Head & Snout
         const hx = f * 12;
         const hy = -30;
         ctx.fillStyle = greenScale;
@@ -2924,7 +3353,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Horns (and Golden Crown if Boss!)
         ctx.fillStyle = yellowScale;
         ctx.beginPath();
         ctx.moveTo(hx - f * 6, hy - 9);
@@ -2933,33 +3361,6 @@
         ctx.closePath();
         ctx.fill();
 
-        if (m.isEvolved || m.isApex) {
-            ctx.fillStyle = '#fde047';
-            ctx.beginPath();
-            ctx.moveTo(hx - 6, hy - 11);
-            ctx.lineTo(hx - 4, hy - 20);
-            ctx.lineTo(hx, hy - 14);
-            ctx.lineTo(hx + 4, hy - 20);
-            ctx.lineTo(hx + 6, hy - 11);
-            ctx.closePath();
-            ctx.fill();
-        }
-
-        // Nostril & Tiny Fang
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.arc(hx + f * 12, hy - 2, 1.4, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(hx + f * 9, hy + 5);
-        ctx.lineTo(hx + f * 11, hy + 10);
-        ctx.lineTo(hx + f * 13, hy + 5);
-        ctx.closePath();
-        ctx.fill();
-
-        // Googly Eyes! (Big white eyeballs with loose bouncing pupils)
         const eye1X = hx + f * 2;
         const eye1Y = hy - 5;
         const eye2X = hx + f * 10;
@@ -2978,55 +3379,49 @@
         ctx.fill();
         ctx.stroke();
 
+        const gx = isPlayer ? f * 1.5 : m.googlyOffset.lx;
+        const gy = isPlayer ? 0 : m.googlyOffset.ly;
         ctx.fillStyle = '#090d16';
         ctx.beginPath();
-        ctx.arc(eye1X + m.googlyOffset.lx, eye1Y + m.googlyOffset.ly, 2.3, 0, Math.PI * 2);
-        ctx.arc(eye2X + m.googlyOffset.rx, eye2Y + m.googlyOffset.ry, 2.1, 0, Math.PI * 2);
+        ctx.arc(eye1X + gx, eye1Y + gy, 2.3, 0, Math.PI * 2);
+        ctx.arc(eye2X + gx, eye2Y + gy, 2.1, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.restore();
-        const tag = m.isApex ? '👑 APEX DRAGON' : (m.isEvolved ? '👑 EVOLVED DRAGON' : 'DRAGON (½ ❤️)');
-        drawMonsterHPBar(m.x, m.y - 54 * m.scale, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#facc15');
+        if (!isPlayer) {
+            const tag = m.isApex ? '👑 APEX DRAGON' : (m.isEvolved ? '👑 EVOLVED DRAGON' : 'DRAGON (½ ❤️)');
+            drawMonsterHPBar(m.x, m.y - 54 * m.scale, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#facc15');
+        }
     }
 
-    // 2. ALIEN: Detailed green-to-blue gradient skin, cranium ridges, dual antennae, chest plating & blaster/core
-    function drawAlienEnemy(m) {
+    function drawAlienEnemy(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
 
-        if (m.variant === 'BLUE_BOMB' && m.fuseTimer > 0) {
+        if (!isPlayer && m.variant === 'BLUE_BOMB' && m.fuseTimer > 0) {
             ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
             ctx.beginPath();
             ctx.arc(0, 0, 92, 0, Math.PI * 2);
             ctx.fill();
         }
 
-        if (m.isApex || m.isEvolved) {
-            const aura = ctx.createRadialGradient(0, -24, 8, 0, -24, 54 * m.scale);
-            aura.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
-            aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = aura;
-            ctx.beginPath();
-            ctx.arc(0, -24, 54 * m.scale, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        ctx.scale(m.scale, m.scale);
+        const sc = isPlayer ? 0.9 : (m.scale || 1);
+        ctx.scale(sc, sc);
 
         ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
         ctx.beginPath();
         ctx.ellipse(0, 14, 21, 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        const hit = m.hitFlash > 0 || (m.fuseTimer > 0 && Math.floor(m.fuseTimer / 4) % 2 === 0);
-        const walk = Math.sin(m.animPhase * 1.4) * 4;
+        const hit = !isPlayer && (m.hitFlash > 0 || (m.fuseTimer > 0 && Math.floor(m.fuseTimer / 4) % 2 === 0));
+        const phase = isPlayer ? player.walkFrame : m.animPhase;
+        const walk = Math.sin(phase * 1.4) * 4;
 
-        // Green-to-Blue gradient skin
         const skinGrad = ctx.createLinearGradient(0, -48, 0, 14);
         if (hit) {
             skinGrad.addColorStop(0, '#ffffff');
             skinGrad.addColorStop(1, '#ffffff');
-        } else if (m.variant === 'GREEN_LASER') {
+        } else if (isPlayer || m.variant === 'GREEN_LASER') {
             skinGrad.addColorStop(0, '#22c55e');
             skinGrad.addColorStop(1, '#0284c7');
         } else {
@@ -3034,7 +3429,6 @@
             skinGrad.addColorStop(1, '#1d4ed8');
         }
 
-        // Articulated Alien Legs & Boots
         ctx.strokeStyle = hit ? '#ffffff' : '#0284c7';
         ctx.lineWidth = 5.5;
         ctx.lineCap = 'round';
@@ -3045,13 +3439,6 @@
         ctx.lineTo(9 - walk, 13);
         ctx.stroke();
 
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.ellipse(-9 + walk, 14, 5, 2.5, 0, 0, Math.PI * 2);
-        ctx.ellipse(9 - walk, 14, 5, 2.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Torso with Cosmic Armor Harness
         ctx.fillStyle = skinGrad;
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 1.6;
@@ -3060,31 +3447,11 @@
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-11, -22);
-        ctx.lineTo(0, -10);
-        ctx.lineTo(11, -22);
-        ctx.stroke();
-
-        // Alien Bulbous Head with Cranium Spots
-        ctx.fillStyle = skinGrad;
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.ellipse(0, -36, 17, 13.5, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
-        ctx.beginPath();
-        ctx.arc(-8, -43, 2.2, 0, Math.PI * 2);
-        ctx.arc(8, -43, 2.2, 0, Math.PI * 2);
-        ctx.arc(0, -45, 2.6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Dual Glowing Antennae
         ctx.strokeStyle = hit ? '#ffffff' : '#4ade80';
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -3094,13 +3461,6 @@
         ctx.lineTo(9, -58);
         ctx.stroke();
 
-        ctx.fillStyle = m.variant === 'GREEN_LASER' ? '#4ade80' : '#38bdf8';
-        ctx.beginPath();
-        ctx.arc(-9, -59, 3.2, 0, Math.PI * 2);
-        ctx.arc(9, -59, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Big Glossy Black Alien Eyes with White Specular Shine
         ctx.fillStyle = '#050811';
         ctx.beginPath();
         ctx.ellipse(-6.5, -35, 4.4, 6.4, -0.25, 0, Math.PI * 2);
@@ -3113,32 +3473,15 @@
         ctx.arc(5.5, -37.5, 1.4, 0, Math.PI * 2);
         ctx.fill();
 
-        // Laser Blaster or Pulsing Bomb Core
-        if (m.variant === 'GREEN_LASER') {
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(m.facing * 9, -18, 14, 7);
-            ctx.fillStyle = '#4ade80';
-            ctx.fillRect(m.facing * 12, -16, 11, 3);
-        } else {
-            const pulse = 5.5 + Math.sin(frameCount * 0.25) * 1.4;
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath();
-            ctx.arc(0, -12, pulse, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(0, -12, 2.3, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
         ctx.restore();
-        const tag = m.isApex
-            ? '👑 APEX ALIEN'
-            : (m.isEvolved ? '👑 EVOLVED ALIEN' : (m.variant === 'GREEN_LASER' ? 'ALIEN (LASER)' : 'ALIEN (BOMB -2 ❤️)'));
-        drawMonsterHPBar(m.x, m.y - 68 * m.scale, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#22c55e');
+        if (!isPlayer) {
+            const tag = m.isApex
+                ? '👑 APEX ALIEN'
+                : (m.isEvolved ? '👑 EVOLVED ALIEN' : (m.variant === 'GREEN_LASER' ? 'ALIEN (LASER)' : 'ALIEN (BOMB -2 ❤️)'));
+            drawMonsterHPBar(m.x, m.y - 68 * m.scale, `${tag}${m.burnTimer > 0 ? ' 🔥' : ''}`, m.hp, m.maxHp, '#22c55e');
+        }
     }
 
-    // 3. PURPLE-BLACK MECH: Detailed armored pauldrons, glowing purple conduits, core reactor & visor
     function drawPurpleBlackMech(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
@@ -3156,7 +3499,6 @@
         const trimPurple = hit ? '#ffffff' : '#9333ea';
         const glowPurple = hit ? '#ffffff' : '#c084fc';
 
-        // Heavy Mech Legs with Knee Guards
         ctx.fillStyle = armorBlack;
         ctx.strokeStyle = trimPurple;
         ctx.lineWidth = 1.6;
@@ -3165,15 +3507,6 @@
         ctx.fillRect(4, 0 - stride, 9, 15);
         ctx.strokeRect(4, 0 - stride, 9, 15);
 
-        // Shoulder Pauldrons
-        ctx.fillStyle = '#27272a';
-        ctx.beginPath();
-        ctx.roundRect(-24, -31, 8, 14, 3);
-        ctx.roundRect(16, -31, 8, 14, 3);
-        ctx.fill();
-        ctx.stroke();
-
-        // Main Torso Chassis
         ctx.fillStyle = armorBlack;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
@@ -3181,17 +3514,11 @@
         ctx.fill();
         ctx.stroke();
 
-        // Glowing Reactor Core & Vent Lines
         ctx.fillStyle = glowPurple;
         ctx.beginPath();
         ctx.arc(0, -16, 6.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(0, -16, 2.5, 0, Math.PI * 2);
-        ctx.fill();
 
-        // Helmet & Visor
         ctx.fillStyle = armorBlack;
         ctx.fillRect(-11, -46, 22, 14);
         ctx.strokeRect(-11, -46, 22, 14);
@@ -3206,7 +3533,6 @@
         }
     }
 
-    // 4. SKELETON GOLEM MUTANT: Detailed ribcage, stone shoulder plates, horns, glowing blue eyes
     function drawSkeletonGolemMutant(m, isPlayer = false) {
         ctx.save();
         ctx.translate(m.x, m.y);
@@ -3223,12 +3549,10 @@
         const boneMain = hit ? '#ffffff' : '#e2e8f0';
         const stonePlate = hit ? '#ffffff' : '#475569';
 
-        // Stone Pillar Legs
         ctx.fillStyle = stonePlate;
         ctx.fillRect(-15, 0 + stomp, 11, 16);
         ctx.fillRect(4, 0 - stomp, 11, 16);
 
-        // Hulking Stone & Bone Torso
         ctx.fillStyle = stonePlate;
         ctx.strokeStyle = boneMain;
         ctx.lineWidth = 2.4;
@@ -3237,7 +3561,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Exposed Ribcage & Glowing Blue Heart Core
         ctx.strokeStyle = boneMain;
         ctx.lineWidth = 2.2;
         for (let r = -27; r <= -13; r += 7) {
@@ -3246,28 +3569,12 @@
             ctx.lineTo(13, r);
             ctx.stroke();
         }
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.arc(0, -20, 4.5, 0, Math.PI * 2);
-        ctx.fill();
 
-        // Horned Skull
         ctx.fillStyle = boneMain;
         ctx.beginPath();
         ctx.arc(0, -45, 13, 0, Math.PI * 2);
         ctx.fill();
 
-        // Curved Horns
-        ctx.beginPath();
-        ctx.moveTo(-11, -48);
-        ctx.lineTo(-19, -58);
-        ctx.lineTo(-7, -54);
-        ctx.moveTo(11, -48);
-        ctx.lineTo(19, -58);
-        ctx.lineTo(7, -54);
-        ctx.fill();
-
-        // Glowing Blue Eyes
         ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
         ctx.arc(-5 + m.facing * 1.5, -46, 3.3, 0, Math.PI * 2);
@@ -3281,7 +3588,7 @@
         }
     }
 
-    function drawGiantLizard(m, isPlayer = false) {
+    function drawGiantLizard(m) {
         ctx.save();
         ctx.translate(m.x, m.y);
         const f = m.facing;
@@ -3299,7 +3606,7 @@
         ctx.restore();
     }
 
-    function drawPaleManyEyesMonster(m, isPlayer = false) {
+    function drawPaleManyEyesMonster(m) {
         ctx.save();
         ctx.translate(m.x, m.y);
         ctx.fillStyle = '#e2e8f0';
@@ -3316,7 +3623,7 @@
     }
 
     function drawMonsterHPBar(x, y, label, hp, maxHp, barColor) {
-        const w = 148;
+        const w = 152;
         const h = 8;
         ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
         ctx.beginPath();
@@ -3335,7 +3642,7 @@
         ctx.fillRect(x - w / 2, y, w * Math.max(0, hp / maxHp), h);
     }
 
-    // ==================== PLAYER AVATAR & WEAPON RENDERER ====================
+    // ==================== PLAYER AVATAR, SHIELD & WEAPON RENDERER ====================
 
     function drawPlayerCharacter() {
         const x = player.x;
@@ -3343,6 +3650,36 @@
 
         if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 4) % 2 === 0) {
             return;
+        }
+
+        // Active Witch Curse Aura
+        if (player.weaknessTimer > 0 || player.diseaseTimer > 0) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(192, 132, 252, 0.7)';
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(x, y - 12, 24, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Active [Q] Shield Bubble (Blocks 90% damage for 2 hits!)
+        if (activeShieldHitsLeft > 0) {
+            ctx.save();
+            const pulse = 28 + Math.sin(frameCount * 0.18) * 2;
+            const shieldGrad = ctx.createRadialGradient(x, y - 14, 8, x, y - 14, pulse);
+            shieldGrad.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
+            shieldGrad.addColorStop(0.75, activeShieldHitsLeft === 2 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(250, 204, 21, 0.35)');
+            shieldGrad.addColorStop(1, activeShieldHitsLeft === 2 ? 'rgba(125, 211, 252, 0.85)' : 'rgba(253, 224, 71, 0.85)');
+            ctx.fillStyle = shieldGrad;
+            ctx.beginPath();
+            ctx.arc(x, y - 14, pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = activeShieldHitsLeft === 2 ? '#38bdf8' : '#facc15';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.restore();
         }
 
         if (player.attackAnimTimer > 0) {
@@ -3361,14 +3698,18 @@
             ctx.globalAlpha = 1;
         }
 
-        if (player.form.id === 'MECH') {
+        if (player.form.id === 'DRAGON') {
+            drawDragonEnemy({ x, y, facing: player.facing }, true);
+        } else if (player.form.id === 'ALIEN') {
+            drawAlienEnemy({ x, y, facing: player.facing }, true);
+        } else if (player.form.id === 'MECH') {
             drawPurpleBlackMech({ x, y, facing: player.facing }, true);
         } else if (player.form.id === 'SKELETON_GOLEM') {
             drawSkeletonGolemMutant({ x, y, facing: player.facing }, true);
         } else if (player.form.id === 'LIZARD') {
-            drawGiantLizard({ x, y, facing: player.facing }, true);
+            drawGiantLizard({ x, y, facing: player.facing });
         } else if (player.form.id === 'EYES_MONSTER') {
-            drawPaleManyEyesMonster({ x, y, facing: player.facing }, true);
+            drawPaleManyEyesMonster({ x, y, facing: player.facing });
         } else {
             drawStickmanBody();
         }
@@ -3454,7 +3795,6 @@
 
         drawBackground();
 
-        // Heart Pickups
         pickups.forEach(p => {
             const py = p.y + Math.sin(p.bob) * 3;
             ctx.font = '18px sans-serif';
@@ -3462,7 +3802,6 @@
             ctx.fillText('❤️', p.x, py + 6);
         });
 
-        // Depth-sort Small Buildings, Monsters, and Player
         const renderables = [
             ...smallBuildings.map(b => ({ type: 'BUILDING', y: b.y + b.h, obj: b })),
             ...monsters.map(m => ({ type: 'MONSTER', y: m.y + 12, obj: m })),
@@ -3474,8 +3813,9 @@
             if (item.type === 'BUILDING') {
                 drawSmallBuilding(item.obj);
             } else if (item.type === 'MONSTER') {
-                if (item.obj.type === 'DRAGON') drawDragonEnemy(item.obj);
-                else if (item.obj.type === 'ALIEN') drawAlienEnemy(item.obj);
+                if (item.obj.type === 'CURSING_WITCH') drawCursingWitch(item.obj);
+                else if (item.obj.type === 'DRAGON') drawDragonEnemy(item.obj, false);
+                else if (item.obj.type === 'ALIEN') drawAlienEnemy(item.obj, false);
                 else if (item.obj.type === 'MECH') drawPurpleBlackMech(item.obj, false);
                 else drawSkeletonGolemMutant(item.obj, false);
             } else {
@@ -3483,24 +3823,32 @@
             }
         });
 
-        // Draw Thrown Fire Bombs
         fireBombs.forEach(fb => {
             ctx.font = '22px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('💣', fb.x, fb.y);
         });
 
-        // Draw Enemy Lasers & Fireballs
+        // Draw Enemy Projectiles (Lasers, Fireballs & Witch Broom Projectiles)
         enemyProjectiles.forEach(ep => {
-            ctx.strokeStyle = ep.color || '#4ade80';
-            ctx.lineWidth = 4.5;
-            ctx.beginPath();
-            ctx.moveTo(ep.x - ep.vx * 2.5, ep.y - ep.vy * 2.5);
-            ctx.lineTo(ep.x, ep.y);
-            ctx.stroke();
+            if (ep.isWitchBroom) {
+                ctx.save();
+                ctx.translate(ep.x, ep.y);
+                ctx.rotate(ep.rot || 0);
+                ctx.font = '20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('🧹', 0, 6);
+                ctx.restore();
+            } else {
+                ctx.strokeStyle = ep.color || '#4ade80';
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.moveTo(ep.x - ep.vx * 2.5, ep.y - ep.vy * 2.5);
+                ctx.lineTo(ep.x, ep.y);
+                ctx.stroke();
+            }
         });
 
-        // Draw Lightning Beams
         lightningBolts.forEach(lb => {
             ctx.save();
             ctx.globalAlpha = lb.life / 18;
@@ -3520,7 +3868,6 @@
             ctx.restore();
         });
 
-        // Particles
         particles.forEach(p => {
             ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
             ctx.fillStyle = p.color;
@@ -3528,7 +3875,6 @@
         });
         ctx.globalAlpha = 1;
 
-        // Floating Damage & Reward Texts
         floatingTexts.forEach(ft => {
             ctx.globalAlpha = Math.min(1, ft.life / 20);
             ctx.font = 'bold 14px Fredoka, sans-serif';
@@ -3540,7 +3886,6 @@
         });
         ctx.globalAlpha = 1;
 
-        // Ambient Weather Particles
         if (currentMap.weather !== 'NONE') {
             ctx.fillStyle = currentMap.weather === 'EMBERS'
                 ? 'rgba(251, 146, 60, 0.85)'
@@ -3558,7 +3903,6 @@
             });
         }
 
-        // Level Start Banner
         if (levelBannerTimer > 0 && gameState === 'PLAYING') {
             const alpha = Math.min(1, levelBannerTimer / 25);
             const hpPct = Math.round(getFiveLevelHpMultiplier(currentLevel) * 100);

@@ -33,7 +33,7 @@
                 MB Team 3
             </span>
             <h1 id="hud-level-title" class="text-base md:text-lg font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-sky-300 to-pink-300">
-                Level 1: Snowy Mountains (Straight Path)
+                Level 1: Snowy Mountains (Aurora Twilight)
             </h1>
         </div>
 
@@ -49,7 +49,7 @@
                 🪙 $15
             </div>
             <div id="hud-shack" class="px-3 py-1 rounded-full bg-red-950/80 border border-red-400/50 text-red-200 shadow-sm">
-                🏠 Shack: Ready
+                🏠 Shack: Ready [E]
             </div>
             <div id="hud-snowcone" class="px-3 py-1 rounded-full bg-sky-950/80 border border-sky-400/50 text-sky-200 shadow-sm">
                 🍧 Cone: Blue [SHIFT]
@@ -68,6 +68,31 @@
     <main id="canvas-wrapper" class="relative w-full max-w-[1340px] flex-1 rounded-xl overflow-hidden border-2 border-slate-700/80 shadow-2xl bg-slate-950">
         <canvas id="simCanvas" class="block w-full h-full"></canvas>
 
+        <!-- Note from Santa Beginning Modal -->
+        <div id="santa-note-modal" class="absolute inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="max-w-xl w-full bg-gradient-to-b from-red-950 via-slate-900 to-slate-950 border-2 border-amber-400/80 rounded-2xl p-6 md:p-8 shadow-2xl text-slate-100 relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-4 border-b border-amber-400/30 pb-3">
+                    <span class="text-4xl">🎅</span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Urgent North Pole Dispatch</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-amber-300">Note from Santa</h2>
+                    </div>
+                </div>
+                <div class="bg-amber-50/10 border border-amber-300/30 rounded-xl p-5 mb-6 text-base md:text-lg leading-relaxed text-amber-50 shadow-inner">
+                    <p class="font-semibold text-amber-200 mb-2">Note from Santa:</p>
+                    <p class="italic">
+                        "Ho-ho-ho, this is Santa speaking, I have lost all of my reindeers in a huge snow Storm last night! If you help me collect them you will be on the good list. Thank you so much! And by the way, My sled broke and sadly some of my presents are dropping. Sorry about that, I hope you find all of my reindeers."
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <span class="text-xs text-slate-400">Use <strong class="text-slate-200">[W A S D]</strong> to move &amp; jump on monsters!</span>
+                    <button onclick="dismissSantaNote()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 hover:brightness-110 active:scale-95 text-slate-950 font-display font-bold text-base uppercase tracking-wider shadow-lg transition cursor-pointer">
+                        Let's Go! [ENTER]
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Dynamic Pop-up THROW Button when Enemy is Close & Snowballs Available -->
         <button id="btn-throw-snowball" onclick="triggerThrowSnowball()"
             class="hidden absolute bottom-16 left-1/2 -translate-x-1/2 z-20 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 border-2 border-white text-white font-display font-bold text-lg tracking-wider uppercase throw-btn-glow cursor-pointer">
@@ -78,12 +103,12 @@
         <div id="context-banner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full bg-slate-900/90 backdrop-blur-md border border-amber-400/70 text-amber-200 font-bold text-xs md:text-sm shadow-lg pointer-events-none">
         </div>
 
-        <!-- Santa's Shack DOM Modal (Upgrades + Spacebar to Customization) -->
+        <!-- Santa's Shack DOM Modal (Upgrades + Spacebar to Customization, NO COOLDOWN) -->
         <div id="shop-modal" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
             <div class="w-full max-w-2xl bg-slate-900/95 border-2 border-amber-400/80 rounded-2xl p-6 shadow-2xl text-slate-100">
                 <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-rose-400">End-of-Level Upgrade Cabin</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-rose-400">End-of-Level Upgrade Cabin • Always Open</span>
                         <h2 id="shop-title" class="text-2xl md:text-3xl font-bold text-amber-300">Santa's Shack — Choose Your Upgrade!</h2>
                     </div>
                     <div class="flex items-center gap-3">
@@ -104,7 +129,7 @@
                                 <span class="text-lg font-display font-bold text-sky-300">⚡ Speed Upgrade</span>
                                 <span id="shop-speed-lvl" class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">Lv. 1</span>
                             </div>
-                            <p class="text-xs text-slate-300 mb-4">Skate and run faster across steep mountain hills, caves, and ice glaciers.</p>
+                            <p class="text-xs text-slate-300 mb-4">Skate and run faster across steep mountain hills, caves, candy slopes, and sky bridges.</p>
                         </div>
                         <button id="btn-buy-speed" onclick="buyUpgrade('speed')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 font-display font-bold text-sm text-white shadow cursor-pointer">
                             Upgrade Speed ($10)
@@ -117,7 +142,7 @@
                                 <span class="text-lg font-display font-bold text-emerald-300">🦘 Jump Higher Upgrade</span>
                                 <span id="shop-jump-lvl" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Lv. 1</span>
                             </div>
-                            <p class="text-xs text-slate-300 mb-4">Leap higher over monsters to squish them from above and clear glacier hazards.</p>
+                            <p class="text-xs text-slate-300 mb-4">Leap higher over monsters to squish them from above and clear canyon geysers.</p>
                         </div>
                         <button id="btn-buy-jump" onclick="buyUpgrade('jump')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 font-display font-bold text-sm text-white shadow cursor-pointer">
                             Upgrade Jump Higher ($10)
@@ -192,7 +217,7 @@
     <!-- Bottom Controls Footer -->
     <footer class="w-full max-w-[1340px] mt-1.5 text-center text-[11px] md:text-xs text-slate-400">
         <span class="text-slate-200 font-bold">[W A S D]</span> Move &amp; Jump on Monsters to Squish! &nbsp;|&nbsp;
-        <span class="text-rose-300 font-bold">[E]</span> Enter Santa's Shack &nbsp;|&nbsp;
+        <span class="text-rose-300 font-bold">[E]</span> Enter Santa's Shack (No Cooldown!) &nbsp;|&nbsp;
         <span class="text-sky-300 font-bold">[SHIFT]</span> Snow Cone Power &nbsp;|&nbsp;
         <span class="text-indigo-300 font-bold">[F]</span> Scoop Snowball (Lv 2+) &nbsp;|&nbsp;
         <span class="text-amber-300 font-bold">[SPACE]</span> Switch Shack Screen
@@ -213,6 +238,7 @@
         const btnThrowSnowball = document.getElementById('btn-throw-snowball');
         const contextBanner = document.getElementById('context-banner');
 
+        const santaNoteModal = document.getElementById('santa-note-modal');
         const shopModal = document.getElementById('shop-modal');
         const shopTitle = document.getElementById('shop-title');
         const shopCoinDisplay = document.getElementById('shop-coin-display');
@@ -229,7 +255,6 @@
         const overlayMessage = document.getElementById('overlay-message');
         const overlayBtn = document.getElementById('overlay-btn');
 
-        // LONGER LEVELS: Expanded world width so enemies are spaced farther apart!
         const WORLD_WIDTH = 6400;
         const SHACK_X = WORLD_WIDTH - 460;
         const WORKSHOP_X = WORLD_WIDTH - 210;
@@ -253,6 +278,13 @@
 
             if (e.repeat) return;
             keys[e.code] = true;
+
+            if (gameState === 'note') {
+                if (e.code === 'Enter' || e.code === 'Space' || e.code === 'Escape') {
+                    dismissSantaNote();
+                }
+                return;
+            }
 
             if (gameState === 'shop') {
                 if (e.code === 'Space') {
@@ -296,13 +328,13 @@
 
         // GAME & LEVEL STATE
         let currentLevel = 1;
-        let gameState = 'playing'; // 'playing' | 'shop' | 'level_complete' | 'lost'
+        let gameState = 'note'; // 'note' | 'playing' | 'shop' | 'level_complete' | 'lost'
+        let hasSeenIntroNote = false;
         let cameraX = 0;
         let time = 0;
         let presentSpawnTimer = 1.0;
         let fishSpawnTimer = 1.4;
         let workshopNoticeTimer = 0;
-        let shackCooldown = 0;
         let shopScreen = 'upgrades';
 
         // PERSISTENT ECONOMY & UPGRADES
@@ -344,6 +376,10 @@
         let mountainPeaks = [];
         let caveStalactites = [];
         let glacierBergs = [];
+        let candyTrees = [];
+        let geysers = [];
+        let rollingCandies = [];
+        let skyBridges = [];
         let reindeers = [];
         let presents = [];
         let flyingFishes = [];
@@ -364,7 +400,7 @@
             dir: 1
         };
 
-        // GORGEOUS UNIQUE BACKGROUND THEMES FOR EVERY LEVEL
+        // 6 DISTINCT, FUN & CHALLENGING LEVEL VARIANTS (Beyond just ice caves, snowboarding & skating!)
         const LEVEL_VISUALS = [
             {
                 name: 'Level 1: Snowy Mountains (Aurora Twilight)',
@@ -416,53 +452,55 @@
                 moonColor: '#fde047'
             },
             {
-                name: 'Level 4: Amethyst & Rose Starlit Cavern',
-                type: 'tight_cave',
-                skyTop: '#0f051d',
-                skyMid: '#3b0764',
-                skyBot: '#86198f',
-                crystalGlow: 'rgba(232, 121, 249, 0.24)',
-                crystalAccent: '#e879f9',
-                ceilBg: '#19082e',
-                ceilEdge: '#2e1065',
-                groundTop: '#fae8ff',
+                name: 'Level 4: Gingerbread Candy Forest (Peppermint Slopes)',
+                type: 'candy_forest',
+                skyTop: '#2e0219',
+                skyMid: '#831843',
+                skyBot: '#f43f5e',
+                aurora: [[251, 113, 133], [52, 211, 153], [250, 204, 21], [244, 114, 182]],
+                peakTop: '#fff1f2',
+                peakMid: '#fda4af',
+                peakBot: '#881337',
+                groundTop: '#fff5f7',
+                groundMid: '#fbcfe8',
+                groundBot: '#db2777',
+                lineColor: '#fb7185',
+                hasMoon: true,
+                moonColor: '#ffe4e6'
+            },
+            {
+                name: 'Level 5: Frostbite Geyser Gorge (Arctic Canyon)',
+                type: 'geyser_gorge',
+                skyTop: '#042f2e',
+                skyMid: '#115e59',
+                skyBot: '#0284c7',
+                aurora: [[45, 212, 191], [56, 189, 248], [163, 230, 53], [250, 204, 21]],
+                peakTop: '#ccfbf1',
+                peakMid: '#14b8a6',
+                peakBot: '#134e4a',
+                groundTop: '#ecfeff',
+                groundMid: '#67e8f9',
+                groundBot: '#0e7490',
+                lineColor: '#2dd4bf',
+                hasMoon: true,
+                moonColor: '#99f6e4'
+            },
+            {
+                name: 'Level 6+: Northern Lights Sky Bridges (Floating Ice)',
+                type: 'sky_bridges',
+                skyTop: '#090d16',
+                skyMid: '#311042',
+                skyBot: '#4c1d95',
+                aurora: [[192, 132, 252], [56, 189, 248], [52, 211, 153], [250, 204, 21]],
+                peakTop: '#f3e8ff',
+                peakMid: '#a855f7',
+                peakBot: '#3b0764',
+                groundTop: '#faf5ff',
                 groundMid: '#d8b4fe',
                 groundBot: '#6b21a8',
-                lineColor: '#f0abfc'
-            },
-            {
-                name: 'Level 5: Emerald Solar Flare Summit',
-                type: 'mountains',
-                skyTop: '#022c22',
-                skyMid: '#065f46',
-                skyBot: '#0d9488',
-                aurora: [[52, 211, 153], [163, 230, 53], [34, 211, 238], [250, 204, 21]],
-                peakTop: '#ecfdf5',
-                peakMid: '#34d399',
-                peakBot: '#064e3b',
-                groundTop: '#ffffff',
-                groundMid: '#a7f3d0',
-                groundBot: '#059669',
-                lineColor: '#34d399',
+                lineColor: '#e879f9',
                 hasMoon: true,
-                moonColor: '#a7f3d0'
-            },
-            {
-                name: 'Level 6+: Crimson & Gold Midnight Glaciers',
-                type: 'glaciers',
-                skyTop: '#19040a',
-                skyMid: '#4c0519',
-                skyBot: '#9f1239',
-                aurora: [[251, 113, 133], [250, 204, 21], [232, 121, 249], [56, 189, 248]],
-                peakTop: '#ffe4e6',
-                peakMid: '#fb7185',
-                peakBot: '#4c0519',
-                groundTop: '#fff1f2',
-                groundMid: '#fecdd3',
-                groundBot: '#be123c',
-                lineColor: '#fda4af',
-                hasMoon: true,
-                moonColor: '#fecdd3'
+                moonColor: '#f3e8ff'
             }
         ];
 
@@ -472,6 +510,15 @@
 
         function getWorldTheme(lvl) {
             return getLevelVisual(lvl).type;
+        }
+
+        function dismissSantaNote() {
+            hasSeenIntroNote = true;
+            santaNoteModal.classList.add('hidden');
+            if (gameState === 'note') {
+                gameState = 'playing';
+                clearAllKeys();
+            }
         }
 
         function getTerrainY(worldX) {
@@ -491,7 +538,21 @@
                 flatFactor = Math.max(0, (WORLD_WIDTH - 520 - worldX) / 120);
             }
 
-            const hillScale = Math.min(2.0, 0.52 + (currentLevel - 1) * 0.36);
+            const theme = getWorldTheme(currentLevel);
+            const hillScale = Math.min(2.1, 0.55 + (currentLevel - 1) * 0.34);
+
+            if (theme === 'candy_forest') {
+                const candyWave = Math.sin((worldX - 240) * 0.0048) * (54 * hillScale);
+                const gumdropBump = Math.cos((worldX - 240) * 0.011) * (22 * hillScale);
+                return base + (candyWave + gumdropBump) * flatFactor;
+            }
+
+            if (theme === 'geyser_gorge') {
+                const canyonWave = Math.sin((worldX - 240) * 0.0042) * (62 * hillScale);
+                const ridgeStep = Math.sin((worldX - 240) * 0.0095) * (26 * hillScale);
+                return base + (canyonWave + ridgeStep) * flatFactor;
+            }
+
             const wave1 = Math.sin((worldX - 240) * 0.0036) * (44 * hillScale);
             const wave2 = Math.sin((worldX - 240) * 0.009 + 0.9) * (18 * hillScale);
             const dropDip = Math.cos((worldX - 240) * 0.0022) * (24 * hillScale);
@@ -553,12 +614,29 @@
                     height: 135 + Math.random() * 95
                 });
             }
+
+            candyTrees = [];
+            for (let x = 220; x <= WORLD_WIDTH - 300; x += 280) {
+                candyTrees.push({
+                    x: x + (Math.random() - 0.5) * 70,
+                    height: 65 + Math.random() * 45,
+                    color: ['#f43f5e', '#34d399', '#38bdf8', '#facc15'][Math.floor(Math.random() * 4)]
+                });
+            }
         }
 
         function setupLevel(lvl) {
             currentLevel = lvl;
             const theme = getWorldTheme(currentLevel);
-            gameState = 'playing';
+
+            if (!hasSeenIntroNote && currentLevel === 1) {
+                gameState = 'note';
+                santaNoteModal.classList.remove('hidden');
+            } else {
+                gameState = 'playing';
+                santaNoteModal.classList.add('hidden');
+            }
+
             clearAllKeys();
             gameOverlay.classList.add('hidden');
             shopModal.classList.add('hidden');
@@ -584,6 +662,9 @@
             presents = [];
             flyingFishes = [];
             fallingIcicles = [];
+            rollingCandies = [];
+            geysers = [];
+            skyBridges = [];
             thrownSnowballs = [];
             brokenIceHoles = [];
             particles = [];
@@ -595,7 +676,7 @@
             santaSleigh.x = 340;
             santaSleigh.dir = 1;
 
-            // 1. Reindeer Count: Level 1 = 1, Level 2 = 2, Level 3 = 3, etc., spread across longer 6400px level
+            // 1. Reindeer Count: Level 1 = 1, Level 2 = 2, etc.
             const neededReindeer = currentLevel;
             reindeers = [];
             const startX = 950;
@@ -615,9 +696,9 @@
                 });
             }
 
-            // 2. Sinking Snow Spots (Level 2+, spaced generously across longer level)
+            // 2. Theme-Specific Fun & Challenging World Obstacles & Boosters!
             sinkingZones = [];
-            if (currentLevel >= 2 && theme !== 'glaciers') {
+            if (theme === 'ice_cave' || theme === 'glaciers') {
                 for (let sx = 1250; sx < WORLD_WIDTH - 950; sx += 1250) {
                     const zoneX = sx + (Math.random() - 0.5) * 120;
                     sinkingZones.push({
@@ -628,13 +709,44 @@
                 }
             }
 
-            // 3. Monster Count & Speed Balance:
-            // - Level 1: 2 monsters
-            // - Level 2: 4 monsters (doubled!)
-            // - Level 3: 6 monsters
-            // - Level 4: 6 monsters
-            // - Level 5+: 7 monsters every round!
-            // - All enemy speeds reduced by 25% (x 0.75)!
+            // Level 4 (Candy Forest): Bouncy Peppermint Trampolines & Rolling Giant Candy Canes
+            if (theme === 'candy_forest') {
+                for (let cx = 1100; cx < WORLD_WIDTH - 900; cx += 950) {
+                    rollingCandies.push({
+                        x: cx,
+                        y: getTerrainY(cx) - 18,
+                        homeX: cx,
+                        vx: -2.8,
+                        angle: 0
+                    });
+                }
+            }
+
+            // Level 5 (Frostbite Geyser Gorge): Erupting Steam/Frost Geysers
+            if (theme === 'geyser_gorge') {
+                for (let gx = 980; gx < WORLD_WIDTH - 850; gx += 860) {
+                    geysers.push({
+                        x: gx,
+                        cycleOffset: Math.random() * 4.5,
+                        active: false,
+                        height: 0
+                    });
+                }
+            }
+
+            // Level 6+ (Northern Lights Sky Bridges): Elevated Floating Ice Cloud Platforms with Bonus Coins & Shortcuts
+            if (theme === 'sky_bridges') {
+                for (let bx = 850; bx < WORLD_WIDTH - 850; bx += 680) {
+                    const baseY = getTerrainY(bx);
+                    skyBridges.push({
+                        x: bx,
+                        y: baseY - 115 - (bx % 3) * 28,
+                        width: 170
+                    });
+                }
+            }
+
+            // 3. Monster Count & Balanced Speed
             enemies = [];
             const levelSpeedMult = 1 + (currentLevel - 1) * 0.12;
             const wolfColors = [
@@ -648,13 +760,15 @@
             else if (currentLevel === 2) monsterCount = 4;
             else if (currentLevel === 3) monsterCount = 6;
             else if (currentLevel === 4) monsterCount = 6;
-            else monsterCount = 7; // Once hitting Level 5+, 7 monsters every round!
+            else monsterCount = 7;
 
             const enemyPoolsByTheme = {
                 mountains: ['penguin', 'penguin', 'wolf', 'present_monster'],
                 ice_cave: ['penguin', 'present_monster', 'wolf', 'penguin'],
                 glaciers: ['polar_bear', 'penguin', 'polar_bear', 'present_monster'],
-                tight_cave: ['penguin', 'wolf', 'present_monster', 'penguin']
+                candy_forest: ['present_monster', 'penguin', 'present_monster', 'wolf'],
+                geyser_gorge: ['wolf', 'polar_bear', 'penguin', 'wolf'],
+                sky_bridges: ['penguin', 'wolf', 'present_monster', 'polar_bear']
             };
             const pool = enemyPoolsByTheme[theme] || ['penguin', 'polar_bear', 'wolf', 'present_monster'];
 
@@ -666,11 +780,10 @@
                 const eType = currentLevel === 1 ? 'penguin' : pool[i % pool.length];
                 const wStyle = wolfColors[i % wolfColors.length];
 
-                // Base speeds reduced by 25% (0.75x)
-                let baseSpeed = 2.2 * 0.75; // 1.65
-                if (eType === 'penguin') baseSpeed = 1.25 * 0.75; // 0.9375
-                else if (eType === 'wolf') baseSpeed = 3.0 * 0.75; // 2.25
-                else if (eType === 'present_monster') baseSpeed = 2.4 * 0.75; // 1.80
+                let baseSpeed = 2.2 * 0.75;
+                if (eType === 'penguin') baseSpeed = 1.25 * 0.75;
+                else if (eType === 'wolf') baseSpeed = 3.0 * 0.75;
+                else if (eType === 'present_monster') baseSpeed = 2.4 * 0.75;
 
                 enemies.push({
                     id: i,
@@ -687,13 +800,13 @@
                 });
             }
 
-            // 4. Snow Cones spread across longer level
+            // 4. Snow Cones
             snowCones = [];
             const coneSpots = [780, 1850, 2950, 4150, 5250];
             coneSpots.forEach((cx, idx) => {
                 const roll = Math.random();
                 let color = 'blue';
-                if (roll < 0.16) color = 'red';
+                if (roll < 0.18) color = 'red';
                 else if (idx % 2 === 1) color = 'green';
 
                 snowCones.push({
@@ -716,7 +829,7 @@
                 }
             }
 
-            // 6. Collectible Coins ($) across longer level
+            // 6. Collectible Coins ($)
             coinsList = [];
             for (let cx = 500; cx < WORLD_WIDTH - 750; cx += 260) {
                 coinsList.push({
@@ -725,6 +838,17 @@
                     value: 5,
                     collected: false,
                     phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            // Add high-altitude bonus coins on Sky Bridge platforms
+            for (const br of skyBridges) {
+                coinsList.push({
+                    x: br.x,
+                    y: br.y - 24,
+                    value: 10,
+                    collected: false,
+                    phase: 0
                 });
             }
 
@@ -741,20 +865,15 @@
             player.coneCooldown = 0;
             player.snowballs = 0;
             player.snowballPickupCooldown = 0;
-            shackCooldown = 0;
+            hasSeenIntroNote = false;
             setupLevel(1);
         }
 
-        // ==================== SANTA'S SHACK (END OF LEVEL, KEY E, 15s COOLDOWN) ====================
+        // ==================== SANTA'S SHACK (END OF LEVEL, KEY E, NO COOLDOWN!) ====================
 
         function tryEnterSantasShack() {
             if (gameState !== 'playing') return;
-            if (shackCooldown > 0) {
-                addPopup(player.x, player.y - 48, `Santa's Shack Cooldown: ${Math.ceil(shackCooldown)}s`, '#fca5a5');
-                return;
-            }
             gameState = 'shop';
-            shackCooldown = 15;
             clearAllKeys();
             shopScreen = 'upgrades';
             renderShopUI();
@@ -940,9 +1059,9 @@
 
         function updateHUD() {
             const vis = getLevelVisual(currentLevel);
-            hudLevelTitle.textContent = currentLevel <= 5
+            hudLevelTitle.textContent = currentLevel <= 6
                 ? vis.name
-                : `Level ${currentLevel}: Crimson & Gold Midnight Glaciers`;
+                : `Level ${currentLevel}: ${vis.name.split(': ')[1]}`;
 
             const collected = reindeers.filter(r => r.collected).length;
             hudReindeer.textContent = `🦌 Reindeer: ${collected} / ${reindeers.length}`;
@@ -952,12 +1071,7 @@
             hudHearts.textContent = `${'♥ '.repeat(fullH)}${'♡ '.repeat(emptyH)}`.trim();
 
             hudCoins.textContent = `🪙 $${progression.coins}`;
-
-            if (shackCooldown > 0) {
-                hudShack.textContent = `🏠 Shack: ${Math.ceil(shackCooldown)}s`;
-            } else {
-                hudShack.textContent = `🏠 Shack: Ready [E]`;
-            }
+            hudShack.textContent = `🏠 Shack: Ready [E]`;
 
             if (player.activeCone) {
                 const label = player.activeCone === 'blue' ? 'SPEED' : 'SHIELD';
@@ -1085,11 +1199,6 @@
             if (player.invulnTimer > 0) player.invulnTimer -= dt;
             if (workshopNoticeTimer > 0) workshopNoticeTimer -= dt;
 
-            if (shackCooldown > 0) {
-                shackCooldown = Math.max(0, shackCooldown - dt);
-                updateHUD();
-            }
-
             if (player.coneActiveTimer > 0) {
                 player.coneActiveTimer -= dt;
                 if (player.coneActiveTimer <= 0) {
@@ -1170,15 +1279,6 @@
             player.y += player.vy;
             player.x = Math.max(45, Math.min(WORLD_WIDTH - 45, player.x));
 
-            // Tight Cave Low Ceiling (Level 4)
-            if (theme === 'tight_cave') {
-                const ceilingY = 148;
-                if (player.y - 38 < ceilingY) {
-                    player.y = ceilingY + 38;
-                    if (player.vy < 0) player.vy = 1.2;
-                }
-            }
-
             // Check Sinking Snow Spots
             player.inSinkingSnow = false;
             let sinkOffset = 0;
@@ -1192,9 +1292,24 @@
                 }
             }
 
+            // Sky Bridge Floating Platform Landing (Level 6+)
+            let landedOnSkyBridge = false;
+            if (player.vy >= 0) {
+                for (const br of skyBridges) {
+                    if (Math.abs(player.x - br.x) <= br.width * 0.5 && prevPlayerY <= br.y + 8 && player.y >= br.y) {
+                        player.y = br.y;
+                        player.vy = 0;
+                        player.onGround = true;
+                        player.slopeAngle = 0;
+                        landedOnSkyBridge = true;
+                        break;
+                    }
+                }
+            }
+
             // Ground Collision
             const groundY = getTerrainY(player.x) + sinkOffset;
-            if (player.y >= groundY) {
+            if (!landedOnSkyBridge && player.y >= groundY) {
                 if (!player.onGround && player.vy > 3) {
                     spawnBurst(player.x, groundY, '#ffffff', 8);
                 }
@@ -1214,8 +1329,9 @@
                     });
                 }
 
+                // Thin Ice breaking if standing still in Ice Cave (Level 2)
                 const inSafeZone = Math.abs(player.x - 150) < 95 || Math.abs(player.x - SHACK_X) < 105 || Math.abs(player.x - WORKSHOP_X) < 110;
-                if (!inSafeZone && Math.abs(player.vx) < 0.35) {
+                if (theme === 'ice_cave' && !inSafeZone && Math.abs(player.vx) < 0.35) {
                     player.stillTimer += dt;
                     if (player.stillTimer >= 2.0) {
                         player.stillTimer = 0;
@@ -1226,7 +1342,7 @@
                 } else {
                     player.stillTimer = Math.max(0, player.stillTimer - dt * 1.5);
                 }
-            } else {
+            } else if (!landedOnSkyBridge) {
                 player.onGround = false;
                 player.stillTimer = 0;
             }
@@ -1247,14 +1363,12 @@
             cameraX += (targetCamX - cameraX) * 0.1;
             cameraX = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, cameraX));
 
-            // Contextual Banner
+            // Contextual Banner (No cooldown on Santa's Shack!)
             const nearShack = Math.abs(player.x - SHACK_X) < 95;
             const nearBump = currentLevel >= 2 && snowBumps.some(b => Math.abs(b.x - player.x) < 65);
 
             if (nearShack) {
-                contextBanner.textContent = shackCooldown > 0
-                    ? `🏠 Santa's Shack Cooldown: ${Math.ceil(shackCooldown)}s remaining`
-                    : `🏠 Santa's Shack! Press [E] to Enter & Upgrade Speed / Jump Higher`;
+                contextBanner.textContent = `🏠 Santa's Shack! Press [E] to Enter & Upgrade Speed / Jump Higher`;
                 contextBanner.classList.remove('hidden');
             } else if (nearBump) {
                 contextBanner.textContent = player.snowballPickupCooldown > 0
@@ -1274,8 +1388,8 @@
 
             const playerCenterY = player.y - (player.crouching ? 14 : 21);
 
-            // Outdoor Worlds: Santa's Sleigh throwing presents
-            if (theme === 'mountains' || theme === 'glaciers') {
+            // Outdoor Worlds: Santa's Sleigh dropping presents from broken sled
+            if (theme !== 'ice_cave') {
                 const sleighMinX = Math.max(380, cameraX + 60);
                 const sleighMaxX = Math.min(WORLD_WIDTH - 560, cameraX + canvas.width - 60);
                 santaSleigh.x += santaSleigh.dir * 3.0;
@@ -1345,14 +1459,13 @@
                 }
             }
 
-            // Caves: Falling Icicles
-            if (theme === 'ice_cave' || theme === 'tight_cave') {
-                const icicleRate = theme === 'tight_cave' ? 0.72 : 1.05;
-                if (Math.random() < dt * icicleRate) {
+            // Level 2 Ice Cave: Falling Icicles
+            if (theme === 'ice_cave') {
+                if (Math.random() < dt * 1.05) {
                     const ix = Math.max(400, Math.min(WORLD_WIDTH - 580, player.x + (Math.random() - 0.35) * 520));
                     fallingIcicles.push({
                         x: ix,
-                        y: theme === 'tight_cave' ? 148 : 68,
+                        y: 68,
                         vy: 0,
                         warnTimer: 0.8,
                         length: 34
@@ -1382,7 +1495,7 @@
                 }
             }
 
-            // Ice Glaciers: Flying Fishes
+            // Level 3 Ice Glaciers: Flying Fishes
             if (theme === 'glaciers') {
                 fishSpawnTimer -= dt;
                 if (fishSpawnTimer <= 0 && player.x > 400 && player.x < WORLD_WIDTH - 620) {
@@ -1420,6 +1533,34 @@
 
                 if (ff.y > getTerrainY(ff.x) + 30) {
                     flyingFishes.splice(i, 1);
+                }
+            }
+
+            // Level 4 Candy Forest: Rolling Peppermint Wheels
+            for (const rc of rollingCandies) {
+                rc.x += rc.vx;
+                rc.angle += rc.vx * 0.08;
+                if (rc.x < rc.homeX - 240) rc.vx = Math.abs(rc.vx);
+                if (rc.x > rc.homeX + 240) rc.vx = -Math.abs(rc.vx);
+                rc.y = getTerrainY(rc.x) - 18;
+
+                if (Math.hypot(rc.x - player.x, rc.y - playerCenterY) < 26) {
+                    hurtPlayer('PEPPERMINT WHEEL! -1 Heart', player.x < rc.x ? -1 : 1);
+                }
+            }
+
+            // Level 5 Geyser Gorge: Erupting Frost Geysers
+            for (const gy of geysers) {
+                const cycle = (time + gy.cycleOffset) % 4.5;
+                gy.active = cycle > 2.4;
+                gy.height = gy.active ? Math.min(130, (cycle - 2.4) * 280) : 0;
+                const baseGyY = getTerrainY(gy.x);
+
+                if (gy.active && Math.abs(player.x - gy.x) < 22 && player.y >= baseGyY - gy.height && player.y <= baseGyY + 10) {
+                    player.vy = -14.5;
+                    player.onGround = false;
+                    spawnBurst(gy.x, baseGyY - 20, '#2dd4bf', 14);
+                    addPopup(gy.x, baseGyY - 60, 'GEYSER BOOST!', '#2dd4bf');
                 }
             }
 
@@ -1470,7 +1611,7 @@
 
                 if (isStompingFromAbove) {
                     en.hp = 0;
-                    player.vy = -9.6; // Bounce up after squishing the monster!
+                    player.vy = -9.6;
                     progression.coins += 10;
                     spawnBurst(en.x, en.y - 16, '#fde047', 26);
                     addPopup(en.x, en.y - 46, 'SQUISHED! +$10 Coins!', '#fde047');
@@ -1611,8 +1752,7 @@
             const vis = getLevelVisual(currentLevel);
             const theme = vis.type;
 
-            if (theme === 'ice_cave' || theme === 'tight_cave') {
-                const isTight = theme === 'tight_cave';
+            if (theme === 'ice_cave') {
                 const caveGrad = ctx.createLinearGradient(0, 0, 0, h);
                 caveGrad.addColorStop(0, vis.skyTop);
                 caveGrad.addColorStop(0.5, vis.skyMid);
@@ -1620,7 +1760,6 @@
                 ctx.fillStyle = caveGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Sparkly background gems inside cave walls
                 for (const st of stars) {
                     const sx = (st.x - cameraX * 0.12 + 1400) % w;
                     const sy = (st.y + 0.18) * h;
@@ -1633,7 +1772,6 @@
                 }
                 ctx.globalAlpha = 1;
 
-                // Glowing Crystal Pillars
                 for (let cx = 80; cx < WORLD_WIDTH; cx += 340) {
                     const sx = cx - cameraX * 0.45;
                     if (sx < -80 || sx > w + 80) continue;
@@ -1647,8 +1785,7 @@
                     ctx.fill();
                 }
 
-                // Cave Ceiling
-                const ceilHeight = isTight ? 148 : 65;
+                const ceilHeight = 65;
                 ctx.fillStyle = vis.ceilBg;
                 ctx.fillRect(0, 0, w, ceilHeight);
 
@@ -1663,7 +1800,6 @@
                     ctx.fill();
                 }
 
-                // Stalactites
                 for (const st of caveStalactites) {
                     const sx = st.x - cameraX * 0.85;
                     if (sx < -60 || sx > w + 60) continue;
@@ -1671,7 +1807,7 @@
                     ctx.globalAlpha = 0.55;
                     ctx.beginPath();
                     ctx.moveTo(sx - st.width * 0.5, ceilHeight - 4);
-                    ctx.lineTo(sx, ceilHeight - 4 + (isTight ? st.length * 0.55 : st.length));
+                    ctx.lineTo(sx, ceilHeight - 4 + st.length);
                     ctx.lineTo(sx + st.width * 0.5, ceilHeight - 4);
                     ctx.closePath();
                     ctx.fill();
@@ -1795,12 +1931,31 @@
                     ctx.fill();
                 }
             }
+
+            // Level 4 Candy Forest Background Lollipops & Gumdrop Pines
+            if (theme === 'candy_forest') {
+                for (const ct of candyTrees) {
+                    const sx = ct.x - cameraX * 0.65;
+                    if (sx < -80 || sx > w + 80) continue;
+                    const baseY = horizonY + 12;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(sx - 4, baseY - ct.height, 8, ct.height);
+                    ctx.fillStyle = ct.color;
+                    ctx.beginPath();
+                    ctx.arc(sx, baseY - ct.height, 22, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                }
+            }
         }
 
         function drawGroundAndHazards() {
             const w = canvas.width;
             const h = canvas.height;
             const vis = getLevelVisual(currentLevel);
+            const theme = vis.type;
 
             ctx.beginPath();
             ctx.moveTo(0, h);
@@ -1828,6 +1983,62 @@
                 else ctx.lineTo(sx, wy);
             }
             ctx.stroke();
+
+            // Level 6 Sky Bridges (Floating Ice Cloud Platforms)
+            for (const br of skyBridges) {
+                const bx = br.x - cameraX;
+                if (bx + br.width < -50 || bx - br.width > w + 50) continue;
+                ctx.fillStyle = '#e879f9';
+                ctx.beginPath();
+                ctx.roundRect(bx - br.width * 0.5, br.y, br.width, 14, 7);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            // Level 5 Frostbite Geysers
+            for (const gy of geysers) {
+                const gx = gy.x - cameraX;
+                const baseGyY = getTerrainY(gy.x);
+                if (gx < -80 || gx > w + 80) continue;
+
+                ctx.fillStyle = '#0f766e';
+                ctx.beginPath();
+                ctx.ellipse(gx, baseGyY + 2, 22, 7, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (gy.active && gy.height > 0) {
+                    const gGrad = ctx.createLinearGradient(gx, baseGyY, gx, baseGyY - gy.height);
+                    gGrad.addColorStop(0, 'rgba(45, 212, 191, 0.9)');
+                    gGrad.addColorStop(1, 'rgba(255, 255, 255, 0.1)');
+                    ctx.fillStyle = gGrad;
+                    ctx.fillRect(gx - 12, baseGyY - gy.height, 24, gy.height);
+                }
+            }
+
+            // Level 4 Rolling Peppermint Wheels
+            for (const rc of rollingCandies) {
+                const rx = rc.x - cameraX;
+                if (rx < -50 || rx > w + 50) continue;
+                ctx.save();
+                ctx.translate(rx, rc.y);
+                ctx.rotate(rc.angle);
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(0, 0, 18, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#e11d48';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(-16, 0);
+                ctx.lineTo(16, 0);
+                ctx.moveTo(0, -16);
+                ctx.lineTo(0, 16);
+                ctx.stroke();
+                ctx.restore();
+            }
 
             // Sinking Snow Spots
             for (const sz of sinkingZones) {
@@ -1880,12 +2091,10 @@
             const sy = getTerrainY(SHACK_X);
             if (sx < -200 || sx > canvas.width + 200) return;
 
-            const ready = shackCooldown <= 0;
-
             ctx.save();
             ctx.translate(sx, sy);
 
-            ctx.fillStyle = ready ? 'rgba(250, 204, 21, 0.32)' : 'rgba(148, 163, 184, 0.22)';
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.32)';
             ctx.beginPath();
             ctx.ellipse(0, 0, 54, 10, 0, 0, Math.PI * 2);
             ctx.fill();
@@ -1921,9 +2130,9 @@
             ctx.textAlign = 'center';
             ctx.fillText("SANTA'S SHACK [E]", 0, -82);
 
-            ctx.fillStyle = ready ? '#34d399' : '#fca5a5';
+            ctx.fillStyle = '#34d399';
             ctx.font = 'bold 10px Outfit, sans-serif';
-            ctx.fillText(ready ? 'ENTER FOR UPGRADES!' : `COOLDOWN: ${Math.ceil(shackCooldown)}s`, 0, -116);
+            ctx.fillText('ALWAYS OPEN FOR UPGRADES!', 0, -116);
 
             ctx.restore();
         }
@@ -2458,7 +2667,7 @@
                 ctx.restore();
             }
 
-            if (theme === 'mountains' || theme === 'glaciers') {
+            if (theme !== 'ice_cave') {
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
                 for (const s of snowflakes) {
                     ctx.beginPath();
@@ -2474,7 +2683,7 @@
             drawGroundAndHazards();
             drawSantasShackBuilding();
             drawSantasWorkshop();
-            if (theme === 'mountains' || theme === 'glaciers') drawSantaSleigh();
+            if (theme !== 'ice_cave') drawSantaSleigh();
 
             for (const r of reindeers) {
                 drawReindeer(r);

@@ -68,8 +68,8 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
-            font-size: 11px;
+            gap: 9px;
+            font-size: 10.5px;
             font-weight: bold;
             color: #f2e4c9;
         }
@@ -165,6 +165,7 @@
             display: block;
             width: 100%;
             height: 100%;
+            cursor: pointer;
         }
 
         /* Overlay Action Button (Next Level / Open Cave Shop / Retry Level / Play Again) */
@@ -332,7 +333,7 @@
 
         .instructions {
             margin-top: 7px;
-            font-size: 11.5px;
+            font-size: 11px;
             color: #b59d76;
             text-align: center;
             letter-spacing: 0.3px;
@@ -353,6 +354,7 @@
             <div class="hud-item">COINS: <span id="hud-coins">0</span></div>
             <div class="hud-item">CANDLES: <span id="hud-candles">2 (100%)</span></div>
             <div class="hud-item">KEYS: <span id="hud-keys">0 / 5</span></div>
+            <div class="hud-item">FAST [CLICK]: <span id="hud-fast" class="status-ready">READY</span></div>
             <div class="hud-item">SHIELD [SHIFT]: <span id="hud-shield" class="status-ready">READY</span></div>
             <div class="hud-item">BAT FOOD [E]: <span id="hud-batfood" class="status-ready">READY</span></div>
             <div class="hud-item">RED LIQUID [Q]: <span id="hud-redliquid" class="status-locked">LVL 3+</span></div>
@@ -441,7 +443,7 @@
     </div>
 
     <div class="instructions">
-        [WASD / ARROWS] Move &nbsp;|&nbsp; [SHIFT] Candle Shield &nbsp;|&nbsp; [E] Bat Food &nbsp;|&nbsp; [Q] Red Liquid (Lvl 3+) &nbsp;|&nbsp; [HOLD SPACE] Fix Generator &nbsp;|&nbsp; Escape = +5 Coins (Cave Shop every 5 levels!)
+        [WASD / ARROWS] Move &nbsp;|&nbsp; [CLICK] Fast Power Up (10s) &nbsp;|&nbsp; [SHIFT] Candle Shield &nbsp;|&nbsp; [E] Bat Food &nbsp;|&nbsp; [Q] Red Liquid (Lvl 3+) &nbsp;|&nbsp; [HOLD SPACE] Fix Generator &nbsp;|&nbsp; Escape = +5 Coins
     </div>
 
     <script>
@@ -512,6 +514,11 @@
         const MAX_LEVEL = 100;
         const COINS_PER_LEVEL = 5;
 
+        // Fast Power Up constants (10s duration, 10s cooldown after duration ends)
+        const FAST_POWER_DURATION = 10.0;
+        const FAST_POWER_COOLDOWN = 10.0;
+        const FAST_SPEED_MULTIPLIER = 1.65;
+
         // Maze viewport metrics
         let tileSize = 40;
         let offsetX = 0;
@@ -542,6 +549,7 @@
         let bears = [];
         let batFoods = [];      // Active Bat Food distractions dropped via [E]
         let redLiquids = [];    // Active Edible Red Liquid distractions via [Q] (Level 3+)
+        let speedTrails = [];   // Afterimages while Fast Power Up is active
         let particles = [];
         let floatingTexts = [];
         let exitPos = { gx: 19.5, gy: 11.5 };
@@ -563,6 +571,8 @@
             hearts: 5.0,
             candlesLeft: 2,
             candleFuel: 1.0,
+            fastActiveTimer: 0,
+            fastCooldownTimer: 0,
             shieldActiveTimer: 0,
             shieldCooldownTimer: 0,
             batFoodCooldownTimer: 0,
@@ -622,6 +632,13 @@
 
         window.addEventListener('resize', resizeCanvas);
 
+        // MOUSE CLICK HANDLER FOR FAST POWER UP
+        canvas.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return; // Left mouse click
+            if (shopOpen || gameState !== 'playing') return;
+            activateFastPowerUp();
+        });
+
         // CONTROLS HANDLERS
         window.addEventListener('keydown', (e) => {
             if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'KeyQ'].includes(e.code)) {
@@ -654,6 +671,18 @@
         window.addEventListener('keyup', (e) => {
             keys[e.code] = false;
         });
+
+        function activateFastPowerUp() {
+            if (player.fastActiveTimer <= 0 && player.fastCooldownTimer <= 0) {
+                player.fastActiveTimer = FAST_POWER_DURATION;
+                spawnSparks(player.gx, player.gy, '#38bdf8', 24);
+                spawnSparks(player.gx, player.gy, '#ffd166', 14);
+                addFloatingText(player.gx, player.gy - 0.55, 'FAST POWER UP! (10s)', '#38bdf8');
+                updateHUD();
+            } else if (player.fastCooldownTimer > 0) {
+                addFloatingText(player.gx, player.gy - 0.45, `FAST CD: ${player.fastCooldownTimer.toFixed(1)}s`, '#a68a64');
+            }
+        }
 
         function activateCandleShield() {
             if (player.shieldActiveTimer <= 0 && player.shieldCooldownTimer <= 0) {
@@ -888,7 +917,7 @@
                         wingPhase: Math.random() * 6
                     });
                 } else if (type === 'ghost') {
-                    // Balance fix: Ghosts are now significantly slower and fairer to dodge!
+                    // Balance fix: Ghosts are slower and fairer to dodge
                     ghosts.push({
                         type: 'ghost',
                         gx,
@@ -933,6 +962,7 @@
             bears = [];
             batFoods = [];
             redLiquids = [];
+            speedTrails = [];
             particles = [];
             floatingTexts = [];
 
@@ -940,6 +970,8 @@
             player.hearts = player.maxHearts; // 5.0 hearts (10 half-heart hits from normal monsters)
             player.candlesLeft = 2;           // 2 candles per level
             player.candleFuel = 1.0;
+            player.fastActiveTimer = 0;
+            player.fastCooldownTimer = 0;
             player.shieldActiveTimer = 0;
             player.shieldCooldownTimer = 0;
             player.batFoodCooldownTimer = 0;
@@ -1032,6 +1064,7 @@
             const coinsEl = document.getElementById('hud-coins');
             const candlesEl = document.getElementById('hud-candles');
             const keysEl = document.getElementById('hud-keys');
+            const fastEl = document.getElementById('hud-fast');
             const shieldEl = document.getElementById('hud-shield');
             const batFoodEl = document.getElementById('hud-batfood');
             const redLiquidEl = document.getElementById('hud-redliquid');
@@ -1052,6 +1085,18 @@
             }
 
             keysEl.textContent = `${player.keysHeld} / ${mazeKeys.length}`;
+
+            // Fast Power Up [Mouse Click] status
+            if (player.fastActiveTimer > 0) {
+                fastEl.textContent = `BOOST ${player.fastActiveTimer.toFixed(1)}s`;
+                fastEl.className = 'status-active';
+            } else if (player.fastCooldownTimer > 0) {
+                fastEl.textContent = `${player.fastCooldownTimer.toFixed(1)}s`;
+                fastEl.className = 'status-cooldown';
+            } else {
+                fastEl.textContent = 'READY';
+                fastEl.className = 'status-ready';
+            }
 
             // Candle Shield status
             const shieldTierTag = upgrades.shield > 0 ? `★${upgrades.shield} ` : '';
@@ -1170,6 +1215,23 @@
 
             // Update Power Timers & Active Distractions
             let hudNeedsRefresh = false;
+
+            // Fast Power Up: lasts 10s, then enters 10s cooldown
+            if (player.fastActiveTimer > 0) {
+                player.fastActiveTimer = Math.max(0, player.fastActiveTimer - dt);
+                hudNeedsRefresh = true;
+                if (player.fastActiveTimer === 0) {
+                    player.fastCooldownTimer = FAST_POWER_COOLDOWN;
+                    addFloatingText(player.gx, player.gy - 0.5, 'FAST POWER ENDED (10s CD)', '#a68a64');
+                }
+            } else if (player.fastCooldownTimer > 0) {
+                player.fastCooldownTimer = Math.max(0, player.fastCooldownTimer - dt);
+                hudNeedsRefresh = true;
+                if (player.fastCooldownTimer === 0) {
+                    addFloatingText(player.gx, player.gy - 0.5, 'FAST POWER READY!', '#7ee081');
+                }
+            }
+
             if (player.shieldActiveTimer > 0) {
                 player.shieldActiveTimer = Math.max(0, player.shieldActiveTimer - dt);
                 hudNeedsRefresh = true;
@@ -1220,9 +1282,12 @@
                 dy *= 0.7071;
             }
 
+            const isFastActive = player.fastActiveTimer > 0;
+            const currentSpeed = isFastActive ? player.speed * FAST_SPEED_MULTIPLIER : player.speed;
+
             const hitRadius = 0.26;
-            const nextX = player.gx + dx * player.speed;
-            const nextY = player.gy + dy * player.speed;
+            const nextX = player.gx + dx * currentSpeed;
+            const nextY = player.gy + dy * currentSpeed;
 
             if (canMoveTo(nextX, player.gy, hitRadius)) {
                 player.gx = nextX;
@@ -1233,7 +1298,21 @@
 
             // Running slowly burns down the active candle; 2nd candle lights automatically if 1st burns out
             if (dx !== 0 || dy !== 0) {
-                player.walkFrame += 0.26;
+                player.walkFrame += isFastActive ? 0.38 : 0.26;
+
+                if (isFastActive && frameTick % 2 === 0) {
+                    speedTrails.push({
+                        gx: player.gx,
+                        gy: player.gy,
+                        facing: player.facing,
+                        walkFrame: player.walkFrame,
+                        life: 0.65
+                    });
+                    if (frameTick % 4 === 0) {
+                        spawnSparks(player.gx, player.gy + 0.2, '#38bdf8', 2);
+                    }
+                }
+
                 if (player.candlesLeft > 0) {
                     player.candleFuel -= dt * 0.022;
                     if (player.candleFuel <= 0) {
@@ -1308,7 +1387,7 @@
 
             // 5. UPDATE ALL ENEMIES
             updateEnemies(draculas, 0.23, 'dracula'); // 2.0 hearts damage
-            updateEnemies(ghosts, 0.22, 'ghost');     // 0.5 hearts damage (slower per balance fix!)
+            updateEnemies(ghosts, 0.22, 'ghost');     // 0.5 hearts damage
             updateEnemies(bats, 0.20, 'bat');         // 0.5 hearts damage, distracted by Bat Food [E]
             updateEnemies(bears, 0.24, 'bear');       // 0.5 hearts damage
 
@@ -1514,6 +1593,13 @@
         }
 
         function updateParticlesAndTexts() {
+            for (let i = speedTrails.length - 1; i >= 0; i--) {
+                speedTrails[i].life -= 0.06;
+                if (speedTrails[i].life <= 0) {
+                    speedTrails.splice(i, 1);
+                }
+            }
+
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
                 p.gx += p.vx;
@@ -1723,7 +1809,7 @@
                 ctx.strokeStyle = '#ffb3c1';
                 ctx.lineWidth = 1.6;
                 ctx.beginPath();
-                ctx.arc(0, 3, tileSize * 0.18, 0, Math.PI * 2);
+                ctx.arc(0, 3, tileSize * 0.18, 0, Math.PI);
                 ctx.fill();
                 ctx.stroke();
 
@@ -1779,7 +1865,52 @@
             }
         }
 
+        function drawSpeedTrails() {
+            const scale = Math.max(0.75, tileSize / 42);
+            for (const tr of speedTrails) {
+                const x = toScreenX(tr.gx);
+                const y = toScreenY(tr.gy);
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(scale, scale);
+                ctx.globalAlpha = Math.max(0, tr.life * 0.45);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+
+                const headRadius = 5;
+                const bodyLength = 14;
+                const legLength = 10;
+                const neckY = -bodyLength + 4;
+                const headY = neckY - headRadius;
+
+                ctx.beginPath();
+                ctx.arc(0, headY, headRadius, 0, Math.PI * 2);
+                ctx.moveTo(0, neckY);
+                ctx.lineTo(0, 4);
+                const legSwing = Math.sin(tr.walkFrame) * 5.5;
+                ctx.moveTo(0, 4);
+                ctx.lineTo(-legSwing, 4 + legLength);
+                ctx.moveTo(0, 4);
+                ctx.lineTo(legSwing, 4 + legLength);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
         function drawStickman(x, y, facing, walkFrame) {
+            // Fast Power Up aura ring under Stickman
+            if (player.fastActiveTimer > 0) {
+                const fastR = tileSize * (0.48 + Math.sin(frameTick * 0.35) * 0.05);
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, fastR, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
             if (player.shieldActiveTimer > 0) {
                 const shieldStats = getShieldStats();
                 const isUpgraded = shieldStats.blocksAllMonsters;
@@ -1822,8 +1953,9 @@
             ctx.translate(x, y);
             ctx.scale(scale, scale);
 
-            ctx.strokeStyle = '#f7ebd2';
-            ctx.fillStyle = '#f7ebd2';
+            const bodyColor = player.fastActiveTimer > 0 ? '#bae6fd' : '#f7ebd2';
+            ctx.strokeStyle = bodyColor;
+            ctx.fillStyle = bodyColor;
             ctx.lineWidth = 2;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
@@ -1851,13 +1983,13 @@
             ctx.fillRect(-4.5, headY - 8.5, 9, 5);
 
             // Eye direction indicator
-            ctx.fillStyle = '#f7ebd2';
+            ctx.fillStyle = bodyColor;
             ctx.beginPath();
             ctx.arc(facing * 2, headY - 0.5, 0.9, 0, Math.PI * 2);
             ctx.fill();
 
             // 2. Torso
-            ctx.strokeStyle = '#f7ebd2';
+            ctx.strokeStyle = bodyColor;
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(0, neckY);
@@ -1894,7 +2026,7 @@
             // 5. Front Arm holding 1920s Candle
             const handX = facing * 7;
             const handY = shoulderY + 2;
-            ctx.strokeStyle = '#f7ebd2';
+            ctx.strokeStyle = bodyColor;
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(0, shoulderY);
@@ -2268,6 +2400,7 @@
             drawDistractions();
             drawGenerators();
             drawAllEnemies();
+            drawSpeedTrails();
             drawStickman(toScreenX(player.gx), toScreenY(player.gy), player.facing, player.walkFrame);
             drawParticlesAndFloatingTexts();
             drawLightingAndAtmosphere();

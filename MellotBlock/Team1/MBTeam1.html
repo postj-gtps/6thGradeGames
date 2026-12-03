@@ -456,7 +456,7 @@
                 <div class="legend-grid">
                     <div class="legend-item">
                         🪜 Tall Towers &amp; Fake Ladder Traps
-                        <span>Every level is higher to climb with new ladder layouts! Dodge ladders with cracks—they collapse!</span>
+                        <span>Every level has a safe solid ladder plus decoy ladders with cracks—dodge the cracked ones!</span>
                     </div>
                     <div class="legend-item">
                         🎉 Level Celebration &amp; Pizza Sign
@@ -895,8 +895,10 @@
                         realRatio = 0.18 + h1 * 0.64;
                     }
 
+                    // 1. ALWAYS place a solid, non-cracked real ladder on every tier first
                     const realX = towerLeft + w * realRatio;
-                    ladders.push({
+                    const tierLadders = [{
+                        tier: i,
                         x: realX,
                         topY: nextY,
                         bottomY: y,
@@ -904,9 +906,9 @@
                         isFake: false,
                         broken: false,
                         breakTimer: 0
-                    });
+                    }];
 
-                    // Spawn a Fake Ladder (with a visible crack!) on tiers so players must inspect before climbing
+                    // 2. Only spawn a Fake Ladder (with a crack) as a SECOND extra ladder on that floor
                     const hasFakeLadder = currentLevel >= 2 && (i > 0 || currentLevel % 2 === 0);
                     if (hasFakeLadder) {
                         let fakeRatio = realRatio < 0.5
@@ -914,7 +916,8 @@
                             : Math.max(0.14, realRatio - 0.36 - h2 * 0.24);
                         const fakeX = towerLeft + w * fakeRatio;
                         if (Math.abs(fakeX - realX) > 95) {
-                            ladders.push({
+                            tierLadders.push({
+                                tier: i,
                                 x: fakeX,
                                 topY: nextY,
                                 bottomY: y,
@@ -925,6 +928,14 @@
                             });
                         }
                     }
+
+                    // Safety guarantee: a cracked Fake Ladder can NEVER be the only ladder on a tier
+                    const realLadderCount = tierLadders.filter((lad) => !lad.isFake).length;
+                    if (realLadderCount === 0 && tierLadders.length > 0) {
+                        tierLadders[0].isFake = false;
+                    }
+
+                    ladders.push(...tierLadders);
                 }
             }
 

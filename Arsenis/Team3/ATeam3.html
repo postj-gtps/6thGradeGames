@@ -22,18 +22,6 @@
         .haunted-glow {
             animation: pulseGlow 2s infinite ease-in-out;
         }
-        @keyframes screamShake {
-            0% { transform: translate(0, 0) scale(1.03) rotate(0deg); }
-            15% { transform: translate(-14px, 10px) scale(1.08) rotate(-2deg); }
-            30% { transform: translate(14px, -12px) scale(1.1) rotate(2deg); }
-            45% { transform: translate(-12px, -8px) scale(1.06) rotate(-1.5deg); }
-            60% { transform: translate(12px, 12px) scale(1.09) rotate(1.5deg); }
-            75% { transform: translate(-10px, 6px) scale(1.07) rotate(-1deg); }
-            100% { transform: translate(0, 0) scale(1.04) rotate(0deg); }
-        }
-        .jumpscare-active {
-            animation: screamShake 0.14s infinite linear;
-        }
         @keyframes strobeBg {
             0%, 100% { background-color: rgba(24, 3, 8, 0.96); }
             50% { background-color: rgba(127, 29, 29, 0.94); }
@@ -65,17 +53,23 @@
                     BABOYANGA'S HAUNTED HOUSE
                 </h1>
                 <p class="text-[11px] text-rose-300/80 font-semibold uppercase tracking-wider">
-                    Arsenis • Team 3 — Search Furniture for Keys & Save Your Friend
+                    Arsenis • Team 3 — Pathway Escape to Rodgers Motel
                 </p>
             </div>
         </div>
 
-        <!-- Live Gameplay Stats, Scared Meter & Alasslo Cooldown -->
+        <!-- Live Gameplay Stats, Level Badge, Scared Meter & Alasslo Cooldown -->
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <!-- Current Room / Floor Indicator -->
+            <!-- Level Indicator -->
+            <div class="flex items-center gap-1.5 bg-amber-950/80 border border-amber-500/60 rounded-xl px-2.5 py-1.5">
+                <span class="text-xs">🗺️</span>
+                <span id="hud-level" class="text-xs font-extrabold text-amber-300 uppercase">LVL 1 / 3</span>
+            </div>
+
+            <!-- Current Stage / Room Indicator -->
             <div class="hidden xl:flex items-center gap-1.5 bg-stone-900 border border-rose-800/60 rounded-xl px-2.5 py-1.5">
-                <span class="text-xs">🪜</span>
-                <span id="hud-floor" class="text-xs font-extrabold text-rose-200 uppercase">Upstairs</span>
+                <span class="text-xs">🧭</span>
+                <span id="hud-floor" class="text-xs font-extrabold text-rose-200 uppercase">Drive Home</span>
             </div>
 
             <!-- Hearts -->
@@ -91,7 +85,7 @@
             </div>
 
             <!-- Scared Meter (Drops Keys at 100%) -->
-            <div id="hud-scared-card" class="flex flex-col justify-center bg-stone-900 border border-purple-500/50 rounded-xl px-2.5 py-1 min-w-[135px] sm:min-w-[155px]">
+            <div id="hud-scared-card" class="flex flex-col justify-center bg-stone-900 border border-purple-500/50 rounded-xl px-2.5 py-1 min-w-[125px] sm:min-w-[145px]">
                 <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider mb-0.5">
                     <span class="text-purple-300">😱 Scared</span>
                     <span id="hud-scared-label" class="text-purple-200">0%</span>
@@ -104,11 +98,11 @@
             <!-- Friend Status -->
             <div id="hud-friend-card" class="hidden lg:flex items-center gap-1.5 bg-stone-900 border border-sky-400/40 rounded-xl px-2.5 py-1.5">
                 <span class="text-sm">🧑</span>
-                <span id="hud-friend" class="text-xs font-bold text-sky-300">Locked in Basement</span>
+                <span id="hud-friend" class="text-xs font-bold text-sky-300">In House</span>
             </div>
 
             <!-- Alasslo Power Cooldown Bar (15s) -->
-            <div class="flex flex-col justify-center bg-stone-900 border border-amber-400/50 rounded-xl px-2.5 py-1 min-w-[140px] sm:min-w-[165px]">
+            <div class="flex flex-col justify-center bg-stone-900 border border-amber-400/50 rounded-xl px-2.5 py-1 min-w-[135px] sm:min-w-[155px]">
                 <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider mb-0.5">
                     <span class="text-amber-300">🪢 Alasslo</span>
                     <span id="hud-alasslo-label" class="text-emerald-300">READY [SPACE]</span>
@@ -119,7 +113,7 @@
             </div>
 
             <!-- Sound Mute Toggle -->
-            <button id="mute-btn" onclick="toggleMute()" title="Toggle Jumpscare Audio" class="bg-stone-800 hover:bg-stone-700 border border-stone-600 text-white text-xs font-bold px-2.5 py-2 rounded-xl transition cursor-pointer">
+            <button id="mute-btn" onclick="toggleMute()" title="Toggle Audio" class="bg-stone-800 hover:bg-stone-700 border border-stone-600 text-white text-xs font-bold px-2.5 py-2 rounded-xl transition cursor-pointer">
                 🔊
             </button>
 
@@ -136,8 +130,8 @@
 
         <!-- Dynamic Objective Banner (DOM) -->
         <div id="status-banner" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 bg-stone-950/90 backdrop-blur-md border border-amber-400/50 text-amber-200 px-4 py-1 rounded-full text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 transition-all z-10 whitespace-nowrap">
-            <span id="banner-icon">🗄️</span>
-            <span id="banner-text">Walk up to furniture and press [E] to search for hidden keys! Watch out for biting skulls!</span>
+            <span id="banner-icon">🚗</span>
+            <span id="banner-text">Follow the glowing pathway arrows with [W A S D] to drive home!</span>
         </div>
 
         <!-- BITING SKULL QTE OVERLAY (Press [X] to pull hand back!) -->
@@ -158,7 +152,7 @@
 
         <!-- Controls Legend Pill -->
         <div class="pointer-events-none absolute bottom-2 left-3 bg-stone-950/85 backdrop-blur-md border border-stone-700/80 rounded-xl px-3 py-1 text-[11px] font-semibold text-stone-300 flex flex-wrap items-center gap-2.5 z-10">
-            <span><strong class="text-amber-300">[W A S D]</strong> Move</span>
+            <span><strong class="text-amber-300">[W A S D]</strong> Drive / Move</span>
             <span class="text-stone-600">|</span>
             <span><strong class="text-sky-300">[E]</strong> Search Furniture</span>
             <span class="text-stone-600">|</span>
@@ -179,62 +173,62 @@
                     🏚️ Arsenis • Team 3
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 mb-1">
-                    To Get Key and Save Your Friend
+                    Pathway Escape to Rodgers Motel
                 </h2>
                 <p class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
-                    Baboyanga's Haunted House
+                    3 Multi-Path Levels • Baboyanga's Haunted House
                 </p>
                 <p class="text-sm text-stone-300 mb-4 leading-relaxed">
-                    Go down through the dark rooms (<strong class="text-rose-300">Upstairs → Downstairs → Basement</strong>) and search inside the <strong class="text-amber-300">haunted furniture</strong> to find all 3 keys, unlock your friend, and escape in the car!
+                    Follow the <strong class="text-amber-300">glowing pathway arrows</strong> to drive home—only to discover <strong class="text-rose-300">Baboyanga waiting inside your house</strong>! Find the 3 keys, rescue your friend, and follow the escape arrows to <strong class="text-emerald-300">Rodgers Motel</strong> across 3 harder levels!
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs bg-black/70 border border-rose-950 rounded-xl p-3.5 mb-5">
                     <div class="flex items-start gap-2">
+                        <span class="text-base">➡️</span>
+                        <div>
+                            <strong class="text-amber-300 block">1. Pathway Arrows Home</strong>
+                            <span class="text-stone-400">Follow the road arrows with [W A S D] to pull into your house driveway.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2">
                         <span class="text-base">🗄️</span>
                         <div>
-                            <strong class="text-amber-300 block">Hiding Keys in Furniture [E]</strong>
-                            <span class="text-stone-400">Press [E] near dressers & chests to find hidden keys—beware of little skulls that bite your fingers!</span>
+                            <strong class="text-rose-300 block">2. Escape Baboyanga [E] & [X]</strong>
+                            <span class="text-stone-400">Baboyanga is waiting inside! Search furniture [E] for keys, mash [X] on biting skulls, and save your friend.</span>
                         </div>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-base">💀</span>
+                        <span class="text-base">🏨</span>
                         <div>
-                            <strong class="text-rose-300 block">Biting Skulls [X]</strong>
-                            <span class="text-stone-400">If a skull latches onto your fingers, press [X] fast to move your hand!</span>
+                            <strong class="text-emerald-300 block">3. Drive to Rodgers Motel</strong>
+                            <span class="text-stone-400">Hop in your car with your friend and follow the highway arrows to Rodgers Motel!</span>
                         </div>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-base">😱</span>
+                        <span class="text-base">🗺️</span>
                         <div>
-                            <strong class="text-purple-300 block">Scared Meter</strong>
-                            <span class="text-stone-400">Baboyanga and skull bites raise your Scared Meter—if you get too scared (100%), you drop your keys!</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="text-base">🪢</span>
-                        <div>
-                            <strong class="text-emerald-300 block">Alasslo Power [SPACE]</strong>
-                            <span class="text-stone-400">Throw your lasso to tie up Baboyanga (15s cooldown) and escape in the parked car!</span>
+                            <strong class="text-purple-300 block">4. Different Paths Every Level</strong>
+                            <span class="text-stone-400">Levels 1, 2 & 3 change road routes, house hallways, key hiding spots, and Baboyanga's speed!</span>
                         </div>
                     </div>
                 </div>
                 <button onclick="startGame()" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-700 via-amber-600 to-emerald-600 hover:from-rose-600 hover:to-emerald-500 text-white font-display font-extrabold text-lg uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer">
-                    Start Mission
+                    Start Level 1
                 </button>
             </div>
         </div>
 
-        <!-- ENDGAME MODAL (WIN / LOSE) -->
+        <!-- LEVEL CLEAR / ENDGAME MODAL -->
         <div id="end-modal" class="hidden absolute inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 z-30">
             <div id="end-card" class="max-w-md w-full bg-stone-950 border-2 border-emerald-400 rounded-2xl p-6 text-center shadow-2xl">
-                <div id="end-emoji" class="text-5xl mb-3">🚗💨</div>
+                <div id="end-emoji" class="text-5xl mb-3">🏨🚗💨</div>
                 <h2 id="end-title" class="text-2xl sm:text-3xl font-bold text-emerald-300 mb-2">
-                    YOU SAVED YOUR FRIEND!
+                    ARRIVED AT RODGERS MOTEL!
                 </h2>
                 <p id="end-desc" class="text-sm text-stone-300 mb-5 leading-relaxed">
-                    You found the keys hidden in the furniture, saved your friend, and escaped in the parked car outside!
+                    You escaped Baboyanga in your house and drove with your friend to Rodgers Motel!
                 </p>
-                <button onclick="resetSimulation()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer">
-                    Play Again
+                <button id="end-action-btn" onclick="handleEndModalAction()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer">
+                    Next Level (Harder Path) ➔
                 </button>
             </div>
         </div>
@@ -288,7 +282,7 @@
             if (document.hidden) flushKeys();
         });
 
-        // WEB AUDIO SYNTHESIZER (Screaming Jumpscare + Wall Slam + Lasso + Skull Chomp)
+        // WEB AUDIO SYNTHESIZER
         let audioCtx = null;
         let isMuted = false;
 
@@ -407,24 +401,277 @@
             osc.stop(now + 0.16);
         }
 
-        // GAME STATE
-        let gameState = 'START'; // 'START' | 'PLAYING' | 'ESCAPING' | 'WIN' | 'LOSE'
+        function playCheckpointChime() {
+            if (isMuted) return;
+            ensureAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.18);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.005, now + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.21);
+        }
+
+        // ==========================================
+        // MULTI-LEVEL PATHWAY CONFIGURATIONS (3 LEVELS — HARDER EACH LEVEL)
+        // ==========================================
+        let currentLevel = 1;
+        const MAX_LEVELS = 3;
+
+        // Stages per level:
+        // 'START' | 'DRIVE_HOME' | 'HOUSE_ESCAPE' | 'DRIVE_MOTEL' | 'LEVEL_CLEAR' | 'WIN' | 'LOSE'
+        let gameState = 'START';
         let globalTime = 0;
         let screenShake = 0;
         let jumpscareTimer = 0;
 
+        // DRIVING CAR STATE (Used in DRIVE_HOME and DRIVE_MOTEL)
+        const drivingCar = {
+            x: 110,
+            y: 310,
+            angle: 0,
+            speed: 5.2,
+            radius: 24,
+            waypointIdx: 0,
+            waypoints: [],
+            hazards: [] // Roadblocks / fallen spooky logs / potholes on harder levels
+        };
+
+        const LEVEL_CONFIGS = {
+            1: {
+                title: 'Level 1 — Forest Lane Pathway',
+                subtitle: 'Follow the glowing arrows home, escape Baboyanga, and drive to Rodgers Motel!',
+                baboyangaPatrol: 1.85,
+                baboyangaChase: 2.45,
+                detectRange: 255,
+                lassoStun: 6.0,
+                // Drive Home Road Path (Left -> Winding Right to Your House Driveway)
+                homeRoad: [
+                    { x: 110, y: 490 },
+                    { x: 340, y: 490 },
+                    { x: 340, y: 220 },
+                    { x: 680, y: 220 },
+                    { x: 680, y: 390 },
+                    { x: 960, y: 390 },
+                    { x: 1090, y: 305 } // Driveway
+                ],
+                homeRoadHazards: [
+                    { x: 510, y: 175, r: 22, label: '🪵' }
+                ],
+                // Escape to Rodgers Motel Road Path (House Driveway -> Highway to Rodgers Motel)
+                motelRoad: [
+                    { x: 140, y: 305 },
+                    { x: 390, y: 305 },
+                    { x: 390, y: 145 },
+                    { x: 760, y: 145 },
+                    { x: 760, y: 465 },
+                    { x: 1040, y: 465 },
+                    { x: 1135, y: 270 } // Rodgers Motel Parking Lot
+                ],
+                motelRoadHazards: [
+                    { x: 575, y: 190, r: 22, label: '💀' }
+                ],
+                // House Interior Wall Overrides (Different interior pathway!)
+                interiorWalls: [
+                    { x: 74, y: 208, w: 711, h: 12, type: 'broken_wood' },
+                    { x: 475, y: 62, w: 12, h: 40, type: 'broken_wood' },
+                    { x: 475, y: 172, w: 12, h: 36, type: 'broken_wood' },
+                    { x: 195, y: 380, w: 736, h: 12, type: 'broken_wood' },
+                    { x: 365, y: 220, w: 12, h: 46, type: 'broken_wood' },
+                    { x: 365, y: 340, w: 12, h: 40, type: 'broken_wood' },
+                    { x: 690, y: 392, w: 12, h: 44, type: 'burgundy' },
+                    { x: 690, y: 512, w: 12, h: 38, type: 'burgundy' }
+                ],
+                staircases: [
+                    { x: 788, y: 145, w: 140, h: 125, labelTop: 'UPSTAIRS', labelBot: '⬇ RIGHT STAIRS' },
+                    { x: 76, y: 320, w: 116, h: 125, labelTop: 'DOWNSTAIRS', labelBot: '⬇ LEFT STAIRS' }
+                ],
+                baboyangaWaypoints: [
+                    { x: 520, y: 300 }, { x: 245, y: 300 }, { x: 130, y: 310 },
+                    { x: 130, y: 472 }, { x: 510, y: 472 }, { x: 130, y: 472 },
+                    { x: 130, y: 310 }, { x: 520, y: 300 }, { x: 855, y: 300 },
+                    { x: 855, y: 132 }, { x: 640, y: 132 }, { x: 855, y: 132 }, { x: 855, y: 300 }
+                ],
+                floorCobwebs: [
+                    { x: 345, y: 140, r: 28 },
+                    { x: 645, y: 315, r: 30 },
+                    { x: 435, y: 475, r: 30 }
+                ],
+                furniture: [
+                    { id: 'f1', floor: 'Upstairs', name: 'Burgundy Dresser', style: 'dresser', x: 112, y: 120, w: 36, h: 48, content: 'KEY', keyId: 1, searched: false, skullRevealed: false },
+                    { id: 'f2', floor: 'Upstairs', name: 'Creaky Wardrobe', style: 'wardrobe', x: 650, y: 84, w: 46, h: 36, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f3', floor: 'Downstairs', name: 'Dusty Hutch', style: 'dresser', x: 225, y: 245, w: 44, h: 34, content: 'KEY', keyId: 2, searched: false, skullRevealed: false },
+                    { id: 'f4', floor: 'Downstairs', name: 'Cursed Sideboard', style: 'chest', x: 525, y: 332, w: 44, h: 32, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f5', floor: 'Basement', name: 'Rotting Crate', style: 'chest', x: 315, y: 414, w: 40, h: 34, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f6', floor: 'Basement', name: 'Iron Cellar Chest', style: 'chest', x: 575, y: 500, w: 44, h: 34, content: 'KEY', keyId: 3, searched: false, skullRevealed: false }
+                ]
+            },
+            2: {
+                title: 'Level 2 — Switchback Hollow Pathway',
+                subtitle: 'New switchback roads, swapped house staircases, and faster Baboyanga!',
+                baboyangaPatrol: 2.2,
+                baboyangaChase: 2.85,
+                detectRange: 295,
+                lassoStun: 5.0,
+                homeRoad: [
+                    { x: 110, y: 150 },
+                    { x: 450, y: 150 },
+                    { x: 450, y: 480 },
+                    { x: 240, y: 480 },
+                    { x: 240, y: 320 },
+                    { x: 770, y: 320 },
+                    { x: 770, y: 165 },
+                    { x: 1090, y: 305 }
+                ],
+                homeRoadHazards: [
+                    { x: 405, y: 315, r: 22, label: '🪵' },
+                    { x: 560, y: 365, r: 22, label: '💀' }
+                ],
+                motelRoad: [
+                    { x: 140, y: 305 },
+                    { x: 310, y: 485 },
+                    { x: 590, y: 485 },
+                    { x: 590, y: 155 },
+                    { x: 850, y: 155 },
+                    { x: 850, y: 380 },
+                    { x: 1135, y: 270 }
+                ],
+                motelRoadHazards: [
+                    { x: 450, y: 440, r: 22, label: '🪵' },
+                    { x: 720, y: 200, r: 22, label: '💀' }
+                ],
+                // Different interior pathway: Left stairs go Upstairs->Downstairs, Right-center stairs go Downstairs->Basement!
+                interiorWalls: [
+                    { x: 205, y: 208, w: 726, h: 12, type: 'broken_wood' },
+                    { x: 410, y: 62, w: 12, h: 42, type: 'broken_wood' },
+                    { x: 410, y: 170, w: 12, h: 38, type: 'broken_wood' },
+                    { x: 74, y: 380, w: 470, h: 12, type: 'broken_wood' },
+                    { x: 675, y: 380, w: 256, h: 12, type: 'broken_wood' },
+                    { x: 475, y: 220, w: 12, h: 44, type: 'broken_wood' },
+                    { x: 475, y: 340, w: 12, h: 40, type: 'broken_wood' },
+                    { x: 690, y: 392, w: 12, h: 44, type: 'burgundy' },
+                    { x: 690, y: 512, w: 12, h: 38, type: 'burgundy' }
+                ],
+                staircases: [
+                    { x: 76, y: 145, w: 126, h: 125, labelTop: 'UPSTAIRS', labelBot: '⬇ WEST STAIRS' },
+                    { x: 548, y: 320, w: 124, h: 125, labelTop: 'DOWNSTAIRS', labelBot: '⬇ CENTER STAIRS' }
+                ],
+                baboyangaWaypoints: [
+                    { x: 610, y: 300 }, { x: 610, y: 472 }, { x: 240, y: 472 },
+                    { x: 610, y: 472 }, { x: 610, y: 300 }, { x: 140, y: 300 },
+                    { x: 140, y: 132 }, { x: 680, y: 132 }, { x: 140, y: 132 },
+                    { x: 140, y: 300 }, { x: 840, y: 300 }
+                ],
+                floorCobwebs: [
+                    { x: 280, y: 135, r: 28 },
+                    { x: 740, y: 135, r: 28 },
+                    { x: 320, y: 305, r: 30 },
+                    { x: 355, y: 475, r: 30 }
+                ],
+                furniture: [
+                    { id: 'f1', floor: 'Upstairs', name: 'Burgundy Dresser', style: 'dresser', x: 270, y: 82, w: 36, h: 48, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f2', floor: 'Upstairs', name: 'Creaky Wardrobe', style: 'wardrobe', x: 840, y: 115, w: 46, h: 36, content: 'KEY', keyId: 1, searched: false, skullRevealed: false },
+                    { id: 'f3', floor: 'Downstairs', name: 'Dusty Hutch', style: 'dresser', x: 235, y: 332, w: 44, h: 34, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f4', floor: 'Downstairs', name: 'Cursed Sideboard', style: 'chest', x: 755, y: 245, w: 44, h: 32, content: 'KEY', keyId: 2, searched: false, skullRevealed: false },
+                    { id: 'f5', floor: 'Basement', name: 'Rotting Crate', style: 'chest', x: 135, y: 465, w: 40, h: 34, content: 'KEY', keyId: 3, searched: false, skullRevealed: false },
+                    { id: 'f6', floor: 'Basement', name: 'Iron Cellar Chest', style: 'chest', x: 430, y: 414, w: 44, h: 34, content: 'SKULL', searched: false, skullRevealed: false }
+                ]
+            },
+            3: {
+                title: 'Level 3 — Cursed Labyrinth Pathway',
+                subtitle: 'Final Gauntlet! Winding midnight maze, extra biting skulls, and relentless Baboyanga!',
+                baboyangaPatrol: 2.55,
+                baboyangaChase: 3.2,
+                detectRange: 335,
+                lassoStun: 4.2,
+                homeRoad: [
+                    { x: 110, y: 310 },
+                    { x: 270, y: 140 },
+                    { x: 520, y: 140 },
+                    { x: 420, y: 490 },
+                    { x: 720, y: 490 },
+                    { x: 670, y: 210 },
+                    { x: 920, y: 210 },
+                    { x: 1090, y: 305 }
+                ],
+                homeRoadHazards: [
+                    { x: 395, y: 185, r: 22, label: '💀' },
+                    { x: 560, y: 445, r: 22, label: '🪵' },
+                    { x: 800, y: 255, r: 22, label: '💀' }
+                ],
+                motelRoad: [
+                    { x: 140, y: 305 },
+                    { x: 330, y: 145 },
+                    { x: 520, y: 475 },
+                    { x: 740, y: 155 },
+                    { x: 910, y: 475 },
+                    { x: 1135, y: 270 }
+                ],
+                motelRoadHazards: [
+                    { x: 425, y: 310, r: 22, label: '💀' },
+                    { x: 630, y: 315, r: 22, label: '🪵' },
+                    { x: 825, y: 315, r: 22, label: '💀' }
+                ],
+                interiorWalls: [
+                    { x: 74, y: 208, w: 340, h: 12, type: 'broken_wood' },
+                    { x: 550, y: 208, w: 381, h: 12, type: 'broken_wood' },
+                    { x: 630, y: 62, w: 12, h: 42, type: 'broken_wood' },
+                    { x: 630, y: 170, w: 12, h: 38, type: 'broken_wood' },
+                    { x: 195, y: 380, w: 736, h: 12, type: 'broken_wood' },
+                    { x: 310, y: 220, w: 12, h: 46, type: 'broken_wood' },
+                    { x: 310, y: 340, w: 12, h: 40, type: 'broken_wood' },
+                    { x: 690, y: 392, w: 12, h: 44, type: 'burgundy' },
+                    { x: 690, y: 512, w: 12, h: 38, type: 'burgundy' }
+                ],
+                staircases: [
+                    { x: 418, y: 145, w: 128, h: 125, labelTop: 'UPSTAIRS', labelBot: '⬇ MID STAIRS' },
+                    { x: 76, y: 320, w: 116, h: 125, labelTop: 'DOWNSTAIRS', labelBot: '⬇ DEEP STAIRS' }
+                ],
+                baboyangaWaypoints: [
+                    { x: 482, y: 295 }, { x: 482, y: 132 }, { x: 840, y: 132 },
+                    { x: 482, y: 132 }, { x: 482, y: 295 }, { x: 130, y: 305 },
+                    { x: 130, y: 472 }, { x: 540, y: 472 }, { x: 130, y: 472 },
+                    { x: 130, y: 305 }, { x: 845, y: 300 }
+                ],
+                floorCobwebs: [
+                    { x: 245, y: 135, r: 28 },
+                    { x: 745, y: 135, r: 28 },
+                    { x: 650, y: 305, r: 30 },
+                    { x: 280, y: 475, r: 30 },
+                    { x: 520, y: 475, r: 28 }
+                ],
+                furniture: [
+                    { id: 'f1', floor: 'Upstairs', name: 'Burgundy Dresser', style: 'dresser', x: 112, y: 120, w: 36, h: 48, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f2', floor: 'Upstairs', name: 'Creaky Wardrobe', style: 'wardrobe', x: 835, y: 95, w: 46, h: 36, content: 'KEY', keyId: 1, searched: false, skullRevealed: false },
+                    { id: 'f3', floor: 'Downstairs', name: 'Dusty Hutch', style: 'dresser', x: 215, y: 245, w: 44, h: 34, content: 'KEY', keyId: 2, searched: false, skullRevealed: false },
+                    { id: 'f4', floor: 'Downstairs', name: 'Cursed Sideboard', style: 'chest', x: 740, y: 332, w: 44, h: 32, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f5', floor: 'Basement', name: 'Rotting Crate', style: 'chest', x: 365, y: 414, w: 40, h: 34, content: 'SKULL', searched: false, skullRevealed: false },
+                    { id: 'f6', floor: 'Basement', name: 'Iron Cellar Chest', style: 'chest', x: 575, y: 500, w: 44, h: 34, content: 'KEY', keyId: 3, searched: false, skullRevealed: false },
+                    { id: 'f7', floor: 'Basement', name: 'Ancient Coffin Box', style: 'chest', x: 215, y: 500, w: 44, h: 32, content: 'SKULL', searched: false, skullRevealed: false }
+                ]
+            }
+        };
+
         // STICKMAN PLAYER
         const player = {
-            x: 560,
-            y: 132,
+            x: 880,
+            y: 298,
             radius: 12,
-            speed: 4.2,
+            speed: 4.25,
             facing: -1,
             walkFrame: 0,
             hearts: 3,
             maxHearts: 3,
             keysCollected: 0,
-            scared: 0, // 0 to 100 — at 100%, Stickman gets too scared and drops keys!
+            scared: 0,
             friendRescued: false,
             alassloCooldown: 0,
             alassloMaxCooldown: 15.0,
@@ -436,17 +683,17 @@
             slamTargetY: 0
         };
 
-        // BITING SKULL TRAP STATE (Inside Haunted Furniture -> Press [X] to move hand!)
+        // BITING SKULL TRAP STATE
         const skullBite = {
             active: false,
             furniture: null,
-            progress: 0, // Reaches 100 when player mashes [X] enough times
+            progress: 0,
             timer: 0,
             maxTimer: 3.4,
             jawAnim: 0
         };
 
-        // ACTIVE ALASSLO (LASSO PROJECTILE)
+        // ACTIVE ALASSLO PROJECTILE
         const alassloProjectile = {
             active: false,
             x: 0,
@@ -457,7 +704,7 @@
             spin: 0
         };
 
-        // TRAPPED FRIEND (In Basement Dungeon Cell)
+        // TRAPPED FRIEND
         const friend = {
             x: 845,
             y: 472,
@@ -466,13 +713,15 @@
             history: []
         };
 
-        // ENEMY: BABOYANGA (Pale, Old, Long Nose, Slow & Easy to Dodge, Chases when nearby)
+        // ENEMY: BABOYANGA (Waiting inside your house!)
         const baboyanga = {
             x: 520,
             y: 300,
             radius: 16,
             patrolSpeed: 1.85,
             chaseSpeed: 2.45,
+            detectRange: 255,
+            lassoStun: 6.0,
             facing: 1,
             walkPhase: 0,
             waypointIndex: 0,
@@ -480,22 +729,7 @@
             tiedTimer: 0
         };
 
-        // 3-FLOOR PATROL ROUTE FOR BABOYANGA
-        const baboyangaWaypoints = [
-            { x: 520, y: 300 },
-            { x: 245, y: 300 },
-            { x: 130, y: 310 },
-            { x: 130, y: 472 },
-            { x: 510, y: 472 },
-            { x: 130, y: 472 },
-            { x: 130, y: 310 },
-            { x: 520, y: 300 },
-            { x: 855, y: 300 },
-            { x: 855, y: 132 },
-            { x: 640, y: 132 },
-            { x: 855, y: 132 },
-            { x: 855, y: 300 }
-        ];
+        let baboyangaWaypoints = [];
 
         // 3-STORY HAUNTED HOUSE GEOMETRY
         const HOUSE = {
@@ -505,30 +739,20 @@
             h: 516
         };
 
-        // WALLS WITH MATERIAL TYPES ('burgundy' vs 'broken_wood')
-        const walls = [
+        // Outer shell walls (constant) + dynamic interior walls per level
+        const outerWalls = [
             { x: 60, y: 48, w: 885, h: 14, type: 'burgundy' },
             { x: 60, y: 48, w: 14, h: 516, type: 'burgundy' },
             { x: 60, y: 550, w: 885, h: 14, type: 'burgundy' },
-
             { x: 931, y: 48, w: 14, h: 220, type: 'burgundy' },
-            { x: 931, y: 346, w: 14, h: 218, type: 'burgundy' },
-
-            { x: 74, y: 208, w: 711, h: 12, type: 'broken_wood' },
-
-            { x: 475, y: 62, w: 12, h: 40, type: 'broken_wood' },
-            { x: 475, y: 172, w: 12, h: 36, type: 'broken_wood' },
-
-            { x: 195, y: 380, w: 736, h: 12, type: 'broken_wood' },
-
-            { x: 365, y: 220, w: 12, h: 46, type: 'broken_wood' },
-            { x: 365, y: 340, w: 12, h: 40, type: 'broken_wood' },
-
-            { x: 690, y: 392, w: 12, h: 44, type: 'burgundy' },
-            { x: 690, y: 512, w: 12, h: 38, type: 'burgundy' }
+            { x: 931, y: 346, w: 14, h: 218, type: 'burgundy' }
         ];
+        let walls = [];
+        let staircases = [];
+        let floorCobwebs = [];
+        let furnitureList = [];
+        let collectibleKeys = [];
 
-        // LOCKED BASEMENT CELL DOOR (Requires all 3 Keys)
         const lockedDoor = {
             x: 690,
             y: 436,
@@ -537,26 +761,12 @@
             unlocked: false
         };
 
-        // STAIRCASE ZONES
-        const staircases = [
-            { x: 788, y: 145, w: 140, h: 125, labelTop: 'UPSTAIRS', labelBot: '⬇ GO DOWN TO DOWNSTAIRS' },
-            { x: 76, y: 320, w: 116, h: 125, labelTop: 'DOWNSTAIRS', labelBot: '⬇ GO DOWN TO BASEMENT' }
-        ];
-
-        // SPIDER WEBS ON THE WALLS & CORNERS OF EVERY ROOM
         const wallSpiderWebs = [
             { x: 74, y: 62, r: 44, startAngle: 0, endAngle: Math.PI / 2 },
-            { x: 475, y: 62, r: 38, startAngle: Math.PI / 2, endAngle: Math.PI },
-            { x: 487, y: 62, r: 38, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 931, y: 62, r: 46, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 74, y: 208, r: 34, startAngle: -Math.PI / 2, endAngle: 0 },
-
             { x: 74, y: 220, r: 40, startAngle: 0, endAngle: Math.PI / 2 },
-            { x: 365, y: 220, r: 36, startAngle: Math.PI / 2, endAngle: Math.PI },
-            { x: 377, y: 220, r: 38, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 931, y: 220, r: 34, startAngle: Math.PI / 2, endAngle: Math.PI },
-            { x: 377, y: 380, r: 36, startAngle: -Math.PI / 2, endAngle: 0 },
-
             { x: 195, y: 392, r: 42, startAngle: 0, endAngle: Math.PI / 2 },
             { x: 690, y: 392, r: 42, startAngle: Math.PI / 2, endAngle: Math.PI },
             { x: 74, y: 550, r: 44, startAngle: -Math.PI / 2, endAngle: 0 },
@@ -565,20 +775,6 @@
             { x: 931, y: 550, r: 40, startAngle: Math.PI, endAngle: Math.PI * 1.5 }
         ];
 
-        // STICKY FLOOR COBWEB PATCHES
-        const floorCobwebs = [
-            { x: 345, y: 140, r: 28 },
-            { x: 645, y: 315, r: 30 },
-            { x: 435, y: 475, r: 30 }
-        ];
-
-        // HAUNTED FURNITURE (Hiding Keys + Little Biting Skulls!)
-        let furnitureList = [];
-
-        // COLLECTIBLE / DROPPED KEYS IN THE WORLD
-        let collectibleKeys = [];
-
-        // FLOATING DUST MOTES
         const dustMotes = Array.from({ length: 50 }, () => ({
             x: HOUSE.x + 20 + Math.random() * (HOUSE.w - 40),
             y: HOUSE.y + 20 + Math.random() * (HOUSE.h - 40),
@@ -588,7 +784,6 @@
             alpha: 0.2 + Math.random() * 0.45
         }));
 
-        // SKULLS OUTSIDE THE FRONT OF THE HOUSE
         const outsideSkulls = [
             { x: 975, y: 245, scale: 1.0, rot: -0.15 },
             { x: 980, y: 375, scale: 1.15, rot: 0.2 },
@@ -597,20 +792,17 @@
             { x: 1055, y: 215, scale: 0.9, rot: 0.12 }
         ];
 
-        // PARKED CAR OUTSIDE THE HAUNTED HOUSE
         const getawayCar = {
             x: 1120,
             y: 278,
             w: 118,
-            h: 60,
-            driveOffset: 0
+            h: 60
         };
 
-        // POPUP FLOATING TEXTS
         let floatingPopups = [];
 
         function addPopup(text, x, y, color = '#fde047') {
-            floatingPopups.push({ text, x, y, color, life: 1.35 });
+            floatingPopups.push({ text, x, y, color, life: 1.4 });
         }
 
         function getFloorName(y) {
@@ -619,11 +811,50 @@
             return 'Basement';
         }
 
-        function initLevelEntities() {
-            player.x = 560;
-            player.y = 132;
+        function setupDrivingStage(stageType) {
+            const cfg = LEVEL_CONFIGS[currentLevel];
+            drivingCar.waypointIdx = 1;
+            drivingCar.speed = 5.2 + (currentLevel - 1) * 0.45;
+            player.invulnTimer = 0;
+
+            if (stageType === 'DRIVE_HOME') {
+                gameState = 'DRIVE_HOME';
+                drivingCar.waypoints = cfg.homeRoad.map(p => ({ ...p }));
+                drivingCar.hazards = cfg.homeRoadHazards.map(h => ({ ...h, hitCooldown: 0 }));
+                drivingCar.x = drivingCar.waypoints[0].x;
+                drivingCar.y = drivingCar.waypoints[0].y;
+                drivingCar.angle = 0;
+                setBanner('➡️', `Level ${currentLevel}: Follow the glowing pathway arrows with [W A S D] to drive home!`);
+            } else {
+                gameState = 'DRIVE_MOTEL';
+                drivingCar.waypoints = cfg.motelRoad.map(p => ({ ...p }));
+                drivingCar.hazards = cfg.motelRoadHazards.map(h => ({ ...h, hitCooldown: 0 }));
+                drivingCar.x = drivingCar.waypoints[0].x;
+                drivingCar.y = drivingCar.waypoints[0].y;
+                drivingCar.angle = 0;
+                setBanner('🏨', `Level ${currentLevel}: Follow the escape pathway arrows with your friend to RODGERS MOTEL!`);
+            }
+            updateHUD();
+        }
+
+        function enterHouseStage() {
+            gameState = 'HOUSE_ESCAPE';
+            player.x = 885;
+            player.y = 304;
             player.facing = -1;
             player.walkFrame = 0;
+            player.invulnTimer = 1.2;
+            player.slamTimer = 0;
+            playCheckpointChime();
+            addPopup('😱 BABOYANGA IS WAITING INSIDE YOUR HOUSE!', 680, 250, '#fb7185');
+            setBanner('🏚️', 'Baboyanga is waiting in your house! Search furniture [E] for 3 keys, save your friend, and get back to the car!');
+            updateHUD();
+        }
+
+        function initLevelEntities(levelNum = 1) {
+            currentLevel = levelNum;
+            const cfg = LEVEL_CONFIGS[currentLevel];
+
             player.hearts = 3;
             player.keysCollected = 0;
             player.scared = 0;
@@ -648,48 +879,38 @@
 
             baboyanga.x = 520;
             baboyanga.y = 300;
+            baboyanga.patrolSpeed = cfg.baboyangaPatrol;
+            baboyanga.chaseSpeed = cfg.baboyangaChase;
+            baboyanga.detectRange = cfg.detectRange;
+            baboyanga.lassoStun = cfg.lassoStun;
             baboyanga.facing = -1;
             baboyanga.walkPhase = 0;
             baboyanga.waypointIndex = 1;
             baboyanga.chasing = false;
             baboyanga.tiedTimer = 0;
 
+            walls = [...outerWalls, ...cfg.interiorWalls.map(w => ({ ...w }))];
+            staircases = cfg.staircases.map(s => ({ ...s }));
+            baboyangaWaypoints = cfg.baboyangaWaypoints.map(p => ({ ...p }));
+            floorCobwebs = cfg.floorCobwebs.map(c => ({ ...c }));
+            furnitureList = cfg.furniture.map(f => ({ ...f }));
+            collectibleKeys = [];
+
             lockedDoor.unlocked = false;
-            getawayCar.driveOffset = 0;
             floatingPopups = [];
             screenShake = 0;
             jumpscareTimer = 0;
             document.getElementById('jumpscare-overlay').classList.add('hidden');
 
-            // 6 Pieces of Haunted Furniture across all 3 rooms:
-            // 3 hide the Golden Keys, and 3 hide Little Biting Skulls!
-            furnitureList = [
-                // UPSTAIRS
-                { id: 'f1', floor: 'Upstairs', name: 'Burgundy Dresser', style: 'dresser', x: 112, y: 120, w: 36, h: 48, content: 'KEY', keyId: 1, searched: false, skullRevealed: false },
-                { id: 'f2', floor: 'Upstairs', name: 'Creaky Wardrobe', style: 'wardrobe', x: 650, y: 84, w: 46, h: 36, content: 'SKULL', searched: false, skullRevealed: false },
-
-                // DOWNSTAIRS
-                { id: 'f3', floor: 'Downstairs', name: 'Dusty Hutch', style: 'dresser', x: 225, y: 245, w: 44, h: 34, content: 'KEY', keyId: 2, searched: false, skullRevealed: false },
-                { id: 'f4', floor: 'Downstairs', name: 'Cursed Sideboard', style: 'chest', x: 525, y: 332, w: 44, h: 32, content: 'SKULL', searched: false, skullRevealed: false },
-
-                // BASEMENT
-                { id: 'f5', floor: 'Basement', name: 'Rotting Crate', style: 'chest', x: 315, y: 414, w: 40, h: 34, content: 'SKULL', searched: false, skullRevealed: false },
-                { id: 'f6', floor: 'Basement', name: 'Iron Cellar Chest', style: 'chest', x: 575, y: 500, w: 44, h: 34, content: 'KEY', keyId: 3, searched: false, skullRevealed: false }
-            ];
-
-            // Keys start hidden inside furniture; once found (or dropped when too scared!) they appear in collectibleKeys
-            collectibleKeys = [];
-
-            updateHUD();
-            setBanner('🗄️', 'Walk up to furniture and press [E] to search for hidden keys! Beware of biting skulls!');
+            // Every level starts by driving home along the pathway arrows!
+            setupDrivingStage('DRIVE_HOME');
         }
 
         function startGame() {
             ensureAudio();
             document.getElementById('start-modal').classList.add('hidden');
             document.getElementById('end-modal').classList.add('hidden');
-            initLevelEntities();
-            gameState = 'PLAYING';
+            initLevelEntities(1);
         }
 
         function resetSimulation() {
@@ -698,8 +919,17 @@
             document.getElementById('start-modal').classList.add('hidden');
             document.getElementById('jumpscare-overlay').classList.add('hidden');
             document.getElementById('skull-bite-overlay').classList.add('hidden');
-            initLevelEntities();
-            gameState = 'PLAYING';
+            initLevelEntities(currentLevel);
+        }
+
+        function handleEndModalAction() {
+            flushKeys();
+            document.getElementById('end-modal').classList.add('hidden');
+            if (gameState === 'LEVEL_CLEAR') {
+                initLevelEntities(currentLevel + 1);
+            } else {
+                initLevelEntities(1);
+            }
         }
 
         function setBanner(icon, text) {
@@ -708,13 +938,18 @@
         }
 
         function updateHUD() {
-            document.getElementById('hud-floor').textContent = getFloorName(player.y);
+            document.getElementById('hud-level').textContent = `LVL ${currentLevel} / ${MAX_LEVELS}`;
+
+            const stageLabel =
+                gameState === 'DRIVE_HOME' ? 'Drive Home ➔' :
+                gameState === 'DRIVE_MOTEL' ? 'To Rodgers Motel 🏨' :
+                getFloorName(player.y);
+            document.getElementById('hud-floor').textContent = stageLabel;
 
             const heartsStr = '❤️'.repeat(Math.max(0, player.hearts)) + '🖤'.repeat(Math.max(0, player.maxHearts - player.hearts));
             document.getElementById('hud-hearts').textContent = heartsStr;
             document.getElementById('hud-keys').textContent = `${player.keysCollected} / 3`;
 
-            // Scared Meter HUD
             const scaredPct = Math.round(Math.max(0, Math.min(100, player.scared)));
             const scaredBar = document.getElementById('hud-scared-bar');
             const scaredLabel = document.getElementById('hud-scared-label');
@@ -724,18 +959,22 @@
 
             if (scaredPct >= 75) {
                 scaredLabel.className = 'text-rose-400 animate-pulse';
-                scaredCard.className = 'flex flex-col justify-center bg-rose-950/80 border border-rose-500 rounded-xl px-2.5 py-1 min-w-[135px] sm:min-w-[155px]';
+                scaredCard.className = 'flex flex-col justify-center bg-rose-950/80 border border-rose-500 rounded-xl px-2.5 py-1 min-w-[125px] sm:min-w-[145px]';
             } else if (scaredPct >= 40) {
                 scaredLabel.className = 'text-amber-300';
-                scaredCard.className = 'flex flex-col justify-center bg-stone-900 border border-amber-500/60 rounded-xl px-2.5 py-1 min-w-[135px] sm:min-w-[155px]';
+                scaredCard.className = 'flex flex-col justify-center bg-stone-900 border border-amber-500/60 rounded-xl px-2.5 py-1 min-w-[125px] sm:min-w-[145px]';
             } else {
                 scaredLabel.className = 'text-purple-200';
-                scaredCard.className = 'flex flex-col justify-center bg-stone-900 border border-purple-500/50 rounded-xl px-2.5 py-1 min-w-[135px] sm:min-w-[155px]';
+                scaredCard.className = 'flex flex-col justify-center bg-stone-900 border border-purple-500/50 rounded-xl px-2.5 py-1 min-w-[125px] sm:min-w-[145px]';
             }
 
             const friendText = document.getElementById('hud-friend');
             const friendCard = document.getElementById('hud-friend-card');
-            if (player.friendRescued) {
+            if (gameState === 'DRIVE_MOTEL') {
+                friendText.textContent = 'In Car → Motel!';
+                friendText.className = 'text-xs font-bold text-emerald-300';
+                friendCard.className = 'hidden lg:flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-400/60 rounded-xl px-2.5 py-1.5';
+            } else if (player.friendRescued) {
                 friendText.textContent = 'Saved! Go to Car';
                 friendText.className = 'text-xs font-bold text-emerald-300';
                 friendCard.className = 'hidden lg:flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-400/60 rounded-xl px-2.5 py-1.5';
@@ -749,7 +988,6 @@
                 friendCard.className = 'hidden lg:flex items-center gap-1.5 bg-stone-900 border border-sky-400/40 rounded-xl px-2.5 py-1.5';
             }
 
-            // Alasslo 15s Cooldown Bar
             const bar = document.getElementById('hud-alasslo-bar');
             const label = document.getElementById('hud-alasslo-label');
             if (player.alassloCooldown <= 0) {
@@ -766,25 +1004,22 @@
             }
         }
 
-        // INCREASE SCARED METER — IF IT HITS 100%, STICKMAN DROPS HIS KEYS!
         function addScared(amount, reasonText = '') {
-            if (gameState !== 'PLAYING') return;
+            if (gameState !== 'HOUSE_ESCAPE') return;
             player.scared = Math.min(100, player.scared + amount);
 
             if (player.scared >= 100) {
-                player.scared = 45; // Reset partially after panic drop so player can recover
+                player.scared = 45;
                 screenShake = Math.max(screenShake, 12);
 
                 if (player.keysCollected > 0) {
                     const droppedCount = player.keysCollected;
                     player.keysCollected = 0;
 
-                    // Re-lock the basement cell door if friend hasn't been rescued yet
                     if (!player.friendRescued) {
                         lockedDoor.unlocked = false;
                     }
 
-                    // Scatter the dropped keys around Stickman on the floor so he must pick them back up!
                     for (let i = 0; i < droppedCount; i++) {
                         const angle = (Math.PI * 2 * i) / droppedCount + Math.random() * 0.6;
                         const dropX = Math.max(HOUSE.x + 26, Math.min(HOUSE.x + HOUSE.w - 26, player.x + Math.cos(angle) * 34));
@@ -796,12 +1031,12 @@
                             y: dropY,
                             collected: false,
                             bob: i * 1.5,
-                            pickupDelay: 0.95 // Brief delay so you see them fly out of your hands
+                            pickupDelay: 0.95
                         });
                     }
 
                     addPopup(`😱 TOO SCARED! DROPPED ${droppedCount} KEY${droppedCount > 1 ? 'S' : ''}!`, player.x, player.y - 28, '#f43f5e');
-                    setBanner('😱', `You got too scared (100%) and dropped your keys! Pick them back up!`);
+                    setBanner('😱', 'You got too scared (100%) and dropped your keys! Pick them back up!');
                 } else {
                     addPopup('😱 MAX FEAR! HANDS SHAKING!', player.x, player.y - 26, '#c084fc');
                     if (reasonText) setBanner('😱', reasonText);
@@ -809,8 +1044,8 @@
             }
         }
 
-        // SEARCH NEARBY FURNITURE WITH [E]
         function getNearbyUnsearchedFurniture() {
+            if (gameState !== 'HOUSE_ESCAPE') return null;
             let closest = null;
             let bestDist = 54;
             for (const f of furnitureList) {
@@ -827,7 +1062,7 @@
         }
 
         function trySearchFurniture() {
-            if (gameState !== 'PLAYING' || skullBite.active || player.slamTimer > 0) return;
+            if (gameState !== 'HOUSE_ESCAPE' || skullBite.active || player.slamTimer > 0) return;
 
             const furn = getNearbyUnsearchedFurniture();
             if (!furn) return;
@@ -837,7 +1072,6 @@
             const cy = furn.y + furn.h / 2;
 
             if (furn.content === 'KEY') {
-                // Found a hidden key inside the furniture!
                 collectibleKeys.push({
                     id: furn.keyId,
                     floor: furn.floor,
@@ -850,7 +1084,6 @@
                 addPopup(`🔑 FOUND KEY IN ${furn.name.toUpperCase()}!`, cx, furn.y - 12, '#fde047');
                 setBanner('🔑', `You found a hidden key inside the ${furn.name}! Grab it!`);
             } else {
-                // LITTLE SKULL BITES YOUR FINGERS! Press [X] to move your hand!
                 furn.skullRevealed = true;
                 skullBite.active = true;
                 skullBite.furniture = furn;
@@ -868,11 +1101,10 @@
             updateHUD();
         }
 
-        // PRESS [X] TO MOVE YOUR HAND AWAY FROM THE BITING SKULL
         function tryPullHandFromSkull() {
-            if (gameState !== 'PLAYING' || !skullBite.active) return;
+            if (gameState !== 'HOUSE_ESCAPE' || !skullBite.active) return;
 
-            skullBite.progress += 28; // ~4 presses of [X] frees your hand cleanly!
+            skullBite.progress += 28;
             playSkullSnapSound();
             document.getElementById('skull-escape-bar').style.width = `${Math.min(100, skullBite.progress)}%`;
 
@@ -880,15 +1112,14 @@
                 skullBite.active = false;
                 document.getElementById('skull-bite-overlay').classList.add('hidden');
                 addPopup('🖐️ PULLED HAND FREE!', player.x, player.y - 24, '#34d399');
-                setBanner('🖐️', 'Nice! You pressed [X] in time and pulled your hand away from the skull!');
-                addScared(12); // Still gave you a quick fright
+                setBanner('🖐️', 'Nice! You pulled your hand away from the skull!');
+                addScared(12);
                 updateHUD();
             }
         }
 
-        // ACTIVATE ALASSLO POWER (SPACEBAR -> Ties Baboyanga + 15s Cooldown)
         function tryActivateAlasslo() {
-            if (gameState !== 'PLAYING') return;
+            if (gameState !== 'HOUSE_ESCAPE') return;
             if (player.alassloCooldown > 0 || player.slamTimer > 0 || skullBite.active) return;
 
             player.alassloCooldown = player.alassloMaxCooldown;
@@ -922,7 +1153,7 @@
             playJumpscareScream();
         }
 
-        function triggerEndGame(won) {
+        function triggerEndModal(outcome) {
             flushKeys();
             document.getElementById('jumpscare-overlay').classList.add('hidden');
             document.getElementById('skull-bite-overlay').classList.add('hidden');
@@ -931,21 +1162,37 @@
             const emoji = document.getElementById('end-emoji');
             const title = document.getElementById('end-title');
             const desc = document.getElementById('end-desc');
+            const btn = document.getElementById('end-action-btn');
 
-            if (won) {
+            if (outcome === 'LEVEL_CLEAR') {
+                gameState = 'LEVEL_CLEAR';
+                playCheckpointChime();
+                card.className = 'max-w-md w-full bg-stone-950 border-2 border-amber-400 rounded-2xl p-6 text-center shadow-2xl';
+                emoji.textContent = '🏨🔑🚗💨';
+                title.textContent = `LEVEL ${currentLevel} COMPLETE!`;
+                title.className = 'text-2xl sm:text-3xl font-bold text-amber-300 mb-2';
+                desc.textContent = `You escaped Baboyanga in your house and drove safely with your friend to Rodgers Motel! Ready for Level ${currentLevel + 1} with a brand-new harder pathway?`;
+                btn.textContent = `Start Level ${currentLevel + 1} (New Harder Path) ➔`;
+                btn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-stone-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer';
+            } else if (outcome === 'WIN') {
                 gameState = 'WIN';
+                playCheckpointChime();
                 card.className = 'max-w-md w-full bg-stone-950 border-2 border-emerald-400 rounded-2xl p-6 text-center shadow-2xl';
-                emoji.textContent = '🔑🧑🚗💨';
-                title.textContent = 'YOU GOT THE KEYS & SAVED YOUR FRIEND!';
+                emoji.textContent = '🏆🏨🧑🚗';
+                title.textContent = 'ALL 3 LEVELS ESCAPED!';
                 title.className = 'text-2xl sm:text-3xl font-bold text-emerald-300 mb-2';
-                desc.textContent = 'You searched the haunted furniture, dodged the biting skulls, kept your cool, saved your friend, and escaped in the parked car outside!';
+                desc.textContent = 'You conquered all 3 pathways, escaped Baboyanga waiting in your house, and reached Rodgers Motel safely with your friend!';
+                btn.textContent = 'Play Again From Level 1';
+                btn.className = 'w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-extrabold text-base uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer';
             } else {
                 gameState = 'LOSE';
                 card.className = 'max-w-md w-full bg-stone-950 border-2 border-rose-600 rounded-2xl p-6 text-center shadow-2xl';
                 emoji.textContent = '👵😱💥';
-                title.textContent = 'BABOYANGA TOUCHED YOU!';
+                title.textContent = 'BABOYANGA CAUGHT YOU!';
                 title.className = 'text-2xl sm:text-3xl font-bold text-rose-400 mb-2';
-                desc.textContent = 'Baboyanga touched you, slammed you against the wall, and scared you! Use [SPACE] to tie her up with the Alasslo before she catches you!';
+                desc.textContent = `You ran out of lives on Level ${currentLevel}! Follow the pathway arrows carefully and use [SPACE] to tie Baboyanga up with your Alasslo!`;
+                btn.textContent = 'Try Again From Level 1';
+                btn.className = 'w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-display font-extrabold text-base uppercase tracking-wider shadow-lg transition transform active:scale-95 cursor-pointer';
             }
             modal.classList.remove('hidden');
         }
@@ -1009,6 +1256,88 @@
             return true;
         }
 
+        // DISTANCE FROM POINT TO LINE SEGMENT (For keeping car on the glowing pathway!)
+        function distToSegment(px, py, x1, y1, x2, y2) {
+            const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+            if (l2 === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+        }
+
+        function updateDrivingPhysics() {
+            let dx = 0;
+            let dy = 0;
+            if (keys['KeyW']) dy -= 1;
+            if (keys['KeyS']) dy += 1;
+            if (keys['KeyA']) dx -= 1;
+            if (keys['KeyD']) dx += 1;
+
+            if (dx !== 0 && dy !== 0) {
+                dx *= 0.7071;
+                dy *= 0.7071;
+            }
+
+            if (dx !== 0 || dy !== 0) {
+                drivingCar.angle = Math.atan2(dy, dx);
+            }
+
+            // Check if car is on the paved road pathway (off-road mud slows you down slightly)
+            let minRoadDist = Infinity;
+            for (let i = 0; i < drivingCar.waypoints.length - 1; i++) {
+                const a = drivingCar.waypoints[i];
+                const b = drivingCar.waypoints[i + 1];
+                minRoadDist = Math.min(minRoadDist, distToSegment(drivingCar.x, drivingCar.y, a.x, a.y, b.x, b.y));
+            }
+            const onRoad = minRoadDist < 54;
+            const effectiveSpeed = onRoad ? drivingCar.speed : drivingCar.speed * 0.62;
+
+            drivingCar.x = Math.max(46, Math.min(WORLD_W - 46, drivingCar.x + dx * effectiveSpeed));
+            drivingCar.y = Math.max(46, Math.min(WORLD_H - 46, drivingCar.y + dy * effectiveSpeed));
+
+            // Advance active pathway arrow checkpoint when car passes it
+            const targetWp = drivingCar.waypoints[drivingCar.waypointIdx];
+            if (targetWp && Math.hypot(drivingCar.x - targetWp.x, drivingCar.y - targetWp.y) < 52) {
+                if (drivingCar.waypointIdx < drivingCar.waypoints.length - 1) {
+                    drivingCar.waypointIdx++;
+                    playCheckpointChime();
+                    addPopup('➡️ NEXT PATHWAY ARROW!', drivingCar.x, drivingCar.y - 28, '#fde047');
+                }
+            }
+
+            // Road hazards (logs / skulls on the road)
+            for (const hz of drivingCar.hazards) {
+                if (hz.hitCooldown > 0) hz.hitCooldown = Math.max(0, hz.hitCooldown - 0.016);
+                if (hz.hitCooldown <= 0 && Math.hypot(drivingCar.x - hz.x, drivingCar.y - hz.y) < drivingCar.radius + hz.r) {
+                    hz.hitCooldown = 1.4;
+                    screenShake = 12;
+                    playSkullSnapSound();
+                    addPopup('💥 ROAD OBSTACLE! STAY ON ARROWS!', drivingCar.x, drivingCar.y - 26, '#fb7185');
+                    // Knock car slightly back
+                    drivingCar.x -= dx * 24;
+                    drivingCar.y -= dy * 24;
+                }
+            }
+
+            // Check Destination Arrival!
+            const finalDest = drivingCar.waypoints[drivingCar.waypoints.length - 1];
+            if (Math.hypot(drivingCar.x - finalDest.x, drivingCar.y - finalDest.y) < 58) {
+                if (gameState === 'DRIVE_HOME') {
+                    // Arrived at your house! Now Baboyanga is waiting inside!
+                    enterHouseStage();
+                } else if (gameState === 'DRIVE_MOTEL') {
+                    // Arrived at Rodgers Motel with your friend!
+                    if (currentLevel < MAX_LEVELS) {
+                        triggerEndModal('LEVEL_CLEAR');
+                    } else {
+                        triggerEndModal('WIN');
+                    }
+                }
+            }
+
+            updateHUD();
+        }
+
         function updatePhysics() {
             globalTime += 0.016;
 
@@ -1041,32 +1370,26 @@
                 if (floatingPopups[i].life <= 0) floatingPopups.splice(i, 1);
             }
 
-            // Parked car drive-away escape animation
-            if (gameState === 'ESCAPING') {
-                getawayCar.driveOffset += 9.5;
-                if (getawayCar.driveOffset > 260) {
-                    triggerEndGame(true);
-                }
+            if (gameState === 'DRIVE_HOME' || gameState === 'DRIVE_MOTEL') {
+                updateDrivingPhysics();
                 return;
             }
 
-            if (gameState !== 'PLAYING') return;
+            if (gameState !== 'HOUSE_ESCAPE') return;
 
-            // Alasslo 15s Cooldown tick
             if (player.alassloCooldown > 0) {
                 player.alassloCooldown = Math.max(0, player.alassloCooldown - 0.016);
             }
 
-            // Invulnerability timer
             if (player.invulnTimer > 0) {
                 player.invulnTimer = Math.max(0, player.invulnTimer - 0.016);
             }
 
-            // BITING SKULL QTE UPDATE (Hand stuck in furniture until player presses [X]!)
+            // BITING SKULL QTE UPDATE
             if (skullBite.active) {
                 skullBite.jawAnim += 0.35;
                 skullBite.timer -= 0.016;
-                addScared(0.28); // Fear climbs rapidly while skull chews on your fingers!
+                addScared(0.28);
 
                 if (skullBite.timer <= 0) {
                     skullBite.active = false;
@@ -1078,15 +1401,15 @@
                     setBanner('💀', 'The little skull bit your hand hard! Next time mash [X] faster!');
 
                     if (player.hearts <= 0) {
-                        triggerEndGame(false);
+                        triggerEndModal('LOSE');
                         return;
                     }
                 }
                 updateHUD();
-                return; // Hand is caught in furniture until freed with [X]
+                return;
             }
 
-            // Wall slam animation when Baboyanga touches Stickman
+            // Wall slam animation
             if (player.slamTimer > 0) {
                 player.slamTimer -= 0.016;
                 const progress = 1 - Math.max(0, player.slamTimer / 0.45);
@@ -1096,13 +1419,13 @@
                 resolveCircleWalls(player, player.radius);
 
                 if (player.slamTimer <= 0 && player.hearts <= 0) {
-                    triggerEndGame(false);
+                    triggerEndModal('LOSE');
                 }
                 updateHUD();
                 return;
             }
 
-            // 1. STICKMAN MOVEMENT (WASD strictly)
+            // 1. STICKMAN MOVEMENT (WASD)
             let dx = 0;
             let dy = 0;
             if (keys['KeyW']) dy -= 1;
@@ -1143,10 +1466,10 @@
 
                 if (Math.hypot(alassloProjectile.x - baboyanga.x, alassloProjectile.y - baboyanga.y) < 34) {
                     alassloProjectile.active = false;
-                    baboyanga.tiedTimer = 6.0;
+                    baboyanga.tiedTimer = baboyanga.lassoStun;
                     baboyanga.chasing = false;
-                    addPopup('🪢 BABOYANGA TIED UP! (6s)', baboyanga.x, baboyanga.y - 34, '#34d399');
-                    setBanner('🪢', 'Alasslo hit! Baboyanga is tied up for 6 seconds — search the furniture for keys!');
+                    addPopup(`🪢 BABOYANGA TIED UP! (${baboyanga.lassoStun.toFixed(1)}s)`, baboyanga.x, baboyanga.y - 34, '#34d399');
+                    setBanner('🪢', `Alasslo hit! Baboyanga is tied up for ${baboyanga.lassoStun.toFixed(1)}s — grab the keys!`);
                 } else if (alassloProjectile.life <= 0) {
                     alassloProjectile.active = false;
                 }
@@ -1167,9 +1490,9 @@
                     if (player.keysCollected >= 3) {
                         lockedDoor.unlocked = true;
                         addPopup('🔓 BASEMENT CELL UNLOCKED!', lockedDoor.x, lockedDoor.y - 15, '#38bdf8');
-                        setBanner('🔓', 'All 3 keys collected! Don’t get too scared — unlock your friend in the Basement!');
+                        setBanner('🔓', 'All 3 keys collected! Unlock your friend in the Basement!');
                     } else {
-                        setBanner('🔑', `Key ${player.keysCollected}/3 collected! Search more furniture in the lower rooms!`);
+                        setBanner('🔑', `Key ${player.keysCollected}/3 collected! Search the remaining furniture!`);
                     }
                 }
             }
@@ -1178,8 +1501,8 @@
             if (!player.friendRescued && lockedDoor.unlocked) {
                 if (Math.hypot(player.x - friend.x, player.y - friend.y) < 34) {
                     player.friendRescued = true;
-                    addPopup('🤝 FRIEND SAVED! ESCAPE TO THE CAR!', friend.x, friend.y - 24, '#34d399');
-                    setBanner('🚗', 'Friend saved! Go back up to Downstairs, exit out the front door, and reach the car!');
+                    addPopup('🤝 FRIEND SAVED! RUN TO YOUR CAR!', friend.x, friend.y - 24, '#34d399');
+                    setBanner('🚗', 'Friend saved! Run out the front exit to your car and drive to Rodgers Motel!');
                 }
             }
 
@@ -1200,15 +1523,14 @@
                 }
             }
 
-            // 5. CHECK WIN CONDITION: SAVED FRIEND + PARKED CAR OUTSIDE
+            // 5. CHECK ESCAPE TO CAR OUTSIDE HOUSE -> START DRIVE TO RODGERS MOTEL!
             const carCenterX = getawayCar.x + getawayCar.w / 2;
             const carCenterY = getawayCar.y + getawayCar.h / 2;
             if (Math.hypot(player.x - carCenterX, player.y - carCenterY) < 68) {
                 if (player.friendRescued) {
-                    gameState = 'ESCAPING';
-                    addPopup('🚗💨 ESCAPING WITH YOUR FRIEND!', carCenterX, getawayCar.y - 20, '#34d399');
-                    setBanner('🎉', 'You got the keys, saved your friend, and escaped!');
-                    updateHUD();
+                    playCheckpointChime();
+                    addPopup('🚗💨 DRIVING WITH FRIEND TO RODGERS MOTEL!', carCenterX, getawayCar.y - 22, '#34d399');
+                    setupDrivingStage('DRIVE_MOTEL');
                     return;
                 } else if (Math.floor(globalTime * 60) % 90 === 0) {
                     addPopup('⚠️ SAVE YOUR FRIEND IN THE BASEMENT FIRST!', carCenterX, getawayCar.y - 22, '#fbbf24');
@@ -1226,15 +1548,14 @@
             } else {
                 baboyanga.walkPhase += 0.12;
 
-                if (playerInsideHouse && sameFloor && distToPlayer < 265 && hasLineOfSight(baboyanga.x, baboyanga.y, player.x, player.y)) {
+                if (playerInsideHouse && sameFloor && distToPlayer < baboyanga.detectRange && hasLineOfSight(baboyanga.x, baboyanga.y, player.x, player.y)) {
                     baboyanga.chasing = true;
-                } else if (distToPlayer > 310 || !playerInsideHouse || !sameFloor) {
+                } else if (distToPlayer > baboyanga.detectRange + 55 || !playerInsideHouse || !sameFloor) {
                     baboyanga.chasing = false;
                 }
 
-                // Scared Meter rises when Baboyanga is chasing / close on the same floor, and calms down when safe
                 if (baboyanga.chasing && distToPlayer < 230) {
-                    addScared(0.24);
+                    addScared(0.24 + (currentLevel - 1) * 0.04);
                 } else if (sameFloor && distToPlayer < 175) {
                     addScared(0.11);
                 } else {
@@ -1265,7 +1586,7 @@
                 resolveCircleWalls(baboyanga, baboyanga.radius);
             }
 
-            // 7. BABOYANGA TOUCH -> GRAB + WALL SLAM + JUMPSCARE + BIG SCARED SPIKE (DROPS KEYS!)
+            // 7. BABOYANGA TOUCH -> GRAB + WALL SLAM + JUMPSCARE + SCARED SPIKE
             if (baboyanga.tiedTimer <= 0 && player.invulnTimer <= 0 && Math.hypot(player.x - baboyanga.x, player.y - baboyanga.y) < player.radius + baboyanga.radius - 2) {
                 player.hearts--;
                 player.invulnTimer = 2.1;
@@ -1280,16 +1601,333 @@
 
                 triggerJumpscare();
                 addPopup('😱 BABOYANGA TOUCHED YOU! -1 ❤️', impact.x, impact.y - 20, '#fb7185');
-                addScared(55); // Massive fright spike — causes you to drop your keys if you're scared!
+                addScared(55);
             }
 
             updateHUD();
         }
 
         // ==========================================
-        // RENDERING FUNCTIONS (HTML5 2D CANVAS)
+        // RENDERING: DRIVING PATHWAY SCENES (HOME & RODGERS MOTEL)
         // ==========================================
+        function drawGlowingPathwayArrow(x, y, angle, isNextTarget = false) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
 
+            const pulse = 0.72 + Math.sin(globalTime * 7) * 0.28;
+            ctx.scale(isNextTarget ? 1.25 : 0.95, isNextTarget ? 1.25 : 0.95);
+
+            // Outer glow
+            ctx.fillStyle = isNextTarget ? `rgba(52, 211, 153, ${0.28 * pulse})` : `rgba(251, 191, 36, ${0.22 * pulse})`;
+            ctx.beginPath();
+            ctx.arc(0, 0, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Chevron arrow shape
+            ctx.fillStyle = isNextTarget ? '#34d399' : '#fde047';
+            ctx.strokeStyle = '#09090b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(14, 0);
+            ctx.lineTo(-8, -11);
+            ctx.lineTo(-3, 0);
+            ctx.lineTo(-8, 11);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawMiniHouseDestination(x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Chicken legs
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(-26, 28); ctx.lineTo(-32, 52);
+            ctx.moveTo(26, 28); ctx.lineTo(32, 52);
+            ctx.stroke();
+
+            // House body
+            ctx.fillStyle = '#4c0519';
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 2.5;
+            ctx.fillRect(-44, -26, 88, 56);
+            ctx.strokeRect(-44, -26, 88, 56);
+
+            // Roof
+            ctx.fillStyle = '#2a0611';
+            ctx.beginPath();
+            ctx.moveTo(-54, -26);
+            ctx.lineTo(0, -64);
+            ctx.lineTo(54, -26);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing Haunted Windows
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-28, -12, 18, 18);
+            ctx.fillRect(10, -12, 18, 18);
+
+            // Door
+            ctx.fillStyle = '#18181b';
+            ctx.fillRect(-10, 6, 20, 24);
+
+            // Label
+            ctx.font = 'bold 13px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fde047';
+            ctx.fillText('🏠 YOUR HOUSE', 0, -72);
+            ctx.font = 'bold 10px Fredoka, sans-serif';
+            ctx.fillStyle = '#fda4af';
+            ctx.fillText('(DRIVE HERE)', 0, 68);
+
+            ctx.restore();
+        }
+
+        function drawRodgersMotelDestination(x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Parking lot pad
+            ctx.fillStyle = '#27272a';
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(-88, 22, 176, 66, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            // Parking lines
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2;
+            for (let px = -55; px <= 55; px += 36) {
+                ctx.beginPath();
+                ctx.moveTo(px, 34);
+                ctx.lineTo(px, 78);
+                ctx.stroke();
+            }
+
+            // Motel Building
+            ctx.fillStyle = '#1e1b4b';
+            ctx.strokeStyle = '#818cf8';
+            ctx.lineWidth = 2.5;
+            ctx.fillRect(-82, -48, 164, 68);
+            ctx.strokeRect(-82, -48, 164, 68);
+
+            // Motel Doors & Warm Lit Windows
+            for (let rx = -64; rx <= 44; rx += 54) {
+                ctx.fillStyle = '#991b1b';
+                ctx.fillRect(rx, -18, 16, 36);
+                ctx.fillStyle = '#fef08a';
+                ctx.fillRect(rx + 20, -16, 20, 16);
+            }
+
+            // Neon RODGERS MOTEL Rooftop Sign
+            const neonGlow = 0.75 + Math.sin(globalTime * 8) * 0.25;
+            ctx.fillStyle = '#09090b';
+            ctx.strokeStyle = `rgba(52, 211, 153, ${neonGlow})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(-78, -92, 156, 34, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.font = 'bold 15px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#34d399';
+            ctx.fillText('🏨 RODGERS MOTEL', 0, -70);
+
+            ctx.font = 'bold 11px Fredoka, sans-serif';
+            ctx.fillStyle = '#a7f3d0';
+            ctx.fillText('SAFE ESCAPE ZONE', 0, 102);
+
+            ctx.restore();
+        }
+
+        function drawDrivingScene() {
+            const isMotel = gameState === 'DRIVE_MOTEL';
+
+            // Night Forest / Highway Background
+            ctx.fillStyle = isMotel ? '#070b14' : '#080c0a';
+            ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+            // Crescent Moon
+            ctx.fillStyle = isMotel ? '#bae6fd' : '#fecdd3';
+            ctx.beginPath();
+            ctx.arc(1180, 68, 24, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = isMotel ? '#070b14' : '#080c0a';
+            ctx.beginPath();
+            ctx.arc(1170, 62, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Spooky Roadside Trees
+            ctx.fillStyle = isMotel ? '#0f172a' : '#0d1a12';
+            const treeSpots = [
+                [80, 90], [230, 80], [620, 75], [960, 85],
+                [120, 565], [480, 570], [870, 565], [1160, 555]
+            ];
+            for (const [tx, ty] of treeSpots) {
+                ctx.beginPath();
+                ctx.arc(tx, ty, 32, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Paved Road Base
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Road Outer Shoulder
+            ctx.strokeStyle = isMotel ? '#1e293b' : '#292524';
+            ctx.lineWidth = 84;
+            ctx.beginPath();
+            drivingCar.waypoints.forEach((wp, idx) => {
+                if (idx === 0) ctx.moveTo(wp.x, wp.y);
+                else ctx.lineTo(wp.x, wp.y);
+            });
+            ctx.stroke();
+
+            // Road Asphalt
+            ctx.strokeStyle = '#18181b';
+            ctx.lineWidth = 72;
+            ctx.stroke();
+
+            // Center Dashed Line
+            ctx.strokeStyle = isMotel ? 'rgba(52, 211, 153, 0.35)' : 'rgba(251, 191, 36, 0.35)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([14, 14]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+
+            // Draw Glowing Pathway Arrows along every road segment!
+            for (let i = 0; i < drivingCar.waypoints.length - 1; i++) {
+                const a = drivingCar.waypoints[i];
+                const b = drivingCar.waypoints[i + 1];
+                const segDist = Math.hypot(b.x - a.x, b.y - a.y);
+                const angle = Math.atan2(b.y - a.y, b.x - a.x);
+                const steps = Math.max(2, Math.floor(segDist / 78));
+
+                for (let s = 1; s <= steps; s++) {
+                    const t = s / (steps + 1);
+                    const ax = a.x + (b.x - a.x) * t;
+                    const ay = a.y + (b.y - a.y) * t;
+                    const isNext = (i + 1 === drivingCar.waypointIdx);
+                    drawGlowingPathwayArrow(ax, ay, angle, isNext);
+                }
+            }
+
+            // Highlight Next Waypoint Target
+            const nextWp = drivingCar.waypoints[drivingCar.waypointIdx];
+            if (nextWp) {
+                const angleToWp = Math.atan2(nextWp.y - drivingCar.y, nextWp.x - drivingCar.x);
+                drawGlowingPathwayArrow(nextWp.x, nextWp.y, angleToWp, true);
+
+                // Floating guide arrow right in front of the car pointing toward next waypoint!
+                const guideX = drivingCar.x + Math.cos(angleToWp) * 52;
+                const guideY = drivingCar.y + Math.sin(angleToWp) * 52;
+                drawGlowingPathwayArrow(guideX, guideY, angleToWp, true);
+            }
+
+            // Draw Road Hazards (Logs / Skulls)
+            for (const hz of drivingCar.hazards) {
+                ctx.save();
+                ctx.fillStyle = 'rgba(225, 29, 72, 0.25)';
+                ctx.beginPath();
+                ctx.arc(hz.x, hz.y, hz.r + 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = '24px serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(hz.label, hz.x, hz.y);
+                ctx.restore();
+            }
+
+            // Draw Destination Building (Your House OR Rodgers Motel)
+            const dest = drivingCar.waypoints[drivingCar.waypoints.length - 1];
+            if (isMotel) {
+                drawRodgersMotelDestination(dest.x, dest.y);
+            } else {
+                drawMiniHouseDestination(dest.x, dest.y);
+            }
+
+            // Draw Top-Down Escape Car (With Stickman + Rescued Friend visible in motel stage!)
+            ctx.save();
+            ctx.translate(drivingCar.x, drivingCar.y);
+            ctx.rotate(drivingCar.angle);
+
+            // Headlight cones
+            const beamGrad = ctx.createLinearGradient(24, 0, 145, 0);
+            beamGrad.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+            beamGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = beamGrad;
+            ctx.beginPath();
+            ctx.moveTo(24, -12);
+            ctx.lineTo(145, -36);
+            ctx.lineTo(145, 36);
+            ctx.lineTo(24, 12);
+            ctx.closePath();
+            ctx.fill();
+
+            // Car Shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            ctx.beginPath();
+            ctx.roundRect(-28, -17, 58, 36, 10);
+            ctx.fill();
+
+            // Car Body
+            ctx.fillStyle = '#0284c7';
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(-28, -16, 56, 32, 9);
+            ctx.fill();
+            ctx.stroke();
+
+            // Racing Stripe
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-26, -3, 52, 6);
+
+            // Windshield & Passengers
+            ctx.fillStyle = '#e0f2fe';
+            ctx.beginPath();
+            ctx.roundRect(-4, -12, 18, 24, 4);
+            ctx.fill();
+
+            // Stickman Driver Icon
+            ctx.fillStyle = '#09090b';
+            ctx.beginPath();
+            ctx.arc(4, -5, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Friend Passenger Icon (when escaping to Rodgers Motel!)
+            if (isMotel) {
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.arc(4, 5, 3.8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+
+            // Badge above car
+            ctx.font = 'bold 11px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = isMotel ? '#34d399' : '#fde047';
+            ctx.fillText(isMotel ? '🚗 YOU + FRIEND ➔ RODGERS MOTEL' : '🚗 DRIVING HOME', drivingCar.x, drivingCar.y - 26);
+        }
+
+        // ==========================================
+        // RENDERING: HAUNTED HOUSE & JUMPSCARE
+        // ==========================================
         function drawJumpscareFace() {
             jsCanvas.width = window.innerWidth;
             jsCanvas.height = window.innerHeight;
@@ -1339,13 +1977,6 @@
             jsCtx.fill();
             jsCtx.stroke();
 
-            jsCtx.strokeStyle = '#64748b';
-            jsCtx.lineWidth = 3;
-            jsCtx.beginPath();
-            jsCtx.moveTo(-65, -75); jsCtx.quadraticCurveTo(0, -62, 65, -75);
-            jsCtx.moveTo(-55, -58); jsCtx.quadraticCurveTo(0, -46, 55, -58);
-            jsCtx.stroke();
-
             [-52, 52].forEach((ex) => {
                 jsCtx.fillStyle = '#09090b';
                 jsCtx.beginPath();
@@ -1386,17 +2017,6 @@
             [-28, 0, 26].forEach((tx) => {
                 jsCtx.fillRect(tx - 6, 68, 12, 14);
                 jsCtx.fillRect(tx - 5, 142, 11, 13);
-            });
-
-            [-1, 1].forEach((side) => {
-                jsCtx.strokeStyle = '#cbd5e1';
-                jsCtx.lineWidth = 10;
-                for (let f = -1; f <= 1; f++) {
-                    jsCtx.beginPath();
-                    jsCtx.moveTo(side * 220, 180);
-                    jsCtx.lineTo(side * (145 + f * 18), 55 + Math.abs(f) * 20);
-                    jsCtx.stroke();
-                }
             });
 
             jsCtx.font = 'bold 42px Fredoka, sans-serif';
@@ -1524,7 +2144,6 @@
 
             const jawDrop = chattering ? Math.abs(Math.sin(globalTime * 28)) * 4 : 0;
 
-            // Cranium
             ctx.fillStyle = '#e2e8f0';
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = 1.5;
@@ -1536,18 +2155,15 @@
             ctx.fill();
             ctx.stroke();
 
-            // Chattering Jaw
             ctx.fillStyle = '#cbd5e1';
             ctx.fillRect(-5, 5 + jawDrop, 10, 4);
 
-            // Eye Sockets
             ctx.fillStyle = '#09090b';
             ctx.beginPath();
             ctx.arc(-3.5, -2, 2.4, 0, Math.PI * 2);
             ctx.arc(3.5, -2, 2.4, 0, Math.PI * 2);
             ctx.fill();
 
-            // Glowing Red Pupils
             ctx.fillStyle = '#e11d48';
             ctx.beginPath();
             ctx.arc(-3.5, -2, 1.1, 0, Math.PI * 2);
@@ -1567,7 +2183,6 @@
 
                 ctx.save();
 
-                // Highlight aura if unsearched
                 if (!f.searched) {
                     const pulse = 0.25 + Math.sin(globalTime * 4) * 0.12;
                     ctx.fillStyle = isNear ? 'rgba(250, 204, 21, 0.28)' : `rgba(251, 191, 36, ${pulse * 0.45})`;
@@ -1576,7 +2191,6 @@
                     ctx.fill();
                 }
 
-                // Furniture Body
                 ctx.fillStyle = f.searched ? '#291a12' : '#4a2511';
                 ctx.strokeStyle = isNear ? '#fde047' : (f.searched ? '#57534e' : '#b45309');
                 ctx.lineWidth = isNear ? 2.2 : 1.6;
@@ -1585,7 +2199,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Drawer / Door details
                 ctx.strokeStyle = '#1c1008';
                 ctx.lineWidth = 1.2;
                 if (f.style === 'dresser') {
@@ -1595,7 +2208,6 @@
                     ctx.moveTo(f.x + 3, f.y + f.h * 0.68);
                     ctx.lineTo(f.x + f.w - 3, f.y + f.h * 0.68);
                     ctx.stroke();
-                    // Brass knobs
                     ctx.fillStyle = '#fbbf24';
                     ctx.fillRect(cx - 2, f.y + f.h * 0.16, 4, 2.5);
                     ctx.fillRect(cx - 2, f.y + f.h * 0.5, 4, 2.5);
@@ -1608,7 +2220,6 @@
                     ctx.fillRect(cx - 4, cy - 2, 2.5, 4);
                     ctx.fillRect(cx + 1.5, cy - 2, 2.5, 4);
                 } else {
-                    // Chest latch
                     ctx.beginPath();
                     ctx.moveTo(f.x + 2, f.y + f.h * 0.42);
                     ctx.lineTo(f.x + f.w - 2, f.y + f.h * 0.42);
@@ -1617,12 +2228,10 @@
                     ctx.fillRect(cx - 3, f.y + f.h * 0.36, 6, 6);
                 }
 
-                // If a biting skull was revealed here, show the little chattering skull perched on top!
                 if (f.skullRevealed) {
                     drawSkull(cx, f.y - 4, 0.85, Math.sin(globalTime * 15) * 0.15, true);
                 }
 
-                // Prompt Badge when Stickman stands next to unsearched furniture
                 if (isNear) {
                     ctx.font = 'bold 11px Fredoka, sans-serif';
                     ctx.textAlign = 'center';
@@ -1642,7 +2251,7 @@
         }
 
         function drawGetawayCar() {
-            const cx = getawayCar.x + getawayCar.driveOffset;
+            const cx = getawayCar.x;
             const cy = getawayCar.y;
 
             ctx.save();
@@ -1699,13 +2308,11 @@
                 ctx.fill();
             });
 
-            if (gameState === 'PLAYING') {
-                const badgeText = player.friendRescued ? '🚗 HOP IN TO ESCAPE!' : '🚗 ESCAPE CAR';
-                ctx.font = 'bold 12px Fredoka, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = player.friendRescued ? '#34d399' : '#bae6fd';
-                ctx.fillText(badgeText, cx + getawayCar.w / 2, cy - 11 + Math.sin(globalTime * 4) * 2.5);
-            }
+            const badgeText = player.friendRescued ? '🚗 HOP IN ➔ RODGERS MOTEL!' : '🚗 YOUR CAR';
+            ctx.font = 'bold 11.5px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = player.friendRescued ? '#34d399' : '#bae6fd';
+            ctx.fillText(badgeText, cx + getawayCar.w / 2, cy - 11 + Math.sin(globalTime * 4) * 2.5);
 
             ctx.restore();
         }
@@ -1789,12 +2396,10 @@
 
             ctx.font = 'bold 11px Fredoka, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillStyle = 'rgba(253, 164, 175, 0.5)';
-            ctx.fillText('ROOM 1 (UPSTAIRS) • BURGUNDY PARLOR', 84, 78);
-            ctx.fillText('ROOM 2 (UPSTAIRS) • BROKEN WOOD ATTIC', 498, 78);
-            ctx.fillText('ROOM 3 (DOWNSTAIRS) • WEST HALL', 84, 236);
-            ctx.fillText('ROOM 4 (DOWNSTAIRS) • MAIN FOYER', 388, 236);
-            ctx.fillText('ROOM 5 (BASEMENT) • DARK CELLAR', 208, 408);
+            ctx.fillStyle = 'rgba(253, 164, 175, 0.55)';
+            ctx.fillText(`LEVEL ${currentLevel} • YOUR HAUNTED HOUSE (UPSTAIRS)`, 84, 78);
+            ctx.fillText('DOWNSTAIRS HALLWAY', 84, 236);
+            ctx.fillText('BASEMENT CELLAR', 208, 408);
 
             ctx.textAlign = 'center';
             ctx.fillStyle = lockedDoor.unlocked ? 'rgba(56, 189, 248, 0.8)' : 'rgba(251, 113, 133, 0.85)';
@@ -1869,6 +2474,12 @@
             ctx.textAlign = 'center';
             ctx.fillText('EXIT ➔', 926, 262);
 
+            // When friend is rescued, show glowing pathway arrows guiding Stickman out to the car!
+            if (player.friendRescued) {
+                drawGlowingPathwayArrow(975, 308, 0, true);
+                drawGlowingPathwayArrow(1045, 308, 0, true);
+            }
+
             for (const s of outsideSkulls) {
                 drawSkull(s.x, s.y, s.scale, s.rot, false);
             }
@@ -1922,7 +2533,6 @@
                 return;
             }
 
-            // Visible trembling when Scared Meter is high!
             const trembleX = scaredLevel > 55 ? (Math.random() - 0.5) * ((scaredLevel - 50) * 0.08) : 0;
 
             ctx.save();
@@ -2116,7 +2726,6 @@
             ctx.fillStyle = grad;
             ctx.fillRect(HOUSE.x, HOUSE.y, HOUSE.w, HOUSE.h);
 
-            // Purple/Crimson Fear Vignette when Scared Meter is high!
             if (player.scared > 50) {
                 const fearAlpha = ((player.scared - 50) / 50) * 0.32;
                 ctx.fillStyle = `rgba(126, 34, 206, ${fearAlpha})`;
@@ -2144,28 +2753,28 @@
                 ctx.translate(sx, sy);
             }
 
-            drawHouseAndYard();
-            drawFurniture();
-            drawKeys();
+            if (gameState === 'DRIVE_HOME' || gameState === 'DRIVE_MOTEL' || gameState === 'START') {
+                drawDrivingScene();
+            } else {
+                drawHouseAndYard();
+                drawFurniture();
+                drawKeys();
 
-            if (gameState !== 'ESCAPING' && gameState !== 'WIN') {
                 drawStickmanCharacter(friend.x, friend.y, friend.facing, friend.walkFrame, {
                     color: '#38bdf8',
                     isFriend: true
                 });
-            }
 
-            if (gameState !== 'ESCAPING' && gameState !== 'WIN') {
                 drawStickmanCharacter(player.x, player.y, player.facing, player.walkFrame, {
                     color: '#ffffff',
                     invuln: player.invulnTimer > 0 && player.slamTimer <= 0,
                     scaredLevel: player.scared
                 });
-            }
 
-            drawAlasslo();
-            drawBaboyanga();
-            drawDarkHouseAtmosphere();
+                drawAlasslo();
+                drawBaboyanga();
+                drawDarkHouseAtmosphere();
+            }
 
             for (const pop of floatingPopups) {
                 ctx.save();
@@ -2189,7 +2798,8 @@
         }
 
         window.onload = function() {
-            initLevelEntities();
+            initLevelEntities(1);
+            gameState = 'START';
             animate();
         };
     </script>

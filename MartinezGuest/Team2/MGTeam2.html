@@ -427,14 +427,14 @@
         let floatingTexts = [];
         let particles = [];
 
-        // MAZE CHASER / BOSS OR ALLY: BIG RAT
+        // MAZE CHASER / BOSS OR ALLY: BIG RAT (SLOWER & NOT AS SMART)
         const bigRat = {
             x: 0,
             y: 0,
             z: 0,
             vz: 0,
             radius: 18,
-            speed: 2.55,
+            speed: 1.75,
             facing: -1,
             animFrame: 0,
             hp: 100,
@@ -444,7 +444,13 @@
             knockbackVx: 0,
             knockbackVy: 0,
             shootCooldown: 1.2,
-            hurtFlash: 0
+            hurtFlash: 0,
+            // Clumsy / less smart navigation state
+            wanderDir: [1, 0],
+            lastCellCol: -1,
+            lastCellRow: -1,
+            hesitateTimer: 0,
+            loseSightTimer: 0
         };
 
         // LIVING MONSTER BURGER (BOSS OR ALLY IN LEVEL 7)
@@ -603,7 +609,7 @@
             if (ratIsEnemy && bigRat.hp > 0 && Math.hypot(hitX - bigRat.x, hitY - bigRat.y) < reach + bigRat.radius) {
                 const dmg = 28 + upgrades.spatulaLvl * 10;
                 bigRat.hp = Math.max(0, bigRat.hp - dmg);
-                bigRat.stunTimer = currentLevel < BOSS_LEVEL ? 1.5 : 0.45;
+                bigRat.stunTimer = currentLevel < BOSS_LEVEL ? 1.8 : 0.6;
                 bigRat.hurtFlash = 0.15;
                 const ang = Math.atan2(bigRat.y - player.y, bigRat.x - player.x);
                 const knockForce = 9.5 + upgrades.spatulaLvl * 1.8;
@@ -984,10 +990,11 @@
                 bigRat.y = (mazeRows / 2) * TILE_SIZE;
                 bigRat.hp = 240;
                 bigRat.maxHp = 240;
-                bigRat.speed = 2.95;
+                bigRat.speed = 2.1;
                 bigRat.stunTimer = 0;
                 bigRat.cheeseSlowTimer = 0;
-                bigRat.shootCooldown = 1.8;
+                bigRat.hesitateTimer = 0;
+                bigRat.shootCooldown = 2.4;
             }
         }
 
@@ -1078,11 +1085,17 @@
             const ratStart = topRightCells[0];
             bigRat.x = (ratStart.col + 0.5) * TILE_SIZE;
             bigRat.y = (ratStart.row + 0.5) * TILE_SIZE;
-            bigRat.speed = Math.min(3.3, 2.35 + level * 0.13);
+            // Slower rat speed so the runner has plenty of room to explore and survive longer
+            bigRat.speed = Math.min(2.2, 1.55 + level * 0.09);
             bigRat.hp = 100;
             bigRat.maxHp = 100;
             bigRat.stunTimer = 0;
             bigRat.cheeseSlowTimer = 0;
+            bigRat.lastCellCol = ratStart.col;
+            bigRat.lastCellRow = ratStart.row;
+            bigRat.hesitateTimer = 0;
+            bigRat.loseSightTimer = 0;
+            bigRat.wanderDir = [-1, 0];
 
             const available = openCells.filter(cell => {
                 const dStart = Math.hypot(cell.col - 1, cell.row - 1);
@@ -1154,7 +1167,7 @@
                 });
             }
 
-            graceTimer = 95;
+            graceTimer = 115;
             levelBannerTimer = 135;
             updateHUD();
         }
@@ -1280,57 +1293,119 @@
             return false;
         }
 
-        // BFS PATHFINDING FOR BIG RAT
-        function getNextStepToward(fromX, fromY, targetX, targetY) {
+        // LINE-OF-SIGHT CHECK SO THE RAT CANNOT SEE THROUGH WALLS
+        function hasClearLineOfSight(x1, y1, x2, y2) {
+            const dist = Math.hypot(x2 - x1, y2 - y1);
+            const steps = Math.max(1, Math.ceil(dist / 16));
+            for (let i = 1; i < steps; i++) {
+                const t = i / steps;
+                const sx = x1 + (x2 - x1) * t;
+                const sy = y1 + (y2 - y1) * t;
+                const c = Math.floor(sx / TILE_SIZE);
+                const r = Math.floor(sy / TILE_SIZE);
+                if (r < 0 || r >= mazeRows || c < 0 || c >= mazeCols || mazeGrid[r][c] === 1) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // CLUMSY / NOT-AS-SMART RAT NAVIGATION (LIMITED SIGHT + WANDERING)
+        function getClumsyRatWaypoint(fromX, fromY, targetX, targetY) {
             const startCol = Math.floor(fromX / TILE_SIZE);
             const startRow = Math.floor(fromY / TILE_SIZE);
             const goalCol = Math.floor(targetX / TILE_SIZE);
             const goalRow = Math.floor(targetY / TILE_SIZE);
 
-            if (startCol === goalCol && startRow === goalRow) {
-                return { x: targetX, y: targetY };
+            const distToPlayer = Math.hypot(targetX - fromX, targetY - fromY);
+            const canSeeDirectly = distToPlayer < TILE_SIZE * 4.2 && hasClearLineOfSight(fromX, fromY, targetX, targetY);
+
+            if (canSeeDirectly) {
+                bigRat.loseSightTimer = 1.6; // Remembers general area briefly, then loses you around corners
             }
 
-            const queue = [[startCol, startRow]];
-            const visited = Array.from({ length: mazeRows }, () => Array(mazeCols).fill(false));
-            const parent = Array.from({ length: mazeRows }, () => Array(mazeCols).fill(null));
-            visited[startRow][startCol] = true;
-
-            const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-            let found = false;
-
-            while (queue.length > 0) {
-                const [c, r] = queue.shift();
-                if (c === goalCol && r === goalRow) {
-                    found = true;
-                    break;
+            // If close or recently spotted, do a shallow search; otherwise wander clumsily!
+            if (canSeeDirectly || bigRat.loseSightTimer > 0) {
+                if (startCol === goalCol && startRow === goalRow) {
+                    return { x: targetX, y: targetY };
                 }
-                for (const [dc, dr] of dirs) {
-                    const nc = c + dc;
-                    const nr = r + dr;
-                    if (nr >= 0 && nr < mazeRows && nc >= 0 && nc < mazeCols && !visited[nr][nc] && mazeGrid[nr][nc] === 0) {
-                        visited[nr][nc] = true;
-                        parent[nr][nc] = [c, r];
-                        queue.push([nc, nr]);
+
+                // 25% chance to take a clumsy wrong turn when not looking directly at the runner
+                if (!canSeeDirectly && Math.random() < 0.03) {
+                    bigRat.loseSightTimer = 0;
+                }
+
+                const queue = [[startCol, startRow, 0]];
+                const visited = Array.from({ length: mazeRows }, () => Array(mazeCols).fill(false));
+                const parent = Array.from({ length: mazeRows }, () => Array(mazeCols).fill(null));
+                visited[startRow][startCol] = true;
+
+                const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+                let found = false;
+                const maxSearchDepth = 7; // Limited brainpower: can't solve the whole maze from afar!
+
+                while (queue.length > 0) {
+                    const [c, r, depth] = queue.shift();
+                    if (c === goalCol && r === goalRow) {
+                        found = true;
+                        break;
+                    }
+                    if (depth >= maxSearchDepth) continue;
+                    for (const [dc, dr] of dirs) {
+                        const nc = c + dc;
+                        const nr = r + dr;
+                        if (nr >= 0 && nr < mazeRows && nc >= 0 && nc < mazeCols && !visited[nr][nc] && mazeGrid[nr][nc] === 0) {
+                            visited[nr][nc] = true;
+                            parent[nr][nc] = [c, r];
+                            queue.push([nc, nr, depth + 1]);
+                        }
                     }
                 }
+
+                if (found) {
+                    let curr = [goalCol, goalRow];
+                    while (parent[curr[1]][curr[0]] && !(parent[curr[1]][curr[0]][0] === startCol && parent[curr[1]][curr[0]][1] === startRow)) {
+                        curr = parent[curr[1]][curr[0]];
+                    }
+                    return {
+                        x: (curr[0] + 0.5) * TILE_SIZE,
+                        y: (curr[1] + 0.5) * TILE_SIZE
+                    };
+                }
             }
 
-            if (!found) return { x: targetX, y: targetY };
+            // Clumsy Corridor Wandering when the runner is out of sight
+            const allDirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+            const openNeighbors = allDirs.filter(([dc, dr]) => {
+                const nc = startCol + dc;
+                const nr = startRow + dr;
+                return nr >= 0 && nr < mazeRows && nc >= 0 && nc < mazeCols && mazeGrid[nr][nc] === 0;
+            });
 
-            let curr = [goalCol, goalRow];
-            while (parent[curr[1]][curr[0]] && !(parent[curr[1]][curr[0]][0] === startCol && parent[curr[1]][curr[0]][1] === startRow)) {
-                curr = parent[curr[1]][curr[0]];
+            if (openNeighbors.length > 0) {
+                const [wdc, wdr] = bigRat.wanderDir;
+                const forwardOpen = openNeighbors.some(([dc, dr]) => dc === wdc && dr === wdr);
+
+                // Pick a random open corridor if blocked or occasionally at intersections
+                if (!forwardOpen || (openNeighbors.length >= 3 && Math.random() < 0.04)) {
+                    const nonReverse = openNeighbors.filter(([dc, dr]) => !(dc === -wdc && dr === -wdr));
+                    const pool = nonReverse.length > 0 ? nonReverse : openNeighbors;
+                    bigRat.wanderDir = pool[Math.floor(Math.random() * pool.length)];
+                }
+
+                const [ndc, ndr] = bigRat.wanderDir;
+                return {
+                    x: (startCol + ndc + 0.5) * TILE_SIZE,
+                    y: (startRow + ndr + 0.5) * TILE_SIZE
+                };
             }
 
-            return {
-                x: (curr[0] + 0.5) * TILE_SIZE,
-                y: (curr[1] + 0.5) * TILE_SIZE
-            };
+            return { x: fromX, y: fromY };
         }
 
         function updateBigRat(dt) {
             if (bigRat.hurtFlash > 0) bigRat.hurtFlash -= dt;
+            if (bigRat.loseSightTimer > 0) bigRat.loseSightTimer = Math.max(0, bigRat.loseSightTimer - dt);
             if (bigRat.cheeseSlowTimer > 0) {
                 bigRat.cheeseSlowTimer = Math.max(0, bigRat.cheeseSlowTimer - dt);
                 if (Math.random() < 0.35) {
@@ -1393,9 +1468,25 @@
                 return;
             }
 
-            // Chase Burger Runner (slowed by 62% for 3 seconds if blasted with Cheese Blaster!)
+            // Turn hesitation when entering a new maze tile (makes the rat less smart & easier to juke)
+            const curCol = Math.floor(bigRat.x / TILE_SIZE);
+            const curRow = Math.floor(bigRat.y / TILE_SIZE);
+            if (curCol !== bigRat.lastCellCol || curRow !== bigRat.lastCellRow) {
+                bigRat.lastCellCol = curCol;
+                bigRat.lastCellRow = curRow;
+                if (Math.random() < 0.45) {
+                    bigRat.hesitateTimer = 0.28 + Math.random() * 0.22;
+                }
+            }
+
+            if (bigRat.hesitateTimer > 0) {
+                bigRat.hesitateTimer -= dt;
+                return;
+            }
+
+            // Slower, clumsier chase (and slowed by 62% for 3 seconds if blasted with Cheese Blaster!)
             const waypoint = currentLevel < BOSS_LEVEL
-                ? getNextStepToward(bigRat.x, bigRat.y, player.x, player.y)
+                ? getClumsyRatWaypoint(bigRat.x, bigRat.y, player.x, player.y)
                 : { x: player.x, y: player.y };
             const dx = waypoint.x - bigRat.x;
             const dy = waypoint.y - bigRat.y;
@@ -1410,19 +1501,21 @@
                 if (!collidesWithWall(bigRat.x, bigRat.y + vy, bigRat.radius)) bigRat.y += vy;
 
                 if (Math.abs(dx) > 0.2) bigRat.facing = dx >= 0 ? 1 : -1;
-                bigRat.animFrame += bigRat.cheeseSlowTimer > 0 ? 0.11 : 0.26;
+                bigRat.animFrame += bigRat.cheeseSlowTimer > 0 ? 0.08 : 0.18;
             }
 
             if (currentLevel === BOSS_LEVEL && bossMode === 'vs_rat') {
                 bigRat.shootCooldown -= dt;
                 if (bigRat.shootCooldown <= 0) {
-                    bigRat.shootCooldown = bigRat.cheeseSlowTimer > 0 ? 3.0 : 2.0;
-                    const ang = Math.atan2(player.y - bigRat.y, player.x - bigRat.x);
+                    bigRat.shootCooldown = bigRat.cheeseSlowTimer > 0 ? 3.5 : 2.5;
+                    // Slightly inaccurate aim so the runner can dodge more easily
+                    const inaccuracy = (Math.random() - 0.5) * 0.45;
+                    const ang = Math.atan2(player.y - bigRat.y, player.x - bigRat.x) + inaccuracy;
                     enemyProjectiles.push({
                         x: bigRat.x,
                         y: bigRat.y,
-                        vx: Math.cos(ang) * 6.5,
-                        vy: Math.sin(ang) * 6.5,
+                        vx: Math.cos(ang) * 5.2,
+                        vy: Math.sin(ang) * 5.2,
                         life: 2.0
                     });
                 }
@@ -2341,6 +2434,11 @@
                 ctx.font = 'bold 11px Courier New';
                 ctx.textAlign = 'center';
                 ctx.fillText(`CHEESE SLOWED ${bigRat.cheeseSlowTimer.toFixed(1)}s`, 0, -32 * scaleMult);
+            } else if (!isAlly && bigRat.hesitateTimer > 0 && currentLevel < BOSS_LEVEL) {
+                ctx.fillStyle = '#ffe082';
+                ctx.font = 'bold 12px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText('?', 0, -26);
             }
 
             if (isAlly) {

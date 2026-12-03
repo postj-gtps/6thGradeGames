@@ -523,8 +523,20 @@
             <div class="power-pill" title="Buy Bubble Blast in the Beach Shop, then press SPACE!">
                 🫧 [SPACE]: <span id="hud-bubble" style="color:#94a3b8;">LOCKED</span>
             </div>
+<<<<<<< Updated upstream
             <div class="power-pill" title="Buy Shell Blower in the Beach Shop, then press SHIFT!">
                 🐚 [SHIFT]: <span id="hud-shell" style="color:#94a3b8;">LOCKED</span>
+=======
+            <div class="stat-pill" title="Switches between Day and Night every 4 minutes">
+                Time: <span id="hud-time" class="highlight">☀️ Day (4:00)</span>
+            </div>
+            <div class="detector-pill" title="Press SPACE for Rainbow Treasure Detector (1000 Energy, 1m Cooldown)">
+                <span>🌈 Detector [SPACE]:</span>
+                <div class="energy-bar-wrap">
+                    <div id="energy-bar-fill"></div>
+                </div>
+                <span id="hud-energy" style="color:#fde047;">1000</span>
+>>>>>>> Stashed changes
             </div>
             <div class="power-pill" title="Buy Fire & Ice in the Beach Shop, then press E!">
                 🧯 [E]: <span id="hud-elem-status" style="color:#94a3b8;">LOCKED</span>
@@ -553,6 +565,7 @@
             <div id="leaderboard-list"></div>
         </div>
 
+<<<<<<< Updated upstream
         <!-- 50% Opacity Physical Upgrade Shop Menu -->
         <div id="shop-overlay" class="hidden">
             <div id="shop-menu-box">
@@ -564,6 +577,30 @@
                 <div class="shop-bottom-right-controls">
                     <div>Press [S] to shift down to next level of upgrades</div>
                     <div>Press [E] to exit menu</div>
+=======
+        <!-- Start Screen Modal -->
+        <div id="start-modal" class="overlay-modal">
+            <div class="modal-card">
+                <h2>🌊 Deep Ocean Treasure Dive</h2>
+                <p>Dive from the sunny beach into the crystal-clear ocean and down into the dark abyss! Collect giant treasures, sell them at the <strong>Beach</strong>, and reach <strong>#1 on the Leaderboard ($1,500)</strong>!</p>
+                <div class="guide-grid">
+                    <div class="guide-box">
+                        <strong>🎮 Controls &amp; Day/Night</strong>
+                        [W A S D] Swim • Bounce on Jellyfish! • [SPACE] Rainbow Detector • Day &amp; Night switch every 4 minutes!
+                    </div>
+                    <div class="guide-box">
+                        <strong>🏖️ Beach &amp; Leaderboard</strong>
+                        Carry up to 3 treasures, then swim back to the <strong>Beach Stand</strong> to sell them for cash!
+                    </div>
+                    <div class="guide-box">
+                        <strong>🐢 Snapping Turtles &amp; Trionyx</strong>
+                        Chase you when nearby. If bitten, <strong>MASH [SPACE]</strong> to break free!
+                    </div>
+                    <div class="guide-box">
+                        <strong>🐙 12-Leg Octopus &amp; Megalodon</strong>
+                        Octopuses grab you &amp; spray ink! The giant Megalodon drags you into the deep!
+                    </div>
+>>>>>>> Stashed changes
                 </div>
             </div>
         </div>
@@ -600,7 +637,11 @@
     </div>
 
     <div class="instructions">
+<<<<<<< Updated upstream
         P1: [A D] Walk • [W] Open Shop (at Shop) / Swim Up • [Q] Jump / [Double-Q] Dive • [SPACE] Bubble Blast • [SHIFT] Shell Blower • [E] Fire &amp; Ice | P2: [I J K L]
+=======
+        [W A S D] Swim &amp; Explore • [SPACE] Rainbow Treasure Detector / Mash [SPACE] to Escape Enemies • Day/Night flips every 4 mins • Swim to Beach to Sell!
+>>>>>>> Stashed changes
     </div>
 
     <script>
@@ -613,11 +654,18 @@
         const hudMoney = document.getElementById('hud-money');
         const hudGoalLabel = document.getElementById('hud-goal-label');
         const hudBag = document.getElementById('hud-bag');
+<<<<<<< Updated upstream
         const hudBubble = document.getElementById('hud-bubble');
         const hudShell = document.getElementById('hud-shell');
         const hudElemStatus = document.getElementById('hud-elem-status');
         const elementBar = document.getElementById('element-bar');
         const lbNextGoal = document.getElementById('lb-next-goal');
+=======
+        const hudDepth = document.getElementById('hud-depth');
+        const hudTime = document.getElementById('hud-time');
+        const hudEnergy = document.getElementById('hud-energy');
+        const energyBarFill = document.getElementById('energy-bar-fill');
+>>>>>>> Stashed changes
         const leaderboardList = document.getElementById('leaderboard-list');
         const btnCoop = document.getElementById('btn-coop');
 
@@ -646,6 +694,10 @@
         const LEVEL_THREE_MONEY = 1000;
         const LEVEL_FOUR_MONEY = 1250;
         const WIN_GOAL_MONEY = 1600;
+
+        // DAY / NIGHT CYCLE CONSTANTS (4 minutes = 240 seconds = 14,400 frames at 60 FPS)
+        const PHASE_DURATION_FRAMES = 4 * 60 * 60;
+        const TRANSITION_FRAMES = 180; // Smooth 3-second sky/ocean transition
 
         // LEADERBOARD RIVALS
         const RIVALS = [
@@ -751,7 +803,16 @@
         let levelBannerSub = '';
         let player2Enabled = true;
 
+<<<<<<< Updated upstream
         // PLAYER 1 (MAIN STICKMAN)
+=======
+        // DAY / NIGHT STATE (Always starts with Day Time!)
+        let isNightTime = false;
+        let phaseTimer = 0;
+        let nightAlpha = 0; // 0 = full Day, 1 = full Night
+
+        // STICKMAN PLAYER STATE
+>>>>>>> Stashed changes
         const player = {
             x: SANDBAR_SPAWN_X,
             y: SURFACE_Y - 12,
@@ -828,6 +889,7 @@
         let shellProjectiles = [];
         let elementalProjectiles = [];
         let floatingTexts = [];
+<<<<<<< Updated upstream
         let coralDecor = [];
 
         // Beach ground height curve for 3/4 shoreline
@@ -857,6 +919,10 @@
         function isPlayerAtUpgradeShop(p) {
             return !p.inWater && Math.abs(p.x - UPGRADE_SHOP_X) < 52 && p.y <= SURFACE_Y + 12;
         }
+=======
+        let seaweeds = [];
+        let skyStars = [];
+>>>>>>> Stashed changes
 
         function resizeCanvas() {
             const wrapper = document.getElementById('canvas-wrapper');
@@ -869,6 +935,7 @@
 
         window.addEventListener('resize', resizeCanvas);
 
+<<<<<<< Updated upstream
         function dismissWelcome() {
             welcomeBanner.classList.add('hidden');
         }
@@ -1098,6 +1165,9 @@
         }
 
         // KEYBOARD CONTROLS
+=======
+        // CONTROLS (WASD FOR MOVEMENT, SPACE FOR ESCAPE & RAINBOW DETECTOR)
+>>>>>>> Stashed changes
         window.addEventListener('keydown', (e) => {
             if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyI', 'KeyJ', 'KeyK', 'KeyL', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
                 e.preventDefault();
@@ -1134,6 +1204,7 @@
 
             if (gameState !== 'PLAYING') return;
 
+<<<<<<< Updated upstream
             // KEY W: When standing at the Beach Upgrade Shop, opens the shop! (A, S, D do NOT open the shop!)
             if (e.code === 'KeyW' && !e.repeat) {
                 if (isPlayerAtUpgradeShop(player) || (player2Enabled && isPlayerAtUpgradeShop(player2))) {
@@ -1185,6 +1256,19 @@
                 spawnBubbleBurst(player.x, player.y, '#fde047', 6);
                 if (player.escapeProgress >= 100) {
                     breakFreeFromTurtle();
+=======
+            // Spacebar: Mash SPACE to break free when grabbed by Snapping Turtle / Trionyx!
+            if (e.code === 'Space' && !e.repeat) {
+                if (player.grabbedBy && player.grabbedBy.kind === 'turtle') {
+                    player.escapeProgress += 22;
+                    player.bounceFlash = 6;
+                    spawnBubbleBurst(player.x, player.y, '#fde047', 6);
+                    if (player.escapeProgress >= 100) {
+                        breakFreeFromTurtle();
+                    }
+                } else if (!player.grabbedBy) {
+                    toggleRainbowDetector();
+>>>>>>> Stashed changes
                 }
             }
 
@@ -1457,7 +1541,22 @@
             shellProjectiles = [];
             elementalProjectiles = [];
             floatingTexts = [];
+<<<<<<< Updated upstream
             coralDecor = [];
+=======
+            seaweeds = [];
+            skyStars = [];
+
+            // 0. NIGHT SKY STARS
+            for (let i = 0; i < 65; i++) {
+                skyStars.push({
+                    x: Math.random() * WORLD_WIDTH,
+                    y: 8 + Math.random() * (SURFACE_Y - 24),
+                    r: 1 + Math.random() * 1.8,
+                    twinkle: Math.random() * Math.PI * 2
+                });
+            }
+>>>>>>> Stashed changes
 
             // 1. SCHOOLS OF PASTEL REEF FISH
             const schoolConfigs = [
@@ -1554,6 +1653,7 @@
 
             initialTreasures.forEach(t => spawnTreasure(t.x, t.y, t.tier, t.name, t.value, t.color));
 
+<<<<<<< Updated upstream
             // 4. COLLECTIBLE SEASHELLS SCATTERED THROUGHOUT THE OCEAN
             const shellColors = ['#ffb7b2', '#ffdac1', '#fff1a8', '#b5ead7', '#c7ceea', '#f3c6f1'];
             for (let i = 0; i < 24; i++) {
@@ -1565,6 +1665,31 @@
                     baseY: sy,
                     value: 45,
                     color: shellColors[i % shellColors.length],
+=======
+            // 4. ENEMIES
+            // A) Snapping Turtle (Bright Green, Medium Speed, Chase nearby, Mash SPACE on touch)
+            enemies.push(createEnemy('snapping_turtle', 840, 620));
+            enemies.push(createEnemy('snapping_turtle', 460, 1060));
+
+            // B) Big Snapping Trionyx (Dark Green & Light Green, Medium Speed, Chase nearby, Mash SPACE on touch)
+            enemies.push(createEnemy('trionyx', 1080, 1480));
+            enemies.push(createEnemy('trionyx', 540, 1840));
+
+            // C) 12-Legged Purple Octopuses (Purple, 12 legs, Slow Speed, Chase nearby, Grab + Ink Spray)
+            enemies.push(createEnemy('octopus', 350, 880));
+            enemies.push(createEnemy('octopus', 1150, 1180));
+            enemies.push(createEnemy('octopus', 760, 1660));
+
+            // D) Gigantic Megalodon (Gigantic, Slow Speed, Chase nearby, Drags Stickman down to deep sea!)
+            enemies.push(createEnemy('megalodon', 880, 2120));
+
+            // 5. SEAFLOOR KELP
+            for (let x = 40; x < WORLD_WIDTH - 40; x += 52) {
+                seaweeds.push({
+                    x,
+                    height: 55 + Math.random() * 90,
+                    segments: 6,
+>>>>>>> Stashed changes
                     phase: Math.random() * Math.PI * 2,
                     collected: false,
                     respawnTimer: 0
@@ -1849,6 +1974,11 @@
             player2.bounceFlash = 0;
             player2.invulnTimer = 0;
 
+            // Always start with Day Time
+            isNightTime = false;
+            phaseTimer = 0;
+            nightAlpha = 0;
+
             inkBlindTimer = 0;
             screenShake = 0;
             levelBannerTimer = 0;
@@ -2098,6 +2228,22 @@
         function updatePhysics() {
             worldTime += 1;
 
+            // 0. UPDATE 4-MINUTE DAY / NIGHT CYCLE
+            phaseTimer += 1;
+            if (phaseTimer >= PHASE_DURATION_FRAMES) {
+                phaseTimer = 0;
+                isNightTime = !isNightTime;
+                floatingTexts.push({
+                    x: player.x,
+                    y: player.y - 42,
+                    text: isNightTime ? '🌙 NIGHT TIME!' : '☀️ DAY TIME!',
+                    color: isNightTime ? '#c084fc' : '#fde047',
+                    life: 65
+                });
+            }
+            const targetNightAlpha = isNightTime ? 1 : 0;
+            nightAlpha += (targetNightAlpha - nightAlpha) * (1 / (TRANSITION_FRAMES * 0.25));
+
             if (screenShake > 0) screenShake *= 0.85;
             if (inkBlindTimer > 0) inkBlindTimer--;
             if (player.invulnTimer > 0) player.invulnTimer--;
@@ -2119,12 +2265,20 @@
                 player.grabTimer--;
 
                 if (enemy.kind === 'turtle') {
+<<<<<<< Updated upstream
+=======
+                    // Held in Snapping Turtle / Trionyx jaws — player mashes [SPACE] to escape!
+>>>>>>> Stashed changes
                     player.x = enemy.x + enemy.facing * (enemy.radius * 0.72) + Math.sin(worldTime * 0.8) * 3;
                     player.y = enemy.y + 2;
                     player.vx = 0;
                     player.vy = 0;
 
                     if (player.grabTimer <= 0) {
+<<<<<<< Updated upstream
+=======
+                        // Failed to mash [SPACE] fast enough -> takes multi-hit bite damage & releases
+>>>>>>> Stashed changes
                         enemy.cooldown = 110;
                         player.grabbedBy = null;
                         player.escapeProgress = 0;
@@ -2488,11 +2642,82 @@
                             tr.respawnTimer = 390;
                             player.bag.push({ name: tr.name, value: tr.value, color: tr.color });
 
+<<<<<<< Updated upstream
                             spawnBubbleBurst(tr.x, tr.y, '#fde047', 12);
                             floatingTexts.push({
                                 x: tr.x,
                                 y: tr.y - 20,
                                 text: `+${tr.name} ($${tr.value})!`,
+=======
+                        spawnBubbleBurst(tr.x, tr.y, '#fde047', 12);
+                        floatingTexts.push({
+                            x: tr.x,
+                            y: tr.y - 20,
+                            text: `+${tr.name} ($${tr.value})!`,
+                            color: '#fde047',
+                            life: 50
+                        });
+                        updateHUD();
+                    } else if (worldTime % 45 === 0) {
+                        floatingTexts.push({
+                            x: player.x,
+                            y: player.y - 30,
+                            text: 'Bag Full (3/3)! Swim to Beach!',
+                            color: '#fb923c',
+                            life: 38
+                        });
+                    }
+                }
+            });
+
+            // 7. UPDATE ENEMIES (All 4 Types Chase Stickman When Nearby!)
+            enemies.forEach(enemy => {
+                enemy.animPhase += 0.1;
+                if (enemy.cooldown > 0) enemy.cooldown--;
+
+                // If currently grabbing Stickman, skip independent AI move
+                if (player.grabbedBy === enemy) return;
+
+                const dx = player.x - enemy.x;
+                const dy = player.y - enemy.y;
+                const dist = Math.hypot(dx, dy);
+
+                // Do not chase onto the dry beach shore
+                const playerSafeOnBeach = (player.x < BEACH_END_X - 20 && player.y < SURFACE_Y + 28);
+
+                if (dist < enemy.detectRange && !playerSafeOnBeach && enemy.cooldown === 0) {
+                    // Chase Stickman!
+                    enemy.x += (dx / dist) * enemy.speed;
+                    enemy.y += (dy / dist) * enemy.speed;
+                    enemy.facing = dx >= 0 ? 1 : -1;
+                } else {
+                    // Gentle patrol around home territory
+                    const patrolX = enemy.homeX + Math.cos(worldTime * 0.015 + enemy.animPhase * 0.1) * 90;
+                    const patrolY = enemy.homeY + Math.sin(worldTime * 0.02 + enemy.animPhase * 0.1) * 28;
+                    const pdx = patrolX - enemy.x;
+                    const pdy = patrolY - enemy.y;
+                    enemy.x += pdx * 0.02;
+                    enemy.y += pdy * 0.02;
+                    if (Math.abs(pdx) > 0.4) enemy.facing = pdx >= 0 ? 1 : -1;
+                }
+
+                // Keep enemies below the ocean surface
+                enemy.y = Math.max(SURFACE_Y + 45, Math.min(WORLD_HEIGHT - 70, enemy.y));
+                enemy.x = Math.max(80, Math.min(WORLD_WIDTH - 80, enemy.x));
+
+                // Check Touch Collision with Stickman
+                if (!player.grabbedBy && player.invulnTimer === 0 && enemy.cooldown === 0 && !playerSafeOnBeach) {
+                    if (dist < enemy.radius + 14) {
+                        if (enemy.kind === 'turtle') {
+                            // Snapping Turtle / Big Trionyx: Stickman tries to get out by pressing [SPACE]!
+                            player.grabbedBy = enemy;
+                            player.grabTimer = 145; // ~2.4 seconds to mash [SPACE]
+                            player.escapeProgress = 0;
+                            floatingTexts.push({
+                                x: player.x,
+                                y: player.y - 36,
+                                text: 'CAUGHT! MASH [SPACE] TO ESCAPE!',
+>>>>>>> Stashed changes
                                 color: '#fde047',
                                 life: 50
                             });
@@ -2910,12 +3135,37 @@
             player.bag.forEach(item => bagVal += item.value);
             hudBag.textContent = `${player.bag.length}/${player.maxBag} ($${bagVal})`;
 
+<<<<<<< Updated upstream
             if (!player.upgrades.bubble_blast) {
                 hudBubble.textContent = 'SHOP $150';
                 hudBubble.style.color = '#94a3b8';
             } else if (player.bubbleCooldown > 0) {
                 hudBubble.textContent = `${(player.bubbleCooldown / 60).toFixed(1)}s`;
                 hudBubble.style.color = '#94a3b8';
+=======
+            // Depth
+            const depthMeters = Math.max(0, Math.round((player.y - SURFACE_Y) / 9));
+            hudDepth.textContent = `${depthMeters}m`;
+
+            // Day / Night Timer Display
+            const remainingSecs = Math.max(0, Math.ceil((PHASE_DURATION_FRAMES - phaseTimer) / 60));
+            const mins = Math.floor(remainingSecs / 60);
+            const secs = String(remainingSecs % 60).padStart(2, '0');
+            if (isNightTime) {
+                hudTime.textContent = `🌙 Night (${mins}:${secs})`;
+                hudTime.style.color = '#c084fc';
+            } else {
+                hudTime.textContent = `☀️ Day (${mins}:${secs})`;
+                hudTime.style.color = '#fde047';
+            }
+
+            // Rainbow Detector Energy / 1m Cooldown
+            if (player.detectorCooldown > 0) {
+                const secsLeft = Math.ceil(player.detectorCooldown / 60);
+                hudEnergy.textContent = `${secsLeft}s CD`;
+                hudEnergy.style.color = '#f472b6';
+                energyBarFill.style.width = `${((3600 - player.detectorCooldown) / 3600) * 100}%`;
+>>>>>>> Stashed changes
             } else {
                 hudBubble.textContent = '200 READY';
                 hudBubble.style.color = '#b5ead7';
@@ -2957,8 +3207,13 @@
             `).join('');
         }
 
+<<<<<<< Updated upstream
         function drawPastelCoralReefWorld() {
             // 1. SOFT PASTEL SKY
+=======
+        function drawOceanAndBeach() {
+            // Day Sky
+>>>>>>> Stashed changes
             const skyGrad = ctx.createLinearGradient(0, 0, 0, SURFACE_Y);
             skyGrad.addColorStop(0, '#fde2e4');
             skyGrad.addColorStop(0.55, '#fff1e6');
@@ -2966,6 +3221,7 @@
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, WORLD_WIDTH, SURFACE_Y);
 
+<<<<<<< Updated upstream
             // Pastel Peach Sun
             ctx.fillStyle = '#ffdac1';
             ctx.beginPath();
@@ -2975,6 +3231,49 @@
             ctx.beginPath();
             ctx.arc(780, 68, 24, 0, Math.PI * 2);
             ctx.fill();
+=======
+            // Night Sky Overlay
+            if (nightAlpha > 0.01) {
+                ctx.save();
+                ctx.globalAlpha = nightAlpha;
+                const nightSkyGrad = ctx.createLinearGradient(0, 0, 0, SURFACE_Y);
+                nightSkyGrad.addColorStop(0, '#020617');
+                nightSkyGrad.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = nightSkyGrad;
+                ctx.fillRect(0, 0, WORLD_WIDTH, SURFACE_Y);
+
+                // Twinkling Stars
+                skyStars.forEach(star => {
+                    const twinkle = 0.5 + 0.5 * Math.sin(worldTime * 0.06 + star.twinkle);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${twinkle})`;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Glowing Crescent Moon
+                ctx.fillStyle = '#fef9c3';
+                ctx.beginPath();
+                ctx.arc(540, 52, 26, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(550, 46, 22, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Warm Day Sun
+            if (nightAlpha < 0.99) {
+                ctx.save();
+                ctx.globalAlpha = 1 - nightAlpha;
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(540, 52, 30, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+>>>>>>> Stashed changes
 
             // 2. DYNAMIC HARSH WAVES & PASTEL CORAL REEF OCEAN
             const oceanGrad = ctx.createLinearGradient(0, SURFACE_Y, 0, WORLD_HEIGHT);
@@ -2985,6 +3284,7 @@
             oceanGrad.addColorStop(1.0, '#283593');
             ctx.fillStyle = oceanGrad;
 
+<<<<<<< Updated upstream
             // Fill ocean polygon matching the live Harsh Wave crests!
             ctx.beginPath();
             ctx.moveTo(BEACH_FLAT_END_X - 20, SURFACE_Y);
@@ -3003,6 +3303,27 @@
                 const beamX = 660 + i * 195 + Math.sin(worldTime * 0.015 + i) * 20;
                 const beamGrad = ctx.createLinearGradient(beamX, SURFACE_Y, beamX + 65, SURFACE_Y + 660);
                 beamGrad.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+=======
+            // Nighttime Ocean Darkening Overlay
+            if (nightAlpha > 0.01) {
+                ctx.save();
+                const nightWaterGrad = ctx.createLinearGradient(0, SURFACE_Y, 0, WORLD_HEIGHT);
+                nightWaterGrad.addColorStop(0.0, `rgba(2, 6, 23, ${0.58 * nightAlpha})`);
+                nightWaterGrad.addColorStop(0.55, `rgba(2, 6, 23, ${0.46 * nightAlpha})`);
+                nightWaterGrad.addColorStop(1.0, `rgba(2, 6, 23, ${0.28 * nightAlpha})`);
+                ctx.fillStyle = nightWaterGrad;
+                ctx.fillRect(0, SURFACE_Y, WORLD_WIDTH, WORLD_HEIGHT - SURFACE_Y);
+                ctx.restore();
+            }
+
+            // Sunbeams (Day) or Faint Moonbeams (Night) in upper water
+            ctx.save();
+            const beamAlpha = (1 - nightAlpha) * 0.24 + nightAlpha * 0.07;
+            for (let i = 0; i < 6; i++) {
+                const beamX = 410 + i * 190 + Math.sin(worldTime * 0.015 + i) * 22;
+                const beamGrad = ctx.createLinearGradient(beamX, SURFACE_Y, beamX + 60, SURFACE_Y + 680);
+                beamGrad.addColorStop(0, `rgba(255, 255, 255, ${beamAlpha})`);
+>>>>>>> Stashed changes
                 beamGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                 ctx.fillStyle = beamGrad;
                 ctx.beginPath();
@@ -3015,9 +3336,15 @@
             }
             ctx.restore();
 
+<<<<<<< Updated upstream
             // 3. THREE-QUARTER (2.5D) BACKGROUND CORAL REEF RIDGES
             ctx.save();
             ctx.fillStyle = 'rgba(199, 206, 234, 0.32)';
+=======
+            // Rippling Water Surface Line
+            ctx.strokeStyle = nightAlpha > 0.5 ? '#bae6fd' : '#ffffff';
+            ctx.lineWidth = 3;
+>>>>>>> Stashed changes
             ctx.beginPath();
             ctx.moveTo(BEACH_SLOPE_END_X, SURFACE_Y + 340);
             for (let x = BEACH_SLOPE_END_X; x <= WORLD_WIDTH; x += 90) {
@@ -3091,6 +3418,12 @@
             ctx.lineTo(0, WORLD_HEIGHT);
             ctx.closePath();
             ctx.fill();
+
+            // Subtle moonlight tint on beach sand at night
+            if (nightAlpha > 0.01) {
+                ctx.fillStyle = `rgba(15, 23, 42, ${0.38 * nightAlpha})`;
+                ctx.fill();
+            }
 
             // Palm Tree on Beach
             ctx.fillStyle = 'rgba(180, 110, 30, 0.28)';
@@ -3861,6 +4194,7 @@
                 return;
             }
 
+<<<<<<< Updated upstream
             if (!isP2 && player.upgrades.rainbow_magnet) {
                 const cols = ['#ffb7b2', '#ffdac1', '#fff1a8', '#b5ead7', '#c7ceea'];
                 ctx.save();
@@ -3873,6 +4207,27 @@
                     ctx.stroke();
                 });
                 ctx.restore();
+=======
+            ctx.save();
+            ctx.translate(player.x, player.y);
+            ctx.rotate(player.tiltAngle);
+
+            // Headlamp Beam in Dark Deep Water or at Night
+            const depthRatio = Math.max(0, Math.min(1, (player.y - SURFACE_Y) / (WORLD_HEIGHT - SURFACE_Y)));
+            const effectiveDarkness = Math.max(depthRatio, nightAlpha * 0.65);
+            if (effectiveDarkness > 0.22) {
+                const beamAlpha = (effectiveDarkness - 0.22) * 0.48;
+                const beamGrad = ctx.createLinearGradient(0, -16, player.facing * 260, 10);
+                beamGrad.addColorStop(0, `rgba(254, 249, 195, ${beamAlpha})`);
+                beamGrad.addColorStop(1, 'rgba(254, 249, 195, 0)');
+                ctx.fillStyle = beamGrad;
+                ctx.beginPath();
+                ctx.moveTo(player.facing * 4, -18);
+                ctx.lineTo(player.facing * 260, -85);
+                ctx.lineTo(player.facing * 260, 75);
+                ctx.closePath();
+                ctx.fill();
+>>>>>>> Stashed changes
             }
 
             if (!p.inWater && p.x <= BEACH_SLOPE_END_X) {
@@ -3973,6 +4328,7 @@
 
             ctx.restore();
 
+<<<<<<< Updated upstream
             ctx.save();
             ctx.font = 'bold 10px "Segoe UI", sans-serif';
             ctx.textAlign = 'center';
@@ -3981,23 +4337,27 @@
             ctx.restore();
 
             if (!isP2 && player.grabbedBy && player.grabbedBy.kind === 'turtle') {
+=======
+            // Interactive "MASH [SPACE] TO ESCAPE!" Progress Bar when grabbed by Snapping Turtle / Trionyx
+            if (player.grabbedBy && player.grabbedBy.kind === 'turtle') {
+>>>>>>> Stashed changes
                 ctx.save();
                 ctx.translate(player.x, player.y - 54);
                 ctx.fillStyle = 'rgba(2, 6, 23, 0.88)';
                 ctx.strokeStyle = '#fde047';
                 ctx.lineWidth = 2;
-                ctx.fillRect(-75, -16, 150, 32);
-                ctx.strokeRect(-75, -16, 150, 32);
+                ctx.fillRect(-85, -16, 170, 32);
+                ctx.strokeRect(-85, -16, 170, 32);
 
                 ctx.fillStyle = '#fde047';
                 ctx.font = 'bold 11px "Segoe UI", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('MASH [A] TO ESCAPE!', 0, -3);
+                ctx.fillText('MASH [SPACE] TO ESCAPE!', 0, -3);
 
                 ctx.fillStyle = '#1e293b';
-                ctx.fillRect(-62, 3, 124, 8);
+                ctx.fillRect(-70, 3, 140, 8);
                 ctx.fillStyle = '#22c55e';
-                ctx.fillRect(-62, 3, 124 * Math.min(1, player.escapeProgress / 100), 8);
+                ctx.fillRect(-70, 3, 140 * Math.min(1, player.escapeProgress / 100), 8);
                 ctx.restore();
             }
         }

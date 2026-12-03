@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MBTeam2 — Winter Wonderland in Antarctica (Top-Down + Santa's Shop)</title>
+    <title>MBTeam2 — Winter Wonderland in Antarctica (20 Levels + Santa's Shop)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Elementary-Friendly Typography: Fredoka & Outfit -->
@@ -54,7 +54,7 @@
         <!-- Setting Title & Team Credit -->
         <div class="flex items-center gap-2.5">
             <span id="world-badge" class="px-2.5 py-1 rounded-xl bg-red-500/20 border border-red-400/60 text-red-200 font-ui font-extrabold text-xs tracking-wider uppercase shadow-[0_0_12px_rgba(239,68,68,0.28)]">
-                🌍 Level 1 / 10
+                🌍 Level 1 / 20
             </span>
             <div>
                 <h1 id="world-title" class="font-display font-bold text-base sm:text-lg leading-tight text-white tracking-wide">
@@ -68,13 +68,13 @@
 
         <!-- Live Status Pill -->
         <div id="status-pill" class="px-3.5 py-1 rounded-xl bg-sky-500/20 border border-sky-300/50 text-sky-100 font-ui font-bold text-xs sm:text-sm shadow-[0_0_15px_rgba(125,211,252,0.25)] transition-all duration-200">
-            🎅 Complete 3 Tasks [E] • Parry Goobers [F] • Snowball [SPACE]!
+            🎅 Complete 3 Tasks [E] • Shield Parry [F] • Snowball [SPACE]!
         </div>
 
         <!-- Hearts, Coins, Tasks, Shield [F], Snowball [SPACE], Sprint & Reset -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <!-- Player Hearts -->
-            <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/50" title="Goober touch takes 1 heart unless parried with [F]!">
+            <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/50" title="Goober touch takes 1 heart unless blocked with [F] Shield!">
                 <span class="font-ui text-[11px] uppercase tracking-wider text-rose-200 font-semibold">Hearts:</span>
                 <span id="lives-display" class="font-display font-bold text-sm text-rose-300">❤️❤️❤️ (3)</span>
             </div>
@@ -92,10 +92,10 @@
                 <span id="objective-count" class="font-display font-bold text-sm text-emerald-300">0 / 3</span>
             </div>
 
-            <!-- Shield Parry Power ([F] key, 0.9s window) -->
+            <!-- Shield Parry Power ([F] key, 0.9s active, 3.0s CD) -->
             <div id="shield-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/25 border border-indigo-300/60">
                 <span class="text-sm">🛡️</span>
-                <span class="font-ui text-[11px] uppercase tracking-wider text-indigo-200 font-semibold">Parry:</span>
+                <span class="font-ui text-[11px] uppercase tracking-wider text-indigo-200 font-semibold">Shield:</span>
                 <span id="shield-status" class="font-display font-bold text-xs text-indigo-200">READY [F]</span>
             </div>
 
@@ -105,7 +105,7 @@
                 <span id="snowball-status" class="font-display font-bold text-xs text-cyan-200">READY [SPACE]</span>
             </div>
 
-            <!-- Sprint Power Gauge -->
+            <!-- Sprint Power Gauge (+20% Longer Sprint on all levels 1-20!) -->
             <div id="sprint-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50">
                 <span class="text-sm">⚡</span>
                 <span id="sprint-status" class="font-display font-bold text-xs text-amber-300">READY</span>
@@ -181,7 +181,7 @@
                                 <span class="font-display font-bold text-base text-indigo-200">🛡️ Candy Shield Polish</span>
                                 <span id="shop-shield-lvl" class="text-xs font-ui font-bold px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-100">Lv. 0</span>
                             </div>
-                            <p class="font-ui text-xs text-slate-300 mt-1">Reduces your [F] 0.9s Shield Parry cooldown so you can parry faster!</p>
+                            <p class="font-ui text-xs text-slate-300 mt-1">Reduces your [F] 0.9s Shield cooldown from 3.0s so you can counter faster!</p>
                         </div>
                         <div class="mt-3 font-display font-bold text-sm text-yellow-300">
                             Cost: <span id="shop-shield-cost">8</span> 🪙
@@ -204,7 +204,7 @@
                 </div>
 
                 <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/15">
-                    <span class="font-ui text-xs text-emerald-200">🎄 Tip: Parry Goobers with [F] (0.9s timing) to take away their 3 Hearts &amp; earn bonus Coins!</span>
+                    <span class="font-ui text-xs text-emerald-200">🎄 Tip: Activate Shield [F] (0.9s, 3s CD) to take a heart from attacking Goobers!</span>
                     <button onclick="exitSantaShopToNextLevel()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#04091a] font-display font-bold text-base shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all cursor-pointer whitespace-nowrap">
                         Continue to Next Level ➔
                     </button>
@@ -219,16 +219,18 @@
             <span class="px-2 py-0.5 rounded-md bg-red-500/25 border border-red-400/50 text-red-200 font-bold">W A S D / ARROWS</span>
             <span>Move (Top-Down)</span>
             <span class="px-2 py-0.5 rounded-md bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 font-bold">F</span>
-            <span>Shield Parry (0.9s Timing = -1 ❤️ to Goober!)</span>
+            <span>Shield (0.9s Active / 3s CD = -1 ❤️ to Goober!)</span>
             <span class="px-2 py-0.5 rounded-md bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold">SPACE</span>
             <span>Shoot Snowball (5s CD)</span>
             <span class="px-2 py-0.5 rounded-md bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold">SHIFT</span>
-            <span>Sprint</span>
+            <span>Sprint (+20% Longer!)</span>
             <span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-bold">E</span>
             <span>Interact</span>
         </div>
         <div class="hidden xl:flex items-center gap-2 text-sky-200 font-semibold">
-            <span>👻 Goobers have 3 ❤️ (Touch = -1 ❤️)</span>
+            <span>👻 Goobers: 3 ❤️</span>
+            <span>•</span>
+            <span>🌍 20 Levels + Final Boss</span>
             <span>•</span>
             <span>🎅 Santa's Shop inside House</span>
         </div>
@@ -300,7 +302,8 @@
         let hasMouseMoved = false;
 
         // =========================================================================
-        // 10 DISTINCT CHRISTMAS WORLDS + LEVEL 11 FINAL BOSS THEME
+        // 20 DISTINCT CHRISTMAS WORLDS + LEVEL 21 FINAL BOSS THEME
+        // Each level features different holiday tasks & unique color palettes!
         // =========================================================================
         const WORLD_CONFIGS = [
             {
@@ -329,7 +332,7 @@
                 houseWall: '#4c0519',
                 houseRoof: '#e11d48',
                 lightColors: ['#ffffff', '#f43f5e', '#fda4af', '#fde047'],
-                taskTypes: ['gift', 'bell', 'cocoa']
+                taskTypes: ['gift', 'cocoa', 'reindeer']
             },
             {
                 level: 3,
@@ -343,7 +346,7 @@
                 houseWall: '#0f2942',
                 houseRoof: '#0284c7',
                 lightColors: ['#38bdf8', '#2dd4bf', '#ffffff', '#a5f3fc'],
-                taskTypes: ['beacon', 'radio', 'tree']
+                taskTypes: ['crystal', 'radio', 'sleigh']
             },
             {
                 level: 4,
@@ -357,7 +360,7 @@
                 houseWall: '#3b2610',
                 houseRoof: '#b45309',
                 lightColors: ['#fde047', '#fb923c', '#ffffff', '#ef4444'],
-                taskTypes: ['bell', 'gift', 'beacon']
+                taskTypes: ['star', 'bell', 'mail']
             },
             {
                 level: 5,
@@ -371,7 +374,7 @@
                 houseWall: '#2e1065',
                 houseRoof: '#9333ea',
                 lightColors: ['#c084fc', '#f472b6', '#fde047', '#ffffff'],
-                taskTypes: ['cocoa', 'tree', 'radio']
+                taskTypes: ['gingerbread', 'cocoa', 'tree']
             },
             {
                 level: 6,
@@ -385,7 +388,7 @@
                 houseWall: '#064e3b',
                 houseRoof: '#15803d',
                 lightColors: ['#22c55e', '#ef4444', '#fde047', '#ffffff'],
-                taskTypes: ['tree', 'gift', 'cocoa']
+                taskTypes: ['reindeer', 'sleigh', 'gift']
             },
             {
                 level: 7,
@@ -399,7 +402,7 @@
                 houseWall: '#450a0a',
                 houseRoof: '#ca8a04',
                 lightColors: ['#ef4444', '#fde047', '#22c55e', '#ffffff'],
-                taskTypes: ['radio', 'bell', 'gift']
+                taskTypes: ['mail', 'radio', 'star']
             },
             {
                 level: 8,
@@ -413,7 +416,7 @@
                 houseWall: '#78350f',
                 houseRoof: '#dc2626',
                 lightColors: ['#ffffff', '#22c55e', '#ef4444', '#38bdf8'],
-                taskTypes: ['cocoa', 'bell', 'beacon']
+                taskTypes: ['gingerbread', 'cocoa', 'bell']
             },
             {
                 level: 9,
@@ -427,7 +430,7 @@
                 houseWall: '#1e293b',
                 houseRoof: '#0d9488',
                 lightColors: ['#6ee7b7', '#ffffff', '#38bdf8', '#fde047'],
-                taskTypes: ['bell', 'radio', 'tree']
+                taskTypes: ['crystal', 'beacon', 'bell']
             },
             {
                 level: 10,
@@ -441,10 +444,150 @@
                 houseWall: '#1e1b4b',
                 houseRoof: '#be123c',
                 lightColors: ['#ef4444', '#22c55e', '#fde047', '#38bdf8'],
-                taskTypes: ['beacon', 'gift', 'radio']
+                taskTypes: ['sleigh', 'reindeer', 'star']
             },
             {
                 level: 11,
+                name: 'Blizzard Ridge Outpost',
+                skyBg: '#071b2e',
+                snowFill: '#dbeafe',
+                snowEdge: '#bfdbfe',
+                gridLine: 'rgba(59, 130, 246, 0.18)',
+                iceFill: 'rgba(96, 165, 250, 0.48)',
+                iceStroke: '#3b82f6',
+                houseWall: '#172554',
+                houseRoof: '#1d4ed8',
+                lightColors: ['#60a5fa', '#ffffff', '#fde047', '#34d399'],
+                taskTypes: ['radio', 'crystal', 'mail']
+            },
+            {
+                level: 12,
+                name: 'Candy Striper Express',
+                skyBg: '#290617',
+                snowFill: '#fce7f3',
+                snowEdge: '#fbcfe8',
+                gridLine: 'rgba(236, 72, 153, 0.18)',
+                iceFill: 'rgba(244, 114, 182, 0.45)',
+                iceStroke: '#ec4899',
+                houseWall: '#500724',
+                houseRoof: '#db2777',
+                lightColors: ['#f472b6', '#ffffff', '#fde047', '#ef4444'],
+                taskTypes: ['gift', 'gingerbread', 'sleigh']
+            },
+            {
+                level: 13,
+                name: 'Northern Lights Lagoon',
+                skyBg: '#04231e',
+                snowFill: '#ccfbf1',
+                snowEdge: '#99f6e4',
+                gridLine: 'rgba(20, 184, 166, 0.18)',
+                iceFill: 'rgba(45, 212, 191, 0.48)',
+                iceStroke: '#14b8a6',
+                houseWall: '#134e4a',
+                houseRoof: '#0f766e',
+                lightColors: ['#2dd4bf', '#a78bfa', '#fde047', '#ffffff'],
+                taskTypes: ['beacon', 'crystal', 'tree']
+            },
+            {
+                level: 14,
+                name: 'Tinsel & Holly Peaks',
+                skyBg: '#1b1104',
+                snowFill: '#fef3c7',
+                snowEdge: '#fde68a',
+                gridLine: 'rgba(245, 158, 11, 0.18)',
+                iceFill: 'rgba(251, 191, 36, 0.45)',
+                iceStroke: '#f59e0b',
+                houseWall: '#451a03',
+                houseRoof: '#b91c1c',
+                lightColors: ['#ef4444', '#22c55e', '#fde047', '#ffffff'],
+                taskTypes: ['star', 'tree', 'bell']
+            },
+            {
+                level: 15,
+                name: 'Crystal Icicle Cavern',
+                skyBg: '#0a1628',
+                snowFill: '#e0f2fe',
+                snowEdge: '#7dd3fc',
+                gridLine: 'rgba(14, 165, 233, 0.2)',
+                iceFill: 'rgba(56, 189, 248, 0.55)',
+                iceStroke: '#0284c7',
+                houseWall: '#0c4a6e',
+                houseRoof: '#0369a1',
+                lightColors: ['#38bdf8', '#e0f2fe', '#a855f7', '#ffffff'],
+                taskTypes: ['crystal', 'beacon', 'radio']
+            },
+            {
+                level: 16,
+                name: 'Reindeer Flight Academy',
+                skyBg: '#1d0d06',
+                snowFill: '#ffedd5',
+                snowEdge: '#fed7aa',
+                gridLine: 'rgba(234, 88, 12, 0.18)',
+                iceFill: 'rgba(251, 146, 60, 0.45)',
+                iceStroke: '#ea580c',
+                houseWall: '#431407',
+                houseRoof: '#c2410c',
+                lightColors: ['#fb923c', '#fde047', '#22c55e', '#ffffff'],
+                taskTypes: ['reindeer', 'sleigh', 'mail']
+            },
+            {
+                level: 17,
+                name: 'Toymaker Workshop Yard',
+                skyBg: '#140b2e',
+                snowFill: '#ede9fe',
+                snowEdge: '#ddd6fe',
+                gridLine: 'rgba(139, 92, 246, 0.18)',
+                iceFill: 'rgba(167, 139, 250, 0.48)',
+                iceStroke: '#8b5cf6',
+                houseWall: '#2e1065',
+                houseRoof: '#6d28d9',
+                lightColors: ['#a78bfa', '#f43f5e', '#fde047', '#22c55e'],
+                taskTypes: ['gift', 'mail', 'gingerbread']
+            },
+            {
+                level: 18,
+                name: 'Frostbite Summit Spire',
+                skyBg: '#051a24',
+                snowFill: '#cffafe',
+                snowEdge: '#67e8f9',
+                gridLine: 'rgba(8, 145, 178, 0.2)',
+                iceFill: 'rgba(34, 211, 238, 0.52)',
+                iceStroke: '#0891b2',
+                houseWall: '#164e63',
+                houseRoof: '#be123c',
+                lightColors: ['#22d3ee', '#ef4444', '#ffffff', '#fde047'],
+                taskTypes: ['beacon', 'star', 'crystal']
+            },
+            {
+                level: 19,
+                name: 'Midnight Sleigh Runway',
+                skyBg: '#090d26',
+                snowFill: '#e0e7ff',
+                snowEdge: '#a5b4fc',
+                gridLine: 'rgba(79, 70, 229, 0.2)',
+                iceFill: 'rgba(99, 102, 241, 0.48)',
+                iceStroke: '#4f46e5',
+                houseWall: '#1e1b4b',
+                houseRoof: '#b91c1c',
+                lightColors: ['#818cf8', '#fde047', '#ef4444', '#22c55e'],
+                taskTypes: ['sleigh', 'radio', 'reindeer']
+            },
+            {
+                level: 20,
+                name: "Santa's Grand Polar Fortress",
+                skyBg: '#22060c',
+                snowFill: '#ffe4e6',
+                snowEdge: '#fda4af',
+                gridLine: 'rgba(225, 29, 72, 0.2)',
+                iceFill: 'rgba(244, 63, 94, 0.45)',
+                iceStroke: '#e11d48',
+                houseWall: '#4c0519',
+                houseRoof: '#dc2626',
+                lightColors: ['#ef4444', '#22c55e', '#fde047', '#38bdf8'],
+                taskTypes: ['star', 'gift', 'tree']
+            },
+            {
+                level: 21,
                 name: 'FINAL BOSS: Mega Frost Goober King',
                 skyBg: '#24050d',
                 snowFill: '#fee2e2',
@@ -459,19 +602,26 @@
             }
         ];
 
+        // 12 DISTINCT TASK TYPES SO DIFFERENT LEVELS HAVE DIFFERENT TASKS!
         const TASK_CATALOG = {
-            tree: { id: 'tree', name: 'Light Christmas Tree', color: '#22c55e' },
-            beacon: { id: 'beacon', name: 'Charge Ice Beacon', color: '#38bdf8' },
-            bell: { id: 'bell', name: 'Ring Holiday Bell', color: '#ef4444' },
-            gift: { id: 'gift', name: 'Wrap Giant Present', color: '#f59e0b' },
-            cocoa: { id: 'cocoa', name: 'Warm Cocoa Cauldron', color: '#f97316' },
-            radio: { id: 'radio', name: 'Tune North Pole Radio', color: '#a855f7' }
+            tree:        { id: 'tree',        icon: '🎄', name: 'Light Christmas Tree', color: '#22c55e' },
+            beacon:      { id: 'beacon',      icon: '❄️', name: 'Charge Ice Beacon',    color: '#38bdf8' },
+            bell:        { id: 'bell',        icon: '🔔', name: 'Ring Holiday Bell',    color: '#ef4444' },
+            gift:        { id: 'gift',        icon: '🎁', name: 'Wrap Giant Present',   color: '#f59e0b' },
+            cocoa:       { id: 'cocoa',       icon: '☕', name: 'Warm Cocoa Cauldron',  color: '#f97316' },
+            radio:       { id: 'radio',       icon: '📡', name: 'Tune North Pole Radio',color: '#a855f7' },
+            reindeer:    { id: 'reindeer',    icon: '🦌', name: 'Feed Reindeer Herd',   color: '#eab308' },
+            sleigh:      { id: 'sleigh',      icon: '🛷', name: 'Repair Toy Sleigh',    color: '#ec4899' },
+            star:        { id: 'star',        icon: '⭐', name: 'Polish Star Topper',   color: '#fde047' },
+            mail:        { id: 'mail',        icon: '✉️', name: 'Deliver Mail Sack',    color: '#14b8a6' },
+            crystal:     { id: 'crystal',     icon: '💎', name: 'Melt Ice Crystal',     color: '#06b6d4' },
+            gingerbread: { id: 'gingerbread', icon: '🍪', name: 'Bake Gingerbread',     color: '#fb923c' }
         };
 
         // =========================================================================
         // GAME STATE & LEVEL SCALING FORMULAS (FROM STUDENT INPUT FORM)
         // =========================================================================
-        let currentLevel = 1; // 1..10 = Worlds, 11 = Final Boss!
+        let currentLevel = 1; // 1..20 = Worlds, 21 = Final Boss!
         let scene = 'outside'; // 'outside' | 'house' | 'boss'
         let shopOpen = false;
         let worldTime = 0;
@@ -485,9 +635,9 @@
         const camera = { x: 0, y: 0 };
 
         // Level scaling helper:
-        // - Level 1: Map 1.0x (100%), Player 1.0x, Enemy 1.0x, 1 Green Goober
-        // - Levels 2..4: Map +10%/lvl, Player +10%/lvl, Enemy +5%/lvl, +1 Green Goober/lvl
-        // - Levels 5..10: Map +10%/lvl, Player +5%/lvl, Enemy +10%/lvl, +3 Green Goobers/lvl
+        // - Map becomes 20% bigger each new level: 1 + 0.20 * (lvl - 1)
+        // - Levels 1..9: Player +10%/lvl (2..4), +5%/lvl (5..9); Enemies +5%/lvl (2..4), +10%/lvl (5..9)
+        // - Levels 10..20: Player is +20% faster (x 1.20), Enemies are +15% faster EACH level (x 1.15 per level)!
         function getLevelModifiers(lvl) {
             if (lvl <= 1) {
                 return {
@@ -497,28 +647,39 @@
                     greenGooberCount: 1
                 };
             }
-            const mapScale = Number((1 + 0.10 * (lvl - 1)).toFixed(2));
+
+            // Map becomes 20% bigger each new level
+            const mapScale = Number((1 + 0.20 * (lvl - 1)).toFixed(2));
             let playerSpeedMult = 1.0;
             let enemySpeedMult = 1.0;
             let greenGooberCount = 1;
 
             for (let i = 2; i <= lvl; i++) {
                 if (i <= 4) {
-                    playerSpeedMult *= 1.10; // +10% faster each level
-                    enemySpeedMult *= 1.05;  // +5% faster each level
-                    greenGooberCount += 1;   // +1 extra enemy each level
+                    playerSpeedMult *= 1.10;
+                    enemySpeedMult *= 1.05;
+                    greenGooberCount += 1;
+                } else if (i <= 9) {
+                    playerSpeedMult *= 1.05;
+                    enemySpeedMult *= 1.10;
+                    greenGooberCount += 2;
                 } else {
-                    playerSpeedMult *= 1.05; // +5% faster each new level (levels 5-10)
-                    enemySpeedMult *= 1.10;  // +10% faster each new level (levels 5-10)
-                    greenGooberCount += 3;   // +3 extra enemies each level (levels 5-10)
+                    // Levels 10-20: enemies are 15% faster each level!
+                    enemySpeedMult *= 1.15;
+                    greenGooberCount += 2;
                 }
+            }
+
+            // Once you get through levels 1-9 into 10-20, player is 20% faster!
+            if (lvl >= 10) {
+                playerSpeedMult *= 1.20;
             }
 
             return {
                 mapScale,
                 playerSpeedMult,
                 enemySpeedMult,
-                greenGooberCount
+                greenGooberCount: Math.min(18, greenGooberCount)
             };
         }
 
@@ -544,19 +705,20 @@
             snowballLvl: 0
         };
 
-        // SHIELD PARRY ABILITY ([F] key, 0.9s active parry timing window!)
+        // SHIELD POWER ([F] key — Lasts 0.9 seconds, Cooldown of 3.0 seconds!)
+        // Takes a heart away from the Goober that tried to attack you!
         const shieldPower = {
             activeTimer: 0,
-            maxActive: 0.9,     // Exact 0.9 seconds timing window!
+            maxActive: 0.9,     // Lasts 0.9 seconds
             cooldown: 0,
-            baseCooldown: 2.2
+            baseCooldown: 3.0   // Cooldown of 3 seconds
         };
 
-        // SPRINT POWER (Shift)
+        // SPRINT POWER (Shift — 20% longer sprint on ALL levels 1-20: 4.5s * 1.2 = 5.4s!)
         const sprint = {
             active: false,
-            maxDuration: 4.5,
-            remaining: 4.5,
+            maxDuration: 5.4,   // +20% longer sprint on all levels 1-20!
+            remaining: 5.4,
             maxCooldown: 6.0,
             cooldown: 0
         };
@@ -568,11 +730,11 @@
         };
         let snowballs = [];
 
-        // ENEMIES: Green Goobers (3 Hearts each!) + Red & Yellow Goobers
+        // ENEMIES: Green Goobers (3 Hearts each!)
         let goobers = [];
         let boss = null;
 
-        // WORLD GEOMETRY (Scaled by mapScale!)
+        // WORLD GEOMETRY (Scaled +20% per level!)
         let mapHalfW = 760;
         let mapHalfH = 560;
         let houses = [];
@@ -587,9 +749,9 @@
         let zapBeams = [];
         let floatingTexts = [];
 
-        const fallingSnow = Array.from({ length: 120 }, () => ({
-            x: (Math.random() - 0.5) * 1800,
-            y: (Math.random() - 0.5) * 1400,
+        const fallingSnow = Array.from({ length: 130 }, () => ({
+            x: (Math.random() - 0.5) * 2400,
+            y: (Math.random() - 0.5) * 2000,
             r: 1.5 + Math.random() * 2.5,
             vy: 35 + Math.random() * 45,
             vx: -15 + Math.random() * 30
@@ -620,9 +782,9 @@
                 radius: 22,
                 hearts: 3,        // Every goober has 3 hearts!
                 maxHearts: 3,
-                chaseSpeed: 158 * enemySpeedMult,  // Medium normal pace + level scaling
+                chaseSpeed: 158 * enemySpeedMult,
                 patrolSpeed: 88 * enemySpeedMult,
-                chaseRadius: 430, // Chases Stickman when nearby!
+                chaseRadius: 460,
                 active: true,
                 chasing: false,
                 stunTimer: 0,
@@ -661,7 +823,7 @@
         }
 
         // =========================================================================
-        // LEVEL SETUP (LEVEL 1 = BASE LAYOUT & 1 GREEN GOOBER; LEVELS 2-10 SCALE!)
+        // LEVEL SETUP (LEVELS 1–20 + LEVEL 21 BOSS)
         // =========================================================================
         function setupLevel(lvl) {
             currentLevel = lvl;
@@ -672,7 +834,7 @@
             const mods = getLevelModifiers(lvl);
             const s = mods.mapScale;
 
-            // Scale map dimensions (+10% each level after Level 1)
+            // Scale map dimensions (+20% bigger each new level!)
             mapHalfW = Math.round(760 * s);
             mapHalfH = Math.round(560 * s);
 
@@ -690,11 +852,10 @@
             footprints = [];
             floatingTexts = [];
 
-            if (lvl <= 10) {
+            if (lvl <= 20) {
                 scene = 'outside';
                 boss = null;
 
-                // Level 1 uses the exact classic layout; Levels 2+ scale the map by +10% each level
                 houses = [
                     {
                         id: 'west_cabin',
@@ -742,40 +903,53 @@
                     { x: 560 * s, y: -390 * s, type: 'tree' }
                 ];
 
-                // Task stations (Level 1 has fixed classic positions; Levels 2+ scale with map)
-                const baseTaskCoords = [
-                    { x: -310 * s, y: 155 * s },
-                    { x: 315 * s, y: 145 * s },
-                    { x: 0, y: -120 * s }
+                // Task stations: Different tasks & varied coordinates on different levels!
+                const layoutVariant = (lvl - 1) % 3;
+                const variantCoords = [
+                    [
+                        { x: -310 * s, y: 155 * s },
+                        { x: 315 * s, y: 145 * s },
+                        { x: 0, y: -120 * s }
+                    ],
+                    [
+                        { x: -390 * s, y: -25 * s },
+                        { x: 0, y: 185 * s },
+                        { x: 365 * s, y: -285 * s }
+                    ],
+                    [
+                        { x: -245 * s, y: -340 * s },
+                        { x: 380 * s, y: 215 * s },
+                        { x: -165 * s, y: 245 * s }
+                    ]
                 ];
 
+                const coords = variantCoords[layoutVariant];
                 taskStations = cfg.taskTypes.map((tKey, idx) => {
-                    const meta = TASK_CATALOG[tKey];
+                    const meta = TASK_CATALOG[tKey] || TASK_CATALOG.tree;
                     return {
                         id: meta.id,
+                        icon: meta.icon,
                         name: meta.name,
                         color: meta.color,
-                        x: baseTaskCoords[idx].x,
-                        y: baseTaskCoords[idx].y,
+                        x: coords[idx].x,
+                        y: coords[idx].y,
                         completed: false
                     };
                 });
 
-                // Spawn Green Goobers according to level rules:
-                // Level 1: ONLY 1 enemy (1 Green Goober)!
-                // Level 2+: 1 extra Green Goober each level (and +3 extra each level in 5-10)
+                // Spawn Green Goobers
                 goobers = [];
                 const greenCount = mods.greenGooberCount;
                 for (let g = 0; g < greenCount; g++) {
                     const angle = (g / Math.max(1, greenCount)) * Math.PI * 2 + 0.5;
-                    const dist = lvl === 1 ? 260 : (240 + (g % 3) * 95) * Math.min(1.5, s);
+                    const dist = lvl === 1 ? 260 : (240 + (g % 3) * 105) * Math.min(2.2, s * 0.85);
                     const gx = Math.max(-mapHalfW + 80, Math.min(mapHalfW - 80, Math.cos(angle) * dist));
                     const gy = Math.max(-mapHalfH + 260, Math.min(mapHalfH - 220, Math.sin(angle) * dist - 40));
                     goobers.push(createGoober('green', g + 1, gx, gy, mods.enemySpeedMult));
                 }
 
                 // Candy canes inside the Christmas house
-                targetCandyCanes = Math.min(8, 4 + Math.floor(lvl / 2));
+                targetCandyCanes = Math.min(8, 4 + Math.floor((lvl + 1) / 3));
                 const interiorSpots = [
                     { x: -165, y: -95 },
                     { x: 165, y: -95 },
@@ -796,55 +970,56 @@
                 const pctMap = Math.round(mods.mapScale * 100);
                 const pctPlr = Math.round(mods.playerSpeedMult * 100);
                 const pctEnm = Math.round(mods.enemySpeedMult * 100);
+                const taskSummary = taskStations.map(t => t.name).join(' • ');
 
-                worldBadge.textContent = `🌍 Level ${lvl} / 10`;
+                worldBadge.textContent = `🌍 Level ${lvl} / 20`;
                 worldTitle.textContent = cfg.name;
-                scaleSubtitle.textContent = `Top-Down View • Map ${pctMap}% • Speed ${pctPlr}% • Goobers ${pctEnm}% (${greenCount} Green Goober${greenCount > 1 ? 's' : ''})`;
-                setStatusPill(`🎄 Level ${lvl}: Do 3 Tasks [E] • Parry Goobers [F] (0.9s)!`, 'sky');
+                scaleSubtitle.textContent = `Map ${pctMap}% (+20%/lvl) • Speed ${pctPlr}% • Goobers ${pctEnm}% (${greenCount} Green Goober${greenCount > 1 ? 's' : ''})`;
+                setStatusPill(`🎄 Level ${lvl} Tasks: ${taskSummary}`, 'sky');
                 showBanner(
-                    lvl === 1
-                        ? `🌍 Level 1: 1 Green Goober (3 ❤️)! Press [F] (0.9s timing) to Parry!`
-                        : `🌍 Level ${lvl}: Map ${pctMap}% • ${greenCount} Green Goobers (${pctEnm}% speed)!`,
-                    'sky'
+                    lvl === 10
+                        ? `🔥 LEVEL 10! Player +20% Faster & Enemies +15% Faster per Level!`
+                        : `🌍 Level ${lvl}/20 (Map ${pctMap}%): ${taskSummary}`,
+                    lvl >= 10 ? 'amber' : 'sky'
                 );
             } else {
-                // LEVEL 11: FINAL BOSS BATTLE!
+                // LEVEL 21: FINAL BOSS BATTLE AFTER LEVEL 20!
                 scene = 'boss';
                 houses = [];
                 icePatches = [
-                    { x: -240, y: 120, rx: 120, ry: 85 },
-                    { x: 240, y: 120, rx: 120, ry: 85 }
+                    { x: -260, y: 130, rx: 130, ry: 90 },
+                    { x: 260, y: 130, rx: 130, ry: 90 }
                 ];
                 outdoorProps = [];
 
                 boss = {
                     name: 'MEGA FROST GOOBER KING',
                     x: 0,
-                    y: -240,
-                    radius: 48,
-                    hp: 12,
-                    maxHp: 12,
-                    speed: 195,
+                    y: -250,
+                    radius: 52,
+                    hp: 15,
+                    maxHp: 15,
+                    speed: 225,
                     wobble: 0,
                     stunTimer: 0
                 };
 
                 taskStations = [
-                    { id: 'beacon', name: 'Zap West Pylon', x: -340, y: -120, color: '#38bdf8', completed: false },
-                    { id: 'beacon', name: 'Zap East Pylon', x: 340, y: -120, color: '#22c55e', completed: false },
-                    { id: 'beacon', name: 'Zap South Pylon', x: 0, y: 220, color: '#ef4444', completed: false }
+                    { id: 'beacon', icon: '⚡', name: 'Zap West Pylon',  x: -360, y: -120, color: '#38bdf8', completed: false },
+                    { id: 'beacon', icon: '⚡', name: 'Zap East Pylon',  x: 360,  y: -120, color: '#22c55e', completed: false },
+                    { id: 'beacon', icon: '⚡', name: 'Zap South Pylon', x: 0,    y: 230,  color: '#ef4444', completed: false }
                 ];
 
                 goobers = [
-                    createGoober('green', 1, -260, 40, 1.35),
-                    createGoober('green', 2, 260, 40, 1.35),
-                    createGoober('green', 3, 0, -40, 1.35)
+                    createGoober('green', 1, -280, 40, 1.5),
+                    createGoober('green', 2, 280, 40, 1.5),
+                    createGoober('green', 3, 0, -40, 1.5)
                 ];
 
                 worldBadge.textContent = '👑 FINAL BOSS';
                 worldTitle.textContent = cfg.name;
-                scaleSubtitle.textContent = 'Top-Down Final Arena • Parry [F] & Shoot Snowballs [SPACE]!';
-                setStatusPill('👑 BOSS FIGHT! Parry [F], Shoot Snowballs [SPACE] & Zap Pylons [E]!', 'red');
+                scaleSubtitle.textContent = 'Beat Level 20! Shield [F] (0.9s / 3s CD) & Snowballs [SPACE]!';
+                setStatusPill('👑 FINAL BOSS! Shield [F], Shoot Snowballs [SPACE] & Zap Pylons [E]!', 'red');
                 showBanner('👑 FINAL BOSS! Defeat the Mega Frost Goober King!', 'red');
             }
 
@@ -877,7 +1052,7 @@
             if (bannerTimeout) clearTimeout(bannerTimeout);
             bannerTimeout = setTimeout(() => {
                 eventBanner.classList.add('hidden');
-            }, 3000);
+            }, 3200);
         }
 
         function setStatusPill(text, style = 'sky') {
@@ -917,9 +1092,9 @@
                 objectiveCount.textContent = `${grabbed} / ${targetCandyCanes}`;
             }
 
-            // Shield Parry Status ([F], 0.9s active window)
+            // Shield Parry Status ([F], lasts 0.9s, cooldown 3.0s)
             if (shieldPower.activeTimer > 0) {
-                shieldStatusEl.textContent = `PARRY! ${shieldPower.activeTimer.toFixed(1)}s`;
+                shieldStatusEl.textContent = `ACTIVE ${shieldPower.activeTimer.toFixed(1)}s`;
                 shieldStatusEl.className = 'font-display font-bold text-xs text-emerald-200';
                 shieldBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/35 border border-emerald-300 shadow-[0_0_16px_rgba(34,197,94,0.5)]';
             } else if (shieldPower.cooldown > 0) {
@@ -943,7 +1118,7 @@
                 snowballBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/60';
             }
 
-            // Sprint Status
+            // Sprint Status (+20% longer = 5.4s)
             if (sprint.active) {
                 sprintStatusEl.textContent = `${sprint.remaining.toFixed(1)}s`;
                 sprintStatusEl.className = 'font-display font-bold text-xs text-emerald-300';
@@ -953,14 +1128,15 @@
                 sprintStatusEl.className = 'font-display font-bold text-xs text-red-300';
                 sprintBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-red-500/20 border border-red-400/50';
             } else {
-                sprintStatusEl.textContent = 'READY';
+                sprintStatusEl.textContent = `READY (${sprint.maxDuration.toFixed(1)}s)`;
                 sprintStatusEl.className = 'font-display font-bold text-xs text-amber-300';
                 sprintBox.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50';
             }
         }
 
         // =========================================================================
-        // SHIELD PARRY ABILITY ([F] KEY — 0.9 SECOND TIMING WINDOW!)
+        // SHIELD PARRY ABILITY ([F] KEY — LASTS 0.9s, COOLDOWN 3.0s)
+        // Takes a heart away from the Goober that tried to attack you!
         // =========================================================================
         function activateShieldParry() {
             if (gameOver || gameWon || shopOpen) return;
@@ -969,13 +1145,13 @@
 
             if (shieldPower.cooldown > 0) {
                 playTone(180, 'square', 0.1, 0.05, 130);
-                showBanner(`🛡️ Shield recharging! (${shieldPower.cooldown.toFixed(1)}s)`, 'amber');
+                showBanner(`🛡️ Shield on cooldown! (${shieldPower.cooldown.toFixed(1)}s)`, 'amber');
                 return;
             }
 
-            // Activate 0.9-second Parry Shield!
-            shieldPower.activeTimer = shieldPower.maxActive; // 0.9 seconds!
-            const effectiveCd = Math.max(0.8, shieldPower.baseCooldown - shopUpgrades.shieldLvl * 0.35);
+            // Lasts 0.9 seconds, Cooldown of 3.0 seconds
+            shieldPower.activeTimer = shieldPower.maxActive; // 0.9 seconds
+            const effectiveCd = Math.max(1.2, shieldPower.baseCooldown - shopUpgrades.shieldLvl * 0.4);
             shieldPower.cooldown = effectiveCd;
 
             playTone(620, 'triangle', 0.18, 0.09, 980);
@@ -1000,7 +1176,6 @@
                 return;
             }
 
-            // Aim toward nearest Goober/Boss if close, otherwise shoot in facing direction!
             let aimAngle = player.facingAngle;
             let bestDist = 360;
             for (const g of goobers) {
@@ -1048,7 +1223,7 @@
                 keys[e.code] = true;
             }
 
-            // F KEY -> SHIELD PARRY (0.9s TIMING!)
+            // F KEY -> SHIELD (0.9s active, 3s cooldown)
             if (e.code === 'KeyF' && !e.repeat) {
                 activateShieldParry();
             }
@@ -1087,9 +1262,8 @@
         // =========================================================================
         function handleInteractKey() {
             if (scene === 'outside') {
-                // 1. Check nearby Task Stations
                 let nearestTask = null;
-                let nearestDist = 92;
+                let nearestDist = 95;
                 for (const task of taskStations) {
                     if (task.completed) continue;
                     const d = Math.hypot(player.x - task.x, player.y - task.y);
@@ -1128,7 +1302,7 @@
                             spawnBurst(g.x, g.y, [g.palette.body, nearestTask.color, '#ffffff'], 12);
                         }
                         setStatusPill(`⚡ Level ${currentLevel}: ${doneCount}/3 Tasks Done! (+3 Coins)`, 'emerald');
-                        showBanner(`🎄 ${nearestTask.name} Complete! (${doneCount}/3)`, 'emerald');
+                        showBanner(`${nearestTask.icon} ${nearestTask.name} Complete! (${doneCount}/3)`, 'emerald');
                     } else {
                         for (const g of goobers) {
                             if (g.active) {
@@ -1146,7 +1320,7 @@
                     return;
                 }
 
-                // 2. Check Home House Door
+                // Check Home House Door
                 const home = houses.find(h => h.isHome);
                 if (home) {
                     const doorX = home.cx;
@@ -1289,7 +1463,7 @@
                 showBanner('❤️ Purchased +1 Max Heart & Full Heal!', 'emerald');
             } else if (type === 'shield') {
                 shopUpgrades.shieldLvl += 1;
-                showBanner('🛡️ Purchased Candy Shield Polish (Faster Parry Recharge)!', 'emerald');
+                showBanner('🛡️ Purchased Candy Shield Polish (Faster Recharge)!', 'emerald');
             } else if (type === 'snowball') {
                 shopUpgrades.snowballLvl += 1;
                 showBanner('❄️ Purchased Mega Snowball Launcher (+1 Goober Heart Damage)!', 'emerald');
@@ -1302,23 +1476,23 @@
         function exitSantaShopToNextLevel() {
             shopOpen = false;
             santaShopModal.classList.add('hidden');
-            if (currentLevel < 10) {
+            if (currentLevel < 20) {
                 setupLevel(currentLevel + 1);
             } else {
-                setupLevel(11);
+                setupLevel(21);
             }
         }
 
         function checkBossDefeated() {
             if (boss && boss.hp <= 0 && !gameWon) {
                 gameWon = true;
-                spawnBurst(boss.x, boss.y, ['#22c55e', '#ef4444', '#eab308', '#ffffff', '#fde047'], 75, 1.6);
+                spawnBurst(boss.x, boss.y, ['#22c55e', '#ef4444', '#eab308', '#ffffff', '#fde047'], 85, 1.6);
                 for (const g of goobers) g.active = false;
                 screenShake = 0.55;
                 screenFlash = { color: '#22c55e', alpha: 0.38 };
                 playTone(523.25, 'triangle', 0.55, 0.12, 1046.5);
-                setStatusPill('🏆 YOU DEFEATED THE FINAL BOSS & BEAT ALL 10 WORLDS!', 'emerald');
-                showBanner('🏆 VICTORY! You beat all 10 Levels & defeated the Mega Frost Goober Boss!', 'emerald');
+                setStatusPill('🏆 YOU DEFEATED THE FINAL BOSS & BEAT ALL 20 WORLDS!', 'emerald');
+                showBanner('🏆 VICTORY! You beat all 20 Levels & defeated the Mega Frost Goober Boss!', 'emerald');
             }
         }
 
@@ -1451,7 +1625,7 @@
                 }
             }
 
-            // SPRINT POWER
+            // SPRINT POWER (+20% longer sprint on all levels 1-20!)
             const shiftHeld = keys.ShiftLeft || keys.ShiftRight;
             const moveX = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
             const moveY = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
@@ -1476,7 +1650,7 @@
                 sprint.active = false;
             }
 
-            // Calculate Player Speed (Base + Level Scaling + Santa's Shop Speed Boots)
+            // Calculate Player Speed (Base + Level Scaling including +20% boost on 10-20 + Santa's Shop)
             const mods = getLevelModifiers(currentLevel);
             const shopSpeedMult = 1 + shopUpgrades.speedLvl * 0.12;
             const sprintMult = sprint.active ? 1.42 : 1.0;
@@ -1531,7 +1705,7 @@
                     }
                 }
 
-                // Update Green Goobers (Chase Stickman when nearby + 0.9s Shield Parry!)
+                // Update Green Goobers (Chase Stickman + 0.9s Shield Counter!)
                 for (const g of goobers) {
                     if (!g.active) continue;
                     g.wobble += dt * 5.2;
@@ -1565,9 +1739,9 @@
                     const touchRadius = player.radius + g.radius + (shieldPower.activeTimer > 0 ? 18 : 0);
                     if (dist < touchRadius) {
                         if (shieldPower.activeTimer > 0) {
-                            // SUCCESSFUL 0.9s SHIELD PARRY!
-                            // Takes 1 heart away from the Goober that tried to attack you!
-                            shieldPower.activeTimer = 0; // Consumes parry window cleanly
+                            // SHIELD ACTIVE (0.9s window):
+                            // Takes a heart away from the Goober that tried to attack you!
+                            shieldPower.activeTimer = 0;
                             player.immunity = 0.65;
                             screenShake = 0.28;
                             screenFlash = { color: '#818cf8', alpha: 0.25 };
@@ -1578,7 +1752,7 @@
                             g.y = Math.max(-mapHalfH + 50, Math.min(mapHalfH - 50, g.y + Math.sin(knockAng) * 125));
                             g.stunTimer = 0.95;
 
-                            damageGoober(g, 1, g.x, g.y, '🛡️ SHIELD PARRY');
+                            damageGoober(g, 1, g.x, g.y, '🛡️ SHIELD COUNTER');
                         } else if (player.immunity <= 0) {
                             // Unblocked touch -> You lose 1 heart!
                             damagePlayerOneHeart(g.label, g.x, g.y, g.palette.body);
@@ -1590,7 +1764,7 @@
                     }
                 }
 
-                // Level 11 Final Boss Update
+                // Level 21 Final Boss Update
                 if (scene === 'boss' && boss && boss.hp > 0) {
                     boss.wobble += dt * 4.0;
                     if (boss.stunTimer > 0) {
@@ -1613,9 +1787,9 @@
                             boss.x += Math.cos(pushAng) * 120;
                             boss.y += Math.sin(pushAng) * 120;
                             spawnBurst(boss.x, boss.y, ['#818cf8', '#22c55e', '#ffffff'], 26, 1.2);
-                            spawnFloatingText(boss.x, boss.y - 45, 'PARRY -1 ❤️!', '#a5b4fc');
+                            spawnFloatingText(boss.x, boss.y - 45, 'SHIELD -1 ❤️!', '#a5b4fc');
                             playTone(740, 'triangle', 0.25, 0.11, 1180);
-                            showBanner(`🛡️ PARRIED THE BOSS! -1 Boss Heart (${boss.hp}/${boss.maxHp})`, 'emerald');
+                            showBanner(`🛡️ SHIELD BLOCKED BOSS! -1 Boss Heart (${boss.hp}/${boss.maxHp})`, 'emerald');
                             checkBossDefeated();
                         } else if (player.immunity <= 0) {
                             damagePlayerOneHeart(boss.name, boss.x, boss.y, '#ef4444');
@@ -1628,7 +1802,7 @@
 
                 updateOutsideInteractPrompt();
             } else if (scene === 'house') {
-                // Inside the Christmas House (Room bounds: -240..240 x -180..210)
+                // Inside the Christmas House
                 player.x = Math.max(-215, Math.min(215, player.x));
                 player.y = Math.max(-155, Math.min(185, player.y));
 
@@ -1692,8 +1866,8 @@
                 setStatusPill('💔 Out of Hearts! Click Reset to Play Again!', 'red');
                 showBanner(`💔 ${attackerName} took your last heart! Press Reset!`, 'red');
             } else {
-                setStatusPill(`👻 ${attackerName} touched you! -1 Heart (${player.hearts} left) — Use [F] to Parry!`, 'red');
-                showBanner(`💥 ${attackerName} took 1 heart! Press [F] (0.9s timing) to parry!`, 'red');
+                setStatusPill(`👻 ${attackerName} touched you! -1 Heart (${player.hearts} left) — Use [F] Shield!`, 'red');
+                showBanner(`💥 ${attackerName} took 1 heart! Press [F] (0.9s Shield, 3s CD) to counter!`, 'red');
             }
         }
 
@@ -1701,8 +1875,8 @@
             for (const task of taskStations) {
                 if (task.completed) continue;
                 const d = Math.hypot(player.x - task.x, player.y - task.y);
-                if (d < 92) {
-                    interactPrompt.textContent = `✨ Press [E] to ${task.name}`;
+                if (d < 95) {
+                    interactPrompt.textContent = `${task.icon} Press [E] to ${task.name}`;
                     interactPrompt.classList.remove('hidden');
                     return;
                 }
@@ -1741,7 +1915,7 @@
             const shakeY = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 18 : 0;
             ctx.translate(canvas.width * 0.5 - camera.x + shakeX, canvas.height * 0.5 - camera.y + shakeY);
 
-            // 2. 3-Inch Thick Snowy Ground Arena
+            // 2. Snowy Ground Arena
             ctx.fillStyle = cfg.snowEdge;
             ctx.beginPath();
             ctx.roundRect(-mapHalfW - 14, -mapHalfH - 14, (mapHalfW + 14) * 2, (mapHalfH + 14) * 2, 26);
@@ -1807,12 +1981,12 @@
                 if (g.active) drawTopDownGoober(g);
             }
 
-            // 9. Level 11 Final Boss
+            // 9. Level 21 Final Boss
             if (scene === 'boss' && boss && boss.hp > 0) {
                 drawTopDownBoss(boss);
             }
 
-            // 10. Blond Stickman with Santa Hat + 0.9s Shield Parry Aura
+            // 10. Blond Stickman with Santa Hat + 0.9s Shield Aura
             drawTopDownStickman();
 
             // 11. Snowballs & Particles & Zap Beams
@@ -2030,18 +2204,24 @@
             ctx.fill();
             ctx.stroke();
 
-            // Center icon
+            // Center icon badge
             ctx.fillStyle = task.completed ? '#22c55e' : task.color;
             ctx.beginPath();
-            ctx.arc(0, 0, 16, 0, Math.PI * 2);
+            ctx.arc(0, 0, 18, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2;
             ctx.stroke();
 
+            ctx.font = '16px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(task.completed ? '✅' : task.icon, 0, 1);
+
             // Label
             const label = task.completed ? `✅ ${task.name}` : `[E] ${task.name}`;
             ctx.font = 'bold 12px Outfit, sans-serif';
+            ctx.textBaseline = 'alphabetic';
             const tw = ctx.measureText(label).width + 14;
             ctx.fillStyle = task.completed ? '#14532d' : '#071126';
             ctx.strokeStyle = task.completed ? '#4ade80' : '#7dd3fc';
@@ -2051,7 +2231,6 @@
             ctx.fill();
             ctx.stroke();
             ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
             ctx.fillText(label, 0, -42);
 
             ctx.restore();
@@ -2146,7 +2325,7 @@
             ctx.restore();
         }
 
-        // DRAW TOP-DOWN BLOND STICKMAN WITH SANTA HAT & 0.9s PARRY SHIELD
+        // DRAW TOP-DOWN BLOND STICKMAN WITH SANTA HAT & 0.9s SHIELD
         function drawTopDownStickman() {
             ctx.save();
             ctx.translate(player.x, player.y);
@@ -2155,7 +2334,7 @@
                 ctx.globalAlpha = 0.55;
             }
 
-            // 0.9-Second Active Shield Parry Ring ([F] Key)
+            // 0.9-Second Active Shield Ring ([F] Key)
             if (shieldPower.activeTimer > 0) {
                 const ratio = shieldPower.activeTimer / shieldPower.maxActive;
                 ctx.save();
@@ -2169,7 +2348,7 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Countdown arc showing exact 0.9s parry window
+                // Countdown arc showing 0.9s window
                 ctx.strokeStyle = '#fde047';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -2321,7 +2500,6 @@
             ctx.roundRect(-85, 55, 170, 52, 10);
             ctx.fill();
             ctx.stroke();
-            // Couch backrest & cushions
             ctx.fillStyle = '#7f1d1d';
             ctx.fillRect(-85, 92, 170, 15);
             ctx.strokeStyle = 'rgba(255,255,255,0.35)';
@@ -2366,7 +2544,7 @@
             ctx.fill();
             ctx.shadowBlur = 0;
 
-            // 3. Wrapped Presents under the Tree & around the room!
+            // 3. Wrapped Presents under the Tree & around the room
             const presents = [
                 { x: -115, y: -125, w: 24, h: 24, box: '#ef4444', ribbon: '#fde047' },
                 { x: -120, y: -85, w: 22, h: 20, box: '#22c55e', ribbon: '#ffffff' },
